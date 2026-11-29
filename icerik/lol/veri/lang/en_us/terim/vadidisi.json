@@ -1,0 +1,7 @@
+{
+	"sampiyonlar.vadidisi.birakildi": "You are outside Summoner's Rift: your champion was released. You can pick one again in the Rift.",
+	"sampiyonlar.vadidisi.git_dugme": "[Go to the Rift]",
+	"sampiyonlar.vadidisi.git_ipucu": "Click: teleport to Summoner's Rift",
+	"sampiyonlar.vadidisi.mac_bitti": "The match is over: your champion was released. You can pick one again in the Rift to practice.",
+	"sampiyonlar.vadidisi.secilemez": "Champions can only be picked on Summoner's Rift (center of the Rift: x %s, z %s)."
+}

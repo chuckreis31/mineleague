@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.yuk.nehir_oburu": "▒ %s Gri can",
+	"sampiyonlar.sampiyon.nehir_oburu": "Nehir Oburu",
+	"sampiyonlar.sampiyon.nehir_oburu.rol": "Destek · Tank",
+	"sampiyonlar.sampiyon.nehir_oburu.yetenek.0": "Çamur Dil Şaklağı",
+	"sampiyonlar.sampiyon.nehir_oburu.yetenek.1": "Dere Yatağı Dalışı",
+	"sampiyonlar.sampiyon.nehir_oburu.yetenek.2": "Kalın Yağ Tabakası",
+	"sampiyonlar.sampiyon.nehir_oburu.yetenek.3": "Bir Lokmada Yut",
+	"sampiyonlar.sampiyon.nehir_oburu.yetenek.0.aciklama": "Dilini fırlatırsın: ilk düşman 75-255 (+%%100 YG) büyü (+Baharatlama) alır ve 2 sn %%50 yavaşlar. Şampiyona değerse 10-50 (+eksik canının %%5-7'si) iyileşirsin; 3 yüklüyse 1,5 sn sersemler. (7-5 sn)",
+	"sampiyonlar.sampiyon.nehir_oburu.yetenek.1.aciklama": "1,35 sn kıpırdamadan dalarsın, sonra nişan aldığın yere çıkarsın: çevredekiler 100-240 (+%%150 YG) büyü alır ve 1 sn havaya kalkar. Şampiyona değerse beklemenin %%40-50'si ve mananın %%40'ı geri gelir. (21-17 sn)",
+	"sampiyonlar.sampiyon.nehir_oburu.yetenek.2.aciklama": "Aldığın hasarın %%15-47'si gri can olur (yakında 2 rakip şampiyon varken %%42-50). 4 sn hasar almazsan gri can iyileşmeye döner (%%60-100). Basınca gri can 2,5 sn kalkana döner. (3 sn)",
+	"sampiyonlar.sampiyon.nehir_oburu.yetenek.3.aciklama": "Nişangahtaki dostu ya da 3 yüklü düşmanı 3 sn'ye kadar yutarsın (hedef alınamaz, görünmez). Dost: 650-950 (+%%100 YG) sönen kalkan, sen 3 sn %%60 hızlanırsın. Düşman: %%40 yavaşlarsın; 1 sn sonra tekrar basınca ya da süre bitince tükürürsün: 100-400 (+azami canının %%15'i) büyü. (120-80 sn)",
+	"sampiyonlar.sampiyon.nehir_oburu.pasif": "Baharatlama",
+	"sampiyonlar.sampiyon.nehir_oburu.pasif.aciklama": "Vuruşların ve Çamur Dil Şaklağı 5-60 (+bonus canının %%4'ü) ek büyü verir ve düşman şampiyonlara 1 yük koyar (en çok 3, 5 sn). 3 yüklü hedefi Çamur Dil Şaklağı sersemletir, Bir Lokmada Yut onu yutabilir."
+}

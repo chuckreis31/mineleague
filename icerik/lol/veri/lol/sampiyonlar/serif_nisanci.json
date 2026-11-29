@@ -1,0 +1,229 @@
+{
+  "roller": [
+    "alt"
+  ],
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/SerifNisanciModeli), saniye. Düz vuruş omuzdan_atis / kalcadan_atis (atış 0,2'de; gerçek süre saldırı aralığından); nisanli_atis Q (atış 0,625'te = Q gecikme 0,625 sn); kapan_kurma W (bırakma 0,36 × 0,7 = 0,25 sn = W gecikme); geri_sicrama E (atış 0,18 × 0,85 = 0,15 sn = E gecikme, sonra 0,7 sn geri sıçrama); diz_cokup_nisan R (atış 0,714 × 1,4 = 1 sn = R şarj süresi).",
+  "mcKlipSuresi": {
+    "omuzdan_atis": 0.6,
+    "kalcadan_atis": 0.6,
+    "nisanli_atis": 1.0,
+    "kapan_kurma": 0.7,
+    "geri_sicrama": 0.85,
+    "diz_cokup_nisan": 1.4
+  },
+  "kaynak": "MANA",
+  "can": [
+    580,
+    107
+  ],
+  "canYenileme": [
+    3.5,
+    0.55
+  ],
+  "mana": [
+    315,
+    40
+  ],
+  "manaYenileme": [
+    7.4,
+    0.7
+  ],
+  "zirh": [
+    27,
+    4.7
+  ],
+  "buyuDirenci": [
+    33,
+    1.1
+  ],
+  "saldiriGucu": [
+    62,
+    3.8
+  ],
+  "saldiriHizi": 0.681,
+  "saldiriHiziOrani": 0.625,
+  "saldiriHiziArtisi": 4,
+  "menzil": 650,
+  "hareketHizi": 325,
+  "pasif": {
+    "yiginGerekli": 5,
+    "caliYiginGerekli": 4,
+    "adOrani": [
+      0.6,
+      0.7,
+      0.8
+    ],
+    "adOraniSeviyeleri": [
+      1,
+      7,
+      13
+    ],
+    "kritikOrani": 0.8,
+    "kritikOraniSonsuzluk": 0.24,
+    "sampiyonDisiAdOrani": 1.1,
+    "tuzakAgMenzil": 1300,
+    "tuzakAgSure": 1.8,
+    "hiz": 3000
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        55,
+        60,
+        65,
+        70,
+        75
+      ],
+      "bekleme": [
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "gecikme": 0.625,
+      "menzil": 1300,
+      "genislik": 120,
+      "genisGenislik": 180,
+      "hiz": 2200,
+      "hasar": [
+        50,
+        95,
+        140,
+        185,
+        230
+      ],
+      "adOrani": [
+        1.25,
+        1.45,
+        1.65,
+        1.85,
+        2.05
+      ],
+      "ikinciCarpan": 0.6
+    },
+    {
+      "ad": "W",
+      "mana": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "bekleme": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "gecikme": 0.25,
+      "sarjYenileme": [
+        26,
+        22,
+        18,
+        14,
+        10
+      ],
+      "maksTuzak": [
+        3,
+        3,
+        4,
+        4,
+        5
+      ],
+      "menzil": 800,
+      "yaricap": 15,
+      "tuzakSure": [
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "kurulmaSure": 1,
+      "kokSure": 1.5,
+      "gorusSure": 3,
+      "bagisiklikSure": 3,
+      "headshotHasar": [
+        35,
+        80,
+        125,
+        170,
+        215
+      ],
+      "headshotBonusAdOrani": 0.3
+    },
+    {
+      "ad": "E",
+      "mcGeriTepmeHizi": 1.1,
+      "mcGeriTepmeSure": 0.7,
+      "mana": [
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "bekleme": [
+        16,
+        14,
+        12,
+        10,
+        8
+      ],
+      "gecikme": 0.15,
+      "menzil": 800,
+      "genislik": 140,
+      "hiz": 1600,
+      "geriTepme": 390,
+      "hasar": [
+        80,
+        130,
+        180,
+        230,
+        280
+      ],
+      "apOrani": 0.8,
+      "yavas": 0.5,
+      "yavasSure": 1
+    },
+    {
+      "ad": "R",
+      "mcKursunOmru": 10,
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        90,
+        90,
+        90
+      ],
+      "iptalBekleme": 5,
+      "gecikme": 0.375,
+      "sarjSure": 1,
+      "menzil": [
+        3500,
+        3500,
+        3500
+      ],
+      "genislik": 80,
+      "hiz": 3200,
+      "hasar": [
+        300,
+        475,
+        650
+      ],
+      "bonusAdOrani": 1.0,
+      "kritikOrani": 0.3,
+      "kritikOraniSonsuzluk": 0.09,
+      "gorusSure": 4,
+      "mermiGorusYaricap": 1500,
+      "dostlarKesebilir": true
+    }
+  ]
+}

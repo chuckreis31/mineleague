@@ -1,0 +1,24 @@
+{
+  "mesafe": 24,
+  "minyon": {
+    "pencereTick": 10,
+    "pencereBasinaAzami": 2,
+    "adim": false,
+    "sesler": {
+      "vurus": {
+        "duzey": 0.3,
+        "perde": 1.3
+      },
+      "atis": {
+        "duzey": 0.25,
+        "perde": 1.6
+      },
+      "aci": {
+        "duzey": 0.3
+      },
+      "olum": {
+        "duzey": 0.4
+      }
+    }
+  }
+}

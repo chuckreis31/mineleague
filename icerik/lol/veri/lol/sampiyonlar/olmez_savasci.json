@@ -1,0 +1,171 @@
+{
+  "roller": [
+    "ust"
+  ],
+  "kaynak": "YOK",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/OlmezSavasciModeli), saniye. nara: kükreme 0,375'te (× 0,8 = 0,3 sn = W gecikme; sunucu etkiyi anında uygular); kan_hirsi Q. E'de ortak kilic_donme yeteneğin mcDonusSure'si boyunca mcDonusTur tur döner (atılma 660 / 1300 ≈ 0,5 sn).",
+  "mcKlipSuresi": {
+    "kan_hirsi": 0.6,
+    "nara": 0.8
+  },
+  "can": [
+    696,
+    108
+  ],
+  "canYenileme": [
+    8.5,
+    0.9
+  ],
+  "mana": [
+    0,
+    0
+  ],
+  "manaYenileme": [
+    0,
+    0
+  ],
+  "zirh": [
+    33,
+    4.8
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    66,
+    4.5
+  ],
+  "saldiriHizi": 0.67,
+  "saldiriHiziOrani": 0.725,
+  "saldiriHiziArtisi": 3.4,
+  "menzil": 175,
+  "hareketHizi": 345,
+  "pasif": {
+    "enCok": 100,
+    "vurus": 5,
+    "kritik": 10,
+    "oldurme": 10,
+    "sonmeBekleme": 8,
+    "sonme": 5,
+    "kritikEnCok": 0.5
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "bekleme": [
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "adEksikOrani": [
+        0.22,
+        0.3875,
+        0.555,
+        0.7225,
+        0.89
+      ],
+      "adEnCok": [
+        20,
+        35,
+        50,
+        65,
+        80
+      ],
+      "eksikSinir": 0.9,
+      "iyilesme": [
+        30,
+        40,
+        50,
+        60,
+        70
+      ],
+      "iyilesmeApOrani": 0.3,
+      "ofkeBasi": [
+        0.5,
+        0.95,
+        1.4,
+        1.85,
+        2.3
+      ],
+      "ofkeBasiApOrani": 0.012
+    },
+    {
+      "ad": "W",
+      "bekleme": [
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "gecikme": 0.3,
+      "yaricap": 850,
+      "adAzaltma": [
+        20,
+        35,
+        50,
+        65,
+        80
+      ],
+      "sure": 4,
+      "lanetSure": 3.25,
+      "yavas": [
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5
+      ]
+    },
+    {
+      "ad": "E",
+      "bekleme": [
+        12,
+        11,
+        10,
+        9,
+        8
+      ],
+      "menzil": 660,
+      "yaricap": 225,
+      "hiz": 1300,
+      "hasar": [
+        80,
+        120,
+        160,
+        200,
+        240
+      ],
+      "bonusAdOrani": 1.0,
+      "apOrani": 0.8,
+      "ofke": 2,
+      "ofkeSampiyon": 5,
+      "kritikAzaltma": 0.75,
+      "kritikAzaltmaSampiyon": 1.5,
+      "mcDonusSure": 0.5,
+      "mcDonusTur": 2
+    },
+    {
+      "ad": "R",
+      "bekleme": [
+        120,
+        100,
+        80
+      ],
+      "ofke": [
+        50,
+        75,
+        100
+      ],
+      "enAzCan": [
+        30,
+        50,
+        70
+      ],
+      "sure": 5
+    }
+  ]
+}

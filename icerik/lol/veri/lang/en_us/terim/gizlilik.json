@@ -1,0 +1,3 @@
+{
+	"sampiyonlar.gizlilik.p10": "What is sent: mod and Minecraft version, the day of the match (no time), its length, the winning team, the number of humans and bots, bot difficulty, team scores (kills, towers, inhibitors, dragons, Baron), a structure/epic/kill timeline (kills carry champion ids only) and a random number created when the server is set up. For each champion: bot or not, team, won or not, champion, role, level, kills/deaths/assists, minions, gold, damage dealt and taken, healing, wards, item/rune/spell ids, still connected at the end."
+}

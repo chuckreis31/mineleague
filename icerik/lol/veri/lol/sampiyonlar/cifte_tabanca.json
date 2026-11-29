@@ -1,0 +1,192 @@
+{
+  "roller": [
+    "alt"
+  ],
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/CifteTabancaModeli), saniye. Düz vuruştaki sag_atis / sol_atis saldırı aralığına gerilir (buradaki yedek); cift_atis pasifin ikinci atışı; isin_nisani Q (teper 0,5 × 0,7 = 0,35 sn: LoL hazırlığı 0,4-0,25); capraz_atis W (0,25 sn); atilma_kayis E (425 / 1350 ≈ 0,32 sn); seri_atis R'nin bir turu (iki atış: 22 atış / 3 sn ≈ 0,27 sn), kanal süresince döner.",
+  "mcKlipSuresi": {
+    "sag_atis": 0.4,
+    "sol_atis": 0.4,
+    "cift_atis": 0.35,
+    "isin_nisani": 0.7,
+    "capraz_atis": 0.5,
+    "atilma_kayis": 0.32,
+    "seri_atis": 0.27
+  },
+  "kaynak": "MANA",
+  "can": [
+    641,
+    100
+  ],
+  "canYenileme": [
+    3.75,
+    0.65
+  ],
+  "mana": [
+    320,
+    43
+  ],
+  "manaYenileme": [
+    7,
+    0.8
+  ],
+  "zirh": [
+    28,
+    4.2
+  ],
+  "buyuDirenci": [
+    33,
+    1.1
+  ],
+  "saldiriGucu": [
+    60,
+    2.9
+  ],
+  "saldiriHizi": 0.638,
+  "saldiriHiziOrani": 0.638,
+  "saldiriHiziArtisi": 2.5,
+  "menzil": 500,
+  "hareketHizi": 335,
+  "pasif": {
+    "sure": 3.5,
+    "gecikme": 0.25,
+    "adOrani": [
+      0.5,
+      0.55,
+      0.6
+    ],
+    "adOraniSeviyeleri": [
+      1,
+      7,
+      13
+    ],
+    "minyonOrani": 1.0,
+    "ekAramaMenzil": 50,
+    "eAzalma": 1,
+    "eAzalmaSampiyon": 2,
+    "nobetHasar": 5,
+    "nobetAdOrani": 0.15,
+    "nobetVurus": 2,
+    "nobetEnCok": 4,
+    "nobetSure": 6,
+    "nobetMenzil": 1000
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        48,
+        56,
+        64,
+        72,
+        80
+      ],
+      "bekleme": [
+        9,
+        8,
+        7,
+        6,
+        5
+      ],
+      "gecikmeSv1": 0.4,
+      "gecikmeSv18": 0.25,
+      "hedefMenzil": 500,
+      "menzil": 1000,
+      "genislik": 120,
+      "hasar": [
+        90,
+        130,
+        170,
+        210,
+        250
+      ],
+      "bonusAdOrani": 1.0
+    },
+    {
+      "ad": "W",
+      "mana": [
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "bekleme": [
+        14,
+        13,
+        12,
+        11,
+        10
+      ],
+      "gecikme": 0.25,
+      "menzil": 900,
+      "genislik": 110,
+      "hiz": 1600,
+      "capraz": 200,
+      "hasar": [
+        75,
+        110,
+        145,
+        180,
+        215
+      ],
+      "apOrani": 0.9,
+      "isaretSure": 6,
+      "hareket": [
+        60,
+        65,
+        70,
+        75,
+        80
+      ],
+      "hareketSure": 1
+    },
+    {
+      "ad": "E",
+      "mana": [
+        32,
+        24,
+        16,
+        8,
+        0
+      ],
+      "bekleme": [
+        16,
+        15.5,
+        15,
+        14.5,
+        14
+      ],
+      "menzil": 425,
+      "hiz": 1350
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        110,
+        100,
+        90
+      ],
+      "sure": 3,
+      "menzil": 1200,
+      "genislik": 110,
+      "hiz": 2800,
+      "atis": 22,
+      "kritikAtis": 1.0,
+      "hasar": [
+        15,
+        30,
+        45
+      ],
+      "adOrani": 0.25,
+      "apOrani": 0.15,
+      "minyonCarpani": 2,
+      "tekrarSure": 0.75,
+      "yanKayma": 35
+    }
+  ]
+}

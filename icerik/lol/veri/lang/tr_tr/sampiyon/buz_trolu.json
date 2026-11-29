@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.buz_trolu": "Buz Trolü",
+	"sampiyonlar.sampiyon.buz_trolu.rol": "Orman · Dövüşçü · Tank",
+	"sampiyonlar.sampiyon.buz_trolu.yetenek.0": "Buzlu Kemirme",
+	"sampiyonlar.sampiyon.buz_trolu.yetenek.1": "Kırağı Zemini",
+	"sampiyonlar.sampiyon.buz_trolu.yetenek.2": "Ayaz Dikilitaşı",
+	"sampiyonlar.sampiyon.buz_trolu.yetenek.3": "Buzul Yağması",
+	"sampiyonlar.sampiyon.buz_trolu.yetenek.0.aciklama": "7 sn içindeki sonraki vuruşun biraz uzağa uzanır: 10-90 (+%%15-55 SG) ek fiziksel, hedef bir an %%75 yavaşlar. 5 sn sen 20-40 saldırı gücü kazanırsın, hedef 10-20 kaybeder. (3,5 sn)",
+	"sampiyonlar.sampiyon.buz_trolu.yetenek.1.aciklama": "Nişangahtaki yeri 8 sn dondurursun: buzun üstündeyken %%30-110 saldırı hızı, %%20-52 hareket hızı ve %%25 fazla iyileşme. (18-14 sn)",
+	"sampiyonlar.sampiyon.buz_trolu.yetenek.2.aciklama": "Çeyrek saniye sonra nişangahtaki yere 6 sn geçilmez buz sütunu dikilir: yakındaki düşmanlar dışarı itilir ve sütunun yakınında %%34-50 yavaşlar. (21-15 sn)",
+	"sampiyonlar.sampiyon.buz_trolu.yetenek.3.aciklama": "Nişangahtaki şampiyonun azami canının %%20-30'unu (+100 YG başına %%2) 4 sn'de emersin (çeyreği anında), o kadar iyileşirsin. Zırhının ve büyü direncinin %%40'ını çalarsın (yarısı anında); 4 sn daha sürer. (120-80 sn)",
+	"sampiyonlar.sampiyon.buz_trolu.pasif": "Leş İştahı",
+	"sampiyonlar.sampiyon.buz_trolu.pasif.aciklama": "Yakınında (1400 birim) ölen her düşman birim, azami canının %%1,8-5,94'ü kadar seni iyileştirir."
+}

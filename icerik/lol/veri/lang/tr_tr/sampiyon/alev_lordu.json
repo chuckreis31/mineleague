@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.alev_lordu": "Alev Lordu",
+	"sampiyonlar.sampiyon.alev_lordu.rol": "Büyücü · Yakıcı",
+	"sampiyonlar.sampiyon.alev_lordu.yetenek.0": "Kor Atışı",
+	"sampiyonlar.sampiyon.alev_lordu.yetenek.1": "Magma Fışkırması",
+	"sampiyonlar.sampiyon.alev_lordu.yetenek.2": "Kül Çiçeği",
+	"sampiyonlar.sampiyon.alev_lordu.yetenek.3": "Sıçrayan Cehennem",
+	"sampiyonlar.sampiyon.alev_lordu.yetenek.0.aciklama": "Önüne ateş topu atarsın: ilk düşmana 70-190 (+%%65 YG) büyü. Hedef alevliyse 1,75 sn sersemler. (8-6 sn)",
+	"sampiyonlar.sampiyon.alev_lordu.yetenek.1.aciklama": "Nişan noktasında kısa gecikmeyle alev sütunu fışkırır: 75-255 (+%%70 YG) büyü; alevli düşmanlara %%25 fazla. (10-8 sn)",
+	"sampiyonlar.sampiyon.alev_lordu.yetenek.2.aciklama": "Nişangahtaki düşmanı patlatırsın: o ve çevresindekiler 55-155 (+%%60 YG) büyü alır. Hedef alevliyse patlama iki kat geniş yayılır. (13-9 sn)",
+	"sampiyonlar.sampiyon.alev_lordu.yetenek.3.aciklama": "Nişangahtaki düşmana seken ateş küresi: 5 isabete kadar, her biri 100-250 (+%%30 YG) büyü (tek hedefe en çok 3). Alevli düşmanlar kısa süre %%30-60 yavaşlar; alevliden sonra şampiyonlara seker. (100-80 sn)",
+	"sampiyonlar.sampiyon.alev_lordu.pasif": "Tutuşma İzi",
+	"sampiyonlar.sampiyon.alev_lordu.pasif.aciklama": "Yeteneklerin hedefi tutuşturur: yığın başına 4 sn'de en yüksek canın %%2'si büyü hasarı (en çok 3 yığın). 3 yığına ulaşan şampiyonun çevresinde halka belirir ve 2 sn sonra patlar: en yüksek canın %%6-12'si (+100 YG başına %%2) büyü, çevredekiler tutuşur. Alevli bir düşmanı öldürünce 20-40 mana kazanırsın."
+}

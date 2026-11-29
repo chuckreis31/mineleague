@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.denge_bekcisi": "Denge Bekçisi",
+	"sampiyonlar.sampiyon.denge_bekcisi.rol": "Tank · Koruyucu",
+	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.0": "Kılıç Çağrısı",
+	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.1": "Korunak Çemberi",
+	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.2": "Kışkırtan Atılış",
+	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.3": "Tutulan Söz",
+	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.0.aciklama": "Ruh kılıcın nerede olursa olsun sana geri uçar; geçtiği şampiyonlar 2 sn %%25-45 yavaşlar. 8 sn içindeki 3 vuruşun +75 menzil ve 10-40 (+hedefin azami canının %%2-4'ü) ek büyü verir; kılıç şampiyona çarptıysa %%5-7 ve +%%50 saldırı hızı. (8-5 sn)",
+	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.1.aciklama": "Kılıcın etrafında alan açılır: 2 sn sonra (ya da sen veya bir dost girince) 1,75 sn içindeki dostlara gelen normal vuruşlar boşa gider (kuleler hariç). (16-10 sn)",
+	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.2.aciklama": "Baktığın yöne 4-11 blok atılırsın: değdiğin düşmanlar 60-160 (+bonus canının %%11'i) fiziksel alır; şampiyon ve canavarlar 1,5 sn sana alay eder (sana yürüyüp yalnız sana vurur). İsabette enerji kazanırsın. (18-10 sn)",
+	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.3.aciklama": "Seçtiğin dost şampiyona (portresinden; hızlı atışta nişanındakine), haritanın her yerinde 5 sn 120-320 kalkan; eksik canına göre %%60'a kadar büyür. 3 sn kanaldan sonra yanına ışınlanırsın (kanal kesilse de kalkan kalır). (200-160 sn)",
+	"sampiyonlar.sampiyon.denge_bekcisi.pasif": "Sükûnet Örtüsü",
+	"sampiyonlar.sampiyon.denge_bekcisi.pasif.aciklama": "Yetenek kullanınca 2,5 sn 47-129 (+bonus canının %%13'ü) kalkan kazanırsın (11 sn'de bir). Yeteneklerin bir şampiyona isabet edince bekleme 4-8 sn kısalır."
+}

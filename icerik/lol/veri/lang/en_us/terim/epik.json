@@ -1,0 +1,10 @@
+{
+	"sampiyonlar.epik.baron_kesti.dost": "☠ Your team slew Baron! Hand of Baron: +%s AD, +%s AP, half-time recall, empowered minions (3 min)",
+	"sampiyonlar.epik.baron_kesti.rakip": "☠ The enemy team slew Baron! Hand of Baron: +%s AD, +%s AP, half-time recall, empowered minions (3 min)",
+	"sampiyonlar.epik.baron_uyandi": "☠ Baron awakened in its pit!",
+	"sampiyonlar.epik.kadim_belirdi": "🐲 The Elder Dragon appeared in its pit! (Aspect of the Dragon: burn and execute)",
+	"sampiyonlar.epik.kadim_kesti.dost": "🐲 Your team slew the Elder Dragon! Aspect of the Dragon: hits burn, champions below 20%% health are executed (2.5 min)",
+	"sampiyonlar.epik.kadim_kesti.rakip": "🐲 The enemy team slew the Elder Dragon! Aspect of the Dragon: hits burn, champions below 20%% health are executed (2.5 min)",
+	"sampiyonlar.epik.ruh.dost": "✦ Your team won the %s! The Elder Dragon will spawn from now on.",
+	"sampiyonlar.epik.ruh.rakip": "✦ The enemy team won the %s! The Elder Dragon will spawn from now on."
+}

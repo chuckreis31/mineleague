@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.cifte_tabanca": "Çifte Tabanca",
+	"sampiyonlar.sampiyon.cifte_tabanca.rol": "Nişancı · Dövüşçü",
+	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.0": "Yakıcı Hat",
+	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.1": "Yıldız Fişeği",
+	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.2": "Çevik Yan Adım",
+	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.3": "Kurşun Yağmuru",
+	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.0.aciklama": "Nişangahtaki yakın hedefe 0,4-0,25 sn nişan alıp ardına uzanan bir ışın atarsın: yoldaki her düşmana 90-250 (+%%100 bonus SG) fiziksel. (9-5 sn)",
+	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.1.aciklama": "0,25 sn sonra alev atarsın; ilk düşmanda ya da menzil sonunda artı biçiminde patlar: 75-215 (+%%90 YG) büyü ve 6 sn işaret. Sen ya da dostun işaretliye hasar verince 1 sn +60-80 hareket hızı kazanırsın. (14-10 sn)",
+	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.2.aciklama": "Yürüdüğün (yoksa baktığın) yöne 425 birim atılırsın; saldırı zamanlayıcın sıfırlanır. Yankılı Tetik isabetleri beklemeyi kısaltır. (16-14 sn)",
+	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.3.aciklama": "3 sn boyunca baktığın yöne kurşun yağdırırsın (yürüyebilirsin, normal vuruş ve 1-2 yok): 22 kurşun (+kritik şansı kadar fazla), her biri 15-45 (+%%25 SG) (+%%15 YG) fiziksel, minyonlara 2 kat. 0,75 sn sonra tekrar basınca biter. (110-90 sn)",
+	"sampiyonlar.sampiyon.cifte_tabanca.pasif": "Yankılı Tetik",
+	"sampiyonlar.sampiyon.cifte_tabanca.pasif.aciklama": "Yetenek kullandıktan sonra 3,5 sn içindeki normal vuruşun 0,25 sn sonra ikinci bir atış yapar: %%50-60 SG (seviyeye göre; minyonlara %%100), ayrıca kritik vurabilir. Bu atışların her isabeti Çevik Yan Adım'ı 1 sn (şampiyonda 2 sn) kısaltır. Nöbet: yakındaki bir düşman şampiyon hareketsiz kalınca sonraki 2 atışın +5 (+%%15 SG) büyü hasarı verir."
+}

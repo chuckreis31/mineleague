@@ -1,0 +1,8 @@
+{
+	"sampiyonlar.istemci.atis_gostergeli": "Atış modu: GÖSTERGELİ (basılı tut, bırakınca atılır, sağ tık iptal)",
+	"sampiyonlar.istemci.atis_hizli": "Atış modu: HIZLI (basınca atılır)",
+	"sampiyonlar.istemci.buyu_macta": "Sihirdar büyüleri maç sırasında değiştirilemez; şampiyon seçiminde ya da maç dışında U ile seç.",
+	"sampiyonlar.istemci.menzil_acik": "Saldırı menzili halkası: açık",
+	"sampiyonlar.istemci.menzil_kapali": "Saldırı menzili halkası: kapalı",
+	"sampiyonlar.istemci.yetenek_iptal": "Yetenek iptal edildi"
+}

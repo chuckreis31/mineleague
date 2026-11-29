@@ -1,0 +1,11 @@
+{
+	"sampiyonlar.imza.fener.alindi": "✦ Takımın bir gözetleme noktası aldı: %s sn boyunca çevresini görürsünüz",
+	"sampiyonlar.imza.fener.cekisme": "Gözetleme noktası: çekişmeli",
+	"sampiyonlar.imza.fener.ilerleme": "Gözetleme noktası alınıyor: %%%s",
+	"sampiyonlar.imza.fener.kapali": "Gözetleme noktası %s sn sonra açılır",
+	"sampiyonlar.imza.fener.kaybedildi": "✦ Rakip, gözetleme noktanızı ele geçirdi",
+	"sampiyonlar.imza.fener.kesildi": "Gözetleme noktası: savaştasın",
+	"sampiyonlar.imza.fener.sizde": "Gözetleme noktası sizde: %s sn",
+	"sampiyonlar.imza.fener.sondu": "✦ Gözetleme noktanızın süresi doldu: yeniden alınabilir",
+	"sampiyonlar.imza.yol.girdi": "Hız yolu: +%%%s hareket hızı"
+}

@@ -1,0 +1,165 @@
+{
+  "roller": [
+    "orman"
+  ],
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/LanetliMumyaModeli), saniye. tokat yalnız yedek (düz vuruşta süre saldırı aralığından); sargi_atma fırlatış %18; hickirik W açılıp kapanınca; tepinme yere vuruş %15; acilarak_haykirma patlama %25; diz_sarilma bir tur.",
+  "mcKlipSuresi": {
+    "tokat": 0.7,
+    "sargi_atma": 0.9,
+    "hickirik": 0.9,
+    "tepinme": 0.8,
+    "acilarak_haykirma": 1.0,
+    "diz_sarilma": 1.4
+  },
+  "kaynak": "MANA",
+  "can": [
+    685,
+    94
+  ],
+  "canYenileme": [
+    9,
+    0.85
+  ],
+  "mana": [
+    285,
+    40
+  ],
+  "manaYenileme": [
+    7.4,
+    0.55
+  ],
+  "zirh": [
+    33,
+    4
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    57,
+    3.8
+  ],
+  "saldiriHizi": 0.736,
+  "saldiriHiziOrani": 0.638,
+  "saldiriHiziArtisi": 2.18,
+  "menzil": 125,
+  "hareketHizi": 335,
+  "pasif": {
+    "sure": 3,
+    "oran": 0.1
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "bekleme": [
+        16,
+        15,
+        14,
+        13,
+        12
+      ],
+      "sabitBekleme": 3,
+      "yuk": 2,
+      "menzil": 1100,
+      "genislik": 160,
+      "hiz": 2000,
+      "atilmaHizi": 1800,
+      "hasar": [
+        70,
+        95,
+        120,
+        145,
+        170
+      ],
+      "apOrani": 0.85,
+      "sersem": 1
+    },
+    {
+      "ad": "W",
+      "bekleme": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "manaSaniye": 8,
+      "yaricap": 350,
+      "aralik": 0.5,
+      "hasar": 5,
+      "canYuzde": [
+        0.005,
+        0.00625,
+        0.0075,
+        0.00875,
+        0.01
+      ],
+      "yuzApBasina": 0.0025
+    },
+    {
+      "ad": "E",
+      "mana": [
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "bekleme": [
+        9,
+        8,
+        7,
+        6,
+        5
+      ],
+      "yaricap": 350,
+      "azaltma": [
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "bonusZirhOrani": 0.03,
+      "bonusBdOrani": 0.03,
+      "vurulmaAzalma": 0.75,
+      "hasar": [
+        65,
+        95,
+        125,
+        155,
+        185
+      ],
+      "apOrani": 0.5
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        150,
+        200
+      ],
+      "bekleme": [
+        150,
+        125,
+        100
+      ],
+      "yaricap": 550,
+      "hasar": [
+        200,
+        300,
+        400
+      ],
+      "apOrani": 0.8,
+      "sersem": 1.5
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "roller": ["orta"],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/TilkiBuyucuModeli), saniye. Düz vuruş sag_el_itme / sol_el_savurma saldırı aralığından; kure_atma Q: atış 0,27 × 1,1 = 0,3 sn, yakalama 0,88 (küre gidip dönerken istemcide gizli); atesle_donus W; opucuk_ucurma E: 0,4 × 0,7 = 0,28 sn; atilma R.",
+  "mcKlipSuresi": {"sag_el_itme": 0.45, "sol_el_savurma": 0.45, "kure_atma": 1.1, "atesle_donus": 0.6, "opucuk_ucurma": 0.7, "atilma": 0.4},
+  "can": [590, 104], "canYenileme": [2.5, 0.6], "mana": [418, 25], "manaYenileme": [8, 0.8],
+  "zirh": [21, 4.2], "buyuDirenci": [30, 1.3], "saldiriGucu": [53, 3],
+  "saldiriHizi": 0.668, "saldiriHiziOrani": 0.625, "saldiriHiziArtisi": 2.2, "menzil": 550, "hareketHizi": 330,
+  "pasif": {"iyilesmeSv1": 75, "iyilesmeSv18": 165, "apOrani": 0.3, "minyonIyilesmeSv1": 35, "minyonIyilesmeSv18": 95, "minyonApOrani": 0.2, "esik": 9},
+  "yetenekler": [
+    {"ad": "Q", "mana": [55, 65, 75, 85, 95], "bekleme": [7, 7, 7, 7, 7], "menzil": 900, "genislik": 200,
+     "hasar": [35, 60, 85, 110, 135], "apOrani": 0.5, "hiz": 1550},
+    {"ad": "W", "mana": [30, 30, 30, 30, 30], "bekleme": [9, 8, 7, 6, 5], "menzil": 725, "hiz": 0.4, "hizSure": 2,
+     "hasar": [40, 60, 80, 100, 120], "apOrani": 0.4, "sonrakiOran": 0.4, "adet": 3, "atesHiz": 1400},
+    {"ad": "E", "mana": [60, 60, 60, 60, 60], "bekleme": [12, 12, 12, 12, 12], "menzil": 1000, "genislik": 120,
+     "hasar": [80, 120, 160, 200, 240], "apOrani": 0.85, "buyu": [1.2, 1.35, 1.5, 1.65, 1.8], "hiz": 1550},
+    {"ad": "R", "mana": [100, 100, 100], "bekleme": [140, 120, 100], "menzil": 500, "okMenzil": 600, "pencere": 15, "ara": 1,
+     "hasar": [75, 125, 175], "apOrani": 0.35,
+     "hiz": 1200, "hizHareketOrani": 1.0, "okHiz": 1400, "hedefSayisi": 3, "atilmaSayisi": 3}
+  ]
+}

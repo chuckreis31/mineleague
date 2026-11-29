@@ -1,0 +1,22 @@
+{
+  "roller": ["alt"],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/GeceAvcisiModeli), saniye. Düz vuruştaki nisan_atisi / kalca_atisi saldırı aralığına gerilir (buradaki yedek); takla_toplanma Q (takla 9 tick = 0,45 sn); agir_atis E (geri tepme 0,25); gece_cagrisi R.",
+  "mcKlipSuresi": {"nisan_atisi": 0.4, "kalca_atisi": 0.4, "takla_toplanma": 0.45, "agir_atis": 0.6, "gece_cagrisi": 0.8},
+  "can": [580, 98], "canYenileme": [5.5, 0.4], "mana": [232, 35], "manaYenileme": [7, 0.4],
+  "zirh": [23, 4.6], "buyuDirenci": [33, 1.1], "saldiriGucu": [60, 2.35],
+  "saldiriHizi": 0.658, "saldiriHiziOrani": 0.67, "saldiriHiziArtisi": 2.8, "menzil": 550, "hareketHizi": 330,
+  "pasif": {"hiz": 30, "ultiCarpani": 3, "menzil": 2000, "kalis": 2},
+  "yetenekler": [
+    {"ad": "Q", "mana": [30, 30, 30, 30, 30], "bekleme": [6, 5, 4, 3, 2], "menzil": 300,
+     "adOrani": [0.75, 0.85, 0.95, 1.05, 1.15], "apOrani": 0.5, "sure": 3, "hizTaban": 500},
+    {"ad": "W", "pasif": true, "yuzde": [0.04, 0.055, 0.07, 0.085, 0.10], "enAz": [40, 55, 70, 85, 100], "yukSure": 3.5, "yukSayisi": 3,
+     "canavarEnFazla": [140, 155, 170, 185, 200]},
+    {"ad": "E", "mcItmeHizi": 1.7, "mana": [90, 90, 90, 90, 90], "bekleme": [20, 18, 16, 14, 12], "menzil": 550,
+     "hasar": [50, 85, 120, 155, 190], "bonusAdOrani": 0.5, "itme": 475,
+     "duvarHasar": [75, 127.5, 180, 232.5, 285], "duvarBonusAdOrani": 0.75, "sersem": 1.5},
+    {"ad": "R", "mana": [80, 80, 80], "bekleme": [100, 85, 70], "sure": [8, 10, 12], "bonusAd": [35, 50, 65],
+     "qBeklemeAzalma": [0.3, 0.4, 0.5], "gorunmezlik": 1,
+     "katilimUzatma": 4, "katilimPencere": 3}
+  ]
+}

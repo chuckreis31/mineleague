@@ -1,0 +1,201 @@
+{
+  "roller": [
+    "orman"
+  ],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/KurtAvciModeli), saniye. Düz vuruş ortak (pence / sol_pence; süre saldırı aralığından); atilma yedek (Q'da atilmaSure; çene 0,85'te = varış), sinme yedek (E'de sure); baski bastırma süresi (sunucu yollar, buradaki yedek) ve uluma sunucunun özel tetikleri.",
+  "mcKlipSuresi": {
+    "atilma": 0.5,
+    "koklama": 0.9,
+    "sinme": 2.75,
+    "uluma": 0.8,
+    "atlayis": 0.5,
+    "baski": 1.5
+  },
+  "can": [
+    620,
+    99
+  ],
+  "canYenileme": [
+    4,
+    0.75
+  ],
+  "mana": [
+    280,
+    35
+  ],
+  "manaYenileme": [
+    7.45,
+    0.6
+  ],
+  "zirh": [
+    33,
+    4.4
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    65,
+    2.5
+  ],
+  "saldiriHizi": 0.638,
+  "saldiriHiziOrani": 0.638,
+  "saldiriHiziArtisi": 2,
+  "menzil": 125,
+  "hareketHizi": 335,
+  "pasif": {
+    "hasar": [
+      6,
+      60.76
+    ],
+    "bonusAdOrani": 0.15,
+    "apOrani": 0.1,
+    "iyilesme": 1.0,
+    "iyilesmeCok": 2.5,
+    "esik": 0.5,
+    "esikCok": 0.25
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "bekleme": [
+        8,
+        7.5,
+        7,
+        6.5,
+        6
+      ],
+      "menzil": 365,
+      "canYuzde": [
+        0.06,
+        0.07,
+        0.08,
+        0.09,
+        0.1
+      ],
+      "adOrani": 1.2,
+      "apOrani": 1.0,
+      "canavarSiniri": [
+        150,
+        165,
+        180,
+        195,
+        210
+      ],
+      "iyilesme": [
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75
+      ],
+      "atilmaSure": 0.5,
+      "tutma": 0.5
+    },
+    {
+      "ad": "W",
+      "mana": [
+        55,
+        55,
+        55,
+        55,
+        55
+      ],
+      "bekleme": [
+        80,
+        70,
+        60,
+        50,
+        40
+      ],
+      "bulunamazsaAzalma": 0.3,
+      "yaricap": 4000,
+      "isaretSure": 8,
+      "saldiriHizi": [
+        0.7,
+        0.8,
+        0.9,
+        1.0,
+        1.1
+      ],
+      "saldiriHiziSure": 1.25,
+      "hareket": [
+        0.35,
+        0.425,
+        0.5,
+        0.575,
+        0.65
+      ],
+      "esik": 0.5,
+      "esikCok": 0.25,
+      "carpanCok": 2,
+      "savasSure": 0.5,
+      "yenidenKurulma": 3.5
+    },
+    {
+      "ad": "E",
+      "mana": [
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "bekleme": [
+        15,
+        14,
+        13,
+        12,
+        11
+      ],
+      "azaltma": [
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55
+      ],
+      "sure": 2.75,
+      "tekrarBekleme": 1,
+      "yaricap": 375,
+      "korku": 1,
+      "yavas": 0.9
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        110,
+        90,
+        70
+      ],
+      "hizCarpani": 2.5,
+      "mcEnAz": 275,
+      "carpismaYaricap": 205,
+      "hasar": [
+        175,
+        350,
+        525
+      ],
+      "bonusAdOrani": 1.67,
+      "sure": 1.5,
+      "vurus": 6,
+      "isabetSayisi": 3,
+      "isabetAgirlik": 2,
+      "iyilesme": 1.0
+    }
+  ]
+}

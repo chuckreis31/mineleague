@@ -1,0 +1,1737 @@
+{
+  "roller": {
+    "nisanci": {
+      "baslangic": [
+        "acemi_kilici",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "uzun_kilic",
+        "vampir_asasi",
+        "hancer",
+        "kavisli_yay",
+        "ceviklik_pelerini"
+      ],
+      "cekirdek": [
+        "ofkeli_cizmeler",
+        "sis_kilici",
+        "yildiz_kilici",
+        "kan_icen"
+      ],
+      "durum": [
+        "kalkanli_yay",
+        "golge_dansci",
+        "hiddet_bicagi",
+        "akil_siniri",
+        "civa_cizmeleri",
+        "celik_cizmeler"
+      ]
+    },
+    "buyucu": {
+      "baslangic": [
+        "acemi_yuzugu",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "buyu_kitabi",
+        "kayip_sayfa",
+        "patlama_asasi",
+        "simsek_carki",
+        "gozyasi"
+      ],
+      "cekirdek": [
+        "buyucu_cizmeleri",
+        "kin_kitabi",
+        "kor_cicegi",
+        "buyucu_sapkasi"
+      ],
+      "durum": [
+        "delici_asa",
+        "kum_saati",
+        "azap_maskesi",
+        "yanki_asasi",
+        "melek_asasi",
+        "ruh_kilici",
+        "civa_cizmeleri"
+      ]
+    },
+    "dovuscu": {
+      "baslangic": [
+        "acemi_kilici",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "uzun_kilic",
+        "ofke_topuzu",
+        "tunelci",
+        "kor_tasi",
+        "savas_cekici"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "kara_satir",
+        "safak_baltasi",
+        "pence_eldiveni"
+      ],
+      "durum": [
+        "bitmez_keder",
+        "runik_kalkan",
+        "uclu_kudret",
+        "mana_kilici",
+        "diken_zirh",
+        "civa_cizmeleri"
+      ]
+    },
+    "tank": {
+      "baslangic": [
+        "acemi_kalkani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "yakut",
+        "bez_zirh",
+        "kor_yelegi",
+        "zincir_yelek",
+        "dev_kemer"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "gunes_kalkani",
+        "kehanet_kalkani",
+        "runik_kalkan"
+      ],
+      "durum": [
+        "diken_zirh",
+        "buz_yurek",
+        "ruh_sureti",
+        "bitmez_keder",
+        "civa_cizmeleri",
+        "kontrol_totemi"
+      ]
+    },
+    "destek": {
+      "baslangic": [
+        "acemi_kalkani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kontrol_totemi",
+        "kor_tasi",
+        "yasak_put",
+        "seytan_kitabi"
+      ],
+      "cekirdek": [
+        "berrak_cizmeler",
+        "demir_madalyon",
+        "kurtulus_feneri",
+        "ruh_sureti"
+      ],
+      "durum": [
+        "runik_kalkan",
+        "gunes_kalkani",
+        "kehanet_kalkani",
+        "ruzgar_cizmeleri",
+        "celik_cizmeler"
+      ]
+    },
+    "orman": {
+      "baslangic": [
+        "kor_yavrusu",
+        "ruzgar_yavrusu",
+        "yosun_fidani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "uzun_kilic",
+        "ofke_topuzu",
+        "tunelci",
+        "kor_tasi",
+        "kontrol_totemi"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "kara_satir",
+        "safak_baltasi",
+        "gunes_kalkani"
+      ],
+      "durum": [
+        "bitmez_keder",
+        "runik_kalkan",
+        "uclu_kudret",
+        "diken_zirh",
+        "civa_cizmeleri"
+      ]
+    }
+  },
+  "sampiyonlar": {
+    "agit_hortlagi": {
+      "rol": "orta",
+      "baslangic": [
+        "acemi_yuzugu",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kayip_sayfa",
+        "kader_kulu",
+        "simsek_carki",
+        "koca_asa"
+      ],
+      "cekirdek": [
+        "buyucu_cizmeleri",
+        "kara_mesale",
+        "kor_cicegi",
+        "buyucu_sapkasi"
+      ],
+      "durum": [
+        "delici_asa",
+        "firtina_akini",
+        "kin_kitabi"
+      ],
+      "diger": {
+        "orman": {
+          "baslangic": [
+            "kor_yavrusu",
+            "can_iksiri"
+          ],
+          "ilk": [
+            "cizme",
+            "kayip_sayfa",
+            "kader_kulu",
+            "simsek_carki",
+            "koca_asa"
+          ],
+          "cekirdek": [
+            "buyucu_cizmeleri",
+            "kara_mesale",
+            "kor_cicegi",
+            "buyucu_sapkasi"
+          ],
+          "durum": [
+            "delici_asa",
+            "ruh_hirsizi"
+          ]
+        }
+      }
+    },
+    "ak_melek": {
+      "rol": "ust",
+      "baslangic": [
+        "acemi_kilici",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kavisli_yay",
+        "patlama_asasi",
+        "seytan_kitabi",
+        "parilti",
+        "kor_tasi"
+      ],
+      "cekirdek": [
+        "ruzgar_cizmeleri",
+        "yilan_disi",
+        "alacakaranlik",
+        "buyucu_sapkasi"
+      ],
+      "durum": [
+        "kor_cicegi",
+        "delici_asa",
+        "ayaz_asasi",
+        "kum_saati"
+      ]
+    },
+    "alev_lordu": {
+      "rol": "orta",
+      "baslangic": [
+        "acemi_yuzugu",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "patlama_asasi",
+        "dev_kemer",
+        "buyu_kitabi",
+        "musallat_maske",
+        "kader_kulu"
+      ],
+      "cekirdek": [
+        "buyucu_cizmeleri",
+        "ayaz_asasi",
+        "azap_maskesi",
+        "kum_saati"
+      ],
+      "durum": [
+        "lanetli_tomar",
+        "kor_cicegi",
+        "buyucu_sapkasi",
+        "delici_asa",
+        "agit_pecesi"
+      ],
+      "diger": {
+        "destek": {
+          "baslangic": [
+            "acemi_yuzugu",
+            "can_iksiri",
+            "can_iksiri"
+          ],
+          "ilk": [
+            "cizme",
+            "kontrol_totemi",
+            "patlama_asasi",
+            "dev_kemer",
+            "buyu_kitabi",
+            "musallat_maske"
+          ],
+          "cekirdek": [
+            "buyucu_cizmeleri",
+            "ayaz_asasi",
+            "azap_maskesi",
+            "kum_saati"
+          ],
+          "durum": [
+            "lanetli_tomar",
+            "kara_mesale",
+            "kan_laneti"
+          ]
+        }
+      }
+    },
+    "buhar_golemi": {
+      "rol": "destek",
+      "baslangic": [
+        "acemi_kalkani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kontrol_totemi",
+        "kor_tasi",
+        "bez_zirh",
+        "buyu_pelerini"
+      ],
+      "cekirdek": [
+        "ruzgar_cizmeleri",
+        "demir_madalyon",
+        "kiragi_sancagi",
+        "senlik_borusu"
+      ],
+      "durum": [
+        "sovalye_andi",
+        "diken_zirh"
+      ]
+    },
+    "bulut_maymunu": {
+      "rol": "orman",
+      "baslangic": [
+        "kor_yavrusu",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "parilti",
+        "ofke_topuzu",
+        "ocak_baltasi",
+        "kor_tasi",
+        "kazma"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "uclu_kudret",
+        "kara_satir",
+        "olum_dansi"
+      ],
+      "durum": [
+        "kara_agiz",
+        "pence_eldiveni",
+        "bitmez_aclik"
+      ]
+    },
+    "buz_okcusu": {
+      "rol": "alt",
+      "baslangic": [
+        "acemi_yayi",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kazma",
+        "ogle_sadagi",
+        "uzun_kilic",
+        "hancer",
+        "cosku_kamasi"
+      ],
+      "cekirdek": [
+        "ofkeli_cizmeler",
+        "buyulu_durbun",
+        "golge_dansci",
+        "yildiz_kilici"
+      ],
+      "durum": [
+        "dev_deviren",
+        "kan_icen",
+        "olum_hatirasi",
+        "civa_palasi",
+        "kehanet_kalkani"
+      ]
+    },
+    "buz_trolu": {
+      "rol": "orman",
+      "baslangic": [
+        "yosun_fidani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "parilti",
+        "ofke_topuzu",
+        "ocak_baltasi",
+        "kanatli_plaka",
+        "yakut"
+      ],
+      "cekirdek": [
+        "civa_cizmeleri",
+        "uclu_kudret",
+        "batik_zirh",
+        "ruh_sureti"
+      ],
+      "durum": [
+        "diken_zirh",
+        "sis_kilici",
+        "kehanet_kalkani"
+      ],
+      "diger": {
+        "ust": {
+          "baslangic": [
+            "acemi_kilici",
+            "can_iksiri"
+          ],
+          "ilk": [
+            "cizme",
+            "hilal_baltasi",
+            "vampir_asasi",
+            "savas_cekici",
+            "parilti",
+            "ofke_topuzu"
+          ],
+          "cekirdek": [
+            "celik_cizmeler",
+            "obur_balta",
+            "uclu_kudret",
+            "kalyon_kiran"
+          ],
+          "durum": [
+            "olum_dansi",
+            "ruh_sureti",
+            "pence_eldiveni"
+          ]
+        }
+      }
+    },
+    "cifte_tabanca": {
+      "rol": "alt",
+      "baslangic": [
+        "acemi_kilici",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "parilti",
+        "savas_cekici",
+        "ceviklik_pelerini",
+        "hancer",
+        "cosku_kamasi"
+      ],
+      "cekirdek": [
+        "obur_cizmeler",
+        "oz_bicen",
+        "titrek_kama",
+        "yildiz_kilici"
+      ],
+      "durum": [
+        "dev_deviren",
+        "kan_icen",
+        "olum_hatirasi",
+        "kara_agiz",
+        "civa_palasi"
+      ]
+    },
+    "deli_hekim": {
+      "rol": "ust",
+      "baslangic": [
+        "acemi_migferi",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "dev_kemer",
+        "kristal_bileklik"
+      ],
+      "cekirdek": [
+        "ruzgar_cizmeleri",
+        "yasam_zirhi",
+        "dev_kalbi",
+        "ruh_sureti"
+      ],
+      "durum": [
+        "hukumdar_zirhi",
+        "titan_baltasi",
+        "diken_zirh"
+      ]
+    },
+    "demir_boynuz": {
+      "rol": "destek",
+      "baslangic": [
+        "acemi_kalkani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kontrol_totemi",
+        "kor_tasi",
+        "bez_zirh",
+        "buyu_pelerini",
+        "zincir_yelek"
+      ],
+      "cekirdek": [
+        "ruzgar_cizmeleri",
+        "kiragi_sancagi",
+        "sovalye_andi",
+        "diken_zirh"
+      ],
+      "durum": [
+        "demir_madalyon",
+        "senlik_borusu",
+        "canli_kosum"
+      ]
+    },
+    "denge_bekcisi": {
+      "rol": "ust",
+      "baslangic": [
+        "acemi_migferi",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "hilal_baltasi",
+        "tunelci",
+        "dev_kemer",
+        "parilti",
+        "patlama_asasi"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "titan_baltasi",
+        "alacakaranlik",
+        "diken_zirh"
+      ],
+      "durum": [
+        "runik_kalkan",
+        "kehanet_kalkani",
+        "senlik_borusu",
+        "hiclik_kabugu",
+        "bitmez_keder"
+      ]
+    },
+    "derin_dalgic": {
+      "rol": "destek",
+      "baslangic": [
+        "acemi_kalkani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kontrol_totemi",
+        "kor_tasi",
+        "bez_zirh",
+        "buyu_pelerini",
+        "zincir_yelek"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "demir_madalyon",
+        "sovalye_andi",
+        "senlik_borusu"
+      ],
+      "durum": [
+        "diken_zirh",
+        "runik_kalkan"
+      ]
+    },
+    "doymaz_canavar": {
+      "rol": "orman",
+      "baslangic": [
+        "kor_yavrusu",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "dev_kemer",
+        "kristal_bileklik",
+        "kanatli_plaka",
+        "yakut",
+        "zincir_yelek"
+      ],
+      "cekirdek": [
+        "ruzgar_cizmeleri",
+        "dev_kalbi",
+        "batik_zirh",
+        "yaban_pelerini"
+      ],
+      "durum": [
+        "diken_zirh",
+        "hiclik_kabugu",
+        "bitmez_keder",
+        "kehanet_kalkani"
+      ]
+    },
+    "firtina_ayisi": {
+      "rol": "orman",
+      "baslangic": [
+        "ruzgar_yavrusu",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "parilti",
+        "patlama_asasi",
+        "kor_tasi",
+        "hancer",
+        "cosku_kamasi"
+      ],
+      "cekirdek": [
+        "civa_cizmeleri",
+        "alacakaranlik",
+        "titrek_kama",
+        "ruh_sureti"
+      ],
+      "durum": [
+        "hiclik_kabugu",
+        "batik_zirh",
+        "diken_zirh"
+      ],
+      "diger": {
+        "ust": {
+          "baslangic": [
+            "acemi_kilici",
+            "can_iksiri"
+          ],
+          "ilk": [
+            "cizme",
+            "parilti",
+            "patlama_asasi",
+            "kor_tasi",
+            "hancer",
+            "cosku_kamasi"
+          ],
+          "cekirdek": [
+            "celik_cizmeler",
+            "alacakaranlik",
+            "titrek_kama",
+            "ruh_sureti"
+          ],
+          "durum": [
+            "olum_dansi",
+            "diken_zirh",
+            "kehanet_kalkani",
+            "bosluk_orsu"
+          ]
+        }
+      }
+    },
+    "fitil_cini": {
+      "rol": "orta",
+      "baslangic": [
+        "acemi_yuzugu",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kayip_sayfa",
+        "simsek_carki",
+        "koca_asa"
+      ],
+      "cekirdek": [
+        "buyucu_cizmeleri",
+        "yanki_asasi",
+        "kor_cicegi",
+        "buyucu_sapkasi"
+      ],
+      "durum": [
+        "delici_asa",
+        "ruh_hirsizi",
+        "kum_saati"
+      ],
+      "diger": {
+        "alt": {
+          "baslangic": [
+            "acemi_yuzugu",
+            "can_iksiri",
+            "can_iksiri"
+          ],
+          "ilk": [
+            "cizme",
+            "kayip_sayfa",
+            "simsek_carki",
+            "koca_asa"
+          ],
+          "cekirdek": [
+            "buyucu_cizmeleri",
+            "yanki_asasi",
+            "kor_cicegi",
+            "buyucu_sapkasi"
+          ],
+          "durum": [
+            "delici_asa",
+            "kum_saati",
+            "ruh_hirsizi",
+            "agit_pecesi",
+            "ufuk_mercegi"
+          ]
+        }
+      }
+    },
+    "gece_avcisi": {
+      "rol": "alt",
+      "baslangic": [
+        "acemi_kilici",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "vampir_asasi",
+        "kavisli_yay",
+        "kazma",
+        "buyu_kitabi"
+      ],
+      "cekirdek": [
+        "ofkeli_cizmeler",
+        "sis_kilici",
+        "hiddet_bicagi",
+        "son_esik"
+      ],
+      "durum": [
+        "hiclik_kabugu",
+        "deney_zirhi",
+        "civa_palasi",
+        "iblis_oklari",
+        "dev_deviren",
+        "kan_icen"
+      ]
+    },
+    "golge_ustasi": {
+      "rol": "orman",
+      "baslangic": [
+        "kor_yavrusu",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "zorba_bicak",
+        "uzun_kilic",
+        "tirtikli_hancer"
+      ],
+      "cekirdek": [
+        "berrak_cizmeler",
+        "simsek_kilici",
+        "burc_yikan",
+        "dev_deviren"
+      ],
+      "durum": [
+        "gece_kilici",
+        "dongu_kilici",
+        "ayaz_kini",
+        "bitmez_aclik"
+      ],
+      "diger": {
+        "orta": {
+          "baslangic": [
+            "acemi_kilici",
+            "can_iksiri"
+          ],
+          "ilk": [
+            "cizme",
+            "zorba_bicak",
+            "uzun_kilic",
+            "tirtikli_hancer"
+          ],
+          "cekirdek": [
+            "berrak_cizmeler",
+            "simsek_kilici",
+            "burc_yikan",
+            "dev_deviren"
+          ],
+          "durum": [
+            "gece_kilici",
+            "dongu_kilici",
+            "bitmez_aclik"
+          ]
+        }
+      }
+    },
+    "gunes_muhafizi": {
+      "rol": "destek",
+      "baslangic": [
+        "acemi_kalkani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kontrol_totemi",
+        "kor_tasi",
+        "bez_zirh",
+        "buyu_pelerini",
+        "zincir_yelek"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "demir_madalyon",
+        "sovalye_andi",
+        "senlik_borusu"
+      ],
+      "durum": [
+        "diken_zirh",
+        "canli_kosum"
+      ]
+    },
+    "hancer_dansci": {
+      "rol": "orta",
+      "baslangic": [
+        "kara_muhur",
+        "dolan_iksir"
+      ],
+      "ilk": [
+        "cizme",
+        "parilti",
+        "esir_ruhu",
+        "patlama_asasi",
+        "simsek_carki",
+        "koca_asa"
+      ],
+      "cekirdek": [
+        "buyucu_cizmeleri",
+        "ruh_kilici",
+        "kor_cicegi",
+        "buyucu_sapkasi"
+      ],
+      "durum": [
+        "ruh_hirsizi",
+        "kum_saati",
+        "delici_asa"
+      ]
+    },
+    "hilal_mizrak": {
+      "rol": "orman",
+      "baslangic": [
+        "kor_yavrusu",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "hilal_baltasi",
+        "tunelci",
+        "dev_kemer",
+        "ofke_topuzu",
+        "kor_tasi"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "titan_baltasi",
+        "kara_satir",
+        "olum_dansi"
+      ],
+      "durum": [
+        "ruh_sureti",
+        "pence_eldiveni",
+        "kara_agiz"
+      ]
+    },
+    "isik_buyucusu": {
+      "rol": "orta",
+      "baslangic": [
+        "acemi_yuzugu",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kayip_sayfa",
+        "simsek_carki",
+        "esir_ruhu"
+      ],
+      "cekirdek": [
+        "buyucu_cizmeleri",
+        "yanki_asasi",
+        "firtina_akini",
+        "buyucu_sapkasi"
+      ],
+      "durum": [
+        "ruh_hirsizi",
+        "kor_cicegi",
+        "kum_saati"
+      ],
+      "diger": {
+        "destek": {
+          "baslangic": [
+            "acemi_yuzugu",
+            "can_iksiri",
+            "can_iksiri"
+          ],
+          "ilk": [
+            "cizme",
+            "kontrol_totemi",
+            "kayip_sayfa",
+            "simsek_carki",
+            "esir_ruhu"
+          ],
+          "cekirdek": [
+            "buyucu_cizmeleri",
+            "yanki_asasi",
+            "firtina_akini",
+            "kor_cicegi"
+          ],
+          "durum": [
+            "buyucu_sapkasi",
+            "ruh_hirsizi",
+            "kum_saati"
+          ]
+        }
+      }
+    },
+    "kanli_balta": {
+      "rol": "ust",
+      "baslangic": [
+        "acemi_kilici",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "tirtikli_hancer",
+        "kilavuz_tuy",
+        "uzun_kilic",
+        "kanatli_plaka",
+        "yakut"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "hayalet_kilic",
+        "batik_zirh",
+        "olum_dansi"
+      ],
+      "durum": [
+        "yaban_pelerini",
+        "pence_eldiveni"
+      ]
+    },
+    "kara_buyucu": {
+      "rol": "orta",
+      "baslangic": [
+        "acemi_yuzugu",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kayip_sayfa",
+        "simsek_carki",
+        "esir_ruhu"
+      ],
+      "cekirdek": [
+        "buyucu_cizmeleri",
+        "yanki_asasi",
+        "firtina_akini",
+        "buyucu_sapkasi"
+      ],
+      "durum": [
+        "kum_saati",
+        "kor_cicegi",
+        "delici_asa",
+        "agit_pecesi"
+      ]
+    },
+    "kara_melek": {
+      "rol": "destek",
+      "baslangic": [
+        "acemi_kalkani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kontrol_totemi",
+        "musallat_maske",
+        "kader_kulu",
+        "koca_asa",
+        "arayici_bilekligi"
+      ],
+      "cekirdek": [
+        "berrak_cizmeler",
+        "azap_maskesi",
+        "kum_saati",
+        "ayaz_asasi"
+      ],
+      "durum": [
+        "lanetli_tomar",
+        "hukumdar_fermani"
+      ]
+    },
+    "kasif": {
+      "rol": "alt",
+      "baslangic": [
+        "acemi_yayi",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "parilti",
+        "ofke_topuzu",
+        "ocak_baltasi",
+        "gozyasi",
+        "savas_cekici"
+      ],
+      "cekirdek": [
+        "berrak_cizmeler",
+        "uclu_kudret",
+        "mana_kilici",
+        "ejder_mizragi"
+      ],
+      "durum": [
+        "ayaz_kini",
+        "bitmez_aclik",
+        "buz_yurek",
+        "kara_agiz"
+      ]
+    },
+    "kilic_ustasi": {
+      "rol": "orman",
+      "baslangic": [
+        "yosun_fidani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kilavuz_tuy",
+        "ocak_baltasi",
+        "kavisli_yay",
+        "kazma",
+        "tirtikli_hancer"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "derin_avcisi",
+        "haracci",
+        "dev_deviren"
+      ],
+      "durum": [
+        "yildiz_kilici",
+        "olum_dansi",
+        "kalkanli_yay"
+      ]
+    },
+    "koca_yurek": {
+      "rol": "destek",
+      "baslangic": [
+        "acemi_kalkani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kontrol_totemi",
+        "kor_tasi",
+        "bez_zirh",
+        "buyu_pelerini",
+        "zincir_yelek"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "demir_madalyon",
+        "sovalye_andi",
+        "senlik_borusu"
+      ],
+      "durum": [
+        "diken_zirh",
+        "buz_yurek",
+        "canli_kosum"
+      ]
+    },
+    "kor_kesis": {
+      "rol": "orman",
+      "baslangic": [
+        "kor_yavrusu",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "savas_cekici",
+        "kazma",
+        "uzun_kilic",
+        "ofke_topuzu",
+        "kor_tasi"
+      ],
+      "cekirdek": [
+        "civa_cizmeleri",
+        "karanlik_ay",
+        "kara_satir",
+        "olum_dansi"
+      ],
+      "durum": [
+        "kara_agiz",
+        "gece_kilici",
+        "dev_deviren"
+      ]
+    },
+    "kor_kiz": {
+      "rol": "orta",
+      "baslangic": [
+        "acemi_yuzugu",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kayip_sayfa",
+        "patlama_asasi",
+        "simsek_carki",
+        "esir_ruhu"
+      ],
+      "cekirdek": [
+        "buyucu_cizmeleri",
+        "kin_kitabi",
+        "firtina_akini",
+        "kor_cicegi"
+      ],
+      "durum": [
+        "kum_saati",
+        "buyucu_sapkasi",
+        "ruh_hirsizi",
+        "delici_asa"
+      ]
+    },
+    "korsan_kralice": {
+      "rol": "alt",
+      "baslangic": [
+        "acemi_kilici",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "dev_kilic",
+        "kazma",
+        "vampir_asasi",
+        "tirtikli_hancer",
+        "ceviklik_pelerini"
+      ],
+      "cekirdek": [
+        "ofkeli_cizmeler",
+        "kan_icen",
+        "haracci",
+        "yildiz_kilici"
+      ],
+      "durum": [
+        "dev_deviren",
+        "seri_top",
+        "gece_kilici",
+        "olum_hatirasi",
+        "kalkanli_yay"
+      ]
+    },
+    "kral_muhafizi": {
+      "rol": "ust",
+      "baslangic": [
+        "acemi_kilici",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "hilal_baltasi",
+        "ofke_topuzu",
+        "hancer",
+        "cosku_kamasi"
+      ],
+      "cekirdek": [
+        "ofkeli_cizmeler",
+        "sarsinti_baltasi",
+        "golge_dansci",
+        "olum_hatirasi"
+      ],
+      "durum": [
+        "batik_zirh",
+        "yildiz_kilici",
+        "pence_eldiveni"
+      ]
+    },
+    "kucuk_cekic": {
+      "rol": "destek",
+      "baslangic": [
+        "acemi_kalkani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kontrol_totemi",
+        "kanatli_plaka",
+        "yakut",
+        "zincir_yelek",
+        "kor_tasi"
+      ],
+      "cekirdek": [
+        "ruzgar_cizmeleri",
+        "batik_zirh",
+        "demir_madalyon",
+        "diken_zirh"
+      ],
+      "durum": [
+        "canli_kosum",
+        "sovalye_andi",
+        "senlik_borusu"
+      ]
+    },
+    "kum_bilgesi": {
+      "rol": "ust",
+      "baslangic": [
+        "acemi_kalkani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "parilti",
+        "ofke_topuzu",
+        "ocak_baltasi",
+        "bekci_zirhi",
+        "buz_kalkani"
+      ],
+      "cekirdek": [
+        "berrak_cizmeler",
+        "uclu_kudret",
+        "buz_yurek",
+        "ruh_sureti"
+      ],
+      "durum": [
+        "hiclik_kabugu",
+        "yaban_pelerini",
+        "diken_zirh",
+        "batik_zirh"
+      ]
+    },
+    "kurmali_bebek": {
+      "rol": "orta",
+      "baslangic": [
+        "acemi_yuzugu",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kayip_sayfa",
+        "kader_kulu",
+        "simsek_carki",
+        "kor_tasi",
+        "yakut"
+      ],
+      "cekirdek": [
+        "berrak_cizmeler",
+        "kara_mesale",
+        "roket_kusagi",
+        "kum_saati"
+      ],
+      "durum": [
+        "buyucu_sapkasi",
+        "ruh_hirsizi",
+        "delici_asa"
+      ]
+    },
+    "kurt_avci": {
+      "rol": "orman",
+      "baslangic": [
+        "ruzgar_yavrusu",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "hilal_baltasi",
+        "ofke_topuzu",
+        "hancer",
+        "vampir_asasi",
+        "kavisli_yay"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "sarsinti_baltasi",
+        "sis_kilici",
+        "olum_dansi"
+      ],
+      "durum": [
+        "ruh_sureti",
+        "diken_zirh",
+        "pence_eldiveni",
+        "hiclik_kabugu"
+      ]
+    },
+    "lanetli_mumya": {
+      "rol": "orman",
+      "baslangic": [
+        "yosun_fidani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "musallat_maske",
+        "kader_kulu",
+        "kor_yelegi",
+        "zincir_yelek",
+        "yakut"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "azap_maskesi",
+        "gunes_kalkani",
+        "derinlik_maskesi"
+      ],
+      "durum": [
+        "hiclik_kabugu",
+        "diken_zirh",
+        "runik_kalkan"
+      ]
+    },
+    "minik_topcu": {
+      "rol": "alt",
+      "baslangic": [
+        "acemi_yayi",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "dev_kilic",
+        "avci_sapani",
+        "uzun_kilic",
+        "kazma",
+        "ceviklik_pelerini"
+      ],
+      "cekirdek": [
+        "ofkeli_cizmeler",
+        "yaban_oklari",
+        "yildiz_kilici",
+        "titrek_kama"
+      ],
+      "durum": [
+        "dev_deviren",
+        "kan_icen",
+        "olum_hatirasi",
+        "civa_palasi",
+        "kara_agiz"
+      ]
+    },
+    "nehir_oburu": {
+      "rol": "destek",
+      "baslangic": [
+        "acemi_kalkani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kontrol_totemi",
+        "dev_kemer",
+        "kristal_bileklik",
+        "hayalet_basligi",
+        "kor_tasi"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "dev_kalbi",
+        "ruh_sureti",
+        "diken_zirh"
+      ],
+      "durum": [
+        "alacakaranlik",
+        "bitmez_keder"
+      ]
+    },
+    "olmez_savasci": {
+      "rol": "ust",
+      "baslangic": [
+        "acemi_yayi",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "dev_kilic",
+        "avci_sapani",
+        "uzun_kilic",
+        "fisilti_kilici",
+        "ogle_sadagi"
+      ],
+      "cekirdek": [
+        "ofkeli_cizmeler",
+        "yaban_oklari",
+        "dev_deviren",
+        "yildiz_kilici"
+      ],
+      "durum": [
+        "bitmez_aclik",
+        "olum_dansi",
+        "civa_palasi"
+      ]
+    },
+    "olumsuz_komutan": {
+      "rol": "ust",
+      "baslangic": [
+        "acemi_kalkani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kor_yelegi",
+        "zincir_yelek",
+        "yakut",
+        "kor_tasi"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "gunes_kalkani",
+        "bitmez_keder",
+        "hiclik_kabugu"
+      ],
+      "durum": [
+        "diken_zirh",
+        "titan_baltasi",
+        "hukumdar_zirhi"
+      ]
+    },
+    "peri_cadisi": {
+      "rol": "destek",
+      "baslangic": [
+        "acemi_kalkani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kontrol_totemi",
+        "esir_ruhu",
+        "yasak_put",
+        "kor_tasi"
+      ],
+      "cekirdek": [
+        "berrak_cizmeler",
+        "kutsal_buhurdan",
+        "arindirici_lutuf",
+        "savas_marsi"
+      ],
+      "durum": [
+        "kurtulus_feneri",
+        "ay_tasi",
+        "demir_madalyon"
+      ]
+    },
+    "roketci": {
+      "rol": "alt",
+      "baslangic": [
+        "acemi_yayi",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kazma",
+        "ogle_sadagi",
+        "uzun_kilic",
+        "cosku_kamasi",
+        "avci_sapani"
+      ],
+      "cekirdek": [
+        "ofkeli_cizmeler",
+        "buyulu_durbun",
+        "kasirga_sadagi",
+        "yildiz_kilici"
+      ],
+      "durum": [
+        "dev_deviren",
+        "kan_icen",
+        "olum_hatirasi",
+        "civa_palasi",
+        "kehanet_kalkani"
+      ]
+    },
+    "ruzgar_kilici": {
+      "rol": "ust",
+      "baslangic": [
+        "acemi_yayi",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kazma",
+        "ogle_sadagi",
+        "dev_kilic",
+        "ceviklik_pelerini"
+      ],
+      "cekirdek": [
+        "ofkeli_cizmeler",
+        "kalkanli_yay",
+        "yildiz_kilici",
+        "olum_dansi"
+      ],
+      "durum": [
+        "dev_deviren",
+        "kan_icen",
+        "civa_palasi",
+        "runik_kalkan"
+      ],
+      "diger": {
+        "orta": {
+          "baslangic": [
+            "acemi_yayi",
+            "can_iksiri",
+            "can_iksiri"
+          ],
+          "ilk": [
+            "cizme",
+            "kazma",
+            "ogle_sadagi",
+            "dev_kilic",
+            "ceviklik_pelerini"
+          ],
+          "cekirdek": [
+            "ofkeli_cizmeler",
+            "kalkanli_yay",
+            "yildiz_kilici",
+            "olum_dansi"
+          ],
+          "durum": [
+            "dev_deviren",
+            "kan_icen",
+            "civa_palasi",
+            "kehanet_kalkani"
+          ]
+        }
+      }
+    },
+    "sancak_prensi": {
+      "rol": "orman",
+      "baslangic": [
+        "kor_yavrusu",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "hilal_baltasi",
+        "zorba_bicak",
+        "uzun_kilic"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "lanet_baltasi",
+        "simsek_kilici",
+        "burc_yikan"
+      ],
+      "durum": [
+        "olum_dansi",
+        "kara_agiz",
+        "gece_kilici",
+        "dev_deviren"
+      ]
+    },
+    "serif_nisanci": {
+      "rol": "alt",
+      "baslangic": [
+        "acemi_yayi",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kazma",
+        "ogle_sadagi",
+        "uzun_kilic",
+        "dev_kilic",
+        "ceviklik_pelerini"
+      ],
+      "cekirdek": [
+        "ofkeli_cizmeler",
+        "buyulu_durbun",
+        "yildiz_kilici",
+        "dev_deviren"
+      ],
+      "durum": [
+        "seri_top",
+        "kan_icen",
+        "golge_dansci",
+        "civa_palasi",
+        "simsek_kilici",
+        "gece_kilici"
+      ]
+    },
+    "sis_nisancisi": {
+      "rol": "destek",
+      "baslangic": [
+        "acemi_kalkani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kontrol_totemi",
+        "ofke_topuzu",
+        "kor_tasi",
+        "kazma",
+        "avci_sapani"
+      ],
+      "cekirdek": [
+        "ruzgar_cizmeleri",
+        "kara_satir",
+        "kivilcim_bicagi",
+        "seri_top"
+      ],
+      "durum": [
+        "yildiz_kilici",
+        "buyulu_durbun",
+        "zehirli_testere"
+      ]
+    },
+    "tas_dev": {
+      "rol": "ust",
+      "baslangic": [
+        "acemi_yuzugu",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kor_yelegi",
+        "zincir_yelek",
+        "yakut",
+        "bekci_zirhi",
+        "buz_kalkani"
+      ],
+      "cekirdek": [
+        "celik_cizmeler",
+        "gunes_kalkani",
+        "buz_yurek",
+        "diken_zirh"
+      ],
+      "durum": [
+        "hiclik_kabugu",
+        "runik_kalkan",
+        "kehanet_kalkani",
+        "kiragi_sancagi",
+        "ruh_hirsizi"
+      ]
+    },
+    "tilki_buyucu": {
+      "rol": "orta",
+      "baslangic": [
+        "acemi_yuzugu",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kayip_sayfa",
+        "patlama_asasi",
+        "parilti",
+        "esir_ruhu"
+      ],
+      "cekirdek": [
+        "buyucu_cizmeleri",
+        "kin_kitabi",
+        "ruh_kilici",
+        "buyucu_sapkasi"
+      ],
+      "durum": [
+        "ruh_hirsizi",
+        "kum_saati"
+      ]
+    },
+    "yildiz_sifacisi": {
+      "rol": "destek",
+      "baslangic": [
+        "acemi_kalkani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kontrol_totemi",
+        "kor_tasi",
+        "ezgi_aynasi",
+        "seytan_kitabi",
+        "yasak_put"
+      ],
+      "cekirdek": [
+        "berrak_cizmeler",
+        "ay_tasi",
+        "kurtulus_feneri",
+        "safak_cekirdegi"
+      ],
+      "durum": [
+        "arindirici_lutuf",
+        "demir_madalyon",
+        "ruh_sureti"
+      ]
+    },
+    "zehirli_izci": {
+      "rol": "ust",
+      "baslangic": [
+        "acemi_yuzugu",
+        "can_iksiri",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "avci_sapani",
+        "esir_ruhu",
+        "kazma",
+        "musallat_maske",
+        "kader_kulu"
+      ],
+      "cekirdek": [
+        "ruzgar_cizmeleri",
+        "kivilcim_bicagi",
+        "azap_maskesi",
+        "kin_kitabi"
+      ],
+      "durum": [
+        "kor_cicegi",
+        "buyucu_sapkasi",
+        "delici_asa"
+      ]
+    },
+    "zincir_bekcisi": {
+      "rol": "destek",
+      "baslangic": [
+        "acemi_kalkani",
+        "can_iksiri"
+      ],
+      "ilk": [
+        "cizme",
+        "kontrol_totemi",
+        "kor_tasi",
+        "bez_zirh",
+        "buyu_pelerini",
+        "zincir_yelek"
+      ],
+      "cekirdek": [
+        "ruzgar_cizmeleri",
+        "demir_madalyon",
+        "sovalye_andi",
+        "kiragi_sancagi"
+      ],
+      "durum": [
+        "diken_zirh",
+        "arindirici_lutuf",
+        "senlik_borusu"
+      ]
+    }
+  }
+}

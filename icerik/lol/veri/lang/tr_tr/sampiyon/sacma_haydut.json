@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.sacma_haydut": "Saçma Haydut",
+	"sampiyonlar.sampiyon.sacma_haydut.pasif": "Çifte Fişek",
+	"sampiyonlar.sampiyon.sacma_haydut.pasif.aciklama": "Normal vuruşun 4 saçmalık bir koni atar: bir hedefe ilk saçma %%70-100 SG, sonrakiler %%23-33 SG verir (yapılara %%25 az). Kritikte 6 saçma daha geniş koniye çıkar, her biri %%50 fazla vurur. 2 fişekten sonra doldurursun (2 sn, saldırı hızıyla kısalır; bu sırada normal vuruş yok); tek fişekle 2 sn vurmazsan da dolar. Birden çok saçma yiyen minyon geri itilir.",
+	"sampiyonlar.sampiyon.sacma_haydut.rol": "Orman · Uzak Dövüşçü",
+	"sampiyonlar.sampiyon.sacma_haydut.yetenek.0": "Barut İzi",
+	"sampiyonlar.sampiyon.sacma_haydut.yetenek.0.aciklama": "0,25 sn sonra barut mermisi atarsın: yoldakilere 50-150 (+%%55 bonus SG) fiziksel. Durduğu yerde 2 sn sonra (duvara çarparsa hemen) dik bir şerit hâlinde patlar: 80-260 (+%%45-105 bonus SG) fiziksel. (13-6 sn)",
+	"sampiyonlar.sampiyon.sacma_haydut.yetenek.1": "İs Bulutu",
+	"sampiyonlar.sampiyon.sacma_haydut.yetenek.1.aciklama": "Nişan yerine is kutusu atarsın: 60-260 (+%%60 YG) büyü, 0,5 sn %%50 yavaşlatma; 4 sn duman kalır, içindeki rakipler yakını görür. (26-18 sn)",
+	"sampiyonlar.sampiyon.sacma_haydut.yetenek.2": "Yana Kayış",
+	"sampiyonlar.sampiyon.sacma_haydut.yetenek.2.aciklama": "Yürüdüğün (yoksa baktığın) yöne kısa atılırsın, bir fişek doldurursun, saldırı zamanlayıcın sıfırlanır. 4 sn Sertlik yığını: yığın başı 7-19 zırh ve yarısı büyü direnci (en çok 8); önünde rakip şampiyon varsa 2 yığın. Her saçma isabeti beklemeyi 0,5 sn kısaltır. (16-12 sn)",
+	"sampiyonlar.sampiyon.sacma_haydut.yetenek.3": "Son Fişek",
+	"sampiyonlar.sampiyon.sacma_haydut.yetenek.3.aciklama": "0,25 sn sonra patlayıcı fişek atarsın: yoldakilere 275-575 (+%%150 bonus SG) fiziksel. İlk şampiyonda ya da menzil sonunda arkasına koni hâlinde patlar: 200-440 (+%%120 bonus SG) fiziksel. Sen geri tepersin. (100-60 sn)",
+	"sampiyonlar.yuk.sacma_haydut": "• %s fişek"
+}

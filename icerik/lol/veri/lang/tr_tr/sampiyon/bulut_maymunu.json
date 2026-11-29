@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.bulut_maymunu": "Bulut Maymunu",
+	"sampiyonlar.sampiyon.bulut_maymunu.rol": "Orman · Dövüşçü · Dalıcı",
+	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.0": "Uzayan Asa",
+	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.1": "Hayalet İkiz",
+	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.2": "Bulut Sıçrayışı",
+	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.3": "Asa Fırtınası",
+	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.0.aciklama": "Sonraki vuruşun 135-175 birim daha uzağa erişir: +20-120 (+%%50 bonus SG) fiziksel, hedefin zırhı 3 sn %%10-30 azalır. Senin ya da kopyanın her vuruşu beklemeyi 0,5 sn kısaltır. (8-6 sn)",
+	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.1.aciklama": "Kısa bir atılma yapıp 1 sn görünmez olursun (saldırınca bozulur). Yerinde 4 sn kalan kopyan, normal hasarının %%40-60'ı ile yakındaki düşmanlara vurur ve Asa Fırtınası'nı da kullanır. (22-18 sn)",
+	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.2.aciklama": "Nişangahtaki düşmana bulutla atılırsın: o ve yanındaki en çok 2 düşman 80-240 (+%%100 YG) büyü hasarı alır. Varınca 5 sn %%40-60 saldırı hızı. (10-7 sn)",
+	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.3.aciklama": "2 sn dönersin: çevredekiler 0,25 sn'de bir azami canlarının %%1-2'si (+%%34 SG) fiziksel hasar alır ve bir kez havaya kalkar; %%20 hızlanırsın. 8 sn içinde bir kez daha basabilirsin. (130-90 sn)",
+	"sampiyonlar.sampiyon.bulut_maymunu.pasif": "Sertleşmiş Kürk",
+	"sampiyonlar.sampiyon.bulut_maymunu.pasif.aciklama": "4,5-10 bonus zırh ve 5 sn'de azami canının %%0,35'i kadar yenilenme. Şampiyona ya da canavara hasar verince 5 sn yığın kazanırsın (en çok 5); her yığın bu etkiyi bir kat daha artırır."
+}

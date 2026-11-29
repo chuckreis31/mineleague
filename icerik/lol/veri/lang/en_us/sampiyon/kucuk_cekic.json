@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.kucuk_cekic": "Little Hammer",
+	"sampiyonlar.sampiyon.kucuk_cekic.rol": "Tank · Fighter",
+	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.0": "Twin Tremor",
+	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.1": "Rooted Stance",
+	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.2": "Wallward Shove",
+	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.3": "Skyward Swing",
+	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.0.aciklama": "Pound the ground ahead (8 blocks): now and again when it erupts 1 s later, dealing 30-130 (+75%% bonus AD) (+7-9%% of the target's max health) physical each time. The crack slows by 20-32%%. (8-4 s)",
+	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.1.aciklama": "Passive: 16%% armor and magic resist (32%% below 40%% health). Active: 40%% speed and an aura around you for 2 s: dashing enemies who touch it are stopped, knocked up for 0.5 s, take 70-230 (+70%% AP) magic, can't dash for 2 s and are slowed by 25%%. (20-12 s)",
+	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.2.aciklama": "Dash to the target under your crosshair: 40-120 (+60%% bonus AD) physical, then carry it 7 blocks ahead of you. If it hits a wall it takes the damage again and is stunned for 1.6-2 s. (14-10 s)",
+	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.3.aciklama": "Charge your hammer for up to 4 s (slowed 15%%), press again to strike. A quick tap (under half a second): 9 blocks, 100-200 (+45%% bonus AD), 1 s knock-up. Charged: 15-21 blocks, 200-400 (+90%% bonus AD); enemies are sent flying up to 60 blocks. If the channel is interrupted or runs out, 30 s cooldown. (140-100 s)",
+	"sampiyonlar.sampiyon.kucuk_cekic.pasif": "Bounce Buckler",
+	"sampiyonlar.sampiyon.kucuk_cekic.pasif.aciklama": "Your next attack throws your buckler from +350 range: 20-199 bonus magic (every 16-6 s). The buckler lands near the target; pick it up within 4 s for a shield of 11-21%% of your max health for 3 s. An enemy champion walking over it breaks it."
+}

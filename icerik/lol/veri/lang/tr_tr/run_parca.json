@@ -1,0 +1,16 @@
+{
+	"sampiyonlar.run_parca.adaptif": "Uyarlanır Güç",
+	"sampiyonlar.run_parca.adaptif.aciklama": "+9 uyarlanır güç (5.4 SG ya da 9 YG).",
+	"sampiyonlar.run_parca.can": "Can",
+	"sampiyonlar.run_parca.can.aciklama": "+65 can.",
+	"sampiyonlar.run_parca.can_olcekli": "Artan Can",
+	"sampiyonlar.run_parca.can_olcekli.aciklama": "+10-180 can (seviyeye göre).",
+	"sampiyonlar.run_parca.hareket": "Hareket Hızı",
+	"sampiyonlar.run_parca.hareket.aciklama": "+%%2.5 hareket hızı.",
+	"sampiyonlar.run_parca.saldiri_hizi": "Saldırı Hızı",
+	"sampiyonlar.run_parca.saldiri_hizi.aciklama": "+%%10 saldırı hızı.",
+	"sampiyonlar.run_parca.sebat": "Sebat ve Yavaşlama Direnci",
+	"sampiyonlar.run_parca.sebat.aciklama": "+%%15 sebat ve yavaşlama direnci.",
+	"sampiyonlar.run_parca.yetenek_hizi": "Yetenek Hızı",
+	"sampiyonlar.run_parca.yetenek_hizi.aciklama": "+8 yetenek hızı."
+}

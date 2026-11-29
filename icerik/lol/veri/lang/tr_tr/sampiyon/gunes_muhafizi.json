@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.gunes_muhafizi": "Güneş Muhafızı",
+	"sampiyonlar.sampiyon.gunes_muhafizi.rol": "Tank · Öncü",
+	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.0": "Gün Doğumu Darbesi",
+	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.1": "Güneş Siperi",
+	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.2": "Güneş Yolu Hamlesi",
+	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.3": "Düşen Güneş",
+	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.0.aciklama": "Sonraki saldırın +10-110 (+%%30 YG) büyü hasarı verir ve 1 sn sersemletir. (5 sn)",
+	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.1.aciklama": "3 sn +20-50 (+%%20 bonus) zırh ve büyü direnci; her hasar 8-24 azalır (en çok yarısı). Sonunda patlar: 55-175 (+%%40 YG); isabet ederse koruma 3 sn uzar. (14-10 sn)",
+	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.2.aciklama": "Güneş kılıcı: 50-210 (+%%40 YG); vurduğu son şampiyona atılıp 0,5 sn köklersin. (12-6 sn)",
+	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.3.aciklama": "Güneş ışını: 150-300 (+%%80 YG); merkez 1,75 sn sersemler, çevre %%80 yavaşlar. (90-60 sn)",
+	"sampiyonlar.sampiyon.gunes_muhafizi.pasif": "Güneş Damgası",
+	"sampiyonlar.sampiyon.gunes_muhafizi.pasif.aciklama": "Yeteneklerin düşmanı 2,5 sn işaretler. Bir takım arkadaşın işaretli hedefe vurursa işaret patlar: 32-151 (seviyene göre) büyü hasarı.",
+	"sampiyonlar.mesaj.gunes_muhafizi.tutulma": "Güneş Siperi isabet etti: koruma uzadı!"
+}

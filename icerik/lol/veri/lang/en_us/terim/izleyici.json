@@ -1,0 +1,7 @@
+{
+	"sampiyonlar.izleyici.boyut_yok": "Spectating only works when the map is set up in the Rift dimension (/rift setup confirm).",
+	"sampiyonlar.izleyici.davet": "A match has started on the Rift.",
+	"sampiyonlar.izleyici.izle_ipucu": "Click: go to the Rift as a spectator (/rift spectate)",
+	"sampiyonlar.izleyici.izliyorsun": "You are spectating the match. Tab: scoreboard. Use /rift back to return.",
+	"sampiyonlar.izleyici.oldun": "A match is in progress and you are not on the roster: you can only spectate. When it ends you go back to where you were, in your old game mode (/rift back to leave now)."
+}

@@ -1,0 +1,13 @@
+{
+	"sampiyonlar.buyu_secim.adim1": "1) Click the spell you want to replace",
+	"sampiyonlar.buyu_secim.adim2": "2) Click the spell to put in its place (cancel: click the same slot again)",
+	"sampiyonlar.buyu_secim.baslik": "Summoner Spells",
+	"sampiyonlar.buyu_secim.degisecek": "replacing",
+	"sampiyonlar.buyu_secim.ipucu_baslik": "%s  (%s s)",
+	"sampiyonlar.buyu_secim.kitap": "Spell Swapper: the spell you pick is single use.",
+	"sampiyonlar.buyu_secim.kitap_istendi": "Requested %s -> %s.",
+	"sampiyonlar.buyu_secim.macta_degismez": "Spells can't be changed during a match.",
+	"sampiyonlar.buyu_secim.once_yuva": "First click the spell you want to replace (F or G).",
+	"sampiyonlar.buyu_secim.secildi": "%s %s selected.",
+	"sampiyonlar.buyu_secim.tamam": "Done"
+}

@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "sampiyonlar",
+	"version": "${version}",
+	"name": "${modAdi}",
+	"description": "MOBA tarzı 5v5 koridor savaşı: 51 özgün şampiyon, kuleler, minyonlar, orman, dükkân ve epik canavarlar. / A 5v5 MOBA-style lane battle mode with 51 original champions. Not affiliated with Riot Games.",
+	"authors": ["KuzenCraft"],
+	"contact": {
+		"homepage": "${sayfa}"
+	},
+	"license": "LGPL-3.0-only",
+	"icon": "assets/sampiyonlar/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.kuzencraft.sampiyonlar.Sampiyonlar"],
+		"client": ["com.kuzencraft.sampiyonlar.client.SampiyonlarClient"]
+	},
+	"mixins": [
+		"sampiyonlar.mixins.json",
+		{
+			"config": "sampiyonlar.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

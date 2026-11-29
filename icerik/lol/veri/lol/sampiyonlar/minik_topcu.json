@@ -1,0 +1,190 @@
+{
+  "roller": [
+    "alt"
+  ],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/MinikTopcuModeli), saniye. top_atisi yalnız yedek (düz vuruşta süre saldırı aralığından); roket_ziplama: atış %25 = W gecikmesi; dev_atis: atış %25 = R gecikmesi; oturus bir tur.",
+  "mcKlipSuresi": {
+    "top_atisi": 0.6,
+    "hizli_ates": 0.9,
+    "roket_ziplama": 1.0,
+    "bomba_atma": 0.7,
+    "dev_atis": 1.0,
+    "oturus": 1.6
+  },
+  "can": [
+    640,
+    102
+  ],
+  "canYenileme": [
+    4,
+    0.5
+  ],
+  "mana": [
+    300,
+    32
+  ],
+  "manaYenileme": [
+    7.2,
+    0.45
+  ],
+  "zirh": [
+    30,
+    4
+  ],
+  "buyuDirenci": [
+    33,
+    1.1
+  ],
+  "saldiriGucu": [
+    60,
+    3.4
+  ],
+  "saldiriHizi": 0.656,
+  "saldiriHiziOrani": 0.694,
+  "saldiriHiziArtisi": 1.5,
+  "menzil": 550,
+  "hareketHizi": 325,
+  "pasif": {
+    "menzilEnCok": 167.65
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        15,
+        20,
+        25,
+        30,
+        35
+      ],
+      "bekleme": [
+        20,
+        19,
+        18,
+        17,
+        16
+      ],
+      "saldiriHizi": [
+        0.4,
+        0.6,
+        0.8,
+        1.0,
+        1.2
+      ],
+      "sure": 7
+    },
+    {
+      "ad": "W",
+      "_mcTepe": "Minecraft uyarlaması (K-5): Roket Zıplayışı yay çizer; tepe = yatay mesafe × mcTepeOrani blok, yoldaki duvarı aşmak için en çok mcTepeEnCok bloğa yükselir (LoL 2B, yükseklik yok; wiki: konum hedefli atılma, araziyi aşar).",
+      "mcTepeOrani": 0.25,
+      "mcTepeEnCok": 8,
+      "mana": [
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "bekleme": [
+        22,
+        20,
+        18,
+        16,
+        14
+      ],
+      "gecikme": 0.25,
+      "menzil": 900,
+      "yaricap": 350,
+      "hiz": 1100,
+      "hasar": [
+        70,
+        105,
+        140,
+        175,
+        210
+      ],
+      "bonusAdOrani": 1.0,
+      "apOrani": 0.5,
+      "yavas": 0.4,
+      "yavasSure": 2
+    },
+    {
+      "ad": "E",
+      "mana": [
+        50,
+        55,
+        60,
+        65,
+        70
+      ],
+      "bekleme": [
+        16,
+        15.5,
+        15,
+        14.5,
+        14
+      ],
+      "gecikmeOrani": 0.14801,
+      "hiz": 2400,
+      "sure": 4,
+      "yaricap": 300,
+      "kuleYaricap": 600,
+      "hasar": [
+        60,
+        85,
+        110,
+        135,
+        160
+      ],
+      "bonusAdOrani": 0.8,
+      "apOrani": 0.5,
+      "yiginArtis": 0.25,
+      "yiginEnCok": 4,
+      "kritikOrani": 0.4,
+      "olumHasar": [
+        45,
+        60,
+        75,
+        90,
+        105
+      ],
+      "olumApOrani": 0.25,
+      "olumYaricap": 300
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        100,
+        100,
+        100
+      ],
+      "gecikme": 0.25,
+      "hiz": 2000,
+      "yaricap": 200,
+      "hasar": [
+        225,
+        275,
+        325
+      ],
+      "bonusAdOrani": 0.7,
+      "apOrani": 1.0,
+      "itme": [
+        600,
+        800,
+        1000
+      ],
+      "itmeHiz": 1500,
+      "sersem": [
+        0.4,
+        0.55,
+        0.7
+      ]
+    }
+  ]
+}

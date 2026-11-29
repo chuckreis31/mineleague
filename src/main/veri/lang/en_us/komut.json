@@ -1,0 +1,16 @@
+{
+	"sampiyonlar.komut.ayar": "Balance: damage x%s, against players x%s, cooldown x%s, champion settings: %s (config/sampiyonlar.json)",
+	"sampiyonlar.komut.ayar_okunamadi": "Couldn't read the settings file: %s",
+	"sampiyonlar.komut.ayar_yuklendi": "Settings reloaded.",
+	"sampiyonlar.komut.kirmizi_katildin": "You joined the red team. Your teammates aren't affected by your abilities.",
+	"sampiyonlar.komut.kukla_dost": "%s ally dummy placed. To remove: /champion dummy clear",
+	"sampiyonlar.komut.kukla_dusman": "%s enemy dummy placed. To remove: /champion dummy clear",
+	"sampiyonlar.komut.kukla_kaldirildi": "%s dummies removed.",
+	"sampiyonlar.komut.liste": "Champions:",
+	"sampiyonlar.komut.mavi_katildin": "You joined the blue team. Your teammates aren't affected by your abilities.",
+	"sampiyonlar.komut.sampiyon_yok": "No such champion: %s",
+	"sampiyonlar.komut.sifirlandi": "Cooldowns reset.",
+	"sampiyonlar.komut.takimdan_ciktin": "You left your team.",
+	"sampiyonlar.komut.takimdan_ciktin2": "You left your team.",
+	"sampiyonlar.komut.tus_gh": "The key must be f or g."
+}

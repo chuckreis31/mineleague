@@ -1,0 +1,9 @@
+{
+	"sampiyonlar.run_secim.baslik": "Rune Page",
+	"sampiyonlar.run_secim.dugme": "Runes",
+	"sampiyonlar.run_secim.hazir": "Presets",
+	"sampiyonlar.run_secim.oneri": "Recommended",
+	"sampiyonlar.run_secim.oneri_yuklendi": "Recommended: %s",
+	"sampiyonlar.run_secim.parcalar": "Stat shards",
+	"sampiyonlar.run_secim.yakinda": "This rune is not in the game yet."
+}

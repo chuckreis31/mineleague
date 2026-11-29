@@ -1,0 +1,13 @@
+{
+	"sampiyonlar.buyu_secim.adim1": "1) Değiştirmek istediğin büyüye tıkla",
+	"sampiyonlar.buyu_secim.adim2": "2) Yerine koyacağın büyüye tıkla (iptal: aynı yuvaya tekrar tıkla)",
+	"sampiyonlar.buyu_secim.baslik": "Sihirdar Büyüleri",
+	"sampiyonlar.buyu_secim.degisecek": "değişecek",
+	"sampiyonlar.buyu_secim.ipucu_baslik": "%s  (%s sn)",
+	"sampiyonlar.buyu_secim.kitap": "Büyü Takası: seçtiğin büyü tek kullanımlıktır.",
+	"sampiyonlar.buyu_secim.kitap_istendi": "%s yerine %s istendi.",
+	"sampiyonlar.buyu_secim.macta_degismez": "Maç sırasında büyü değiştirilemez.",
+	"sampiyonlar.buyu_secim.once_yuva": "Önce değiştirmek istediğin büyüye (F ya da G) tıkla.",
+	"sampiyonlar.buyu_secim.secildi": "%s %s seçildi.",
+	"sampiyonlar.buyu_secim.tamam": "Tamam"
+}

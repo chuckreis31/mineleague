@@ -1,0 +1,26 @@
+# Bunu "wrangler.toml" adıyla kopyala ve < > içindeki yer tutucuları doldur (README.md'ye bak).
+# wrangler.toml depoya GİRMEZ (.gitignore). Gizli değerler (TUZ, OKUMA_ANAHTARI) bu dosyaya YAZILMAZ:
+# onlar "npx wrangler secret put ..." ile girilir.
+
+name = "mineleague-geribildirim"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+account_id = "<CLOUDFLARE_HESAP_KIMLIGI>"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"                                  # kodda env.DB olarak kullanılır; adı değiştirme
+database_name = "mineleague-geribildirim"
+database_id = "<VERITABANI_KIMLIGI>"            # "wrangler d1 create" çıktısındaki database_id
+
+# Günde bir kez eski kayıtları (365 günden eski geri bildirim ve maçlar) ve eski hız sayaçlarını siler.
+[triggers]
+crons = ["17 3 * * *"]
+
+# İstek günlükleri tutulmasın (günlükte IP görünebilir).
+[observability]
+enabled = false
+
+# İsteğe bağlı: kök sayfada gösterilecek gizlilik metni adresi.
+# [vars]
+# GIZLILIK_ADRESI = "https://..."

@@ -1,0 +1,4930 @@
+{
+  "ruzgar_yavrusu": {
+    "ad": "Rüzgâr Yavrusu",
+    "tur": "orman",
+    "yavru": "ruzgar",
+    "altin": 450,
+    "satis": 0,
+    "ikon": "minecraft:feather",
+    "statlar": {},
+    "aciklama": "Orman yavrusu (Çarpma gerekir, satılamaz). Son evrimde: çalıda +%30 hareket hızı, büyük canavar öldürünce +%45 (1,5 sn'de azalır)."
+  },
+  "yosun_fidani": {
+    "ad": "Yosun Yavrusu",
+    "tur": "orman",
+    "yavru": "yosun",
+    "altin": 450,
+    "satis": 0,
+    "ikon": "minecraft:moss_block",
+    "statlar": {},
+    "aciklama": "Orman yavrusu (Çarpma gerekir, satılamaz). Son evrimde: 200-360 kalkan; kamp temizleyince ya da 10 sn hasar almayınca yenilenir."
+  },
+  "kor_yavrusu": {
+    "ad": "Köz Yavrusu",
+    "tur": "orman",
+    "yavru": "kor",
+    "altin": 450,
+    "satis": 0,
+    "ikon": "minecraft:blaze_powder",
+    "statlar": {},
+    "aciklama": "Orman yavrusu (Çarpma gerekir, satılamaz). Son evrimde: 100 kor yükünde şampiyona vuruşun onu ve 250 birimdekileri 4 sn'de en yüksek canın %5'i gerçek hasarla yakar, %30 yavaşlatır."
+  },
+  "acemi_kilici": {
+    "ad": "Acemi Kılıcı",
+    "tur": "baslangic",
+    "sinirGrubu": "Starter",
+    "altin": 450,
+    "ikon": "minecraft:wooden_sword",
+    "statlar": {
+      "ad": 10,
+      "can": 80,
+      "tumCanCalma": 0.025
+    },
+    "satis": 0.4
+  },
+  "acemi_yuzugu": {
+    "ad": "Acemi Yüzüğü",
+    "tur": "baslangic",
+    "sinirGrubu": "Starter",
+    "altin": 400,
+    "ikon": "minecraft:gold_nugget",
+    "statlar": {
+      "ap": 18,
+      "can": 90
+    },
+    "satis": 0.4,
+    "pasifler": [
+      {
+        "ad": "Tükenmez",
+        "tip": "tukenmez",
+        "mana": 1,
+        "savasMana": 2,
+        "savasSure": 5,
+        "iyilesmeOrani": 0.45
+      },
+      {
+        "ad": "Odak",
+        "tip": "isabetHasari",
+        "sabit": 5,
+        "hasarTuru": "FIZIKSEL",
+        "sadeceMinyon": true
+      }
+    ],
+    "aciklama": "Saniyede 1 mana (şampiyona hasar verince 5 sn boyunca 2; manasız şampiyon bunun %45'i kadar iyileşir). Minyonlara vuruşlar +5 fiziksel."
+  },
+  "acemi_kalkani": {
+    "ad": "Acemi Kalkanı",
+    "tur": "baslangic",
+    "sinirGrubu": "Starter",
+    "altin": 450,
+    "ikon": "minecraft:shield",
+    "statlar": {
+      "can": 110,
+      "canYenilemeDuz": 4
+    },
+    "satis": 0.4,
+    "pasifler": [
+      {
+        "ad": "Dayanıklılık",
+        "tip": "dayaniklilik",
+        "yakin": 0.066,
+        "uzak": 0.05,
+        "enFazlaEksik": 75,
+        "sure": 8
+      },
+      {
+        "ad": "Odak",
+        "tip": "isabetHasari",
+        "sabit": 5,
+        "hasarTuru": "FIZIKSEL",
+        "sadeceMinyon": true
+      }
+    ],
+    "aciklama": "Şampiyondan hasar alınca 8 sn boyunca eksik canının her %1'i için saniyede 0.066 can (uzak menzil 0.05; en fazla %75). Minyonlara vuruşlar +5 fiziksel."
+  },
+  "can_iksiri": {
+    "ad": "Şifa Şerbeti",
+    "tur": "tuketim",
+    "altin": 50,
+    "ikon": "minecraft:apple",
+    "statlar": {},
+    "satis": 0.4,
+    "yigin": 5,
+    "aciklama": "Kullan (eşya tuşu: 5-0): 15 sn boyunca 120 can"
+  },
+  "kontrol_totemi": {
+    "ad": "İşaret Totemi",
+    "tur": "tuketim",
+    "altin": 75,
+    "ikon": "minecraft:redstone_torch",
+    "statlar": {},
+    "satis": 0.4,
+    "yigin": 2,
+    "aciklama": "Kullan (eşya tuşu: 5-0): baktığın yere (600 birim) görünür bir totem diker. 900 birim görüş verir, o alandaki rakip gizli totemleri ortaya çıkarır ve kapatır. Kalıcı; 4 vuruşta kırılır. Oyuncu başı 1 tane (yenisi eskisini kırar), en fazla 2 taşınır."
+  },
+  "gozcu_gozu": {
+    "ad": "Parçalanan Göz",
+    "tur": "totem",
+    "altin": 0,
+    "ikon": "minecraft:end_crystal",
+    "statlar": {},
+    "satis": 0,
+    "aciklama": "Totem yuvası (\" tuşu): 1 sn sonra baktığın yönde 350 birim önde göz ezilir; 5 sn sonra orada paralı Gözcü doğar. 240 sn içinde kullanılmazsa kendiliğinden kullanılır. Savaştayken 3 sn bekler. Çukur Gözcüsü'nü kesen takım yerden alır."
+  },
+  "kahin_mercegi": {
+    "ad": "Açığa Çıkaran Mercek",
+    "tur": "totem",
+    "tusEsyasi": true,
+    "altin": 0,
+    "ikon": "minecraft:spyglass",
+    "statlar": {},
+    "satis": 0,
+    "aciklama": "Tuş eşyası (\" tuşu): 8 sn boyunca sana eşlik eden bir Arayıcı Böcek çağırır. 600-750 birimdeki (seviyene göre) rakip gizli totemleri ortaya çıkarır ve kapatır (kırabilirsin); görünmez rakiplerin siluetini gösterir. 2 şarj, 160-100 sn'de dolar (ortalama seviyeye göre), kullanımlar arası 5 sn. Dükkânda bedava değiştirilir; bekleme aynen kalır."
+  },
+  "gizli_totem": {
+    "ad": "Gizli Göz Totemi",
+    "tur": "totem",
+    "tusEsyasi": true,
+    "altin": 0,
+    "ikon": "minecraft:ender_eye",
+    "statlar": {},
+    "satis": 0,
+    "aciklama": "Totem yuvası (\" tuşu): baktığın yere (625 birim) görünmez bir totem diker; 90-120 sn boyunca 900 birim görüş verir. 2 şarj, 210-90 sn'de dolar (ortalama seviyeye göre). Oyuncu başı 3 totem."
+  },
+  "uzun_kilic": {
+    "ad": "Demir Kısa Kılıç",
+    "tur": "temel",
+    "altin": 350,
+    "ikon": "minecraft:iron_sword",
+    "statlar": {
+      "ad": 10
+    }
+  },
+  "buyu_kitabi": {
+    "ad": "Çırak Büyü Kitabı",
+    "tur": "temel",
+    "altin": 400,
+    "ikon": "minecraft:book",
+    "statlar": {
+      "ap": 20
+    }
+  },
+  "yakut": {
+    "ad": "Kızıl Lal Taşı",
+    "tur": "temel",
+    "altin": 400,
+    "ikon": "minecraft:redstone",
+    "statlar": {
+      "can": 150
+    }
+  },
+  "bez_zirh": {
+    "ad": "Kapitone Tunik",
+    "tur": "temel",
+    "altin": 300,
+    "ikon": "minecraft:leather_chestplate",
+    "statlar": {
+      "zirh": 15
+    }
+  },
+  "buyu_pelerini": {
+    "ad": "Yün Şal",
+    "tur": "temel",
+    "altin": 400,
+    "ikon": "minecraft:phantom_membrane",
+    "statlar": {
+      "buyuDirenci": 20
+    }
+  },
+  "hancer": {
+    "ad": "Çakmaktaşı Bıçak",
+    "tur": "temel",
+    "altin": 250,
+    "ikon": "minecraft:flint",
+    "statlar": {
+      "saldiriHizi": 0.1
+    }
+  },
+  "cizme": {
+    "ad": "Sade Çizmeler",
+    "tur": "cizme",
+    "altin": 300,
+    "ikon": "minecraft:leather_boots",
+    "statlar": {
+      "hareketDuz": 25
+    }
+  },
+  "safir": {
+    "ad": "Akuamarin Parçası",
+    "tur": "temel",
+    "altin": 300,
+    "ikon": "minecraft:lapis_lazuli",
+    "statlar": {
+      "mana": 300
+    }
+  },
+  "peri_tilsimi": {
+    "ad": "Çiy Tanesi Kolyesi",
+    "tur": "temel",
+    "altin": 200,
+    "ikon": "minecraft:prismarine_crystals",
+    "statlar": {
+      "manaYenilemeYuzde": 0.5
+    }
+  },
+  "yenilenme_boncugu": {
+    "ad": "Onarıcı Çakıl",
+    "tur": "temel",
+    "altin": 300,
+    "ikon": "minecraft:slime_ball",
+    "statlar": {
+      "canYenilemeYuzde": 1.0
+    }
+  },
+  "parlak_zerre": {
+    "ad": "Ateşböceği Işıltısı",
+    "tur": "temel",
+    "altin": 250,
+    "ikon": "minecraft:glowstone_dust",
+    "statlar": {
+      "yetenekHizi": 5
+    }
+  },
+  "gozyasi": {
+    "ad": "Pınar İncisi",
+    "tur": "temel",
+    "sinirGrubu": "Manaflow",
+    "altin": 400,
+    "ikon": "minecraft:heart_of_the_sea",
+    "statlar": {
+      "mana": 240
+    },
+    "pasifler": [
+      {
+        "ad": "Mana Akışı",
+        "tip": "manaYuku",
+        "aralik": 8,
+        "enFazlaYuk": 4,
+        "mana": 3,
+        "sampiyonCarpani": 2,
+        "enFazla": 360,
+        "isabette": false
+      },
+      {
+        "ad": "Odak",
+        "tip": "isabetHasari",
+        "sabit": 5,
+        "hasarTuru": "FIZIKSEL",
+        "sadeceMinyon": true
+      }
+    ],
+    "aciklama": "Mana Kabarması: 8 sn'de bir yük (en fazla 4); yetenek isabeti bir yükle +3 en yüksek mana (şampiyona 6), en fazla 360. Minyonlara vuruşlar +5 fiziksel."
+  },
+  "kazma": {
+    "ad": "Taş Ocağı Külüngü",
+    "tur": "destansi",
+    "altin": 875,
+    "ikon": "minecraft:iron_pickaxe",
+    "statlar": {
+      "ad": 25
+    }
+  },
+  "dev_kilic": {
+    "ad": "Ağır Klaymor",
+    "tur": "destansi",
+    "altin": 1300,
+    "ikon": "minecraft:diamond_sword",
+    "statlar": {
+      "ad": 40
+    }
+  },
+  "patlama_asasi": {
+    "ad": "Kor Çubuğu",
+    "tur": "destansi",
+    "altin": 850,
+    "ikon": "minecraft:blaze_rod",
+    "statlar": {
+      "ap": 45
+    }
+  },
+  "koca_asa": {
+    "ad": "Devasa Demirağaç Asa",
+    "tur": "destansi",
+    "altin": 1200,
+    "ikon": "minecraft:end_rod",
+    "statlar": {
+      "ap": 65
+    }
+  },
+  "dev_kemer": {
+    "ad": "Gürbüz Kuşak",
+    "tur": "destansi",
+    "altin": 900,
+    "ikon": "minecraft:lead",
+    "statlar": {
+      "can": 350
+    },
+    "parcalar": [
+      "yakut"
+    ]
+  },
+  "zincir_yelek": {
+    "ad": "Perçinli Zırh Gömleği",
+    "tur": "destansi",
+    "altin": 800,
+    "ikon": "minecraft:chainmail_chestplate",
+    "statlar": {
+      "zirh": 40
+    },
+    "parcalar": [
+      "bez_zirh"
+    ]
+  },
+  "buyu_savar": {
+    "ad": "Keçe Pelerin",
+    "tur": "destansi",
+    "altin": 850,
+    "ikon": "minecraft:amethyst_shard",
+    "statlar": {
+      "buyuDirenci": 45
+    },
+    "parcalar": [
+      "buyu_pelerini"
+    ]
+  },
+  "kavisli_yay": {
+    "ad": "Dişbudak Yay",
+    "tur": "destansi",
+    "altin": 700,
+    "ikon": "minecraft:bow",
+    "statlar": {
+      "saldiriHizi": 0.15,
+      "isabet": 15
+    },
+    "parcalar": [
+      "hancer"
+    ]
+  },
+  "kor_tasi": {
+    "ad": "Kömür Yürek",
+    "tur": "destansi",
+    "altin": 800,
+    "ikon": "minecraft:fire_charge",
+    "statlar": {
+      "can": 200,
+      "yetenekHizi": 10
+    },
+    "parcalar": [
+      "yakut",
+      "parlak_zerre"
+    ]
+  },
+  "savas_cekici": {
+    "ad": "Talimci Çekici",
+    "tur": "destansi",
+    "altin": 1050,
+    "ikon": "minecraft:mace",
+    "statlar": {
+      "ad": 20,
+      "yetenekHizi": 10
+    },
+    "parcalar": [
+      "uzun_kilic",
+      "parlak_zerre",
+      "uzun_kilic"
+    ]
+  },
+  "buz_kalkani": {
+    "ad": "Kar Yığını Kalkanı",
+    "tur": "destansi",
+    "altin": 900,
+    "ikon": "minecraft:packed_ice",
+    "statlar": {
+      "mana": 300,
+      "zirh": 25,
+      "yetenekHizi": 10
+    },
+    "parcalar": [
+      "bez_zirh",
+      "safir",
+      "parlak_zerre"
+    ]
+  },
+  "ofke_topuzu": {
+    "ad": "Kavgacı Topuzu",
+    "tur": "destansi",
+    "altin": 1100,
+    "ikon": "minecraft:iron_axe",
+    "statlar": {
+      "can": 200,
+      "ad": 15
+    },
+    "parcalar": [
+      "yakut",
+      "uzun_kilic"
+    ],
+    "pasifler": [
+      {
+        "ad": "Çabukluk",
+        "tip": "hizlanma",
+        "yakin": 20,
+        "uzak": 10,
+        "sure": 2,
+        "tetik": "isabet"
+      }
+    ],
+    "aciklama": "Vuruşlar 2 sn +20 hareket hızı (uzak menzil 10)."
+  },
+  "ocak_baltasi": {
+    "ad": "Oduncu Baltası",
+    "tur": "destansi",
+    "altin": 1200,
+    "ikon": "minecraft:golden_axe",
+    "statlar": {
+      "ad": 20,
+      "saldiriHizi": 0.2
+    },
+    "parcalar": [
+      "uzun_kilic",
+      "hancer",
+      "uzun_kilic"
+    ]
+  },
+  "bekci_zirhi": {
+    "ad": "Siper Zırhı",
+    "tur": "destansi",
+    "altin": 1000,
+    "ikon": "minecraft:iron_chestplate",
+    "statlar": {
+      "zirh": 40
+    },
+    "parcalar": [
+      "bez_zirh",
+      "bez_zirh"
+    ],
+    "pasifler": [
+      {
+        "ad": "Sağlam Kaya",
+        "tip": "kayaGibi",
+        "azaltma": 15,
+        "enFazlaOran": 0.2
+      }
+    ],
+    "aciklama": "Sağlam Kaya: gelen her normal vuruş hasarı 15 azalır (en fazla %20)."
+  },
+  "esir_ruhu": {
+    "ad": "Uçan Fener",
+    "tur": "destansi",
+    "altin": 900,
+    "ikon": "minecraft:ghast_tear",
+    "statlar": {
+      "ap": 30,
+      "hareket": 0.04
+    },
+    "parcalar": [
+      "buyu_kitabi"
+    ]
+  },
+  "kayip_sayfa": {
+    "ad": "Solgun Büyü Kitabı",
+    "tur": "destansi",
+    "altin": 1200,
+    "ikon": "minecraft:writable_book",
+    "statlar": {
+      "mana": 300,
+      "ap": 40,
+      "yetenekHizi": 10
+    },
+    "parcalar": [
+      "buyu_kitabi",
+      "safir",
+      "parlak_zerre"
+    ]
+  },
+  "simsek_carki": {
+    "ad": "Bakır Dinamo",
+    "tur": "destansi",
+    "altin": 1100,
+    "ikon": "minecraft:clock",
+    "statlar": {
+      "ap": 45
+    },
+    "parcalar": [
+      "buyu_kitabi",
+      "buyu_kitabi"
+    ]
+  },
+  "hayalet_basligi": {
+    "ad": "Sis Yünü Başlık",
+    "tur": "destansi",
+    "altin": 1250,
+    "ikon": "minecraft:leather_helmet",
+    "statlar": {
+      "can": 200,
+      "buyuDirenci": 35,
+      "canYenilemeYuzde": 1.0
+    },
+    "parcalar": [
+      "yakut",
+      "buyu_pelerini",
+      "yenilenme_boncugu"
+    ]
+  },
+  "vampir_asasi": {
+    "ad": "Sülük Dişi",
+    "tur": "destansi",
+    "altin": 900,
+    "ikon": "minecraft:breeze_rod",
+    "statlar": {
+      "ad": 15,
+      "canCalma": 0.07
+    },
+    "parcalar": [
+      "uzun_kilic"
+    ]
+  },
+  "ceviklik_pelerini": {
+    "ad": "Düellocu Pelerini",
+    "tur": "temel",
+    "altin": 600,
+    "ikon": "minecraft:rabbit_hide",
+    "statlar": {
+      "kritik": 0.15
+    }
+  },
+  "cosku_kamasi": {
+    "ad": "Çevik Meç",
+    "tur": "destansi",
+    "altin": 1200,
+    "ikon": "minecraft:golden_sword",
+    "statlar": {
+      "kritik": 0.15,
+      "saldiriHizi": 0.15,
+      "hareket": 0.04
+    },
+    "parcalar": [
+      "ceviklik_pelerini",
+      "hancer"
+    ]
+  },
+  "ogle_sadagi": {
+    "ad": "Okçu Sadağı",
+    "tur": "destansi",
+    "altin": 1300,
+    "ikon": "minecraft:arrow",
+    "statlar": {
+      "ad": 15,
+      "kritik": 0.2
+    },
+    "parcalar": [
+      "uzun_kilic",
+      "ceviklik_pelerini"
+    ]
+  },
+  "parilti": {
+    "ad": "Işıktaşı Tılsımı",
+    "tur": "destansi",
+    "sinirGrubu": "Spellblade",
+    "altin": 900,
+    "ikon": "minecraft:echo_shard",
+    "statlar": {
+      "yetenekHizi": 10
+    },
+    "parcalar": [
+      "parlak_zerre"
+    ],
+    "pasifler": [
+      {
+        "ad": "Büyü Kılıcı",
+        "tip": "buyuKilici",
+        "temelAdOrani": 1.0,
+        "apOrani": 0,
+        "hasarTuru": "FIZIKSEL",
+        "bekleme": 1.5,
+        "sure": 10
+      }
+    ],
+    "aciklama": "Yüklü Kılıç: yetenek kullandıktan sonraki 10 sn içindeki ilk normal vuruşun +%100 temel SG fiziksel hasar verir (1.5 sn bekleme)."
+  },
+  "tunelci": {
+    "ad": "Derin Kazıcı Kazma",
+    "tur": "destansi",
+    "altin": 1150,
+    "ikon": "minecraft:stone_pickaxe",
+    "statlar": {
+      "ad": 15,
+      "can": 250
+    },
+    "parcalar": [
+      "uzun_kilic",
+      "yakut"
+    ]
+  },
+  "curuk_mucevher": {
+    "ad": "Çürük Kehribar",
+    "tur": "destansi",
+    "sinirGrubu": "Blight",
+    "altin": 1100,
+    "ikon": "minecraft:emerald",
+    "statlar": {
+      "ap": 25,
+      "yuzdeBuyuDelme": 0.13
+    },
+    "parcalar": [
+      "buyu_kitabi"
+    ]
+  },
+  "musallat_maske": {
+    "ad": "Küllü Maske",
+    "tur": "destansi",
+    "altin": 1300,
+    "ikon": "minecraft:carved_pumpkin",
+    "statlar": {
+      "ap": 30,
+      "can": 200
+    },
+    "parcalar": [
+      "buyu_kitabi",
+      "yakut"
+    ],
+    "pasifler": [
+      {
+        "ad": "Izdırap",
+        "tip": "izdirap",
+        "yuzde": 0.02,
+        "enFazla": 3
+      }
+    ],
+    "aciklama": "Izdırap: düşman şampiyonlarla savaştığın her saniye %2 fazla hasar (en fazla %6)."
+  },
+  "kader_kulu": {
+    "ad": "Köz Küpü",
+    "tur": "destansi",
+    "altin": 900,
+    "ikon": "minecraft:gunpowder",
+    "statlar": {
+      "ap": 30
+    },
+    "parcalar": [
+      "buyu_kitabi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Azap",
+        "tip": "azap",
+        "sabit": 2.5,
+        "maxCanOrani": 0,
+        "aralik": 0.5,
+        "sure": 3,
+        "canavarEk": 7.5,
+        "canavarSiniri": 0
+      }
+    ],
+    "aciklama": "Azap: yetenek hasarı düşmanı 3 sn yakar: toplam 15 büyü hasarı (canavarlara her 0.5 sn'de +7.5)."
+  },
+  "arayici_bilekligi": {
+    "ad": "Taşlaşma Bileziği",
+    "tur": "destansi",
+    "sinirGrubu": "Stasis",
+    "altin": 1600,
+    "ikon": "minecraft:recovery_compass",
+    "statlar": {
+      "ap": 40,
+      "zirh": 25
+    },
+    "parcalar": [
+      "buyu_kitabi",
+      "bez_zirh",
+      "buyu_kitabi"
+    ],
+    "aktif": {
+      "ad": "Zaman Durdurma",
+      "tip": "zamanDurdur",
+      "sure": 2.5,
+      "bekleme": 120
+    },
+    "aciklama": "Kullan (5-0): 2.5 sn durağanlık: hasar almazsın, hedef alınamazsın, ama hareket edemez ve saldıramazsın (120 sn)."
+  },
+  "seytan_kitabi": {
+    "ad": "Kötücül Almanak",
+    "tur": "destansi",
+    "altin": 850,
+    "ikon": "minecraft:enchanted_book",
+    "statlar": {
+      "ap": 25,
+      "yetenekHizi": 10
+    },
+    "parcalar": [
+      "buyu_kitabi",
+      "parlak_zerre"
+    ]
+  },
+  "kor_yelegi": {
+    "ad": "Fırın Közü",
+    "tur": "destansi",
+    "sinirGrubu": "Immolate",
+    "altin": 900,
+    "ikon": "minecraft:magma_cream",
+    "statlar": {
+      "can": 150,
+      "yetenekHizi": 5
+    },
+    "parcalar": [
+      "yakut",
+      "parlak_zerre"
+    ],
+    "pasifler": [
+      {
+        "ad": "Yakma",
+        "tip": "yakma",
+        "sabit": 15,
+        "bonusCanOrani": 0,
+        "yaricap": 325,
+        "minyonCarpani": 1.5,
+        "canavarCarpani": 2.0,
+        "sure": 3,
+        "infaz": true
+      }
+    ],
+    "aciklama": "Yakma: hasar alınca ya da verince 3 sn boyunca 325 birimdeki düşmanlara saniyede 15 büyü hasarı (minyona ×1.5, canavara ×2); bir tık daha ölecek minyonları infaz eder."
+  },
+  "diken_yelek": {
+    "ad": "Kaktüs Yeleği",
+    "tur": "destansi",
+    "altin": 800,
+    "ikon": "minecraft:sweet_berries",
+    "statlar": {
+      "zirh": 30
+    },
+    "parcalar": [
+      "bez_zirh",
+      "bez_zirh"
+    ],
+    "pasifler": [
+      {
+        "ad": "Dikenler",
+        "tip": "dikenler",
+        "sabit": 10,
+        "bonusZirhOrani": 0,
+        "agirYaraSure": 3
+      }
+    ],
+    "aciklama": "Dikenler: normal vuruş yiyince saldırana 10 büyü hasarı; şampiyonsa 3 sn İrinli Yara (%40 az iyileşme)."
+  },
+  "yasak_put": {
+    "ad": "Kutsal Heykelcik",
+    "tur": "destansi",
+    "altin": 600,
+    "ikon": "minecraft:nautilus_shell",
+    "statlar": {
+      "manaYenilemeYuzde": 0.5,
+      "iyilestirmeGucu": 0.08
+    },
+    "parcalar": [
+      "peri_tilsimi"
+    ]
+  },
+  "sis_kilici": {
+    "ad": "Mezar Sisi Kılıcı",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 3200,
+    "ikon": "minecraft:netherite_sword",
+    "statlar": {
+      "ad": 40,
+      "saldiriHizi": 0.25,
+      "canCalma": 0.1
+    },
+    "parcalar": [
+      "vampir_asasi",
+      "kavisli_yay",
+      "kazma"
+    ],
+    "pasifler": [
+      {
+        "ad": "Sis Kenarı",
+        "tip": "isabetHasari",
+        "sabit": 0,
+        "hasarTuru": "FIZIKSEL",
+        "anlikCanYakin": 0.09,
+        "anlikCanUzak": 0.06,
+        "birimSiniri": 100
+      },
+      {
+        "ad": "Pençeleyen Gölgeler",
+        "tip": "ucVurus",
+        "vurus": 3,
+        "yavaslatma": 0.3,
+        "sure": 1,
+        "yukSure": 6
+      }
+    ],
+    "aciklama": "Oyuk Kesik: vuruşlar hedefin anlık canının %9'u (uzak menzil %6) fiziksel hasar (minyon/canavara en fazla 100). Kavrayan Karanlık: bir şampiyona 3. vuruş onu 1 sn %30 yavaşlatır."
+  },
+  "hiddet_bicagi": {
+    "ad": "Çılgınlık Palası",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 3000,
+    "ikon": "minecraft:crimson_fungus",
+    "statlar": {
+      "ad": 30,
+      "ap": 30,
+      "saldiriHizi": 0.25
+    },
+    "parcalar": [
+      "buyu_kitabi",
+      "kavisli_yay",
+      "kazma"
+    ],
+    "pasifler": [
+      {
+        "ad": "Gazap",
+        "tip": "isabetHasari",
+        "sabit": 30,
+        "hasarTuru": "BUYU"
+      },
+      {
+        "ad": "Kaynayan Vuruş",
+        "tip": "ofke",
+        "saldiriHizi": 0.08,
+        "enFazla": 4,
+        "sure": 4,
+        "hayaletVurus": 3
+      }
+    ],
+    "aciklama": "Taşma: vuruşlar +30 büyü hasarı. Çift Etki: her vuruş 4 sn %8 saldırı hızı (4 kez, %32); dolunca her 3. vuruş isabet etkilerini iki kez uygular."
+  },
+  "akil_siniri": {
+    "ad": "Büyü Dişli Pala",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 2800,
+    "ikon": "minecraft:crossbow",
+    "statlar": {
+      "saldiriHizi": 0.5,
+      "buyuDirenci": 45,
+      "sebat": 0.2
+    },
+    "parcalar": [
+      "kavisli_yay",
+      "buyu_savar",
+      "kavisli_yay"
+    ],
+    "pasifler": [
+      {
+        "ad": "Yıpratma",
+        "tip": "isabetHasari",
+        "sabit": 45,
+        "hasarTuru": "BUYU"
+      }
+    ],
+    "aciklama": "Yıpratma: vuruşlar +45 büyü hasarı."
+  },
+  "yildiz_kilici": {
+    "ad": "Yıldız Çeliği Kılıç",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 3500,
+    "ikon": "minecraft:nether_star",
+    "statlar": {
+      "ad": 75,
+      "kritik": 0.25,
+      "kritikHasari": 0.3
+    },
+    "parcalar": [
+      "dev_kilic",
+      "kazma",
+      "ceviklik_pelerini"
+    ]
+  },
+  "golge_dansci": {
+    "ad": "Seri Adım Meçi",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 2650,
+    "ikon": "minecraft:string",
+    "statlar": {
+      "saldiriHizi": 0.65,
+      "kritik": 0.25,
+      "hareket": 0.1
+    },
+    "parcalar": [
+      "hancer",
+      "cosku_kamasi",
+      "hancer"
+    ],
+    "aciklama": "Hayalet Adımı: birimlerin içinden geçersin (Minecraft'ta birimler zaten oyuncuyu itmiyor)."
+  },
+  "kan_icen": {
+    "ad": "Kızıl Sülük Kılıcı",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 3400,
+    "ikon": "minecraft:nether_wart",
+    "statlar": {
+      "ad": 80,
+      "canCalma": 0.15
+    },
+    "parcalar": [
+      "dev_kilic",
+      "kazma",
+      "vampir_asasi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Kan Kalkanı",
+        "tip": "icorKalkani",
+        "taban": 165,
+        "seviyeBasi": 15,
+        "artisBaslangic": 9
+      }
+    ],
+    "aciklama": "Kızıl Bariyer: can çalmanın canını aşan kısmı kalkana dönüşür (8. seviyeye kadar en fazla 165, sonra seviye başına +15; 18'de 315)."
+  },
+  "kalkanli_yay": {
+    "ad": "Can Siperi Uzun Yay",
+    "tur": "efsanevi",
+    "sinirGrubu": "Lifeline",
+    "rol": "nisanci",
+    "altin": 3000,
+    "ikon": "minecraft:spectral_arrow",
+    "statlar": {
+      "ad": 55,
+      "kritik": 0.25
+    },
+    "parcalar": [
+      "kazma",
+      "ogle_sadagi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Hayat Çizgisi",
+        "tip": "hayatCizgisi",
+        "esik": 0.3,
+        "bekleme": 90,
+        "sure": 3,
+        "kalkanYakin": 400,
+        "kalkanUzak": 320,
+        "seviyeBasiYakin": 30,
+        "seviyeBasiUzak": 24,
+        "artisBaslangic": 9
+      }
+    ],
+    "aciklama": "Hayat Çizgisi: canını %30'un altına indirecek hasardan önce 3 sn kalkan: 400-700 (uzak menzil 320-560, 9-18. seviye) (90 sn)."
+  },
+  "mana_kilici": {
+    "ad": "Pınar Kılıcı",
+    "tur": "efsanevi",
+    "sinirGrubu": "Manaflow",
+    "rol": "dovuscu",
+    "altin": 2900,
+    "ikon": "minecraft:trident",
+    "statlar": {
+      "ad": 35,
+      "mana": 500,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "gozyasi",
+      "savas_cekici",
+      "uzun_kilic"
+    ],
+    "pasifler": [
+      {
+        "ad": "Huşu",
+        "tip": "husu",
+        "adManaOrani": 0.02,
+        "apBonusManaOrani": 0
+      },
+      {
+        "ad": "Mana Akışı",
+        "tip": "manaYuku",
+        "aralik": 8,
+        "enFazlaYuk": 4,
+        "mana": 3,
+        "sampiyonCarpani": 2,
+        "enFazla": 360,
+        "isabette": true,
+        "donusum": "uyanmis_mana_kilici"
+      }
+    ],
+    "aciklama": "Huşu: en yüksek mananın %2'si kadar bonus SG. Mana Kabarması: 8 sn'de bir yük (en fazla 4); vuruş ya da yetenek isabeti bir yükle +3 en yüksek mana (şampiyona 6), en fazla 360. 360'a dolunca Taşkın Pınar Kılıcı'na dönüşür."
+  },
+  "uyanmis_mana_kilici": {
+    "ad": "Taşkın Pınar Kılıcı",
+    "tur": "donusum",
+    "altin": 2900,
+    "ikon": "minecraft:mace",
+    "statlar": {
+      "ad": 35,
+      "mana": 1000,
+      "yetenekHizi": 15
+    },
+    "pasifler": [
+      {
+        "ad": "Huşu",
+        "tip": "husu",
+        "adManaOrani": 0.02,
+        "apBonusManaOrani": 0
+      },
+      {
+        "ad": "Şok",
+        "tip": "sok",
+        "vurusManaOrani": 0.012,
+        "yetenekManaYakin": 0.04,
+        "yetenekManaUzak": 0.03,
+        "hedefBekleme": 6.5
+      }
+    ],
+    "aciklama": "Huşu: en yüksek mananın %2'si kadar bonus SG. Şok: şampiyona vuruşların en yüksek mananın %1.2'si, yetenek hasarın %4'ü (uzak menzil %3) kadar ek fiziksel hasar verir (yetenek kısmı hedef başına 6.5 sn)."
+  },
+  "uclu_kudret": {
+    "ad": "Işıktaşı Büyük Balta",
+    "tur": "efsanevi",
+    "sinirGrubu": "Spellblade",
+    "rol": "dovuscu",
+    "altin": 3333,
+    "ikon": "minecraft:golden_apple",
+    "statlar": {
+      "ad": 36,
+      "saldiriHizi": 0.3,
+      "can": 333,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "parilti",
+      "ofke_topuzu",
+      "ocak_baltasi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Büyü Kılıcı",
+        "tip": "buyuKilici",
+        "temelAdOrani": 2.0,
+        "apOrani": 0,
+        "hasarTuru": "FIZIKSEL",
+        "bekleme": 1.5,
+        "sure": 10
+      },
+      {
+        "ad": "Çabukluk",
+        "tip": "hizlanma",
+        "yakin": 20,
+        "uzak": 20,
+        "sure": 2,
+        "tetik": "isabet"
+      }
+    ],
+    "aciklama": "Yüklü Kılıç: yetenekten sonraki ilk vuruş +%200 temel SG fiziksel (1.5 sn bekleme). Çabukluk: vuruşlar 2 sn +20 hareket hızı."
+  },
+  "kara_satir": {
+    "ad": "Pas Yapan Balta",
+    "tur": "efsanevi",
+    "sinirGrubu": "Fatality",
+    "rol": "dovuscu",
+    "altin": 3000,
+    "ikon": "minecraft:netherite_axe",
+    "statlar": {
+      "ad": 45,
+      "can": 400,
+      "yetenekHizi": 20
+    },
+    "parcalar": [
+      "ofke_topuzu",
+      "kor_tasi",
+      "kazma"
+    ],
+    "pasifler": [
+      {
+        "ad": "Oyma",
+        "tip": "zirhKirma",
+        "yuzde": 0.06,
+        "enFazla": 5,
+        "sure": 6
+      },
+      {
+        "ad": "Coşku",
+        "tip": "hizlanma",
+        "yakin": 20,
+        "uzak": 10,
+        "sure": 2,
+        "tetik": "fiziksel"
+      }
+    ],
+    "aciklama": "Oyma: şampiyona fiziksel hasar 6 sn %6 zırh azaltır (5 kez, %30). Coşku: fiziksel hasar verince 2 sn +20 hareket hızı (uzak menzil 10)."
+  },
+  "pence_eldiveni": {
+    "ad": "Zorba Eldiveni",
+    "tur": "efsanevi",
+    "sinirGrubu": "Lifeline",
+    "rol": "dovuscu",
+    "altin": 3200,
+    "ikon": "minecraft:rabbit_foot",
+    "statlar": {
+      "can": 400,
+      "sebat": 0.2
+    },
+    "parcalar": [
+      "kazma",
+      "tunelci",
+      "yakut"
+    ],
+    "pasifler": [
+      {
+        "ad": "Yakalayan Pençeler",
+        "tip": "temelAdBonusu",
+        "oran": 0.5
+      },
+      {
+        "ad": "Hayat Çizgisi",
+        "tip": "hayatCizgisi",
+        "esik": 0.3,
+        "bekleme": 90,
+        "sure": 4.5,
+        "sonme": 1,
+        "bonusCanOrani": 0.6
+      }
+    ],
+    "aciklama": "Demir Pençe: temel SG'nin %50'si kadar bonus SG. Hayat Çizgisi: canını %30'un altına indirecek hasardan önce bonus canın %60'ı kadar, 4.5 sn'de sönen kalkan (90 sn)."
+  },
+  "safak_baltasi": {
+    "ad": "Öğle Alevi Baltası",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 3100,
+    "ikon": "minecraft:diamond_axe",
+    "statlar": {
+      "can": 400,
+      "ad": 40,
+      "yetenekHizi": 10
+    },
+    "parcalar": [
+      "tunelci",
+      "savas_cekici"
+    ],
+    "pasifler": [
+      {
+        "ad": "Işık Kalkanı Vuruşu",
+        "tip": "isikVurusu",
+        "iyilesmeYakin": 0.9,
+        "iyilesmeUzak": 0.45,
+        "eksikCanOrani": 0.04,
+        "hedefBekleme": 10,
+        "kritikBonus": 0.6,
+        "kritikHasarOrani": 0.8,
+        "asiriCanSure": 8
+      }
+    ],
+    "aciklama": "Şafak Darbesi: bir şampiyona sonraki vuruşun %160 kritik vurur ve seni %90 temel SG (uzak %45) + eksik canının %4'ü kadar iyileştirir (hedef başına 10 sn). Canını aşan iyileşme 8 sn bonus can olur."
+  },
+  "acemi_yayi": {
+    "ad": "Acemi Yayı",
+    "tur": "baslangic",
+    "altin": 400,
+    "ikon": "minecraft:bamboo",
+    "sinirGrubu": "Starter",
+    "statlar": {
+      "ad": 7,
+      "saldiriHizi": 0.15,
+      "tumCanCalma": 0.015
+    },
+    "satis": 0.4,
+    "aciklama": "Nişancının ilk yayı: biraz saldırı gücü, saldırı hızı ve her şeyden can çalma."
+  },
+  "fisilti_kilici": {
+    "ad": "Zırh Delen",
+    "tur": "destansi",
+    "altin": 1450,
+    "ikon": "minecraft:stone_sword",
+    "sinirGrubu": "Fatality",
+    "statlar": {
+      "ad": 20,
+      "yuzdeZirhDelme": 0.18
+    },
+    "parcalar": [
+      "uzun_kilic",
+      "uzun_kilic"
+    ],
+    "aciklama": "Zırhın %18'ini yok sayan ince bir kılıç."
+  },
+  "celik_muhur": {
+    "ad": "Demir Arma",
+    "tur": "destansi",
+    "altin": 1100,
+    "ikon": "minecraft:iron_ingot",
+    "statlar": {
+      "ad": 15,
+      "zirh": 30
+    },
+    "parcalar": [
+      "bez_zirh",
+      "uzun_kilic",
+      "bez_zirh"
+    ],
+    "aciklama": "Saldırı gücü ve zırh."
+  },
+  "civa_kusagi": {
+    "ad": "Çözülme Kordonu",
+    "tur": "destansi",
+    "altin": 1300,
+    "ikon": "minecraft:quartz",
+    "sinirGrubu": "Quicksilver",
+    "statlar": {
+      "buyuDirenci": 30
+    },
+    "parcalar": [
+      "buyu_pelerini"
+    ],
+    "aktif": {
+      "ad": "Cıva Arınması",
+      "tip": "civa",
+      "bekleme": 90
+    },
+    "aciklama": "Kullan (5-0): bütün kitle kontrollerini kaldırır (havaya kaldırma ve bastırma hariç; sersemken de kullanılır) (90 sn)."
+  },
+  "buyu_yutan": {
+    "ad": "Rün Kalkanlı Pala",
+    "tur": "destansi",
+    "altin": 1300,
+    "ikon": "minecraft:glass_bottle",
+    "sinirGrubu": "Lifeline",
+    "statlar": {
+      "ad": 25,
+      "buyuDirenci": 25
+    },
+    "parcalar": [
+      "uzun_kilic",
+      "buyu_pelerini",
+      "uzun_kilic"
+    ],
+    "pasifler": [
+      {
+        "ad": "Hayat Çizgisi",
+        "tip": "buyuHayatCizgisi",
+        "esik": 0.3,
+        "bekleme": 90,
+        "sure": 2.5,
+        "kalkanSv1": 110,
+        "kalkanSv18": 280,
+        "uzakCarpani": 0.75
+      }
+    ],
+    "aciklama": "Hayat Çizgisi: canını %30'un altına indirecek büyü hasarından önce 2.5 sn yalnız büyü hasarını emen kalkan: 110-280 (seviyeye göre; uzak menzil %75'i) (90 sn)."
+  },
+  "cellat_cagrisi": {
+    "ad": "Kanatan Kanca",
+    "tur": "destansi",
+    "altin": 800,
+    "ikon": "minecraft:wither_rose",
+    "statlar": {
+      "ad": 15
+    },
+    "parcalar": [
+      "uzun_kilic"
+    ],
+    "pasifler": [
+      {
+        "ad": "Ağır Yara",
+        "tip": "agirYara",
+        "oran": 0.4,
+        "sure": 3
+      }
+    ],
+    "aciklama": "İrinli Yara: şampiyonlara fiziksel hasar 3 sn alınan iyileşmeyi %40 azaltır."
+  },
+  "tirtikli_hancer": {
+    "ad": "Suikastçı Stileti",
+    "tur": "destansi",
+    "altin": 1000,
+    "ikon": "minecraft:shears",
+    "sinirGrubu": "Dirk",
+    "statlar": {
+      "ad": 20,
+      "olumculluk": 10
+    },
+    "parcalar": [
+      "uzun_kilic",
+      "uzun_kilic"
+    ],
+    "aciklama": "Saldırı gücü ve ölümcüllük (zırhın 10'unu yok sayar)."
+  },
+  "hilal_baltasi": {
+    "ad": "Girdap Baltası",
+    "tur": "destansi",
+    "altin": 1200,
+    "ikon": "minecraft:stone_axe",
+    "sinirGrubu": "Hydra",
+    "statlar": {
+      "ad": 25
+    },
+    "parcalar": [
+      "uzun_kilic",
+      "uzun_kilic"
+    ],
+    "pasifler": [
+      {
+        "ad": "Yarma",
+        "tip": "yarma",
+        "adYakin": 0.4,
+        "adUzak": 0.2,
+        "yaricap": 350,
+        "enFazla": 10
+      }
+    ],
+    "aktif": {
+      "ad": "Hilal",
+      "tip": "hilal",
+      "adOrani": 0.75,
+      "yaricap": 450,
+      "ileri": 100,
+      "bekleme": 10
+    },
+    "aciklama": "Yarma: vuruşlar hedefin çevresindeki (350) öbür düşmanlara SG'nin %40'ı (uzak menzil %20) fiziksel hasar verir. Kullan (5-0): önündeki düşmanlara SG'nin %75'i fiziksel hasar (10 sn)."
+  },
+  "dev_deviren": {
+    "ad": "Dev Yıkan",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 3300,
+    "ikon": "minecraft:pointed_dripstone",
+    "sinirGrubu": "Fatality",
+    "statlar": {
+      "ad": 35,
+      "kritik": 0.25,
+      "yuzdeZirhDelme": 0.35
+    },
+    "parcalar": [
+      "fisilti_kilici",
+      "ogle_sadagi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Devlerin Düşüşü",
+        "tip": "devAvcisi",
+        "enFazla": 0.15,
+        "bonusCanSiniri": 1500
+      }
+    ],
+    "aciklama": "İri Kıran: şampiyonlara bonus canlarına göre %15'e kadar fazla hasar (1500 bonus canda en çok)."
+  },
+  "olum_dansi": {
+    "ad": "Metanet Palası",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 3300,
+    "ikon": "minecraft:netherite_scrap",
+    "statlar": {
+      "ad": 60,
+      "zirh": 50,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "celik_muhur",
+      "kazma",
+      "savas_cekici"
+    ],
+    "pasifler": [
+      {
+        "ad": "Acıyı Yok Say",
+        "tip": "aciyiYokSay",
+        "yakin": 0.3,
+        "uzak": 0.1,
+        "sure": 3,
+        "aralik": 1
+      },
+      {
+        "ad": "Meydan Okuma",
+        "tip": "meydanOkuma",
+        "pencere": 3,
+        "bonusAdOrani": 0.75,
+        "sure": 2,
+        "aralik": 0.25
+      }
+    ],
+    "aciklama": "Ertelenen Yara: aldığın fiziksel ve büyü hasarının %30'u (uzak menzil %10) hemen değil 3 sn'ye yayılarak gerçek hasar olarak gelir. Dik Duruş: son 3 sn'de hasar verdiğin bir şampiyon ölünce kalan ertelenmiş hasar silinir ve 2 sn'de bonus SG'nin %75'i kadar iyileşirsin."
+  },
+  "civa_palasi": {
+    "ad": "Çözülme Palası",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 3200,
+    "ikon": "minecraft:iron_hoe",
+    "sinirGrubu": "Quicksilver",
+    "statlar": {
+      "ad": 50,
+      "buyuDirenci": 35,
+      "canCalma": 0.1
+    },
+    "parcalar": [
+      "civa_kusagi",
+      "kazma",
+      "vampir_asasi"
+    ],
+    "aktif": {
+      "ad": "Cıva",
+      "tip": "civa",
+      "bekleme": 90,
+      "hareket": 0.5,
+      "sure": 2
+    },
+    "aciklama": "Kullan (5-0): bütün kitle kontrollerini kaldırır (havaya kaldırma ve bastırma hariç; sersemken de kullanılır) ve 2 sn %50 hareket hızı verir (90 sn)."
+  },
+  "kara_agiz": {
+    "ad": "Rün Kalkanlı Büyük Kılıç",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 3100,
+    "ikon": "minecraft:skeleton_skull",
+    "sinirGrubu": "Lifeline",
+    "statlar": {
+      "ad": 60,
+      "yetenekHizi": 15,
+      "buyuDirenci": 40
+    },
+    "parcalar": [
+      "buyu_yutan",
+      "savas_cekici"
+    ],
+    "pasifler": [
+      {
+        "ad": "Hayat Çizgisi",
+        "tip": "buyuHayatCizgisi",
+        "esik": 0.3,
+        "bekleme": 90,
+        "sure": 3,
+        "kalkan": 200,
+        "bonusAdOrani": 1.5,
+        "uzakCarpani": 0.75,
+        "tumCanCalma": 0.1,
+        "canCalmaSure": 5,
+        "canCalmaUzatma": 3
+      }
+    ],
+    "aciklama": "Hayat Çizgisi: canını %30'un altına indirecek büyü hasarından önce 3 sn yalnız büyü hasarını emen kalkan: 200 + bonus SG'nin %150'si (uzak menzil %75'i), ve savaş bitene kadar %10 her şeyden can çalma (90 sn)."
+  },
+  "olum_hatirasi": {
+    "ad": "Yara İzi Uzun Yay",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 3000,
+    "ikon": "minecraft:bone",
+    "sinirGrubu": "Fatality",
+    "statlar": {
+      "ad": 35,
+      "kritik": 0.25,
+      "yuzdeZirhDelme": 0.3
+    },
+    "parcalar": [
+      "cellat_cagrisi",
+      "fisilti_kilici",
+      "ceviklik_pelerini"
+    ],
+    "pasifler": [
+      {
+        "ad": "Ağır Yara",
+        "tip": "agirYara",
+        "oran": 0.4,
+        "sure": 3
+      }
+    ],
+    "aciklama": "İrinli Yara: şampiyonlara fiziksel hasar 3 sn alınan iyileşmeyi %40 azaltır."
+  },
+  "gece_kilici": {
+    "ad": "Alacakaranlık Hançeri",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 3000,
+    "ikon": "minecraft:ink_sac",
+    "sinirGrubu": "Annul",
+    "statlar": {
+      "ad": 50,
+      "olumculluk": 15,
+      "can": 250
+    },
+    "parcalar": [
+      "tirtikli_hancer",
+      "tunelci"
+    ],
+    "pasifler": [
+      {
+        "ad": "Bozma",
+        "tip": "buyuSavar",
+        "bekleme": 40
+      }
+    ],
+    "aciklama": "Büyü Siperi: sana gelen bir sonraki düşman yeteneğini engelleyen büyü kalkanı (40 sn; şampiyondan hasar alınca yeniden başlar)."
+  },
+  "bitmez_aclik": {
+    "ad": "Ziyafet Kukrisi",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 3100,
+    "ikon": "minecraft:rotten_flesh",
+    "statlar": {
+      "ad": 65,
+      "tumCanCalma": 0.05,
+      "sebat": 0.2
+    },
+    "parcalar": [
+      "savas_cekici",
+      "kazma",
+      "uzun_kilic"
+    ],
+    "pasifler": [
+      {
+        "ad": "Kıtlık",
+        "tip": "kitlik",
+        "sabit": 5,
+        "bonusAdYakin": 0.13,
+        "bonusAdUzak": 0.1
+      },
+      {
+        "ad": "Ziyafet",
+        "tip": "ziyafet",
+        "pencere": 3,
+        "tumCanCalma": 0.15,
+        "sure": 8
+      }
+    ],
+    "aciklama": "Kıtlık: 5 + bonus SG'nin %13'ü (uzak menzil %10) yetenek hızı. Ziyafet: son 3 sn'de hasar verdiğin bir şampiyonun ölümüne katılınca 8 sn %15 her şeyden can çalma."
+  },
+  "buyulu_durbun": {
+    "ad": "Uzakgörür Dürbün",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 2800,
+    "ikon": "minecraft:observer",
+    "statlar": {
+      "ad": 55,
+      "kritik": 0.25
+    },
+    "parcalar": [
+      "kazma",
+      "ogle_sadagi",
+      "uzun_kilic"
+    ],
+    "pasifler": [
+      {
+        "ad": "Büyütme",
+        "tip": "buyutme",
+        "enFazla": 0.1,
+        "enUzak": 500
+      },
+      {
+        "ad": "Gizemli Nişan",
+        "tip": "gizemliNisan",
+        "pencere": 3,
+        "menzil": 100,
+        "sure": 8
+      }
+    ],
+    "aciklama": "Uzak Görüş: normal vuruşlar hedef uzaklaştıkça %10'a kadar fazla hasar verir (500 menzilde en çok). Keskin Nişan: son 3 sn'de hasar verdiğin bir şampiyonun ölümüne katılınca 8 sn +100 saldırı menzili."
+  },
+  "titan_baltasi": {
+    "ad": "Dev Girdap Baltası",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 3300,
+    "ikon": "minecraft:anvil",
+    "sinirGrubu": "Hydra",
+    "statlar": {
+      "ad": 40,
+      "can": 600
+    },
+    "parcalar": [
+      "hilal_baltasi",
+      "tunelci",
+      "dev_kemer"
+    ],
+    "pasifler": [
+      {
+        "ad": "Yarma",
+        "tip": "titanYarma",
+        "anaCan": 0.01,
+        "yanCan": 0.03,
+        "gucluAnaCan": 0.04,
+        "gucluYanCan": 0.09,
+        "uzakCarpani": 0.5,
+        "yaricap": 350,
+        "enFazla": 10
+      }
+    ],
+    "aktif": {
+      "ad": "Titan Hilali",
+      "tip": "titanHilal",
+      "pencere": 10,
+      "bekleme": 10
+    },
+    "aciklama": "Yarma: vuruşlar en yüksek canının %1'i (uzak menzil %0.5) ek fiziksel hasar verir, hedefin arkasındaki düşmanlara %3'ü (uzak %1.5). Kullan (5-0): vuruş zamanlayıcısını sıfırlar; 10 sn içindeki sonraki vuruşun Yarma'sı %4 / %9 olur (bekleme vuruştan sonra 10 sn)."
+  },
+  "buyucu_sapkasi": {
+    "ad": "Büyük Sihirbaz Şapkası",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "altin": 3500,
+    "ikon": "minecraft:amethyst_cluster",
+    "statlar": {
+      "ap": 130,
+      "apCarpan": 0.3
+    },
+    "parcalar": [
+      "koca_asa",
+      "koca_asa"
+    ],
+    "aciklama": "Büyük Yükseltme: toplam yetenek gücün %30 artar."
+  },
+  "yanki_asasi": {
+    "ad": "Yankı Küresi",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "altin": 2750,
+    "ikon": "minecraft:bell",
+    "statlar": {
+      "ap": 100,
+      "mana": 600,
+      "yetenekHizi": 10
+    },
+    "parcalar": [
+      "kayip_sayfa",
+      "simsek_carki"
+    ],
+    "pasifler": [
+      {
+        "ad": "Yankı",
+        "tip": "yanki",
+        "sabit": 75,
+        "apOrani": 0.05,
+        "yuk": 6,
+        "yaricap": 600,
+        "kalanOrani": 0.2,
+        "bekleme": 12,
+        "gecikme": 0.528,
+        "kalanAralik": 0.25
+      }
+    ],
+    "aciklama": "Yankı: yetenek hasarı 6 yankıyı harcar: hedefe ve 600 birimdeki 5 düşmana kadar 75 (+%5 YG) büyü hasarı; artan her yankı ana hedefe %20 daha vurur. Yükler 12 sn'de dolar."
+  },
+  "delici_asa": {
+    "ad": "Büyükıran Asa",
+    "tur": "efsanevi",
+    "sinirGrubu": "Blight",
+    "rol": "buyucu",
+    "altin": 3000,
+    "ikon": "minecraft:ender_pearl",
+    "statlar": {
+      "ap": 95,
+      "yuzdeBuyuDelme": 0.4
+    },
+    "parcalar": [
+      "curuk_mucevher",
+      "patlama_asasi"
+    ]
+  },
+  "azap_maskesi": {
+    "ad": "Kor Maskesi",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "altin": 3000,
+    "ikon": "minecraft:wither_skeleton_skull",
+    "statlar": {
+      "ap": 60,
+      "can": 300
+    },
+    "parcalar": [
+      "musallat_maske",
+      "kader_kulu"
+    ],
+    "pasifler": [
+      {
+        "ad": "Azap",
+        "tip": "azap",
+        "sabit": 0,
+        "maxCanOrani": 0.01,
+        "aralik": 0.5,
+        "sure": 3,
+        "canavarEk": 0,
+        "canavarSiniri": 20
+      },
+      {
+        "ad": "Izdırap",
+        "tip": "izdirap",
+        "yuzde": 0.02,
+        "enFazla": 3
+      }
+    ],
+    "aciklama": "Azap: yetenek hasarı 3 sn boyunca her 0.5 sn'de en yüksek canın %1'i büyü hasarı yakar (canavara tik başına en fazla 20). Izdırap: şampiyonlarla savaşta her saniye %2 fazla hasar (en fazla %6)."
+  },
+  "kin_kitabi": {
+    "ad": "Kin Kitabı",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "altin": 2700,
+    "ikon": "minecraft:knowledge_book",
+    "statlar": {
+      "ap": 90,
+      "mana": 600,
+      "yetenekHizi": 15,
+      "ultiYetenekHizi": 20
+    },
+    "parcalar": [
+      "kayip_sayfa",
+      "patlama_asasi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Nefret Sisi",
+        "tip": "nefretSisi",
+        "sabit": 60,
+        "apOrani": 0.05,
+        "sure": 3,
+        "buyuDirenciAzaltma": 10,
+        "hedefBekleme": 3,
+        "ultiPenceresi": 3
+      }
+    ],
+    "aciklama": "Hınç: +20 ulti yetenek hızı. Yanan Toprak: ultinle bir şampiyona hasar verince altında 3 sn yanan bir alan açılır: saniyede 60 (+%5 YG) büyü hasarı ve -10 büyü direnci (hedef başına 3 sn)."
+  },
+  "kor_cicegi": {
+    "ad": "Ateş Zambağı",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "altin": 3200,
+    "ikon": "minecraft:torchflower",
+    "statlar": {
+      "ap": 110,
+      "buyuDelme": 15
+    },
+    "parcalar": [
+      "simsek_carki",
+      "koca_asa"
+    ],
+    "pasifler": [
+      {
+        "ad": "Kor Çiçeği",
+        "tip": "korCicegi",
+        "esik": 0.4,
+        "carpan": 1.2
+      }
+    ],
+    "aciklama": "Zayıfı Kavurma: büyü ve gerçek hasarın, canı %40'ın altındaki düşmanlara %20 fazla vurur (kritik)."
+  },
+  "ruh_kilici": {
+    "ad": "Işıktaşı Asası",
+    "tur": "efsanevi",
+    "sinirGrubu": "Spellblade",
+    "rol": "buyucu",
+    "altin": 2900,
+    "ikon": "minecraft:diamond_hoe",
+    "statlar": {
+      "ap": 100,
+      "hareket": 0.06,
+      "yetenekHizi": 10
+    },
+    "parcalar": [
+      "parilti",
+      "esir_ruhu",
+      "patlama_asasi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Büyü Kılıcı",
+        "tip": "buyuKilici",
+        "temelAdOrani": 0.75,
+        "apOrani": 0.45,
+        "hasarTuru": "BUYU",
+        "bekleme": 1.5,
+        "sure": 10,
+        "saldiriHizi": 0.5
+      }
+    ],
+    "aciklama": "Yüklü Kılıç: yetenekten sonra 10 sn içindeki ilk vuruş +%50 saldırı hızı kazanır ve +%75 temel SG (+%45 YG) büyü hasarı vurur (1.5 sn bekleme)."
+  },
+  "melek_asasi": {
+    "ad": "Pınar Asası",
+    "tur": "efsanevi",
+    "sinirGrubu": [
+      "Manaflow",
+      "Lifeline"
+    ],
+    "rol": "buyucu",
+    "altin": 2900,
+    "ikon": "minecraft:totem_of_undying",
+    "statlar": {
+      "ap": 70,
+      "mana": 600,
+      "yetenekHizi": 25
+    },
+    "parcalar": [
+      "gozyasi",
+      "kayip_sayfa",
+      "seytan_kitabi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Huşu",
+        "tip": "husu",
+        "adManaOrani": 0,
+        "apBonusManaOrani": 0.01
+      },
+      {
+        "ad": "Mana Akışı",
+        "tip": "manaYuku",
+        "aralik": 8,
+        "enFazlaYuk": 5,
+        "mana": 5,
+        "sampiyonCarpani": 2,
+        "enFazla": 360,
+        "isabette": false,
+        "donusum": "uyanmis_melek_asasi"
+      }
+    ],
+    "aciklama": "Huşu: bonus mananın %1'i kadar YG. Mana Kabarması: 8 sn'de bir yük (en fazla 5); yetenek isabeti bir yükle +5 en yüksek mana (şampiyona 10), en fazla 360. 360'a dolunca Taşkın Pınar Asası'na dönüşür."
+  },
+  "uyanmis_melek_asasi": {
+    "ad": "Taşkın Pınar Asası",
+    "tur": "donusum",
+    "sinirGrubu": "Lifeline",
+    "altin": 2900,
+    "ikon": "minecraft:nether_star",
+    "statlar": {
+      "ap": 70,
+      "mana": 1000,
+      "yetenekHizi": 25
+    },
+    "pasifler": [
+      {
+        "ad": "Huşu",
+        "tip": "husu",
+        "adManaOrani": 0,
+        "apBonusManaOrani": 0.02
+      },
+      {
+        "ad": "Hayat Çizgisi",
+        "tip": "hayatCizgisi",
+        "esik": 0.3,
+        "bekleme": 90,
+        "sure": 3,
+        "maxManaOrani": 0.18
+      }
+    ],
+    "aciklama": "Huşu: bonus mananın %2'si kadar YG. Hayat Çizgisi: canını %30'un altına indirecek hasardan önce en yüksek mananın %18'i kadar 3 sn kalkan (90 sn)."
+  },
+  "kum_saati": {
+    "ad": "Taşlaşma Muskası",
+    "tur": "efsanevi",
+    "sinirGrubu": "Stasis",
+    "rol": "buyucu",
+    "altin": 3250,
+    "ikon": "minecraft:sand",
+    "statlar": {
+      "ap": 105,
+      "zirh": 50
+    },
+    "parcalar": [
+      "koca_asa",
+      "arayici_bilekligi"
+    ],
+    "aktif": {
+      "ad": "Zaman Durdurma",
+      "tip": "zamanDurdur",
+      "sure": 2.5,
+      "bekleme": 120
+    },
+    "aciklama": "Kullan (5-0): 2.5 sn durağanlık: hasar almazsın, hedef alınamazsın, ama hareket edemez, saldıramaz ve yetenek kullanamazsın (120 sn)."
+  },
+  "gunes_kalkani": {
+    "ad": "Fırın Zırhı",
+    "tur": "efsanevi",
+    "sinirGrubu": "Immolate",
+    "rol": "tank",
+    "altin": 2800,
+    "ikon": "minecraft:sunflower",
+    "statlar": {
+      "can": 350,
+      "zirh": 50,
+      "yetenekHizi": 10
+    },
+    "parcalar": [
+      "kor_yelegi",
+      "zincir_yelek",
+      "yakut"
+    ],
+    "pasifler": [
+      {
+        "ad": "Yakma",
+        "tip": "yakma",
+        "sabit": 20,
+        "bonusCanOrani": 0.015,
+        "yaricap": 325,
+        "minyonCarpani": 1.5,
+        "canavarCarpani": 1.8,
+        "sure": 3,
+        "infaz": true
+      }
+    ],
+    "aciklama": "Yakma: hasar alınca ya da verince 3 sn boyunca 325 birimdeki düşmanlara saniyede 20 (+bonus canın %1.5'i) büyü hasarı (minyona ×1.5, canavara ×1.8); bir tık daha ölecek minyonları infaz eder."
+  },
+  "diken_zirh": {
+    "ad": "Kaktüs Zırhı",
+    "tur": "efsanevi",
+    "rol": "tank",
+    "altin": 2450,
+    "ikon": "minecraft:cactus",
+    "statlar": {
+      "can": 150,
+      "zirh": 75
+    },
+    "parcalar": [
+      "diken_yelek",
+      "zincir_yelek",
+      "yakut"
+    ],
+    "pasifler": [
+      {
+        "ad": "Dikenler",
+        "tip": "dikenler",
+        "sabit": 20,
+        "bonusZirhOrani": 0.1,
+        "agirYaraSure": 3
+      }
+    ],
+    "aciklama": "Dikenler: normal vuruş yiyince saldırana 20 (+bonus zırhın %10'u) büyü hasarı; şampiyonsa 3 sn İrinli Yara (%40 az iyileşme)."
+  },
+  "buz_yurek": {
+    "ad": "Buzul Çekirdeği",
+    "tur": "efsanevi",
+    "rol": "tank",
+    "altin": 2500,
+    "ikon": "minecraft:blue_ice",
+    "statlar": {
+      "zirh": 75,
+      "mana": 400,
+      "yetenekHizi": 20
+    },
+    "parcalar": [
+      "bekci_zirhi",
+      "buz_kalkani"
+    ],
+    "pasifler": [
+      {
+        "ad": "Kışın Dokunuşu",
+        "tip": "kislik",
+        "saldiriHiziAzaltma": 0.2,
+        "yaricap": 700
+      }
+    ],
+    "aciklama": "Uyuşturan Ayaz: 700 birimdeki düşman şampiyonların saldırı hızı %20 azalır."
+  },
+  "kehanet_kalkani": {
+    "ad": "Kaplumbağa Zırhı",
+    "tur": "efsanevi",
+    "rol": "tank",
+    "altin": 2700,
+    "ikon": "minecraft:turtle_helmet",
+    "statlar": {
+      "can": 350,
+      "zirh": 75
+    },
+    "parcalar": [
+      "bekci_zirhi",
+      "dev_kemer"
+    ],
+    "pasifler": [
+      {
+        "ad": "Sağlam Kaya",
+        "tip": "kritikAzaltma",
+        "oran": 0.3
+      }
+    ],
+    "aktif": {
+      "ad": "Şok Dalgası",
+      "tip": "yavaslatmaDalgasi",
+      "yaricap": 500,
+      "oran": 0.7,
+      "sure": 2,
+      "bekleme": 90
+    },
+    "aciklama": "Kritik vuruşlardan %30 az hasar. Kullan (5-0): çevrendeki düşmanları 2 sn %70 yavaşlatır (90 sn)."
+  },
+  "ruh_sureti": {
+    "ad": "Filiz Cübbesi",
+    "tur": "efsanevi",
+    "rol": "tank",
+    "altin": 2700,
+    "ikon": "minecraft:soul_lantern",
+    "statlar": {
+      "can": 400,
+      "buyuDirenci": 50,
+      "canYenilemeYuzde": 1.0,
+      "yetenekHizi": 10,
+      "iyilesmeGucu": 0.25
+    },
+    "parcalar": [
+      "hayalet_basligi",
+      "kor_tasi"
+    ],
+    "aciklama": "Sınırsız Canlılık: aldığın bütün iyileşme, kalkan ve can yenilenmesi %25 artar."
+  },
+  "runik_kalkan": {
+    "ad": "Büyü Yırtan Pelerin",
+    "tur": "efsanevi",
+    "rol": "tank",
+    "altin": 2900,
+    "ikon": "minecraft:netherite_chestplate",
+    "statlar": {
+      "can": 400,
+      "buyuDirenci": 80,
+      "canYenilemeYuzde": 1.0
+    },
+    "parcalar": [
+      "hayalet_basligi",
+      "buyu_savar"
+    ],
+    "pasifler": [
+      {
+        "ad": "Büyü Kalkanı",
+        "tip": "buyuKalkani",
+        "maxCanOrani": 0.15,
+        "bekleme": 15
+      }
+    ],
+    "aciklama": "Büyü Kabuğu: 15 sn büyü hasarı almazsan en yüksek canının %15'i kadar, yalnız büyü hasarını emen bir kalkan."
+  },
+  "bitmez_keder": {
+    "ad": "Keder Taşı Zırhı",
+    "tur": "efsanevi",
+    "rol": "tank",
+    "altin": 2800,
+    "ikon": "minecraft:crying_obsidian",
+    "statlar": {
+      "can": 400,
+      "zirh": 50,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "zincir_yelek",
+      "kor_tasi",
+      "yakut"
+    ],
+    "pasifler": [
+      {
+        "ad": "Keder",
+        "tip": "umutsuzluk",
+        "aralik": 4,
+        "yaricap": 650,
+        "bonusCanOrani": 0.03,
+        "iyilesmeOrani": 2.5
+      }
+    ],
+    "aciklama": "Keder: şampiyonlarla savaşta 4 sn'de bir 650 birimdeki düşman şampiyonlara bonus canının %3'ü büyü hasarı; verdiğin hasarın %250'si kadar iyileşirsin."
+  },
+  "demir_madalyon": {
+    "ad": "Sığınak Kolyesi",
+    "tur": "efsanevi",
+    "rol": "destek",
+    "altin": 2200,
+    "ikon": "minecraft:compass",
+    "statlar": {
+      "can": 200,
+      "zirh": 30,
+      "buyuDirenci": 30,
+      "yetenekHizi": 10
+    },
+    "parcalar": [
+      "kor_tasi",
+      "bez_zirh",
+      "buyu_pelerini"
+    ],
+    "aktif": {
+      "ad": "Sadakat",
+      "tip": "madalyon",
+      "taban": 290,
+      "seviyeBasi": 7,
+      "artisBaslangic": 9,
+      "yaricap": 850,
+      "sure": 2.5,
+      "bekleme": 90
+    },
+    "aciklama": "Kullan (5-0): sana ve 850 birimdeki dost şampiyonlara 2.5 sn kalkan: 290-360 (hedefin seviyesine göre, 9-18) (90 sn)."
+  },
+  "kurtulus_feneri": {
+    "ad": "Şafak Işını Feneri",
+    "tur": "efsanevi",
+    "rol": "destek",
+    "altin": 2300,
+    "ikon": "minecraft:lantern",
+    "statlar": {
+      "ap": 30,
+      "yetenekHizi": 15,
+      "iyilestirmeGucu": 0.1,
+      "manaYenilemeYuzde": 1.0
+    },
+    "parcalar": [
+      "seytan_kitabi",
+      "yasak_put"
+    ],
+    "aktif": {
+      "ad": "Kurtuluş",
+      "tip": "kurtulus",
+      "gecikme": 2.5,
+      "yaricap": 550,
+      "iyilesmeSv1": 150,
+      "iyilesmeSv18": 350,
+      "maxCanOrani": 0.1,
+      "menzil": 5500,
+      "bekleme": 90,
+      "oluyken": true
+    },
+    "aciklama": "Kullan (5-0): baktığın yere 2.5 sn sonra 550 birimlik ışık iner: dostları 150-350 (seviyeye göre) iyileştirir, düşman şampiyonlara en yüksek canlarının %10'u gerçek hasar (90 sn). Ölüyken de kullanılır."
+  },
+  "ofkeli_cizmeler": {
+    "ad": "Çabuk Vuruş Tozlukları",
+    "tur": "cizme",
+    "altin": 1100,
+    "ikon": "minecraft:golden_boots",
+    "statlar": {
+      "saldiriHizi": 0.3,
+      "hareketDuz": 45
+    },
+    "parcalar": [
+      "cizme",
+      "hancer",
+      "hancer"
+    ]
+  },
+  "celik_cizmeler": {
+    "ad": "Demir Nallı Çizme",
+    "tur": "cizme",
+    "altin": 1200,
+    "ikon": "minecraft:iron_boots",
+    "statlar": {
+      "zirh": 25,
+      "hareketDuz": 45,
+      "otomatikAzaltma": 0.1
+    },
+    "parcalar": [
+      "cizme",
+      "bez_zirh"
+    ]
+  },
+  "civa_cizmeleri": {
+    "ad": "Büyükalkan Adımları",
+    "tur": "cizme",
+    "altin": 1250,
+    "ikon": "minecraft:chainmail_boots",
+    "statlar": {
+      "buyuDirenci": 20,
+      "hareketDuz": 45,
+      "sebat": 0.3
+    },
+    "parcalar": [
+      "cizme",
+      "buyu_pelerini"
+    ]
+  },
+  "ruzgar_cizmeleri": {
+    "ad": "Meltem Çizmeleri",
+    "tur": "cizme",
+    "altin": 1000,
+    "ikon": "minecraft:feather",
+    "statlar": {
+      "hareketDuz": 55,
+      "yavaslamaDirenci": 0.25
+    },
+    "parcalar": [
+      "cizme"
+    ]
+  },
+  "berrak_cizmeler": {
+    "ad": "Berrak Zihin Çizmesi",
+    "tur": "cizme",
+    "altin": 900,
+    "ikon": "minecraft:diamond_boots",
+    "statlar": {
+      "hareketDuz": 45,
+      "yetenekHizi": 10,
+      "sihirdarBuyuHizi": 10
+    },
+    "parcalar": [
+      "cizme",
+      "parlak_zerre"
+    ]
+  },
+  "buyucu_cizmeleri": {
+    "ad": "Ametist Pabuçlar",
+    "tur": "cizme",
+    "altin": 1100,
+    "ikon": "minecraft:netherite_boots",
+    "statlar": {
+      "hareketDuz": 45,
+      "buyuDelme": 12
+    },
+    "parcalar": [
+      "cizme"
+    ]
+  },
+  "buyulu_cizme": {
+    "ad": "Tılsımlı Pabuçlar",
+    "tur": "cizme",
+    "yerine": "cizme",
+    "alinmaz": true,
+    "altin": 300,
+    "satis": 0.3,
+    "ikon": "minecraft:leather_boots",
+    "statlar": {
+      "hareketDuz": 25
+    },
+    "aciklama": "Vaat Edilen Çizme rününün bedava çizmesi: Çizme gibi yükseltilir."
+  },
+  "biskuvi": {
+    "ad": "Peksimet Azığı",
+    "tur": "run",
+    "altin": 50,
+    "satis": 0.1,
+    "yigin": 10,
+    "ikon": "minecraft:cookie",
+    "statlar": {},
+    "iksir": {
+      "sabit": 20,
+      "azamiCanOrani": 0.015,
+      "sure": 5,
+      "enFazlaArtis": 1,
+      "esik": 0.3,
+      "kaliciCan": 30
+    },
+    "aciklama": "Kullan (eşya tuşu): 5 sn boyunca 20 (+azami canın %1.5'i) can; eksik canına göre %100'e kadar artar. Yemek ya da satmak azami canını kalıcı 30 artırır."
+  },
+  "acgozluluk_iksiri": {
+    "ad": "Servet İksiri",
+    "tur": "run",
+    "altin": 50,
+    "satis": 0.4,
+    "ikon": "minecraft:honey_bottle",
+    "statlar": {},
+    "iksir": {
+      "sure": 60,
+      "isabet": 5,
+      "altin": 60
+    },
+    "aciklama": "Kullan (eşya tuşu): 60 sn boyunca minyonlara normal vuruşun 5 ek gerçek hasar verir; süre bitince 60 altın."
+  },
+  "guc_iksiri": {
+    "ad": "Dinçlik İksiri",
+    "tur": "run",
+    "altin": 50,
+    "satis": 0.4,
+    "ikon": "minecraft:dragon_breath",
+    "statlar": {},
+    "iksir": {
+      "sure": 60,
+      "guc": 25
+    },
+    "aciklama": "Kullan (eşya tuşu): 60 sn boyunca 25 uyarlanır güç (15 SG ya da 25 YG)."
+  },
+  "beceri_iksiri": {
+    "ad": "Kavrayış İksiri",
+    "tur": "run",
+    "altin": 0,
+    "satis": 0,
+    "ikon": "minecraft:experience_bottle",
+    "statlar": {},
+    "iksir": {
+      "puan": 1
+    },
+    "aciklama": "Kullan (eşya tuşu): 1 yetenek puanı kazanırsın."
+  },
+  "acemi_migferi": {
+    "ad": "Acemi Miğferi",
+    "tur": "baslangic",
+    "sinirGrubu": "Starter",
+    "altin": 450,
+    "satis": 0.4,
+    "ikon": "minecraft:iron_helmet",
+    "statlar": {
+      "can": 150,
+      "zirh": 8,
+      "buyuDirenci": 8
+    },
+    "pasifler": [
+      {
+        "ad": "Odak",
+        "tip": "isabetHasari",
+        "sabit": 5,
+        "hasarTuru": "FIZIKSEL",
+        "sadeceMinyon": true
+      }
+    ],
+    "aciklama": "Minyonlara vuruşlar +5 fiziksel."
+  },
+  "dolan_iksir": {
+    "ad": "Yolcu Matarası",
+    "tur": "tuketim",
+    "altin": 150,
+    "satis": 0.4,
+    "ikon": "minecraft:potion",
+    "statlar": {},
+    "dolanIksir": {
+      "can": 100,
+      "sure": 12,
+      "sarj": 2
+    },
+    "aciklama": "Kullan (eşya tuşu: 5-0): 12 sn boyunca 100 can (2 şarj). Fıskiyeye dönünce şarjlar dolar."
+  },
+  "saglamlik_karisimi": {
+    "ad": "Anakaya İksiri",
+    "tur": "tuketim",
+    "altin": 500,
+    "satis": 0.4,
+    "seviye": 9,
+    "ikon": "minecraft:potion",
+    "statlar": {},
+    "karisim": {
+      "sure": 180,
+      "alimKilidi": 5,
+      "statlar": {
+        "can": 300,
+        "sebat": 0.25
+      },
+      "boyut": 0.15,
+      "iz": {
+        "hareket": 0.15,
+        "mcIzSuresi": 3,
+        "mcIzYaricap": 1.5
+      }
+    },
+    "aciklama": "Kullan (eşya tuşu; ölüyken de): 3 dk boyunca +300 can, %25 sebat, %15 büyüme; yürüdüğün yerde iz kalır, izdeki dost şampiyonlar %15 hareket hızı kazanır. 9. seviyeden itibaren alınır; aynı anda tek karışım."
+  },
+  "buyu_karisimi": {
+    "ad": "Ametist İksiri",
+    "tur": "tuketim",
+    "altin": 500,
+    "satis": 0.4,
+    "seviye": 9,
+    "ikon": "minecraft:potion",
+    "statlar": {},
+    "karisim": {
+      "sure": 180,
+      "alimKilidi": 5,
+      "statlar": {
+        "ap": 50,
+        "manaYenilemeYuzde": 0.15
+      },
+      "gercekHasar": 25,
+      "sampiyonBekleme": 5
+    },
+    "aciklama": "Kullan (eşya tuşu; ölüyken de): 3 dk boyunca +50 yetenek gücü, %15 mana yenilenmesi; şampiyona ya da kuleye hasar verince +25 gerçek hasar (aynı şampiyona 5 sn'de bir). 9. seviyeden itibaren alınır; aynı anda tek karışım."
+  },
+  "hiddet_karisimi": {
+    "ad": "Kan ve Sebat İksiri",
+    "tur": "tuketim",
+    "altin": 500,
+    "satis": 0.4,
+    "seviye": 9,
+    "ikon": "minecraft:potion",
+    "statlar": {},
+    "karisim": {
+      "sure": 180,
+      "alimKilidi": 5,
+      "statlar": {
+        "ad": 30
+      },
+      "fizikselEmme": 0.12
+    },
+    "aciklama": "Kullan (eşya tuşu; ölüyken de): 3 dk boyunca +30 saldırı gücü; şampiyonlara verdiğin fiziksel hasarın %12'si kadar iyileşirsin. 9. seviyeden itibaren alınır; aynı anda tek karışım."
+  },
+  "kizil_berrak_cizmeler": {
+    "ad": "Al Berrak Zihin Çizmesi",
+    "tur": "cizme",
+    "altin": 900,
+    "alinmaz": true,
+    "rolGorevi": "orta",
+    "ikon": "minecraft:golden_boots",
+    "statlar": {
+      "hareketDuz": 45,
+      "yetenekHizi": 20,
+      "sihirdarBuyuHizi": 20
+    },
+    "parcalar": [
+      "berrak_cizmeler"
+    ],
+    "aciklama": "Telaşlı Adım: dostu güçlendirince, şampiyona yetenekle hasar verince ya da sihirdar büyüsü kullanınca 4 sn %10 hareket hızı (uzak menzilde %8). Orta koridor rol görevinin ödülü (modda henüz yok)."
+  },
+  "tez_cizmeler": {
+    "ad": "Bora Yürüyüşü Çizmesi",
+    "tur": "cizme",
+    "altin": 1000,
+    "alinmaz": true,
+    "rolGorevi": "orta",
+    "ikon": "minecraft:golden_boots",
+    "statlar": {
+      "hareketDuz": 65,
+      "yavaslamaDirenci": 0.25
+    },
+    "parcalar": [
+      "ruzgar_cizmeleri"
+    ],
+    "aciklama": "Yürüyüş Şevki: toplam hareket hızının %5'i kadar uyarlanır güç. Orta koridor rol görevinin ödülü (modda henüz yok)."
+  },
+  "ebedi_yol": {
+    "ad": "Kan Yeminli Kılıç",
+    "tur": "cizme",
+    "altin": 1100,
+    "alinmaz": true,
+    "rolGorevi": "orta",
+    "ikon": "minecraft:golden_boots",
+    "statlar": {
+      "hareketDuz": 45,
+      "tumCanCalma": 0.04
+    },
+    "parcalar": [
+      "obur_cizmeler"
+    ],
+    "aciklama": "Katliam: her şampiyon katılımı +%0.6 her şeyden can çalma (en fazla 10). Canın yarıdan fazlayken %4 fazla hasar; azken %12 fazla iyileşme, kalkan ve yenilenme. Orta koridor rol görevinin ödülü (modda henüz yok)."
+  },
+  "bakir_cizmeler": {
+    "ad": "Çelik Vuruş Tozlukları",
+    "tur": "cizme",
+    "altin": 1100,
+    "alinmaz": true,
+    "rolGorevi": "orta",
+    "ikon": "minecraft:golden_boots",
+    "statlar": {
+      "hareketDuz": 45,
+      "saldiriHizi": 0.45,
+      "canCalma": 0.05
+    },
+    "parcalar": [
+      "ofkeli_cizmeler"
+    ],
+    "aciklama": "Orta koridor rol görevinin ödülü (modda henüz yok)."
+  },
+  "sahir_pabuclari": {
+    "ad": "Yıldızlı Ametist Pabuçlar",
+    "tur": "cizme",
+    "altin": 1100,
+    "alinmaz": true,
+    "rolGorevi": "orta",
+    "ikon": "minecraft:golden_boots",
+    "statlar": {
+      "hareketDuz": 45,
+      "buyuDelme": 20,
+      "yuzdeBuyuDelme": 0.08
+    },
+    "parcalar": [
+      "buyucu_cizmeleri"
+    ],
+    "aciklama": "Orta koridor rol görevinin ödülü (modda henüz yok)."
+  },
+  "zirhli_atilim": {
+    "ad": "Demir Nallı Savaş Çizmesi",
+    "tur": "cizme",
+    "altin": 1200,
+    "alinmaz": true,
+    "rolGorevi": "orta",
+    "ikon": "minecraft:golden_boots",
+    "statlar": {
+      "hareketDuz": 45,
+      "zirh": 35,
+      "otomatikAzaltma": 0.1
+    },
+    "parcalar": [
+      "celik_cizmeler"
+    ],
+    "aciklama": "Kaplama: normal saldırılardan %10 az hasar. Demir Sabır: şampiyondan fiziksel hasar alınca 5 sn kalkan (100-200 + bonus canın %8'i; 15 sn bekleme). Orta koridor rol görevinin ödülü (modda henüz yok)."
+  },
+  "zincirli_eziciler": {
+    "ad": "Büyükalkan Ezicileri",
+    "tur": "cizme",
+    "altin": 1250,
+    "alinmaz": true,
+    "rolGorevi": "orta",
+    "ikon": "minecraft:golden_boots",
+    "statlar": {
+      "hareketDuz": 45,
+      "buyuDirenci": 25,
+      "sebat": 0.3
+    },
+    "parcalar": [
+      "civa_cizmeleri"
+    ],
+    "aciklama": "Büyüye Direnç: şampiyondan büyü hasarı alınca 5 sn kalkan (100-200 + bonus canın %8'i; 15 sn bekleme). Orta koridor rol görevinin ödülü (modda henüz yok)."
+  },
+  "kara_muhur": {
+    "ad": "Obsidyen Mühür",
+    "tur": "baslangic",
+    "sinirGrubu": "Glory",
+    "altin": 350,
+    "satis": 0.4,
+    "ikon": "minecraft:black_dye",
+    "statlar": {
+      "ap": 15,
+      "can": 50
+    },
+    "pasifler": [
+      {
+        "ad": "Şan",
+        "tip": "san",
+        "oldurme": 2,
+        "asist": 1,
+        "enFazla": 10,
+        "apYuk": 4,
+        "olumKaybi": 5
+      }
+    ],
+    "aciklama": "Şan: şampiyon öldürme 2, asist 1 yük (en fazla 10); yük başına 4 YG. Ölünce 5 yük gider. Obsidyen Taç'a yükseltince yükler kalır."
+  },
+  "ruh_hirsizi": {
+    "ad": "Obsidyen Taç",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "sinirGrubu": "Glory",
+    "altin": 1500,
+    "ikon": "minecraft:written_book",
+    "statlar": {
+      "ap": 20,
+      "can": 100
+    },
+    "parcalar": [
+      "kara_muhur"
+    ],
+    "pasifler": [
+      {
+        "ad": "Şan",
+        "tip": "san",
+        "oldurme": 4,
+        "asist": 2,
+        "enFazla": 25,
+        "apYuk": 5,
+        "olumKaybi": 10,
+        "hizEsigi": 10,
+        "hareket": 0.1
+      }
+    ],
+    "aciklama": "Şan: şampiyon öldürme 4, asist 2 yük (en fazla 25); yük başına 5 YG, 10 yükte +%10 hareket hızı. Ölünce 10 yük gider. Obsidyen Mühür'ün yükleri kalır."
+  },
+  "kanatli_plaka": {
+    "ad": "Kırlangıç Zırhı",
+    "tur": "destansi",
+    "altin": 800,
+    "ikon": "minecraft:elytra",
+    "statlar": {
+      "can": 200,
+      "hareket": 0.04
+    },
+    "parcalar": [
+      "yakut"
+    ]
+  },
+  "batik_zirh": {
+    "ad": "Koç Boynuzu Zırhı",
+    "tur": "efsanevi",
+    "rol": "tank",
+    "sinirGrubu": "Momentum",
+    "altin": 2900,
+    "ikon": "minecraft:heavy_core",
+    "statlar": {
+      "can": 350,
+      "zirh": 55,
+      "hareket": 0.04,
+      "yavaslamaDirenci": 0.15
+    },
+    "parcalar": [
+      "kanatli_plaka",
+      "yakut",
+      "zincir_yelek"
+    ],
+    "pasifler": [
+      {
+        "ad": "Gemi Batıran",
+        "tip": "ivme",
+        "enFazlaYuk": 100,
+        "dolmaSure": 4,
+        "hareketDuz": 20,
+        "yukHasari": 0.4,
+        "temelAdOrani": 1.0,
+        "mcHareketEsigi": 0.02
+      }
+    ],
+    "aciklama": "Toslama Hızı: hareket ettikçe 4 sn'de 100 ivme yükü birikir, yüke göre +20'ye kadar hareket hızı. Sonraki vuruş bütün yükü harcar: 40'a kadar (+%100'e kadar temel SG) ek fiziksel hasar. Batmaz: yavaşlatmalar %15 zayıf."
+  },
+  "hiclik_kabugu": {
+    "ad": "Değişken Kabuk",
+    "tur": "efsanevi",
+    "rol": "tank",
+    "altin": 3200,
+    "ikon": "minecraft:shulker_shell",
+    "statlar": {
+      "can": 350,
+      "zirh": 45,
+      "buyuDirenci": 45
+    },
+    "parcalar": [
+      "dev_kemer",
+      "zincir_yelek",
+      "buyu_savar"
+    ],
+    "pasifler": [
+      {
+        "ad": "Hiçlik Direnci",
+        "tip": "hiclikDirenci",
+        "enFazlaYuk": 5,
+        "yukSure": 1,
+        "oran": 0.3
+      }
+    ],
+    "aciklama": "Değişken Deri: şampiyon savaşında her saniye bir yük (en fazla 5); 5 yükte savaş bitene dek bonus zırhın ve bonus büyü direncin %30 artar."
+  },
+  "senlik_borusu": {
+    "ad": "Şenlik Borusu",
+    "tur": "efsanevi",
+    "rol": "destek",
+    "altin": 2300,
+    "ikon": "minecraft:goat_horn",
+    "statlar": {
+      "can": 200,
+      "zirh": 20,
+      "buyuDirenci": 20,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "kor_tasi",
+      "bez_zirh",
+      "buyu_pelerini"
+    ],
+    "pasifler": [
+      {
+        "ad": "Şenlik",
+        "tip": "senlik",
+        "sure": 8,
+        "uzakSureCarpani": 0.5,
+        "hareketDuz": 20,
+        "yaricap": 900,
+        "saldiriHiziYakin": 0.3,
+        "saldiriHiziUzak": 0.2,
+        "auraSure": 1
+      }
+    ],
+    "aciklama": "Şenlik: rakip şampiyonu yavaşlatınca ya da hareketsizleştirince 8 sn (uzak menzil 4 sn) Şenlik: +20 hareket hızı; sürerken sen ve 900 birimdeki dost şampiyonlar +%30 (uzak menzil %20) saldırı hızı kazanır."
+  },
+  "sovalye_andi": {
+    "ad": "Yeminli Kalkan",
+    "tur": "efsanevi",
+    "rol": "destek",
+    "altin": 2300,
+    "ikon": "minecraft:golden_helmet",
+    "statlar": {
+      "can": 200,
+      "zirh": 40,
+      "yetenekHizi": 10,
+      "canYenilemeYuzde": 1.0
+    },
+    "parcalar": [
+      "kor_tasi",
+      "zincir_yelek",
+      "yenilenme_boncugu"
+    ],
+    "pasifler": [
+      {
+        "ad": "Fedakârlık",
+        "tip": "fedakarlik",
+        "yonlendirme": 0.14,
+        "canEsigi": 0.3,
+        "bagMenzili": 1250,
+        "iyilesmeOrani": 0.12
+      }
+    ],
+    "aktif": {
+      "ad": "And",
+      "tip": "and",
+      "menzil": 1250,
+      "bekleme": 60
+    },
+    "aciklama": "Kullan (5-0): nişan aldığın dost şampiyonu (1250 birim) Layık seçer (60 sn). Fedakârlık: Layık dost 1250 birim içindeyken ve canın %30'un üstündeyken onun aldığı fiziksel ve büyü hasarının %14'ünü (direnç öncesi) sen alırsın; onun şampiyonlara verdiği hasarın %12'si kadar iyileşirsin."
+  },
+  "kiragi_sancagi": {
+    "ad": "Buz ve Kor Sancağı",
+    "tur": "efsanevi",
+    "rol": "destek",
+    "altin": 2200,
+    "ikon": "minecraft:powder_snow_bucket",
+    "statlar": {
+      "can": 300,
+      "zirh": 25,
+      "buyuDirenci": 25,
+      "yetenekHizi": 10,
+      "ultiYetenekHizi": 15
+    },
+    "parcalar": [
+      "kor_tasi",
+      "bez_zirh",
+      "buyu_pelerini"
+    ],
+    "pasifler": [
+      {
+        "ad": "Kırağı Fırtınası",
+        "tip": "kiragiFirtinasi",
+        "hazirSure": 5,
+        "sure": 5,
+        "saniyeHasar": 30,
+        "aralik": 0.25,
+        "yaricap": 350,
+        "yavaslatma": 0.3,
+        "bekleme": 45
+      }
+    ],
+    "aciklama": "+15 ulti hızı. Buz-Ateş Fırtınası: ultini kullanınca, 350 birime rakip şampiyon girince ya da 5 sn sonra çevrende 5 sn fırtına çıkar: rakip şampiyonlara ve canavarlara saniyede 30 büyü hasarı verir, %30 yavaşlatır (45 sn)."
+  },
+  "alacakaranlik": {
+    "ad": "Işıktaşı Çakramı",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "sinirGrubu": "Spellblade",
+    "altin": 3100,
+    "ikon": "minecraft:golden_hoe",
+    "statlar": {
+      "can": 300,
+      "ap": 60,
+      "yetenekHizi": 20,
+      "saldiriHizi": 0.2
+    },
+    "parcalar": [
+      "parilti",
+      "patlama_asasi",
+      "kor_tasi",
+      "hancer"
+    ],
+    "pasifler": [
+      {
+        "ad": "Büyü Kılıcı",
+        "tip": "buyuKilici",
+        "temelAdOrani": 0.75,
+        "apOrani": 0.1,
+        "hasarTuru": "BUYU",
+        "bekleme": 1.5,
+        "sure": 10,
+        "iyilesmeApOrani": 0.1,
+        "iyilesmeBonusCanOrani": 0.03,
+        "isabetTekrar": 0.2
+      }
+    ],
+    "aciklama": "Yüklü Kılıç: yetenekten sonra 10 sn içindeki ilk vuruş +%75 temel SG (+%10 YG) büyü hasarı verir, seni %10 YG (+bonus canın %3'ü) iyileştirir ve 0.2 sn sonra isabet etkilerini bir kez daha uygular (1.5 sn bekleme)."
+  },
+  "canli_kosum": {
+    "ad": "Balçık Yürek Koşumu",
+    "tur": "efsanevi",
+    "rol": "tank",
+    "sinirGrubu": "Lifeline",
+    "altin": 2600,
+    "ikon": "minecraft:slime_block",
+    "statlar": {
+      "can": 600,
+      "yetenekHizi": 20
+    },
+    "parcalar": [
+      "kor_tasi",
+      "dev_kemer"
+    ],
+    "pasifler": [
+      {
+        "ad": "Hayat Çizgisi",
+        "tip": "canliKosum",
+        "esik": 0.3,
+        "bekleme": 90,
+        "sure": 5,
+        "canSv1": 100,
+        "canSv18": 300,
+        "iyilesmeSv1": 100,
+        "iyilesmeSv18": 400,
+        "bonusZirhOrani": 1.75,
+        "bonusBuyuDirenciOrani": 1.75,
+        "hareket": 0.1,
+        "sebat": 0.25,
+        "boyut": 0.15
+      }
+    ],
+    "aciklama": "Hayat Çizgisi: canını %30'un altına indirecek hasardan önce 5 sn boyunca 100-300 bonus can kazanır ve 100-400 (+bonus zırhın %175'i +bonus büyü direncinin %175'i) can yenilersin; bu sürede %15 büyür, +%10 hareket hızı ve %25 sebat kazanırsın (seviyeye göre) (90 sn)."
+  },
+  "firtina_akini": {
+    "ad": "Sağanak Küresi",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "altin": 2800,
+    "ikon": "minecraft:lightning_rod",
+    "statlar": {
+      "ap": 90,
+      "buyuDelme": 15,
+      "hareket": 0.06
+    },
+    "parcalar": [
+      "simsek_carki",
+      "esir_ruhu"
+    ],
+    "pasifler": [
+      {
+        "ad": "Fırtına Akıncısı",
+        "tip": "firtinaAkini",
+        "pencere": 2.5,
+        "esikOrani": 0.25,
+        "gecikme": 2,
+        "bekleme": 30,
+        "sabit": 125,
+        "apOrani": 0.1,
+        "yaricap": 600
+      }
+    ],
+    "aciklama": "Fırtına İmi: bir rakip şampiyona 2.5 sn içinde en yüksek canının %25'i kadar hasar verince Bora (30 sn): 2 sn sonra 125 (+%10 YG) büyü hasarı. Hedef ondan önce ölürse 600 birimdeki rakip şampiyonlar aynı hasarı alır."
+  },
+  "ezgi_aynasi": {
+    "ad": "Ahenk Prizması",
+    "tur": "destansi",
+    "altin": 900,
+    "ikon": "minecraft:note_block",
+    "statlar": {
+      "ap": 20,
+      "yetenekHizi": 10,
+      "manaYenilemeYuzde": 1.0
+    },
+    "parcalar": [
+      "peri_tilsimi",
+      "buyu_kitabi",
+      "parlak_zerre"
+    ]
+  },
+  "unutus_kuresi": {
+    "ad": "Baldıran Küresi",
+    "tur": "destansi",
+    "altin": 800,
+    "ikon": "minecraft:fermented_spider_eye",
+    "statlar": {
+      "ap": 25
+    },
+    "parcalar": [
+      "buyu_kitabi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Ağır Yara (Büyü)",
+        "tip": "buyuAgirYara",
+        "oran": 0.4,
+        "sure": 3
+      }
+    ],
+    "aciklama": "İrinli Yara: şampiyonlara büyü hasarı 3 sn alınan iyileşmeyi %40 azaltır."
+  },
+  "yesil_perde": {
+    "ad": "Sarmaşık Örtüsü",
+    "tur": "destansi",
+    "sinirGrubu": "Annul",
+    "altin": 1600,
+    "ikon": "minecraft:vine",
+    "statlar": {
+      "ap": 40,
+      "buyuDirenci": 25
+    },
+    "parcalar": [
+      "buyu_kitabi",
+      "buyu_pelerini",
+      "buyu_kitabi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Bozma",
+        "tip": "buyuSavar",
+        "bekleme": 60
+      }
+    ],
+    "aciklama": "Büyü Siperi: sana gelen bir sonraki düşman yeteneğini engelleyen büyü kalkanı (60 sn; şampiyondan hasar alınca yeniden başlar)."
+  },
+  "cag_katalizoru": {
+    "ad": "Kadim Ağaç Değneği",
+    "tur": "destansi",
+    "sinirGrubu": "Eternity",
+    "altin": 1300,
+    "ikon": "minecraft:lapis_block",
+    "statlar": {
+      "can": 300,
+      "mana": 375
+    },
+    "parcalar": [
+      "yakut",
+      "yakut",
+      "safir"
+    ],
+    "pasifler": [
+      {
+        "ad": "Ebedilik",
+        "tip": "ebedilik",
+        "manaOrani": 0.1,
+        "iyilesmeOrani": 0.25,
+        "enFazlaIyilesme": 20
+      }
+    ],
+    "aciklama": "Mana Döngüsü: şampiyonlardan aldığın hasarın (direnç öncesi) %10'u kadar mana kazanırsın; yetenek kullanınca harcadığın mananın %25'i kadar (en fazla 20) iyileşirsin."
+  },
+  "agit_pecesi": {
+    "ad": "Ay İpeği Örtüsü",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "sinirGrubu": "Annul",
+    "altin": 3000,
+    "ikon": "minecraft:cobweb",
+    "statlar": {
+      "ap": 105,
+      "buyuDirenci": 40
+    },
+    "parcalar": [
+      "koca_asa",
+      "yesil_perde"
+    ],
+    "pasifler": [
+      {
+        "ad": "Bozma",
+        "tip": "buyuSavar",
+        "bekleme": 40
+      }
+    ],
+    "aciklama": "Büyü Siperi: sana gelen bir sonraki düşman yeteneğini engelleyen büyü kalkanı (40 sn; şampiyondan hasar alınca yeniden başlar)."
+  },
+  "kara_mesale": {
+    "ad": "Ruh Alevi Mangalı",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "altin": 2800,
+    "ikon": "minecraft:soul_torch",
+    "statlar": {
+      "ap": 80,
+      "mana": 600,
+      "yetenekHizi": 20
+    },
+    "parcalar": [
+      "kayip_sayfa",
+      "kader_kulu"
+    ],
+    "pasifler": [
+      {
+        "ad": "Kötü Alev",
+        "tip": "kotuAlev",
+        "saniyeHasar": 20,
+        "saniyeApOrani": 0.02,
+        "sure": 3,
+        "aralik": 0.5,
+        "canavarSaniyeEk": 20,
+        "apYuzdeHedefBasi": 0.04
+      }
+    ],
+    "aciklama": "Kara Alev: yetenek hasarı düşmanı 3 sn yakar: toplam 60 (+%6 YG) büyü hasarı (canavarlara her 0.5 sn'de +10). Odun Yığını: Kara Alev'le yanan her rakip şampiyon, epik ve büyük canavar için +%4 YG."
+  },
+  "ayaz_asasi": {
+    "ad": "Buz Bağı Asası",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "altin": 2600,
+    "ikon": "minecraft:ice",
+    "statlar": {
+      "ap": 65,
+      "can": 400
+    },
+    "parcalar": [
+      "patlama_asasi",
+      "dev_kemer",
+      "buyu_kitabi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Kırağı Dokunuşu",
+        "tip": "ayaz",
+        "yavaslatma": 0.3,
+        "sure": 1
+      }
+    ],
+    "aciklama": "Kırağı Isırığı: yetenek hasarı vurduğu düşmanları 1 sn %30 yavaşlatır."
+  },
+  "lanetli_tomar": {
+    "ad": "Baldıran Kitabı",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "altin": 2850,
+    "ikon": "minecraft:chiseled_bookshelf",
+    "statlar": {
+      "ap": 75,
+      "can": 350,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "unutus_kuresi",
+      "patlama_asasi",
+      "kor_tasi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Ağır Yara (Büyü)",
+        "tip": "buyuAgirYara",
+        "oran": 0.4,
+        "sure": 3
+      }
+    ],
+    "aciklama": "İrinli Yara: şampiyonlara büyü hasarı 3 sn alınan iyileşmeyi %40 azaltır."
+  },
+  "kan_laneti": {
+    "ad": "Soldurucu Cilt",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "sinirGrubu": "Blight",
+    "altin": 2900,
+    "ikon": "minecraft:redstone_block",
+    "statlar": {
+      "ap": 65,
+      "can": 400,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "musallat_maske",
+      "seytan_kitabi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Çürütücü Lanet",
+        "tip": "curutucuLanet",
+        "yuzde": 0.075,
+        "enFazla": 4,
+        "sure": 6,
+        "icBekleme": 0.3
+      }
+    ],
+    "aciklama": "Çürüten Lanet: rakip şampiyona yetenek ya da pasif büyü hasarı 6 sn süren bir yük bırakır (en fazla 4): yük başına %7.5 büyü direnci azaltma (en fazla %30)."
+  },
+  "roket_kusagi": {
+    "ad": "Havai Fişek Kemeri",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "altin": 2650,
+    "ikon": "minecraft:firework_rocket",
+    "statlar": {
+      "ap": 60,
+      "can": 350,
+      "yetenekHizi": 10
+    },
+    "parcalar": [
+      "simsek_carki",
+      "kor_tasi",
+      "yakut"
+    ],
+    "aktif": {
+      "ad": "Ses Ötesi",
+      "tip": "roketKusagi",
+      "atilma": 275,
+      "roket": 7,
+      "yayAcisi": 40,
+      "roketMenzil": 1050,
+      "patlamaYaricap": 185,
+      "atilmaYaricap": 85,
+      "sabit": 135,
+      "apOrani": 0.15,
+      "hedefBekleme": 3,
+      "mcAtilmaHizi": 1.2,
+      "bekleme": 50
+    },
+    "aciklama": "Kullan (5-0): baktığın yöne 275 birim atılır ve öne 7 roket ateşlersin (1050 birim; ilk düşmana ya da araziye çarpınca 185 birimlik patlama). Atılma yolundaki ve patlamalardaki düşmanlar bir kez 135 (+%15 YG) büyü hasarı alır (50 sn)."
+  },
+  "ufuk_mercegi": {
+    "ad": "Uzak Yıldız Küresi",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "altin": 2700,
+    "ikon": "minecraft:tinted_glass",
+    "statlar": {
+      "ap": 75,
+      "yetenekHizi": 25
+    },
+    "parcalar": [
+      "seytan_kitabi",
+      "seytan_kitabi",
+      "buyu_kitabi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Uzak Atış",
+        "tip": "uzakAtis",
+        "menzil": 600,
+        "sure": 6,
+        "carpan": 0.1,
+        "odakYaricap": 1400,
+        "odakSure": 3,
+        "odakBekleme": 30
+      }
+    ],
+    "aciklama": "Uzak Vuruş: yeteneği attığın yerden 600 birim ya da daha uzaktaki bir şampiyona yetenek hasarı onu 6 sn işaretler: görünür olur ve ona %10 fazla hasar verirsin. Odak: Uzak Vuruş tetiklenince 1400 birimdeki öteki rakip şampiyonlar da 3 sn işaretlenir (30 sn)."
+  },
+  "yilan_disi": {
+    "ad": "Bazilisk Dişi",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "altin": 2900,
+    "ikon": "minecraft:prismarine_shard",
+    "statlar": {
+      "ap": 80,
+      "saldiriHizi": 0.5,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "kavisli_yay",
+      "patlama_asasi",
+      "seytan_kitabi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Kadim Isırık",
+        "tip": "kadimIsirik",
+        "sabit": 15,
+        "apOrani": 0.15
+      }
+    ],
+    "aciklama": "Zehirli Isırık: normal vuruşlar isabette 15 (+%15 YG) bonus büyü hasarı verir."
+  },
+  "bosluk_orsu": {
+    "ad": "Kan Camı Prizması",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "altin": 3100,
+    "ikon": "minecraft:chipped_anvil",
+    "statlar": {
+      "ap": 70,
+      "can": 350,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "musallat_maske",
+      "seytan_kitabi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Boşluk Yozlaşması",
+        "tip": "boslukYozlasmasi",
+        "yuzde": 0.02,
+        "enFazla": 4,
+        "canCalmaYakin": 0.1,
+        "canCalmaUzak": 0.06
+      },
+      {
+        "ad": "Boşluk Aşısı",
+        "tip": "canYg",
+        "bonusCanOrani": 0.02
+      }
+    ],
+    "aciklama": "Yükselen Hararet: rakip şampiyonlarla savaştığın her saniye %2 fazla hasar (en fazla %8); en fazlayken %10 (uzak menzil %6) tüm can çalma. Örs Aşısı: bonus canının %2'si kadar YG."
+  },
+  "cag_asasi": {
+    "ad": "Kadim Ağaç Asası",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "sinirGrubu": "Eternity",
+    "altin": 2600,
+    "ikon": "minecraft:fishing_rod",
+    "statlar": {
+      "ap": 45,
+      "can": 350,
+      "mana": 500
+    },
+    "parcalar": [
+      "patlama_asasi",
+      "cag_katalizoru"
+    ],
+    "pasifler": [
+      {
+        "ad": "Zamansız",
+        "tip": "zamansiz",
+        "aralik": 60,
+        "can": 10,
+        "mana": 30,
+        "ap": 3,
+        "enFazla": 10
+      },
+      {
+        "ad": "Ebedilik",
+        "tip": "ebedilik",
+        "manaOrani": 0.1,
+        "iyilesmeOrani": 0.25,
+        "enFazlaIyilesme": 20
+      }
+    ],
+    "aciklama": "Yavaş Gelişim: eşya her 60 sn'de 10 can, 30 mana ve 3 YG kazanır (10 kez: 100 can, 300 mana, 30 YG); dolunca bir seviye atlarsın. Mana Döngüsü: şampiyonlardan aldığın hasarın (direnç öncesi) %10'u kadar mana kazanırsın; yetenek kullanınca harcadığın mananın %25'i kadar (en fazla 20) iyileşirsin."
+  },
+  "kozmik_itki": {
+    "ad": "Yıldız Rüzgârı Tılsımı",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "altin": 3000,
+    "ikon": "minecraft:firework_star",
+    "statlar": {
+      "ap": 70,
+      "can": 350,
+      "yetenekHizi": 25,
+      "hareket": 0.04
+    },
+    "parcalar": [
+      "kor_tasi",
+      "esir_ruhu",
+      "seytan_kitabi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Büyü Dansı",
+        "tip": "buyuDansi",
+        "hareketDuz": 20,
+        "sure": 4
+      }
+    ],
+    "aciklama": "Büyü Adımı: rakip şampiyonlara büyü ya da gerçek hasar verince 4 sn +20 hareket hızı."
+  },
+  "mezar_cicegi": {
+    "ad": "Yas Çelengi",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "sinirGrubu": "Blight",
+    "altin": 3000,
+    "ikon": "minecraft:pitcher_plant",
+    "statlar": {
+      "ap": 75,
+      "yetenekHizi": 20,
+      "yuzdeBuyuDelme": 0.3
+    },
+    "parcalar": [
+      "curuk_mucevher",
+      "seytan_kitabi",
+      "seytan_kitabi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Ölümden Hayat",
+        "tip": "olumdenHayat",
+        "sabit": 100,
+        "apOrani": 0.2,
+        "pencere": 3,
+        "bekleme": 60,
+        "yaricap": 450,
+        "yayilma": 1.75
+      }
+    ],
+    "aciklama": "Ölüm Çiçeği: son 3 sn içinde hasar verdiğin bir rakip şampiyon ölünce (sen hayattayken) cesedinden yayılan dalga sana ve değdiği dost şampiyonlara 100 (+%20 YG) can verir (60 sn)."
+  },
+  "somutlastirici": {
+    "ad": "Yükseltici Prizma",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "altin": 2800,
+    "ikon": "minecraft:diamond",
+    "statlar": {
+      "ap": 90,
+      "mana": 300,
+      "yetenekHizi": 10
+    },
+    "parcalar": [
+      "kayip_sayfa",
+      "patlama_asasi"
+    ],
+    "aktif": {
+      "ad": "Somut Mana",
+      "tip": "somutMana",
+      "sure": 8,
+      "manaBedeliArtis": 1.0,
+      "guc": 0.15,
+      "gucBonusMana": 5e-05,
+      "beklemeIlerleme": 0.3,
+      "bekleme": 60
+    },
+    "aciklama": "Kullan (5-0): 8 sn boyunca yeteneklerin %100 fazla mana harcar; yetenek hasarın, iyileştirme ve kalkanın %15 (+her 100 bonus mana için %0.5) artar ve temel yetenek beklemelerin %30 daha hızlı akar (60 sn)."
+  },
+  "kivilcim_kilici": {
+    "ad": "Şimşek Palası",
+    "tur": "efsanevi",
+    "rol": "buyucu",
+    "altin": 3000,
+    "ikon": "minecraft:copper_sword",
+    "statlar": {
+      "ad": 40,
+      "ap": 80,
+      "tumCanCalma": 0.1
+    },
+    "parcalar": [
+      "vampir_asasi",
+      "simsek_carki",
+      "buyu_kitabi"
+    ],
+    "aktif": {
+      "ad": "Şimşek",
+      "tip": "simsek",
+      "menzil": 700,
+      "hasarSv1": 175,
+      "hasarSv18": 253,
+      "apOrani": 0.3,
+      "yavaslatma": 0.25,
+      "yavasSure": 1.5,
+      "bekleme": 60
+    },
+    "aciklama": "Kullan (5-0): nişan aldığın rakip şampiyona (700 birim) 175-253 (seviyeye göre) (+%30 YG) büyü hasarı verip onu 1.5 sn %25 yavaşlatırsın (60 sn)."
+  },
+  "fisilti_halkasi": {
+    "ad": "Pınar Tacı",
+    "tur": "efsanevi",
+    "rol": "destek",
+    "sinirGrubu": "Manaflow",
+    "altin": 2250,
+    "ikon": "minecraft:raw_gold",
+    "statlar": {
+      "can": 200,
+      "mana": 300,
+      "manaYenilemeYuzde": 0.75,
+      "iyilestirmeGucu": 0.08
+    },
+    "parcalar": [
+      "yasak_put",
+      "yakut",
+      "gozyasi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Ahenk",
+        "tip": "ahenk",
+        "bonusManaYuzde": 0.005
+      },
+      {
+        "ad": "Mana Akışı",
+        "tip": "manaYuku",
+        "aralik": 8,
+        "enFazlaYuk": 5,
+        "mana": 4,
+        "sampiyonCarpani": 2,
+        "enFazla": 360,
+        "isabette": true,
+        "dosta": true,
+        "donusum": "sarki_taci"
+      }
+    ],
+    "aciklama": "Ahenk: her 100 bonus mana için +%0.5 iyileştirme ve kalkan gücü. Mana Sızıntısı: 8 sn'de bir yük (en fazla 5); normal vuruş ya da düşmana veya dosta değen yetenek bir yükle +4 en yüksek mana (şampiyona 8), en fazla 360. 360'a dolunca Taşkın Pınar Tacı'na dönüşür."
+  },
+  "sarki_taci": {
+    "ad": "Taşkın Pınar Tacı",
+    "tur": "donusum",
+    "altin": 2250,
+    "ikon": "minecraft:gold_ingot",
+    "statlar": {
+      "can": 200,
+      "mana": 1000,
+      "manaYenilemeYuzde": 1.0,
+      "iyilestirmeGucu": 0.08
+    },
+    "pasifler": [
+      {
+        "ad": "Ahenk",
+        "tip": "ahenk",
+        "bonusManaYuzde": 0.005
+      },
+      {
+        "ad": "Uyum",
+        "tip": "uyum",
+        "maxManaOrani": 0.008,
+        "yaricap": 900,
+        "pencere": 3,
+        "aralik": 1
+      }
+    ],
+    "aciklama": "Ahenk: her 100 bonus mana için +%0.5 iyileştirme ve kalkan gücü. Uyum: sen ya da son 3 sn'de iyileştirdiğin veya kalkan verdiğin bir dost rakip şampiyonlarla savaştayken her saniye 900 birimdeki canı en düşük dost şampiyonu en yüksek mananın %0.8'i kadar iyileştirirsin."
+  },
+  "kutsal_buhurdan": {
+    "ad": "Toplanma Çanı",
+    "tur": "efsanevi",
+    "rol": "destek",
+    "altin": 2200,
+    "ikon": "minecraft:campfire",
+    "statlar": {
+      "ap": 45,
+      "iyilestirmeGucu": 0.1,
+      "manaYenilemeYuzde": 1.25,
+      "hareket": 0.04
+    },
+    "parcalar": [
+      "esir_ruhu",
+      "yasak_put"
+    ],
+    "pasifler": [
+      {
+        "ad": "Kutsama",
+        "tip": "kutsama",
+        "saldiriHizi": 0.25,
+        "isabet": 20,
+        "sure": 6
+      }
+    ],
+    "aciklama": "Kutsama: bir dost şampiyonu iyileştirince ya da ona kalkan verince ikiniz 6 sn +%25 saldırı hızı ve isabette 20 büyü hasarı kazanırsınız."
+  },
+  "safak_cekirdegi": {
+    "ad": "Sabah Kristali",
+    "tur": "efsanevi",
+    "rol": "destek",
+    "altin": 2500,
+    "ikon": "minecraft:glowstone",
+    "statlar": {
+      "ap": 45,
+      "iyilestirmeGucu": 0.16,
+      "manaYenilemeYuzde": 1.0
+    },
+    "parcalar": [
+      "patlama_asasi",
+      "yasak_put",
+      "yasak_put"
+    ],
+    "pasifler": [
+      {
+        "ad": "İlk Işık",
+        "tip": "ilkIsik",
+        "ap": 15,
+        "iyilestirmeGucu": 0.02
+      }
+    ],
+    "aciklama": "İlk Işık: her %100 bonus temel mana yenilemesi için +15 YG ve +%2 iyileştirme ve kalkan gücü."
+  },
+  "ruh_yankisi": {
+    "ad": "Ruh Camı Çanı",
+    "tur": "efsanevi",
+    "rol": "destek",
+    "altin": 2200,
+    "ikon": "minecraft:sculk_catalyst",
+    "statlar": {
+      "ap": 35,
+      "can": 200,
+      "yetenekHizi": 20,
+      "manaYenilemeYuzde": 1.25
+    },
+    "parcalar": [
+      "kor_tasi",
+      "ezgi_aynasi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Gölge Susuzluğu",
+        "tip": "ruhEmme",
+        "oran": 0.3,
+        "enFazlaSv1": 80,
+        "seviyeBasi": 10,
+        "enAz": 10
+      }
+    ],
+    "aciklama": "Gölge Susuzluğu: şampiyonlara verdiğin hasarın (direnç öncesi) %30'u Ruh Yükü olur (en fazla 80-250, seviyeye göre). Bir dost şampiyonu iyileştirince ya da ona kalkan verince bütün yükler harcanır ve onu o kadar iyileştirir."
+  },
+  "hukumdar_fermani": {
+    "ad": "Av İzi Beratı",
+    "tur": "efsanevi",
+    "rol": "destek",
+    "altin": 2400,
+    "ikon": "minecraft:paper",
+    "statlar": {
+      "ap": 60,
+      "yetenekHizi": 15,
+      "manaYenilemeYuzde": 1.5
+    },
+    "parcalar": [
+      "buyu_kitabi",
+      "ezgi_aynasi",
+      "buyu_kitabi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Denetim",
+        "tip": "denetim",
+        "yetenekHizi": 20
+      },
+      {
+        "ad": "Buyruk",
+        "tip": "buyruk",
+        "carpan": 0.07,
+        "sure": 4
+      }
+    ],
+    "aciklama": "Denetim: hareketsizleştiren yeteneklerine +20 yetenek hızı. Buyruk: bir rakip şampiyonu hareketsizleştirince 4 sn Savunmasız olur: her kaynaktan %7 fazla hasar alır (yeni hareketsizleştirme süreyi uzatır)."
+  },
+  "arindirici_lutuf": {
+    "ad": "Arındırma Kadehi",
+    "tur": "efsanevi",
+    "rol": "destek",
+    "altin": 2300,
+    "ikon": "minecraft:milk_bucket",
+    "statlar": {
+      "can": 250,
+      "yetenekHizi": 15,
+      "iyilestirmeGucu": 0.12,
+      "manaYenilemeYuzde": 1.0
+    },
+    "parcalar": [
+      "kor_tasi",
+      "yasak_put"
+    ],
+    "aktif": {
+      "ad": "Arıt",
+      "tip": "arit",
+      "menzil": 650,
+      "iyilesmeSv1": 100,
+      "iyilesmeSv18": 250,
+      "bekleme": 120
+    },
+    "aciklama": "Kullan (5-0): nişan aldığın dost şampiyonun (650 birim; yoksa kendinin) bütün kitle kontrollerini (bastırma hariç) kaldırır ve onu 100-250 (seviyesine göre) iyileştirirsin (120 sn)."
+  },
+  "ay_tasi": {
+    "ad": "Bağlayan Opal",
+    "tur": "efsanevi",
+    "rol": "destek",
+    "altin": 2200,
+    "ikon": "minecraft:snowball",
+    "statlar": {
+      "ap": 25,
+      "can": 200,
+      "yetenekHizi": 20,
+      "manaYenilemeYuzde": 1.25
+    },
+    "parcalar": [
+      "kor_tasi",
+      "ezgi_aynasi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Yıldız Lütfu",
+        "tip": "yildizLutfu",
+        "yaricap": 800,
+        "iyilesmeOrani": 0.3,
+        "kalkanOrani": 0.35
+      }
+    ],
+    "aciklama": "Zincirleme Şifa: bir dost şampiyonu iyileştirince ya da ona kalkan verince etki, onun 800 birim yakınındaki canı en düşük başka bir dost şampiyona (sen hariç) iyileşmenin %30'u ya da kalkanın %35'i olarak sıçrar; yakında başka dost yoksa aynı dost bu kadar daha alır."
+  },
+  "savas_marsi": {
+    "ad": "Yürüyüş Davulu",
+    "tur": "efsanevi",
+    "rol": "destek",
+    "altin": 2200,
+    "ikon": "minecraft:jukebox",
+    "statlar": {
+      "ap": 50,
+      "yetenekHizi": 15,
+      "manaYenilemeYuzde": 1.25,
+      "hareket": 0.04
+    },
+    "parcalar": [
+      "esir_ruhu",
+      "ezgi_aynasi"
+    ],
+    "aktif": {
+      "ad": "Coşturan Nutuk",
+      "tip": "savasMarsi",
+      "yaricap": 1000,
+      "hareket": 0.3,
+      "sure": 4,
+      "bekleme": 75
+    },
+    "aciklama": "Kullan (5-0): sana ve 1000 birimdeki dost şampiyonlara 4 sn +%30 hareket hızı (75 sn)."
+  },
+  "akan_su_asasi": {
+    "ad": "Prizmarin Asası",
+    "tur": "efsanevi",
+    "rol": "destek",
+    "altin": 2250,
+    "ikon": "minecraft:water_bucket",
+    "statlar": {
+      "ap": 35,
+      "yetenekHizi": 10,
+      "iyilestirmeGucu": 0.1,
+      "manaYenilemeYuzde": 1.25
+    },
+    "parcalar": [
+      "seytan_kitabi",
+      "yasak_put"
+    ],
+    "pasifler": [
+      {
+        "ad": "Akıntı",
+        "tip": "akinti",
+        "ap": 40,
+        "yetenekHizi": 15,
+        "sure": 6
+      }
+    ],
+    "aciklama": "Akıntı: bir dost şampiyonu iyileştirince ya da ona kalkan verince ikiniz 6 sn +40 YG ve +15 yetenek hızı kazanırsınız."
+  },
+  "orak": {
+    "ad": "Hasat Orağı",
+    "tur": "baslangic",
+    "altin": 450,
+    "satis": 0.4,
+    "ikon": "minecraft:wooden_hoe",
+    "statlar": {
+      "ad": 7
+    },
+    "pasifler": [
+      {
+        "ad": "Hasat",
+        "tip": "hasat",
+        "iyilesme": 3,
+        "altin": 1,
+        "sinir": 100,
+        "tamamAltin": 350
+      }
+    ],
+    "aciklama": "Hasat: vuruşlar 3 can yeniler. Son vuruşla öldürdüğün her minyon +1 altın verir (100 minyona kadar); 100'üncüde +350 altın, sonra biter."
+  },
+  "avci_sapani": {
+    "ad": "Taş Sapan",
+    "tur": "destansi",
+    "altin": 600,
+    "ikon": "minecraft:tripwire_hook",
+    "statlar": {
+      "saldiriHizi": 0.2
+    },
+    "parcalar": [
+      "hancer",
+      "hancer"
+    ],
+    "pasifler": [
+      {
+        "ad": "On İkiden",
+        "tip": "onIkiden",
+        "hasar": 40,
+        "bekleme": 40,
+        "vurusAzaltma": 1
+      }
+    ],
+    "aciklama": "On İkiden: bir rakip şampiyona hasar verince +40 büyü hasarı (40 sn; her vuruşun beklemeyi 1 sn azaltır)."
+  },
+  "kilavuz_tuy": {
+    "ad": "Anka Tüyü",
+    "tur": "destansi",
+    "altin": 775,
+    "ikon": "minecraft:sugar",
+    "statlar": {
+      "ad": 15,
+      "hareket": 0.04
+    },
+    "parcalar": [
+      "uzun_kilic"
+    ]
+  },
+  "zorba_bicak": {
+    "ad": "Eşkıya Palası",
+    "tur": "destansi",
+    "altin": 1337,
+    "ikon": "minecraft:flint_and_steel",
+    "statlar": {
+      "ad": 25,
+      "yetenekHizi": 10,
+      "olumculluk": 5
+    },
+    "parcalar": [
+      "parlak_zerre",
+      "kazma"
+    ],
+    "aciklama": "Saldırı gücü, yetenek hızı ve ölümcüllük (zırhın 5'ini yok sayar)."
+  },
+  "kristal_bileklik": {
+    "ad": "Bahar Bilekliği",
+    "tur": "destansi",
+    "altin": 800,
+    "ikon": "minecraft:quartz_block",
+    "statlar": {
+      "can": 200,
+      "canYenilemeYuzde": 1.0
+    },
+    "parcalar": [
+      "yakut",
+      "yenilenme_boncugu"
+    ]
+  },
+  "dev_kalbi": {
+    "ad": "Dağ Yüreği",
+    "tur": "efsanevi",
+    "rol": "tank",
+    "altin": 3000,
+    "ikon": "minecraft:creaking_heart",
+    "statlar": {
+      "can": 900,
+      "canYenilemeYuzde": 1.0
+    },
+    "parcalar": [
+      "dev_kemer",
+      "kristal_bileklik",
+      "dev_kemer"
+    ],
+    "pasifler": [
+      {
+        "ad": "Dev Yutumu",
+        "tip": "kalpCeligi",
+        "menzil": 700,
+        "dolumSure": 3,
+        "unutmaSure": 5,
+        "hedefBekleme": 30,
+        "sabit": 70,
+        "maxCanOrani": 0.06,
+        "kaliciOran": 0.1,
+        "boyutBin": 0.03,
+        "boyutSiniri": 0.3
+      }
+    ],
+    "aciklama": "Dev Ziyafeti: 700 birimdeki bir rakip şampiyonun yanında 3 sn kalınca ona sonraki vuruşun 70 (+en yüksek canının %6'sı) ek fiziksel hasar verir ve bu hasarın %10'u kadar kalıcı en yüksek can kazandırır (hedef başına 30 sn). Dev: her 1000 en yüksek can için %3 büyürsün (en fazla %30)."
+  },
+  "yasam_zirhi": {
+    "ad": "Demir Kabuk Zırhı",
+    "tur": "efsanevi",
+    "rol": "tank",
+    "altin": 3100,
+    "ikon": "minecraft:golden_chestplate",
+    "statlar": {
+      "can": 1000,
+      "canYenilemeYuzde": 1.0
+    },
+    "parcalar": [
+      "dev_kemer",
+      "dev_kemer",
+      "kristal_bileklik"
+    ],
+    "pasifler": [
+      {
+        "ad": "Yaşam Kalbi",
+        "tip": "warmogKalbi",
+        "bonusCanEsigi": 2000,
+        "sampiyonSure": 8,
+        "digerSure": 3,
+        "maxCanOrani": 0.015,
+        "aralik": 0.5
+      },
+      {
+        "ad": "Yaşam Gücü",
+        "tip": "warmogCanliligi",
+        "esyaCanOrani": 0.12
+      }
+    ],
+    "aciklama": "Canlı Öz: en az 2000 bonus canın varken 8 sn şampiyondan (3 sn başka birimden) hasar almazsan 0.5 sn'de bir en yüksek canının %1.5'ini yenilersin. Canlı Dinçlik: eşyalardan gelen canın %12'si kadar bonus can."
+  },
+  "hukumdar_zirhi": {
+    "ad": "Kanlı Deri Zırh",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 3300,
+    "ikon": "minecraft:diamond_chestplate",
+    "statlar": {
+      "ad": 40,
+      "can": 550
+    },
+    "parcalar": [
+      "tunelci",
+      "tunelci"
+    ],
+    "pasifler": [
+      {
+        "ad": "Zorbalık",
+        "tip": "zorbalik",
+        "bonusCanAdOrani": 0.025,
+        "eksikCanAd": 0.1,
+        "eksikCanEsigi": 0.7
+      }
+    ],
+    "aciklama": "Zorbalık: bonus canının %2.5'i kadar SG. Hesap Sorma: eksik canına göre toplam SG'n %10'a kadar artar (canın %30'a inince en yüksek)."
+  },
+  "sarsinti_baltasi": {
+    "ad": "Sarsıntı Girdap Baltası",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "sinirGrubu": "Hydra",
+    "altin": 3300,
+    "ikon": "minecraft:wooden_axe",
+    "statlar": {
+      "ad": 40,
+      "saldiriHizi": 0.25,
+      "can": 450
+    },
+    "parcalar": [
+      "hilal_baltasi",
+      "ofke_topuzu",
+      "hancer"
+    ],
+    "pasifler": [
+      {
+        "ad": "Yarma",
+        "tip": "yarma",
+        "adYakin": 0.4,
+        "adUzak": 0.2,
+        "yaricap": 350,
+        "enFazla": 10
+      }
+    ],
+    "aktif": {
+      "ad": "Kırıcı Dalga",
+      "tip": "hidraDalgasi",
+      "adOrani": 0.8,
+      "yaricap": 450,
+      "ileri": 100,
+      "yavaslatma": 0.35,
+      "yavaslatmaSure": 3,
+      "hizYuk": 0.35,
+      "hizSure": 2,
+      "bekleme": 15
+    },
+    "aciklama": "Yarma: vuruşlar hedefin çevresindeki (350) öbür düşmanlara SG'nin %40'ı (uzak %20) fiziksel hasar verir. Kullan (5-0): önündeki düşmanlara SG'nin %80'i fiziksel hasar, 3 sn %35 yavaşlatma; isabet eden her şampiyon için 2 sn'de azalan +%35 hareket hızı (15 sn)."
+  },
+  "lanet_baltasi": {
+    "ad": "Mezar Girdabı Baltası",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "sinirGrubu": "Hydra",
+    "altin": 2850,
+    "ikon": "minecraft:diamond_pickaxe",
+    "statlar": {
+      "ad": 55,
+      "yetenekHizi": 10,
+      "olumculluk": 18
+    },
+    "parcalar": [
+      "hilal_baltasi",
+      "zorba_bicak"
+    ],
+    "pasifler": [
+      {
+        "ad": "Yarma",
+        "tip": "yarma",
+        "adYakin": 0.4,
+        "adUzak": 0.2,
+        "yaricap": 350,
+        "enFazla": 10
+      }
+    ],
+    "aktif": {
+      "ad": "Lanetli Hilal",
+      "tip": "hidraDalgasi",
+      "adOrani": 0.8,
+      "yaricap": 450,
+      "ileri": 100,
+      "bekleme": 10
+    },
+    "aciklama": "Yarma: vuruşlar hedefin çevresindeki (350) öbür düşmanlara SG'nin %40'ı (uzak %20) fiziksel hasar verir. Kullan (5-0): önündeki düşmanlara SG'nin %80'i fiziksel hasar (10 sn)."
+  },
+  "obur_balta": {
+    "ad": "Kan Girdabı Baltası",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "sinirGrubu": "Hydra",
+    "altin": 3300,
+    "ikon": "minecraft:golden_pickaxe",
+    "statlar": {
+      "ad": 65,
+      "yetenekHizi": 15,
+      "canCalma": 0.12
+    },
+    "parcalar": [
+      "hilal_baltasi",
+      "vampir_asasi",
+      "savas_cekici"
+    ],
+    "pasifler": [
+      {
+        "ad": "Yarma",
+        "tip": "kanliYarma",
+        "adYakin": 0.4,
+        "adUzak": 0.2,
+        "yaricap": 350,
+        "enFazla": 10
+      }
+    ],
+    "aktif": {
+      "ad": "Obur Hilal",
+      "tip": "hidraDalgasi",
+      "adOrani": 0.8,
+      "yaricap": 450,
+      "ileri": 100,
+      "canCalmali": true,
+      "bekleme": 10
+    },
+    "aciklama": "Yarma: vuruşlar hedefin çevresindeki (350) öbür düşmanlara SG'nin %40'ı (uzak %20) fiziksel hasar verir. Kullan (5-0): önündeki düşmanlara SG'nin %80'i fiziksel hasar (10 sn). Can çalman bu iki hasara da işler."
+  },
+  "derinlik_maskesi": {
+    "ad": "Batık Maske",
+    "tur": "efsanevi",
+    "rol": "tank",
+    "altin": 2650,
+    "ikon": "minecraft:zombie_head",
+    "statlar": {
+      "can": 350,
+      "buyuDirenci": 45,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "kor_tasi",
+      "buyu_savar"
+    ],
+    "pasifler": [
+      {
+        "ad": "Bozgun",
+        "tip": "ucurum",
+        "yaricap": 700,
+        "oran": 0.12
+      }
+    ],
+    "aciklama": "Çözülme: 700 birimindeki rakip şampiyonlar %12 fazla büyü hasarı alır."
+  },
+  "zehirli_testere": {
+    "ad": "Zehirli Testere",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 3000,
+    "ikon": "minecraft:poisonous_potato",
+    "statlar": {
+      "ad": 45,
+      "can": 450,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "cellat_cagrisi",
+      "dev_kemer",
+      "savas_cekici"
+    ],
+    "pasifler": [
+      {
+        "ad": "Ağır Yara",
+        "tip": "agirYara",
+        "oran": 0.4,
+        "sure": 3
+      }
+    ],
+    "aciklama": "İrinli Yara: şampiyonlara fiziksel hasar 3 sn alınan iyileşmeyi %40 azaltır."
+  },
+  "karanlik_ay": {
+    "ad": "Ay Doğumu Palası",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 2900,
+    "ikon": "minecraft:obsidian",
+    "statlar": {
+      "ad": 60,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "savas_cekici",
+      "kazma",
+      "uzun_kilic"
+    ],
+    "pasifler": [
+      {
+        "ad": "Ay Yükselişi",
+        "tip": "ayYukselisi",
+        "pencere": 2,
+        "bekleme": 6,
+        "maxCanOrani": 0.08,
+        "uzakCanCarpani": 0.625,
+        "kalkanSabit": 150,
+        "bonusAdOrani": 0.4,
+        "uzakKalkanCarpani": 0.5,
+        "kalkanSure": 2
+      }
+    ],
+    "aciklama": "Çift Darbe Ayı: bir şampiyona 2 sn içinde iki ayrı vuruş ya da yetenekle isabet edince ona en yüksek canının %8'i (uzak %5) ek fiziksel hasar verir, 2 sn 150 (+bonus SG'nin %40'ı) kalkan kazanırsın (uzak yarısı) (6 sn)."
+  },
+  "deney_zirhi": {
+    "ad": "Aşırı Hız Zırhı",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 3000,
+    "ikon": "minecraft:comparator",
+    "statlar": {
+      "ad": 40,
+      "saldiriHizi": 0.2,
+      "can": 450,
+      "ultiYetenekHizi": 30
+    },
+    "parcalar": [
+      "tunelci",
+      "hancer",
+      "ofke_topuzu"
+    ],
+    "pasifler": [
+      {
+        "ad": "Buhar Hücumu",
+        "tip": "asiriYuk",
+        "saldiriHiziYakin": 0.5,
+        "saldiriHiziUzak": 0.25,
+        "hareketYakin": 0.2,
+        "hareketUzak": 0.1,
+        "sure": 8,
+        "bekleme": 30
+      }
+    ],
+    "aciklama": "+30 ulti hızı. Buhar Hücumu: ultini kullanınca 8 sn +%50 saldırı hızı ve +%20 hareket hızı (uzak menzil %25 / %10) (30 sn)."
+  },
+  "obur_cizmeler": {
+    "ad": "Kanlı Adım Tozlukları",
+    "tur": "cizme",
+    "altin": 1100,
+    "ikon": "minecraft:copper_boots",
+    "statlar": {
+      "hareketDuz": 45,
+      "tumCanCalma": 0.04
+    },
+    "parcalar": [
+      "cizme"
+    ],
+    "pasifler": [
+      {
+        "ad": "Katliam",
+        "tip": "katliam",
+        "yukBasi": 0.006,
+        "enFazla": 10
+      }
+    ],
+    "aciklama": "Katliam: her şampiyon katılımı +%0.6 her şeyden can çalma (en fazla 10 kez, %6)."
+  },
+  "kalyon_kiran": {
+    "ad": "Kuşatma Tokmağı",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 3000,
+    "ikon": "minecraft:oak_boat",
+    "statlar": {
+      "ad": 40,
+      "can": 500,
+      "hareket": 0.04
+    },
+    "parcalar": [
+      "tunelci",
+      "kanatli_plaka",
+      "kazma"
+    ],
+    "pasifler": [
+      {
+        "ad": "Kaptan",
+        "tip": "kaptan",
+        "vurus": 5,
+        "yukSure": 10,
+        "temelAdOrani": 1.2,
+        "maxCanOrani": 0.05,
+        "yapiTemelAdOrani": 3.0,
+        "yapiMaxCanOrani": 0.1,
+        "uzakCarpani": 0.7
+      },
+      {
+        "ad": "Çıkarma Ekibi",
+        "tip": "cikarmaEkibi",
+        "yaricap": 1050,
+        "direnc": 70,
+        "seviyeBasi": 6,
+        "artisBaslangic": 9,
+        "uzakCarpani": 0.5
+      }
+    ],
+    "aciklama": "Kaptan: vuruşlar yük verir; 5. vuruş şampiyona ya da epik canavara %120 temel SG (+en yüksek canının %5'i), yapıya %300 temel SG (+%10) ek fiziksel hasar verir (uzak menzil ×0.7). Çıkarma Ekibi: 1050 birimdeki dost kuşatma ve süper minyonlar 70-130 zırh ve büyü direnci kazanır (uzak menzil yarısı)."
+  },
+  "ejder_mizragi": {
+    "ad": "Yeşim Ejder Mızrağı",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 3100,
+    "ikon": "minecraft:dragon_head",
+    "statlar": {
+      "ad": 45,
+      "can": 450
+    },
+    "parcalar": [
+      "kazma",
+      "tunelci",
+      "yakut"
+    ],
+    "pasifler": [
+      {
+        "ad": "Ejder Gücü",
+        "tip": "temelHiz",
+        "miktar": 25
+      },
+      {
+        "ad": "Odak",
+        "tip": "odak",
+        "yuzde": 0.03,
+        "enFazla": 4,
+        "sure": 6,
+        "kilit": 1
+      }
+    ],
+    "aciklama": "+25 temel yetenek hızı. Bilenmiş İrade: yetenek hasarı verince 6 sn yetenek ve ek hasarın %3 artar (4 kez, %12; saniyede bir yük)."
+  },
+  "yaban_pelerini": {
+    "ad": "Meşe Kabuğu Pelerin",
+    "tur": "efsanevi",
+    "rol": "tank",
+    "altin": 2800,
+    "ikon": "minecraft:fern",
+    "statlar": {
+      "can": 400,
+      "buyuDirenci": 55,
+      "hareket": 0.04
+    },
+    "parcalar": [
+      "buyu_savar",
+      "yakut",
+      "kanatli_plaka"
+    ],
+    "pasifler": [
+      {
+        "ad": "Sarsılmaz",
+        "tip": "dogaGucu",
+        "enFazla": 8,
+        "hareketsizYuk": 2,
+        "sure": 7,
+        "kilit": 1,
+        "buyuDirenci": 70,
+        "hareket": 0.06
+      }
+    ],
+    "aciklama": "Sarsılmaz: rakip şampiyondan büyü hasarı alınca 1 yük (saniyede bir), seni hareketsizleştirince 2 yük; yükler 7 sn sürer. 8 yükte +70 büyü direnci ve +%6 hareket hızı."
+  },
+  "buz_eldiveni": {
+    "ad": "Buz Işıltısı Kolçakları",
+    "tur": "efsanevi",
+    "rol": "tank",
+    "sinirGrubu": "Spellblade",
+    "altin": 2900,
+    "ikon": "minecraft:snow",
+    "statlar": {
+      "can": 300,
+      "zirh": 50,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "parilti",
+      "yakut",
+      "zincir_yelek"
+    ],
+    "pasifler": [
+      {
+        "ad": "Büyü Kılıcı",
+        "tip": "buyuKilici",
+        "temelAdOrani": 1.5,
+        "apOrani": 0,
+        "hasarTuru": "FIZIKSEL",
+        "bekleme": 1.5,
+        "sure": 10,
+        "alanYaricap": 300,
+        "alanSure": 2,
+        "yavaslatmaYakin": 0.25,
+        "yavaslatmaUzak": 0.125
+      }
+    ],
+    "aciklama": "Yüklü Kılıç: yetenekten sonra 10 sn içindeki ilk vuruş +%150 temel SG fiziksel hasar verir ve hedefin çevresinde 2 sn %25 (uzak %12.5) yavaşlatan buz alanı (300) bırakır (1.5 sn bekleme)."
+  },
+  "hayalet_alev": {
+    "ad": "Fırın Pelerini",
+    "tur": "efsanevi",
+    "rol": "tank",
+    "sinirGrubu": "Immolate",
+    "altin": 2800,
+    "ikon": "minecraft:soul_campfire",
+    "statlar": {
+      "can": 400,
+      "buyuDirenci": 40,
+      "yetenekHizi": 10,
+      "canYenilemeYuzde": 1.0
+    },
+    "parcalar": [
+      "kor_yelegi",
+      "hayalet_basligi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Yakma",
+        "tip": "yakma",
+        "sabit": 15,
+        "bonusCanOrani": 0.01,
+        "yaricap": 325,
+        "minyonCarpani": 1.25,
+        "canavarCarpani": 1.25,
+        "sure": 3,
+        "infaz": true
+      },
+      {
+        "ad": "Issızlık",
+        "tip": "issizlik",
+        "yaricap": 350,
+        "carpan": 2,
+        "sampiyonYaricap": 500,
+        "sampiyonCarpani": 4,
+        "sampiyonPencere": 3,
+        "bekleme": 12
+      }
+    ],
+    "aciklama": "Yakma: hasar alınca ya da verince 3 sn boyunca 325 birimdeki düşmanlara saniyede 15 (+bonus canın %1'i) büyü hasarı (minyon ve canavara %125); bir tık daha ölecek minyonları infaz eder. Issızlık: öldürdüğün birimin çevresine (350) Yakma tıkının %200'ü, katıldığın şampiyon ölümünde 500 birime %400'ü büyü hasarı (şampiyon olmayanlarda 12 sn bekleme)."
+  },
+  "kis_habercisi": {
+    "ad": "Pınar Buz Muhafızı",
+    "tur": "efsanevi",
+    "rol": "tank",
+    "sinirGrubu": "Manaflow",
+    "altin": 2400,
+    "ikon": "minecraft:snow_block",
+    "statlar": {
+      "can": 550,
+      "mana": 500,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "gozyasi",
+      "dev_kemer",
+      "kor_tasi"
+    ],
+    "pasifler": [
+      {
+        "ad": "Huşu",
+        "tip": "kisHusu",
+        "bonusManaCanOrani": 0.15
+      },
+      {
+        "ad": "Mana Akışı",
+        "tip": "manaYuku",
+        "aralik": 8,
+        "enFazlaYuk": 4,
+        "mana": 3,
+        "sampiyonCarpani": 2,
+        "enFazla": 360,
+        "isabette": true,
+        "donusum": "ebedi_kis"
+      }
+    ],
+    "aciklama": "Huşu: bonus mananın %15'i kadar can. Mana Sızıntısı: 8 sn'de bir yük (en fazla 4); vuruş ya da yetenek isabeti bir yükle +3 en yüksek mana (şampiyona 6), en fazla 360. 360'a dolunca Taşkın Buz Muhafızı'na dönüşür."
+  },
+  "ebedi_kis": {
+    "ad": "Taşkın Buz Muhafızı",
+    "tur": "donusum",
+    "rol": "tank",
+    "altin": 2400,
+    "ikon": "minecraft:white_tulip",
+    "statlar": {
+      "can": 550,
+      "mana": 1000,
+      "yetenekHizi": 15
+    },
+    "pasifler": [
+      {
+        "ad": "Huşu",
+        "tip": "kisHusu",
+        "bonusManaCanOrani": 0.15
+      },
+      {
+        "ad": "Sonsuzluk",
+        "tip": "ebedilik",
+        "sabit": 100,
+        "manaOrani": 0.045,
+        "kalkanSure": 3,
+        "bekleme": 8,
+        "cokluEk": 0.8,
+        "cokluYaricap": 1200
+      }
+    ],
+    "aciklama": "Huşu: bonus mananın %15'i kadar can. Sonsuzluk: rakip şampiyonu hareketsizleştirince ya da (yakın dövüşte) yavaşlatınca 3 sn 100 (+mananın %4.5'i) kalkan; 1200 birimde birden çok rakip şampiyon varsa %80 fazla (8 sn)."
+  },
+  "dirilis_kilici": {
+    "ad": "Dirilen Kılıç",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 3200,
+    "satis": 0.4,
+    "ikon": "minecraft:enchanted_golden_apple",
+    "statlar": {
+      "ad": 55,
+      "zirh": 45
+    },
+    "parcalar": [
+      "celik_muhur",
+      "dev_kilic"
+    ],
+    "pasifler": [
+      {
+        "ad": "Yeniden Doğuş",
+        "tip": "dirilis",
+        "sure": 4,
+        "temelCanOrani": 0.5,
+        "manaOrani": 1.0,
+        "bekleme": 300
+      }
+    ],
+    "aciklama": "Yeniden Doğuş: ölümcül hasar alınca ölmezsin, 4 sn durağan kalırsın (hasar almazsın, hareket edemezsin); sonra temel canının %50'si ve bütün manan geri gelir (300 sn)."
+  },
+  "titrek_kama": {
+    "ad": "Zaman Atlatan Hançer",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 2650,
+    "ikon": "minecraft:torch",
+    "statlar": {
+      "saldiriHizi": 0.4,
+      "kritik": 0.25,
+      "hareket": 0.04
+    },
+    "parcalar": [
+      "hancer",
+      "cosku_kamasi",
+      "hancer"
+    ],
+    "pasifler": [
+      {
+        "ad": "Aşkınlık",
+        "tip": "askinlik",
+        "oran": 0.15
+      }
+    ],
+    "aciklama": "Hızlı Sıfırlama: her normal vuruş temel yeteneklerinin kalan beklemesini %15 azaltır."
+  },
+  "seri_top": {
+    "ad": "Gökgürültüsü Arbaleti",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 2650,
+    "ikon": "minecraft:dispenser",
+    "statlar": {
+      "saldiriHizi": 0.35,
+      "kritik": 0.25,
+      "hareket": 0.04
+    },
+    "parcalar": [
+      "cosku_kamasi",
+      "avci_sapani"
+    ],
+    "pasifler": [
+      {
+        "ad": "Enerji",
+        "tip": "enerji",
+        "enFazla": 100,
+        "vurus": 6,
+        "birim": 24,
+        "mcIsinlanmaSiniri": 3
+      },
+      {
+        "ad": "Keskin Nişancı",
+        "tip": "keskinNisanci",
+        "hasar": 40,
+        "menzilOrani": 0.35,
+        "enFazlaMenzil": 150
+      }
+    ],
+    "aciklama": "Statik Yük: yürüdükçe ve vurdukça yük birikir (100). Keskin Nişancı: Statik Yük'lü vuruş +40 büyü hasarı verir; Statik Yük doluyken menzilin %35 artar (en çok 150)."
+  },
+  "simsek_kilici": {
+    "ad": "Bakır Bobin Kılıcı",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 3000,
+    "ikon": "minecraft:copper_ingot",
+    "statlar": {
+      "ad": 55,
+      "olumculluk": 10,
+      "yetenekHizi": 10
+    },
+    "parcalar": [
+      "zorba_bicak",
+      "uzun_kilic",
+      "uzun_kilic"
+    ],
+    "pasifler": [
+      {
+        "ad": "Enerji",
+        "tip": "enerji",
+        "enFazla": 100,
+        "vurus": 6,
+        "birim": 24,
+        "mcIsinlanmaSiniri": 3
+      },
+      {
+        "ad": "Galvaniz",
+        "tip": "galvaniz"
+      },
+      {
+        "ad": "Gök Kubbe",
+        "tip": "gokKubbe",
+        "canYakin": 0.08,
+        "canUzak": 0.06,
+        "birimSiniri": 200,
+        "olumculYakin": 15,
+        "olumculUzak": 12,
+        "sure": 4
+      }
+    ],
+    "aciklama": "Statik Yük: yürüdükçe ve vurdukça yük birikir (100). Boşalma: Statik Yük doluyken bir rakip şampiyona yetenek hasarı verince Statik Yük ona boşalır. Gök Yayı: Statik Yük'lü vuruş hedefin anlık canının %8'i (uzak %6; minyon/canavara en çok 200) fiziksel hasar verir ve 4 sn +15 (uzak +12) ölümcüllük kazandırır."
+  },
+  "burc_yikan": {
+    "ad": "Yıkım Kılıcı",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 3000,
+    "ikon": "minecraft:tnt",
+    "statlar": {
+      "ad": 55,
+      "olumculluk": 18,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "zorba_bicak",
+      "tirtikli_hancer"
+    ],
+    "pasifler": [
+      {
+        "ad": "Kalıp Patlayıcı",
+        "tip": "kalipPatlayici",
+        "bekleme": 20,
+        "tabanYakin": 40,
+        "tabanUzak": 20,
+        "olumculYakin": 1.5,
+        "olumculUzak": 0.75
+      },
+      {
+        "ad": "Sabotaj",
+        "tip": "sabotaj",
+        "pencere": 3,
+        "tabanYakin": 300,
+        "tabanUzak": 240,
+        "olumculYakin": 25,
+        "olumculUzak": 20,
+        "sure": 3,
+        "aralik": 0.25
+      }
+    ],
+    "aciklama": "Sur Yükü: bir şampiyona ya da epik canavara yetenek hasarın +40 (uzak 20) + ölümcüllüğün ×1.5 (uzak ×0.75) gerçek hasar verir (20 sn). Oyma: hasar verdiğin şampiyonun ölümüne katılınca kuleye ya da epik canavara sonraki vuruşun 3 sn'de 300 (uzak 240) + ölümcüllüğün ×25 (uzak ×20) gerçek hasar verir."
+  },
+  "ayaz_kini": {
+    "ad": "Kırağı Dişli Balta",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 3000,
+    "ikon": "minecraft:white_dye",
+    "sinirGrubu": "Fatality",
+    "statlar": {
+      "ad": 45,
+      "yuzdeZirhDelme": 0.35,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "savas_cekici",
+      "fisilti_kilici"
+    ],
+    "pasifler": [
+      {
+        "ad": "Acı Soğuk",
+        "tip": "aciSoguk",
+        "esik": 0.5,
+        "yavaslatma": 0.3,
+        "sure": 1
+      }
+    ],
+    "aciklama": "Acı Soğuk: yetenek hasarın canı %50 ya da altında olan düşmanı 1 sn %30 yavaşlatır."
+  },
+  "kivilcim_bicagi": {
+    "ad": "Çatırdayan Bıçak",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 3000,
+    "ikon": "minecraft:glow_ink_sac",
+    "statlar": {
+      "ad": 45,
+      "ap": 45,
+      "saldiriHizi": 0.3,
+      "hareket": 0.04
+    },
+    "parcalar": [
+      "avci_sapani",
+      "esir_ruhu",
+      "kazma"
+    ],
+    "pasifler": [
+      {
+        "ad": "Enerji",
+        "tip": "enerji",
+        "enFazla": 100,
+        "vurus": 6,
+        "birim": 24,
+        "mcIsinlanmaSiniri": 3
+      },
+      {
+        "ad": "Elektrik Çarpması",
+        "tip": "elektrikCarpmasi",
+        "ekYuk": 9
+      },
+      {
+        "ad": "Kıvılcım Zinciri",
+        "tip": "kivilcimZinciri",
+        "sampiyonHasari": 60,
+        "digerHasari": 90,
+        "sicrama": 500,
+        "hedefSv1": 4,
+        "hedefSv18": 8
+      }
+    ],
+    "aciklama": "Statik Yük: yürüdükçe ve vurdukça yük birikir (100). Aşırı Yük: vuruşlar 9 fazla yük verir. Zincir Kıvılcım: Statik Yük'lü vuruş zincirleme şimşek olur: 60 (şampiyon dışına 90) büyü hasarı, her seferinde 500 birimdeki en yakın düşmana sıçrar (seviyeye göre 4-8 hedef); ikincil hedeflere isabet etkileri işler."
+  },
+  "haracci": {
+    "ad": "Haraççı Tüfeği",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 3000,
+    "ikon": "minecraft:gold_block",
+    "statlar": {
+      "ad": 50,
+      "olumculluk": 10,
+      "kritik": 0.25
+    },
+    "parcalar": [
+      "kazma",
+      "tirtikli_hancer",
+      "ceviklik_pelerini"
+    ],
+    "pasifler": [
+      {
+        "ad": "Ölüm",
+        "tip": "infaz",
+        "esik": 0.05
+      },
+      {
+        "ad": "Vergi",
+        "tip": "vergi",
+        "altin": 25
+      }
+    ],
+    "aciklama": "Ölüm: hasarın bir şampiyonun canını en yüksek canının %5'inin altına indirirse onu infaz eder. Vergi: şampiyon öldürmek +25 altın verir."
+  },
+  "yaban_oklari": {
+    "ad": "Doğancı Okları",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 3000,
+    "ikon": "minecraft:target",
+    "statlar": {
+      "ad": 50,
+      "saldiriHizi": 0.45
+    },
+    "parcalar": [
+      "dev_kilic",
+      "avci_sapani",
+      "uzun_kilic"
+    ],
+    "pasifler": [
+      {
+        "ad": "Pratik",
+        "tip": "pratik",
+        "kritikYakin": 0.004,
+        "kritikUzak": 0.002,
+        "enFazla": 0.25
+      },
+      {
+        "ad": "Sağanak",
+        "tip": "saganak",
+        "saldiriHizi": 0.3,
+        "sure": 6,
+        "bekleme": 30,
+        "vurusAzaltma": 1,
+        "kritikAzaltma": 2
+      }
+    ],
+    "aciklama": "Sürekli Talim: her normal vuruş kalıcı %0.4 (uzak %0.2) kritik şansı verir (en çok %25). Sağanak: bir rakip şampiyona vuruş 6 sn +%30 saldırı hızı verir (30 sn; her vuruş beklemeyi 1 sn, kritik vuruş 2 sn azaltır)."
+  },
+  "dongu_kilici": {
+    "ad": "Döngü Hilali",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 2750,
+    "ikon": "minecraft:disc_fragment_5",
+    "statlar": {
+      "ad": 55,
+      "olumculluk": 18,
+      "yetenekHizi": 20
+    },
+    "parcalar": [
+      "zorba_bicak",
+      "savas_cekici"
+    ],
+    "pasifler": [
+      {
+        "ad": "Akış",
+        "tip": "akis",
+        "pencere": 3,
+        "taban": 0.1,
+        "olumculBasi": 0.0025
+      }
+    ],
+    "aciklama": "Akış: son 3 sn'de hasar verdiğin bir şampiyonun ölümüne katılınca ultinin toplam beklemesinin %10'u (+ölümcüllük başına %0.25) geri gelir."
+  },
+  "oz_bicen": {
+    "ad": "Işıktaşı Palası",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 3050,
+    "ikon": "minecraft:netherite_shovel",
+    "sinirGrubu": "Spellblade",
+    "statlar": {
+      "ad": 50,
+      "yetenekHizi": 20,
+      "kritik": 0.25
+    },
+    "parcalar": [
+      "parilti",
+      "savas_cekici",
+      "ceviklik_pelerini"
+    ],
+    "pasifler": [
+      {
+        "ad": "Büyü Kılıcı",
+        "tip": "buyuKilici",
+        "temelAdOrani": 1.25,
+        "apOrani": 0,
+        "hasarTuru": "FIZIKSEL",
+        "bekleme": 1.5,
+        "sure": 10,
+        "kritikEk": 50,
+        "manaOrani": 0.5
+      }
+    ],
+    "aciklama": "Yüklü Kılıç: yetenekten sonra 10 sn içindeki ilk vuruş +%125 temel SG (+kritik şansına göre 50'ye kadar) fiziksel hasar verir ve bu bonus hasarın %50'si kadar mana yeniler (1.5 sn bekleme)."
+  },
+  "iblis_oklari": {
+    "ad": "Çapraz Ateş Okları",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 2650,
+    "ikon": "minecraft:fire_coral",
+    "statlar": {
+      "saldiriHizi": 0.45,
+      "kritik": 0.25,
+      "hareket": 0.04,
+      "ultiYetenekHizi": 30
+    },
+    "parcalar": [
+      "cosku_kamasi",
+      "avci_sapani"
+    ],
+    "pasifler": [
+      {
+        "ad": "Açılış Yaylımı",
+        "tip": "acilisYaylimi",
+        "vurus": 3,
+        "sure": 8,
+        "saldiriHizi": 0.5,
+        "kritikOrani": 0.8,
+        "gercekOrani": 0.15,
+        "bekleme": 45
+      }
+    ],
+    "aciklama": "+30 ulti hızı. Final Yaylımı: ultini kullanınca 8 sn içindeki sonraki 3 vuruş +%50 saldırı hızı kazanır ve kritik vurur (kritik bonusunun %80'iyle); zaten kritik olacak vuruş ayrıca hasarının %15'i kadar gerçek hasar verir (45 sn)."
+  },
+  "derin_avcisi": {
+    "ad": "Gelgit Zıpkını",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 3000,
+    "ikon": "minecraft:sea_pickle",
+    "statlar": {
+      "ad": 45,
+      "saldiriHizi": 0.4,
+      "hareket": 0.04
+    },
+    "parcalar": [
+      "kilavuz_tuy",
+      "ocak_baltasi",
+      "kavisli_yay"
+    ],
+    "pasifler": [
+      {
+        "ad": "Batır",
+        "tip": "batir",
+        "vurus": 3,
+        "yukSure": 4,
+        "hasarSv1": 150,
+        "hasarSv18": 210,
+        "uzakCarpani": 0.8,
+        "enFazlaArtis": 0.75
+      }
+    ],
+    "aciklama": "Üçüncü Zıpkın: her üçüncü vuruş +150-210 (seviyeye göre; uzak menzil %80'i) fiziksel hasar verir; hedefin eksik canına göre %75'e kadar artar."
+  },
+  "kasirga_sadagi": {
+    "ad": "Üçlü Atış Yayı",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 2650,
+    "ikon": "minecraft:wind_charge",
+    "statlar": {
+      "saldiriHizi": 0.4,
+      "kritik": 0.25,
+      "hareket": 0.05
+    },
+    "parcalar": [
+      "cosku_kamasi",
+      "avci_sapani"
+    ],
+    "pasifler": [
+      {
+        "ad": "Rüzgâr Öfkesi",
+        "tip": "ruzgarOfkesi",
+        "ok": 2,
+        "adOrani": 0.6,
+        "ekMenzil": 65
+      }
+    ],
+    "aciklama": "Yarık Oklar (uzak menzil): vuruşların yakınındaki 2 düşmana daha ok atar; her ok SG'nin %60'ı fiziksel hasar verir, ana vuruş kritikse o da kritik vurur ve isabet etkilerini uygular."
+  },
+  "son_esik": {
+    "ad": "Çift Yüzlü Teber",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 3000,
+    "ikon": "minecraft:daylight_detector",
+    "sinirGrubu": [
+      "Fatality",
+      "Blight"
+    ],
+    "statlar": {
+      "ad": 30,
+      "saldiriHizi": 0.35
+    },
+    "parcalar": [
+      "ocak_baltasi",
+      "kavisli_yay"
+    ],
+    "pasifler": [
+      {
+        "ad": "Gölge",
+        "tip": "golge",
+        "sabit": 30,
+        "bonusAdOrani": 0.1,
+        "apOrani": 0.1
+      },
+      {
+        "ad": "Karşıtlık",
+        "tip": "karsitlik",
+        "sure": 5,
+        "enFazla": 3,
+        "isikSv1": 6,
+        "isikSv18": 8,
+        "karanlikDelme": 0.1
+      }
+    ],
+    "aciklama": "Alacakaranlık: vuruşlar 30 (+bonus SG'nin %10'u +YG'nin %10'u) büyü hasarı verir. Dönüşüm: şampiyonlara vuruşlar Aydınlık ve Karanlık arasında değişir (5 sn, 3'er yük): Aydınlık yük başına 6-8 zırh ve büyü direnci, Karanlık %10 zırh ve büyü delme."
+  },
+  "hayalet_kilic": {
+    "ad": "Koşucu Katanası",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 2800,
+    "ikon": "minecraft:light_gray_dye",
+    "statlar": {
+      "ad": 55,
+      "olumculluk": 18,
+      "hareket": 0.04
+    },
+    "parcalar": [
+      "tirtikli_hancer",
+      "kilavuz_tuy",
+      "uzun_kilic"
+    ],
+    "pasifler": [
+      {
+        "ad": "Musallat",
+        "tip": "musallat",
+        "savasSure": 3,
+        "yakin": 20,
+        "uzak": 10
+      }
+    ],
+    "aktif": {
+      "ad": "Hayalet Adımı",
+      "tip": "hayaletAdimi",
+      "hareketYakin": 0.2,
+      "hareketUzak": 0.15,
+      "sureYakin": 6,
+      "sureUzak": 4,
+      "bekleme": 45
+    },
+    "aciklama": "Musallat: 3 sn şampiyon savaşı dışındayken +20 (uzak +10) hareket hızı. Kullan (5-0): 6 sn (uzak 4 sn) +%20 (uzak %15) hareket hızı (45 sn)."
+  },
+  "engerek_disi": {
+    "ad": "Zehirli Kris",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 2500,
+    "ikon": "minecraft:pufferfish",
+    "statlar": {
+      "ad": 55,
+      "olumculluk": 15
+    },
+    "parcalar": [
+      "tirtikli_hancer",
+      "kazma"
+    ],
+    "pasifler": [
+      {
+        "ad": "Kalkan Kıran",
+        "tip": "kalkanKiran",
+        "yakin": 0.5,
+        "uzak": 0.35,
+        "sure": 3
+      }
+    ],
+    "aciklama": "Kalkan Çürütme: bir rakip şampiyona hasar vermek onu 3 sn zehirler: kazandığı kalkanlar %50 (uzak menzil %35) zayıflar; zehirli değilse var olan kalkanları da o kadar azalır."
+  },
+  "karanlik_pala": {
+    "ad": "Kasvet Orağı",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 2800,
+    "ikon": "minecraft:coal",
+    "statlar": {
+      "ad": 60,
+      "olumculluk": 18,
+      "yetenekHizi": 15
+    },
+    "parcalar": [
+      "tirtikli_hancer",
+      "savas_cekici"
+    ],
+    "pasifler": [
+      {
+        "ad": "Gece Sinsisi",
+        "tip": "geceSinsisi",
+        "gorunmezSure": 1,
+        "hazirSure": 4,
+        "taban": 50,
+        "olumculBasi": 1.5
+      },
+      {
+        "ad": "Karartma",
+        "tip": "karartma",
+        "menzil": 400,
+        "sure": 8,
+        "bekleme": 90,
+        "kalma": 2,
+        "totemYakin": 2,
+        "totemUzak": 1
+      }
+    ],
+    "aciklama": "Görünmez Darbe: 1 sn rakiplerce görülmeyince bir şampiyona sonraki vuruşun +50 (+ölümcüllüğün ×1.5) gerçek hasar verir (görüldükten sonra 4 sn hazır kalır). Göz Kör: rakip gizli totem seni görünce 8 sn 400 birimdeki rakip gizli totemleri açığa çıkarır ve kapatır; onlara vuruşların 2 (uzak 1) fazla vurur (90 sn)."
+  },
+  "kibir": {
+    "ad": "Defne Kılıcı",
+    "tur": "efsanevi",
+    "rol": "dovuscu",
+    "altin": 2800,
+    "ikon": "minecraft:armor_stand",
+    "statlar": {
+      "ad": 55,
+      "olumculluk": 18,
+      "yetenekHizi": 10
+    },
+    "parcalar": [
+      "tirtikli_hancer",
+      "savas_cekici"
+    ],
+    "pasifler": [
+      {
+        "ad": "Yücelik",
+        "tip": "yucelik",
+        "pencere": 3,
+        "tabanYakin": 15,
+        "tabanUzak": 10,
+        "yukYakin": 3,
+        "yukUzak": 2,
+        "sure": 90
+      }
+    ],
+    "aciklama": "Yücelik: son 3 sn'de hasar verdiğin bir şampiyonun ölümüne katılınca kalıcı bir yük kazanırsın ve 90 sn 15 (uzak 10) + yük başına 3 (uzak 2) saldırı gücü (ölünce gider)."
+  },
+  "firtina_usturasi": {
+    "ad": "Gökgürültüsü Kılıcı",
+    "tur": "efsanevi",
+    "rol": "nisanci",
+    "altin": 3200,
+    "ikon": "minecraft:conduit",
+    "statlar": {
+      "ad": 50,
+      "saldiriHizi": 0.25,
+      "kritik": 0.25
+    },
+    "parcalar": [
+      "dev_kilic",
+      "ceviklik_pelerini",
+      "avci_sapani"
+    ],
+    "pasifler": [
+      {
+        "ad": "Enerji",
+        "tip": "enerji",
+        "enFazla": 100,
+        "vurus": 6,
+        "birim": 24,
+        "mcIsinlanmaSiniri": 3
+      },
+      {
+        "ad": "Yıldırım",
+        "tip": "yildirim",
+        "hasar": 100,
+        "hareket": 0.45,
+        "sure": 1.5
+      }
+    ],
+    "aciklama": "Statik Yük: yürüdükçe ve vurdukça yük birikir (100). Yıldırım: Statik Yük'lü vuruş +100 büyü hasarı verir ve 1.5 sn %45 hareket hızı kazandırır."
+  }
+}

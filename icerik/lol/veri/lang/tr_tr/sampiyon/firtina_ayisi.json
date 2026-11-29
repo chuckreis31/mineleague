@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.firtina_ayisi": "Fırtına Ayısı",
+	"sampiyonlar.sampiyon.firtina_ayisi.rol": "Orman · Dövüşçü · Tank",
+	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.0": "Fırtına Atılışı",
+	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.1": "Yırtan Pençeler",
+	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.2": "Çağrılan Şimşek",
+	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.3": "Fırtına Çöküşü",
+	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.0.aciklama": "4 sn %%12-26 hızlanırsın (düşman şampiyona koşarken iki katı). Sonraki vuruşun +10-50 (+%%160 bonus SG) fiziksel hasar verir ve hedefi 1 sn sersemletir. (12-10 sn)",
+	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.1.aciklama": "Nişangahtaki düşmanı ısırırsın: 5-105 (+%%110 SG) (+bonus canının %%6'sı) fiziksel, hedef 8 sn Yaralı. Yaralı hedefe %%50 daha fazla vurur ve 20-80 (+eksik canının %%8-20'si) iyileşirsin. (5 sn)",
+	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.2.aciklama": "2 sn sonra nişangahtaki yere yıldırım düşer: 80-200 (+%%70 YG) + azami canlarının %%11-15'i büyü, 2 sn %%40 yavaşlatma. İçindeysen 3 sn azami canının %%14'ü (+%%75 YG) kalkan. (16 sn)",
+	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.3.aciklama": "Nişangahtaki yere 1 sn'de sıçrarsın: 300-700 (+%%250 bonus SG) (+%%125 YG) fiziksel ve yavaşlatma; yakındaki düşman kuleleri 2-4 sn çalışmaz ve aynı hasarı alır. 12 sn büyürsün: +175-525 can, +50 menzil. (160-110 sn)",
+	"sampiyonlar.sampiyon.firtina_ayisi.pasif": "Yüklü Post",
+	"sampiyonlar.sampiyon.firtina_ayisi.pasif.aciklama": "Hasar verdikçe 6 sn yığın kazanırsın (en çok 5): yığın başı %%5 (+100 YG başına %%4) saldırı hızı. 5 yığında vuruşların 11-68 (+%%20 bonus SG) (+%%45 YG) büyü hasarlı yıldırım atar; yıldırım yakındaki 4 düşmana daha sıçrar."
+}

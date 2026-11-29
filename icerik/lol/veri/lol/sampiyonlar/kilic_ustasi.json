@@ -1,0 +1,22 @@
+{
+  "roller": ["orman"],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/KilicUstasiModeli), saniye. Düz vuruş klipleri (ters_yatay) saldırı aralığına gerilir (burada yedek); cift_kesis dördüncü vuruşun ikinci darbesi; bagdas W kanalının sure'sine gerilir (burada yedek), kımıldayınca sunucu keser.",
+  "mcKlipSuresi": {"ters_yatay": 0.45, "cift_kesis": 0.45, "atilma_kesis": 0.45, "bagdas": 4, "kilic_selami": 0.5, "hiz_atilimi": 0.6},
+  "can": [640, 105], "canYenileme": [7.5, 0.65], "mana": [251, 42], "manaYenileme": [7.25, 0.45],
+  "zirh": [33, 5], "buyuDirenci": [32, 2.05], "saldiriGucu": [65, 2.5],
+  "saldiriHizi": 0.679, "saldiriHiziOrani": 0.679, "saldiriHiziArtisi": 2.5, "menzil": 175, "hareketHizi": 355,
+  "pasif": {"yuk": 3, "sure": 4, "adOrani": 0.5},
+  "yetenekler": [
+    {"ad": "Q", "mana": [50, 55, 60, 65, 70], "bekleme": [20, 19.5, 19, 18.5, 18], "menzil": 600, "sicrama": 600, "vurus": 4,
+     "aralik": 0.231, "hasar": [20, 40, 60, 80, 100], "adOrani": 0.7, "tekrarCarpan": 0.25,
+     "canavarHasar": [60, 85, 110, 135, 160], "isabetCarpan": 0.75, "saldiriBeklemeAzalma": 1, "onunde": 75,
+     "takipSiniri": 2000},
+    {"ad": "W", "mana": [40, 40, 40, 40, 40], "bekleme": [10, 10, 10, 10, 10], "saniyelikManaYuzde": 0.06, "sure": 4, "aralik": 0.5,
+     "iyilesme": [120, 200, 280, 360, 440], "apOrani": 1.0, "eksikCanEk": 1.0, "yukAralik": 1, "hasarAzaltma": [0.45, 0.475, 0.5, 0.525, 0.55],
+     "ilkAzaltmaEk": [0.25, 0.225, 0.2, 0.175, 0.15], "ilkSure": 0.5, "kuleCarpan": 0.5, "kalma": 0.5},
+    {"ad": "E", "mana": [0, 0, 0, 0, 0], "bekleme": [14, 14, 14, 14, 14], "sure": 5, "hasar": [20, 25, 30, 35, 40], "bonusAdOrani": 0.35},
+    {"ad": "R", "mana": [100, 100, 100], "bekleme": [85, 85, 85], "sure": 7, "saldiriHizi": [0.25, 0.45, 0.65],
+     "hareketHizi": [0.40, 0.50, 0.60], "uzatma": 7, "beklemeIade": 0.7}
+  ]
+}

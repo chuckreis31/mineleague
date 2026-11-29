@@ -1,0 +1,7 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "sampiyonlar:item/silah/cifte_tabanca_sol"
+ },
+ "hand_animation_on_swap": false
+}

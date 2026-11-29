@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.fitil_cini": "Fuse Imp",
+	"sampiyonlar.sampiyon.fitil_cini.rol": "Mage · Siege",
+	"sampiyonlar.sampiyon.fitil_cini.yetenek.0": "Pinball Blast",
+	"sampiyonlar.sampiyon.fitil_cini.yetenek.1": "Knockback Keg",
+	"sampiyonlar.sampiyon.fitil_cini.yetenek.2": "Scattered Crackers",
+	"sampiyonlar.sampiyon.fitil_cini.yetenek.3": "Doomsday Parcel",
+	"sampiyonlar.sampiyon.fitil_cini.yetenek.0.aciklama": "Throw a bouncing bomb at the aimed spot: it bounces forward twice and explodes on touching an enemy or on its last bounce: 80-280 (+60-80%% AP) magic. (6-4 s)",
+	"sampiyonlar.sampiyon.fitil_cini.yetenek.1.aciklama": "Throw a satchel at the aimed spot; it waits 4 s, press again to detonate: 70-210 (+50%% AP) magic, knocking enemies outward (if you are close, it launches you away too). Destroys an enemy turret below 25-35%% health. (20-12 s)",
+	"sampiyonlar.sampiyon.fitil_cini.yetenek.2.aciklama": "Scatter 11 mines at the aimed spot (10 s): an enemy touching one takes 30-190 (+25-45%% AP) magic and is slowed by 10-50%% for 1.5 s; further mines deal 40%% to the same enemy. (16 s)",
+	"sampiyonlar.sampiyon.fitil_cini.yetenek.3.aciklama": "Lob a huge bomb far across the map (up to 89 blocks): enemies at the center take 300-700 (+100%% AP) magic, those around it 65%% of that. (120-70 s)",
+	"sampiyonlar.sampiyon.fitil_cini.pasif": "Spark Primer",
+	"sampiyonlar.sampiyon.fitil_cini.pasif.aciklama": "Every 12 s your next basic attack deals 20-184 (+50%% AP) bonus magic damage; 35-322 (+87.5%% AP) to structures. Each ability you cast shortens this cooldown by 4/5/6 s (levels 1/7/13)."
+}

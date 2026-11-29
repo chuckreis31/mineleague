@@ -1,0 +1,16 @@
+{
+	"sampiyonlar.mesaj.zehirli_izci.mantar_yok": "Toadstool Snare: no mushrooms (next in %s s)",
+	"sampiyonlar.yuk.zehirli_izci": "🍄 %s mushrooms",
+	"sampiyonlar.sampiyon.zehirli_izci": "Toxic Scout",
+	"sampiyonlar.sampiyon.zehirli_izci.rol": "Top · Marksman · Sneaky",
+	"sampiyonlar.sampiyon.zehirli_izci.yetenek.0": "Eye-Sting Dart",
+	"sampiyonlar.sampiyon.zehirli_izci.yetenek.1": "Scamper",
+	"sampiyonlar.sampiyon.zehirli_izci.yetenek.2": "Venom Tips",
+	"sampiyonlar.sampiyon.zehirli_izci.yetenek.3": "Toadstool Snare",
+	"sampiyonlar.sampiyon.zehirli_izci.yetenek.0.aciklama": "Dart at the enemy in your crosshair: 80-260 (+70%% AP) magic damage and 2-3 s blind (basic attacks miss; 4-6 s against minions and monsters). (7 s)",
+	"sampiyonlar.sampiyon.zehirli_izci.yetenek.1.aciklama": "Passive: 12-28%% movement speed (lost for 5 s after taking champion or turret damage). Active: 24-56%% movement speed for 3 s, kept even when hit. (14 s)",
+	"sampiyonlar.sampiyon.zehirli_izci.yetenek.2.aciklama": "Passive: your basic attacks deal 9-65 (+5%% bonus AD, +30%% AP) bonus magic damage and poison for 4 s: 6-30 (+2.5%% bonus AD, +10%% AP) per second. 160%% against monsters.",
+	"sampiyonlar.sampiyon.zehirli_izci.yetenek.3.aciklama": "Throw a mushroom at the targeted spot (3-5 charges, one every 35-25 s). It arms in 1 s, then turns invisible to enemies and lasts 5 min. When an enemy steps on it, enemies nearby are slowed by 30-50%% for 4 s and take 200-450 (+50%% AP) magic poison damage. A mushroom thrown onto another bounces further. (0.25 s)",
+	"sampiyonlar.sampiyon.zehirli_izci.pasif": "Thicket Lurk",
+	"sampiyonlar.sampiyon.zehirli_izci.pasif.aciklama": "Stand still for 1.5 s to become invisible (in brush, even while moving). When you leave invisibility you gain 20-80%% attack speed for 5 s. Basic attacks break invisibility."
+}

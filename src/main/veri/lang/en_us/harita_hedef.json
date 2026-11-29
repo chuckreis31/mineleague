@@ -1,0 +1,9 @@
+{
+	"sampiyonlar.harita_hedef.dost_ipucu": "Left click: allied champion   •   Right click, Esc: cancel",
+	"sampiyonlar.harita_hedef.dost_olmaz": "Choose a living allied champion.",
+	"sampiyonlar.harita_hedef.dost_sec": "%s: choose an allied champion",
+	"sampiyonlar.harita_hedef.dost_yok": "You have no teammate to choose.",
+	"sampiyonlar.harita_hedef.menzil_disi": "That spot is out of range.",
+	"sampiyonlar.harita_hedef.nokta_ipucu": "Left click: target spot (inside the circle)   •   Right click, Esc: cancel",
+	"sampiyonlar.harita_hedef.nokta_sec": "%s: choose a target spot"
+}

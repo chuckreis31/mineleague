@@ -1,0 +1,16 @@
+{
+	"sampiyonlar.gizlilik.baslik": "Privacy",
+	"sampiyonlar.gizlilik.dugme": "Privacy",
+	"sampiyonlar.gizlilik.geri": "Back",
+	"sampiyonlar.gizlilik.p1": "FEEDBACK — Feedback is entirely optional. Nothing is sent unless you press Send (or use /feedback).",
+	"sampiyonlar.gizlilik.p11": "What is not sent: player names, UUIDs or any id derived from them (two matches of the same player cannot be linked), the server's name, address or world, coordinates, chat, commands. Matches shorter than 5 minutes, unfinished matches and matches without humans are not sent. Records are deleted after 1 year; no selling, ads or sharing.",
+	"sampiyonlar.gizlilik.p12": "Turning it off: as a player, /{KOMUT} data off or the \"Data sharing\" button on the end-of-match screen (your row is not sent; the choice applies on every server). Server owners: set macVerisi to false in config/sampiyonlar-veri.json, or as an op run /{KOMUT} data server off (no match is sent from that server).",
+	"sampiyonlar.gizlilik.p2": "What is sent: the text you wrote, your rating, the topic you picked, the champion you played, your game language, the mod version and the match id (the date and time of the match).",
+	"sampiyonlar.gizlilik.p3": "What is not sent: your player name, your account id (UUID), chat, the server's name or address. IP addresses are not stored; only to limit spam, an unrecognisable digest is counted for one day and then deleted.",
+	"sampiyonlar.gizlilik.p4": "Who sees it: only the {MOD} developer, to improve the mod. Records are kept on Cloudflare infrastructure and deleted automatically after 1 year. No ads, no selling, no sharing with others.",
+	"sampiyonlar.gizlilik.p5": "The server you play on also saves your feedback to its own file (with your player name). That record belongs to the server owner and is not sent to the developer.",
+	"sampiyonlar.gizlilik.p6": "Deletion requests: send a new feedback from the same window with the approximate time you sent it and a fragment of the text you want removed. We do not know who sent what, so this is the only way we can find it.",
+	"sampiyonlar.gizlilik.p7": "Please do not put your name, e-mail or other personal information in the text. If you are under 13 (or the higher age limit in your country), ask an adult before sending.",
+	"sampiyonlar.gizlilik.p8": "For server owners: set gelistiriciyeGeribildirim to false in config/sampiyonlar-veri.json and nothing is sent to the developer.",
+	"sampiyonlar.gizlilik.p9": "MATCH DATA — When a match ends with a destroyed Nexus, the server sends the match's in-game statistics to the developer once (on by default). Purpose: to see how many servers really play matches and how balanced the champions are."
+}

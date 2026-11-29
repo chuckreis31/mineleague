@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.yuk.olmez_savasci": "🔥 Fury %s",
+	"sampiyonlar.sampiyon.olmez_savasci": "Deathless Warrior",
+	"sampiyonlar.sampiyon.olmez_savasci.rol": "Fighter · Top · Fury",
+	"sampiyonlar.sampiyon.olmez_savasci.yetenek.0": "Blood and Grit",
+	"sampiyonlar.sampiyon.olmez_savasci.yetenek.1": "Jeering Bellow",
+	"sampiyonlar.sampiyon.olmez_savasci.yetenek.2": "Cyclone Cut",
+	"sampiyonlar.sampiyon.olmez_savasci.yetenek.3": "Death Denied",
+	"sampiyonlar.sampiyon.olmez_savasci.yetenek.0.aciklama": "Passive: 0.22-0.89 attack damage per 1%% missing health (up to 20-80). Active: burn all your Fury to heal 30-70 (+30%% AP) + 0.5-2.3 (+1.2%% AP) per Fury. (12 s)",
+	"sampiyonlar.sampiyon.olmez_savasci.yetenek.1.aciklama": "Nearby enemy champions lose 20-80 bonus attack damage for 4 s; for 3.25 s they are slowed by 30-50%% while facing away from you. (14 s)",
+	"sampiyonlar.sampiyon.olmez_savasci.yetenek.2.aciklama": "Spin to the targeted spot: enemies in your path take 80-240 (+100%% bonus AD, +80%% AP) physical damage; each enemy hit gives 2 Fury (5 for champions). Your critical strikes reduce the cooldown by 0.75 s (1.5 s against champions). (12-8 s)",
+	"sampiyonlar.sampiyon.olmez_savasci.yetenek.3.aciklama": "For 5 s your health cannot drop below 30-70 and you cannot die; instantly gain 50-100 Fury. (120-80 s)",
+	"sampiyonlar.sampiyon.olmez_savasci.pasif": "Rising Wrath",
+	"sampiyonlar.sampiyon.olmez_savasci.pasif.aciklama": "Your resource is Fury (max 100): 5 per hit, 10 per critical strike, 10 per kill. After 8 s without dealing or taking damage you lose 5 Fury per second. 0.5%% critical strike chance per Fury (up to 50%%)."
+}

@@ -1,0 +1,16 @@
+{
+	"sampiyonlar.gizlilik.baslik": "Gizlilik",
+	"sampiyonlar.gizlilik.dugme": "Gizlilik",
+	"sampiyonlar.gizlilik.geri": "Geri",
+	"sampiyonlar.gizlilik.p1": "GERİ BİLDİRİM — Geri bildirim tamamen isteğe bağlıdır. Sen Gönder'e basmadıkça (ya da /geribildirim yazmadıkça) hiçbir şey gönderilmez.",
+	"sampiyonlar.gizlilik.p11": "Gönderilmeyenler: oyuncu adı, UUID ya da ondan türetilen herhangi bir kimlik (aynı oyuncunun iki maçı eşleştirilemez), sunucunun adı, adresi, dünyası, koordinatlar, sohbet, komutlar. 5 dakikadan kısa, yarıda kalan ve insansız maçlar gönderilmez. Kayıtlar 1 yıl sonra silinir; satış, reklam ya da paylaşım yoktur.",
+	"sampiyonlar.gizlilik.p12": "Kapatmak: oyuncu olarak /{KOMUT} veri kapat ya da maç sonu ekranındaki \"Veri paylaşımı\" düğmesi (senin satırın gönderilmez; seçim bütün sunucularda geçerli). Sunucu sahibi: config/sampiyonlar-veri.json dosyasında macVerisi değerini false yap ya da op olarak /{KOMUT} veri sunucu kapat (o sunucudan hiçbir maç gönderilmez).",
+	"sampiyonlar.gizlilik.p2": "Gönderilenler: yazdığın metin, verdiğin puan, seçtiğin konu, oynadığın şampiyon, oyun dilin, mod sürümü ve maçın kimliği (maçın tarihi ve saati).",
+	"sampiyonlar.gizlilik.p3": "Gönderilmeyenler: oyuncu adın, hesap kimliğin (UUID), sohbet, sunucunun adı ve adresi. IP adresi saklanmaz; yalnız çöp mesajları sınırlamak için tanınmaz hâle getirilip bir gün boyunca sayılır, sonra silinir.",
+	"sampiyonlar.gizlilik.p4": "Kim görür: yalnız {MOD} geliştiricisi, modu iyileştirmek için. Kayıtlar Cloudflare altyapısında durur ve 1 yıl sonra kendiliğinden silinir. Reklam, satış ya da başkalarıyla paylaşım yoktur.",
+	"sampiyonlar.gizlilik.p5": "Oynadığın sunucu, geri bildirimini kendi dosyasına da kaydeder (oyuncu adınla birlikte). O kayıt sunucu sahibine aittir ve geliştiriciye gönderilmez.",
+	"sampiyonlar.gizlilik.p6": "Silme isteği: aynı pencereden yeni bir geri bildirim yaz; yaklaşık gönderim zamanını ve silinmesini istediğin metnin bir parçasını ekle. Kimin gönderdiğini bilmediğimiz için kaydı ancak böyle bulabiliriz.",
+	"sampiyonlar.gizlilik.p7": "Lütfen metne adını, e-postanı ya da başka kişisel bilgi yazma. 13 yaşından küçüksen (ülkende sınır daha yüksekse o yaştan) göndermeden önce bir büyüğüne sor.",
+	"sampiyonlar.gizlilik.p8": "Sunucu sahipleri için: config/sampiyonlar-veri.json dosyasında gelistiriciyeGeribildirim değerini false yaparsan geliştiriciye hiçbir şey gönderilmez.",
+	"sampiyonlar.gizlilik.p9": "MAÇ VERİSİ — Bir maç nexus yıkılarak bitince sunucu, maçın oyun içi istatistiklerini geliştiriciye bir kez gönderir (varsayılan açık). Amaç: kaç sunucunun gerçekten maç oynadığını ve şampiyon dengesini görmek."
+}

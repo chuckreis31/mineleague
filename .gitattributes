@@ -1,0 +1,16 @@
+#
+# https://help.github.com/articles/dealing-with-line-endings/
+#
+# Linux start script should use lf
+/gradlew        text eol=lf
+
+# These are Windows script files and should use crlf
+*.bat           text eol=crlf
+
+
+# Çakışma yapısı (Ar-Ge 8, İ5): yalnız satırları birbirinden bağımsız, sırf eklenen dosyalar. "union" iki dalın satırlarını
+# da tutar; aynı satırı iki dal değiştirirse ikisi de kalır (sessiz kopya), bu yüzden tablo/paragraf belgelerine
+# (CLAUDE.md, YOL_HARITASI.md) ve json parçalarına (virgül) VERİLMEZ.
+CHANGELOG.md                text merge=union
+icerik/*/araclar/lol_karsiligi.txt text eol=lf merge=union
+araclar/kararsiz_testler.txt text eol=lf merge=union

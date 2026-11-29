@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.kral_muhafizi": "Kral Muhafızı",
+	"sampiyonlar.sampiyon.kral_muhafizi.rol": "Dövüşçü · Tank",
+	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.0": "Susturan Darbe",
+	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.1": "Siper İradesi",
+	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.2": "Çelik Girdap",
+	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.3": "Son Ferman",
+	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.0.aciklama": "Yavaşlatmalardan kurtulup %%35 hızlanırsın. Sonraki saldırın +30-150 (+%%50 SG) fiziksel hasar verir ve 1,5 sn susturur. (8 sn)",
+	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.1.aciklama": "Pasif: öldürdüğün her birim +0,2 zırh ve büyü direnci (en çok 150 yığın). Etkin: 4 sn boyunca %%25-41 daha az hasar alırsın; 0,75 sn 65-145 (+%%18 bonus can) kalkan. (22-12 sn)",
+	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.2.aciklama": "3 sn dönersin: 7 dönüş (her %%25 bonus saldırı hızına +1), her biri 4-16 (+%%40-52 SG) fiziksel hasar. Aynı şampiyona 6. isabet 6 sn %%25 zırh kırar. (9-6 sn)",
+	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.3.aciklama": "Dev kılıç: 125-275 + eksik canın %%25-35'i kadar gerçek hasar. (120-80 sn)",
+	"sampiyonlar.sampiyon.kral_muhafizi.pasif": "Sakin Toparlanma",
+	"sampiyonlar.sampiyon.kral_muhafizi.pasif.aciklama": "8 saniye şampiyon, epik canavar ya da kule hasarı almazsan her 5 saniyede en yüksek canının %%1,5-10,1'i (seviyeye göre) yenilenir.",
+	"sampiyonlar.mesaj.kral_muhafizi.adalet": "%s, %s için adaleti sağladı!"
+}

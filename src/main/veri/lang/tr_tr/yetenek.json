@@ -1,0 +1,13 @@
+{
+	"sampiyonlar.yetenek.hazir_degil": "%s hazır değil (%s sn)",
+	"sampiyonlar.yetenek.koklu": "Köklüyken %s kullanılamaz (atılma/ışınlanma yeteneği).",
+	"sampiyonlar.yetenek.ogrenilmedi": "%s henüz öğrenilmedi (Ctrl + tuş ile puan ver).",
+	"sampiyonlar.yetenek.once_sec": "Önce bir şampiyon seç: /sampiyon sec <ad>",
+	"sampiyonlar.yetenek.pasif": "%s pasif bir yetenek.",
+	"sampiyonlar.yetenek.sersem": "Sersemken yetenek kullanamazsın!",
+	"sampiyonlar.yetenek.susturuldu": "Susturuldun: yetenek kullanamazsın!",
+	"sampiyonlar.yetenek.yere_bagli": "Yere bağlıyken %s kullanılamaz (atılma/ışınlanma yeteneği).",
+	"sampiyonlar.yetenek.yetersiz_can": "Yetersiz can (%s / %s)",
+	"sampiyonlar.yetenek.yetersiz_enerji": "Yetersiz enerji (%s / %s)",
+	"sampiyonlar.yetenek.yetersiz_mana": "Yetersiz mana (%s / %s)"
+}

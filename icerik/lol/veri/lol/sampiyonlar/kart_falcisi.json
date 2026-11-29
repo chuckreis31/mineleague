@@ -1,0 +1,190 @@
+{
+  "roller": [
+    "orta"
+  ],
+  "kaynak": "MANA",
+  "can": [
+    604,
+    108
+  ],
+  "canYenileme": [
+    5.5,
+    0.6
+  ],
+  "mana": [
+    333,
+    39
+  ],
+  "manaYenileme": [
+    8,
+    0.8
+  ],
+  "zirh": [
+    24,
+    4.35
+  ],
+  "buyuDirenci": [
+    30,
+    1.3
+  ],
+  "saldiriGucu": [
+    52,
+    2.5
+  ],
+  "saldiriHizi": 0.625,
+  "saldiriHiziOrani": 0.651,
+  "saldiriHiziArtisi": 2.5,
+  "menzil": 525,
+  "hareketHizi": 330,
+  "pasif": {
+    "enAz": 1,
+    "enCok": 6
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "bekleme": [
+        6,
+        5.75,
+        5.5,
+        5.25,
+        5
+      ],
+      "gecikme": 0.25,
+      "kart": 3,
+      "aci": 56,
+      "menzil": 1450,
+      "genislik": 80,
+      "hiz": 1000,
+      "hasar": [
+        60,
+        105,
+        150,
+        195,
+        240
+      ],
+      "bonusAdOrani": 0.5,
+      "apOrani": 0.85
+    },
+    {
+      "ad": "W",
+      "mana": [
+        50,
+        55,
+        60,
+        65,
+        70
+      ],
+      "bekleme": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "dongu": 0.5,
+      "secimSure": 6,
+      "kartSure": 6,
+      "maviHasar": [
+        40,
+        60,
+        80,
+        100,
+        120
+      ],
+      "maviAdOrani": 1.0,
+      "maviApOrani": 1.0,
+      "maviMana": [
+        70,
+        90,
+        110,
+        130,
+        150
+      ],
+      "kirmiziHasar": [
+        30,
+        45,
+        60,
+        75,
+        90
+      ],
+      "kirmiziAdOrani": 1.0,
+      "kirmiziApOrani": 0.7,
+      "kirmiziYaricap": 325,
+      "kirmiziYavas": [
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5
+      ],
+      "kirmiziYavasSure": 2.5,
+      "altinHasar": [
+        15,
+        22.5,
+        30,
+        37.5,
+        45
+      ],
+      "altinAdOrani": 1.0,
+      "altinApOrani": 0.5,
+      "altinSersem": [
+        1,
+        1.25,
+        1.5,
+        1.75,
+        2
+      ]
+    },
+    {
+      "ad": "E",
+      "pasif": true,
+      "saldiriHizi": [
+        0.15,
+        0.25,
+        0.35,
+        0.45,
+        0.55
+      ],
+      "yuk": 3,
+      "hasar": [
+        65,
+        90,
+        115,
+        140,
+        165
+      ],
+      "bonusAdOrani": 0.2,
+      "apOrani": 0.4,
+      "yapiOrani": 0.5
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        170,
+        140,
+        110
+      ],
+      "sure": [
+        6,
+        8,
+        10
+      ],
+      "tekrarGecikme": 0.5,
+      "menzil": 5500,
+      "kanal": 1.5
+    }
+  ]
+}

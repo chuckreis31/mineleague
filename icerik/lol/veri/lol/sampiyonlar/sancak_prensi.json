@@ -1,0 +1,203 @@
+{
+  "roller": [
+    "orman"
+  ],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/SancakPrensiModeli), saniye. Düz vuruştaki mizrak_ust_saplama ve Q'nun mizrak_atilis'i (saplama 0,57'de, 0,7 sn → 0,4 sn = Q gecikme) ortak kitaplıktan, süreleri animasyon.json'da; sancak_atma E (fırlatma 0,2'de); gokten_indirme (ortak klip, buradaki süre önce okunur): iniş 0,26'da (× 1,35 = 0,35 sn = R sıçrama süresi).",
+  "mcKlipSuresi": {
+    "sancak_atma": 0.5,
+    "gokten_indirme": 1.35
+  },
+  "can": [
+    640,
+    104
+  ],
+  "canYenileme": [
+    8,
+    0.7
+  ],
+  "mana": [
+    300,
+    55
+  ],
+  "manaYenileme": [
+    6.5,
+    0.45
+  ],
+  "zirh": [
+    36,
+    4.6
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    64,
+    3
+  ],
+  "saldiriHizi": 0.658,
+  "saldiriHiziOrani": 0.658,
+  "saldiriHiziArtisi": 2.5,
+  "menzil": 175,
+  "hareketHizi": 340,
+  "pasif": {
+    "canOrani": 0.08,
+    "enAz": 20,
+    "enCok": 400,
+    "hedefBekleme": [
+      6,
+      5,
+      4,
+      3
+    ],
+    "beklemeSeviyeleri": [
+      1,
+      6,
+      11,
+      16
+    ]
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        45,
+        50,
+        55,
+        60,
+        65
+      ],
+      "bekleme": [
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "gecikme": 0.4,
+      "menzil": 785,
+      "genislik": 180,
+      "hasar": [
+        90,
+        130,
+        170,
+        210,
+        250
+      ],
+      "bonusAdOrani": 1.45,
+      "zirhAzaltma": [
+        0.1,
+        0.14,
+        0.18,
+        0.22,
+        0.26
+      ],
+      "zirhSure": 3,
+      "bayrakMenzil": 850,
+      "havaSure": 0.75,
+      "atilmaSure": 0.25,
+      "atilmaYaricap": 180
+    },
+    {
+      "ad": "W",
+      "mana": [
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "bekleme": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "yaricap": 600,
+      "yavas": [
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35
+      ],
+      "yavasSure": 2,
+      "kalkan": [
+        60,
+        80,
+        100,
+        120,
+        140
+      ],
+      "kalkanBonusAdOrani": 0.7,
+      "sampiyonBasiCanOrani": 0.013,
+      "sure": 4
+    },
+    {
+      "ad": "E",
+      "mana": [
+        55,
+        55,
+        55,
+        55,
+        55
+      ],
+      "bekleme": [
+        12,
+        11.5,
+        11,
+        10.5,
+        10
+      ],
+      "menzil": 860,
+      "yaricap": 200,
+      "hasar": [
+        80,
+        120,
+        160,
+        200,
+        240
+      ],
+      "apOrani": 0.8,
+      "sure": 8,
+      "auraYaricap": 1000,
+      "gorus": 700,
+      "saldiriHizi": [
+        0.2,
+        0.225,
+        0.25,
+        0.275,
+        0.3
+      ],
+      "ucusSure": 0.25
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        120,
+        105,
+        90
+      ],
+      "menzil": 650,
+      "sicramaSure": 0.35,
+      "yaricap": 350,
+      "hasar": [
+        200,
+        325,
+        450
+      ],
+      "bonusAdOrani": 1.8,
+      "halkaIc": 255,
+      "halkaDis": 445,
+      "sure": 3.5,
+      "tekrarGecikme": 0.75
+    }
+  ]
+}

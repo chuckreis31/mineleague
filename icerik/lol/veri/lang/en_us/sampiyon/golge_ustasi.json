@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.golge_ustasi": "Shadow Master",
+	"sampiyonlar.sampiyon.golge_ustasi.rol": "Assassin · Energy",
+	"sampiyonlar.sampiyon.golge_ustasi.yetenek.0": "Shade Star",
+	"sampiyonlar.sampiyon.golge_ustasi.yetenek.0.aciklama": "Piercing shuriken: 80-240 (+100%% bonus AD) to the first target, 60%% to the rest, physical. Your shadows throw one at the same spot. 75-55 energy. (6 s)",
+	"sampiyonlar.sampiyon.golge_ustasi.yetenek.1": "Cast Silhouette",
+	"sampiyonlar.sampiyon.golge_ustasi.yetenek.1.aciklama": "Send your shadow where you look (5.25 s); it mimics Shade Star and Gloom Whirl. Press again: swap places. If you and a shadow hit the same target, you regain 30-50 energy. (20-16 s)",
+	"sampiyonlar.sampiyon.golge_ustasi.yetenek.2": "Gloom Whirl",
+	"sampiyonlar.sampiyon.golge_ustasi.yetenek.2.aciklama": "You and your shadows slash around you: 70-160 (+70%% bonus AD) physical (once per target). A shadow slash slows by 20-40%%, two slashes by 30-60%%. Each champion hit shortens Cast Silhouette by 3 s. 40 energy. (5-3 s)",
+	"sampiyonlar.sampiyon.golge_ustasi.yetenek.3": "Delayed Verdict",
+	"sampiyonlar.sampiyon.golge_ustasi.yetenek.3.aciklama": "Become untargetable and appear behind the target, leaving a shadow where you stood. After 3 s the mark pops: 100%% AD + 25-55%% of the damage you dealt meanwhile, physical. Press again: swap with the shadow. (120-100 s)",
+	"sampiyonlar.sampiyon.golge_ustasi.pasif": "Cull the Frail",
+	"sampiyonlar.sampiyon.golge_ustasi.pasif.aciklama": "Your basic attacks against targets below 50%% health deal bonus magic damage equal to 5 / 7.5 / 10%% (by level) of their max health. Once every 10 s per target."
+}

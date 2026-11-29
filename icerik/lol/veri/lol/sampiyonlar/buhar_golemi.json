@@ -1,0 +1,178 @@
+{
+  "roller": [
+    "destek"
+  ],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/BuharGolemiModeli), saniye. Düz vuruş ortak (pence / sol_pence; süre saldırı aralığından). kol_firlatma: kol 0,33 × 0,75 = 0,25 sn'de fırlar (= Q gecikme); bosalma: kollar 0,42 × 0,6 = 0,25 sn'de açılır (= R gecikme); yukari_yumruk güçlü yumruğun vuruşu (sunucunun özel 0'ı, vuruş 0,36); oturma geri çağırma (ortak, bir tur).",
+  "mcKlipSuresi": {
+    "kol_firlatma": 0.75,
+    "buhar_salma": 0.8,
+    "yumruk_kurma": 0.5,
+    "yukari_yumruk": 0.6,
+    "bosalma": 0.6
+  },
+  "can": [
+    600,
+    109
+  ],
+  "canYenileme": [
+    7.5,
+    0.75
+  ],
+  "mana": [
+    267,
+    40
+  ],
+  "manaYenileme": [
+    8.5,
+    0.8
+  ],
+  "zirh": [
+    37,
+    4.7
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    62,
+    3.5
+  ],
+  "saldiriHizi": 0.625,
+  "saldiriHiziOrani": 0.625,
+  "saldiriHiziArtisi": 1.13,
+  "menzil": 125,
+  "hareketHizi": 325,
+  "pasif": {
+    "esik": 0.3,
+    "manaOrani": 0.35,
+    "sure": 10,
+    "bekleme": 90
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mcCekisHizi": 1.6,
+      "mana": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        20,
+        19,
+        18,
+        17,
+        16
+      ],
+      "gecikme": 0.25,
+      "menzil": 1115,
+      "genislik": 140,
+      "hiz": 1800,
+      "hasar": [
+        110,
+        160,
+        210,
+        260,
+        310
+      ],
+      "apOrani": 1.2,
+      "sersem": 0.65,
+      "cekmeMesafe": 75
+    },
+    {
+      "ad": "W",
+      "mana": [
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "bekleme": [
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "saldiriHizi": [
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "sure": 5,
+      "hareket": [
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8
+      ],
+      "hareketSon": 0.1,
+      "sonmeSure": 2.9,
+      "yavas": 0.3,
+      "yavasSure": 1.5
+    },
+    {
+      "ad": "E",
+      "mana": [
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "bekleme": [
+        7,
+        6.5,
+        6,
+        5.5,
+        5
+      ],
+      "sure": 5,
+      "adOrani": 1.0,
+      "apOrani": 0.25,
+      "hava": 1
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        60,
+        40,
+        20
+      ],
+      "gecikme": 0.25,
+      "yaricap": 600,
+      "hasar": [
+        275,
+        400,
+        525
+      ],
+      "apOrani": 1.0,
+      "susturma": 0.5,
+      "isaretHasar": [
+        50,
+        100,
+        150
+      ],
+      "isaretAp": [
+        0.3,
+        0.4,
+        0.5
+      ],
+      "isaretMana": 0.02,
+      "isaretSure": 1
+    }
+  ]
+}

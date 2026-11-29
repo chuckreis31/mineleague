@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.kor_kesis": "Blind Monk",
+	"sampiyonlar.sampiyon.kor_kesis.rol": "Jungle · Fighter",
+	"sampiyonlar.sampiyon.kor_kesis.yetenek.0": "Echo Seeker",
+	"sampiyonlar.sampiyon.kor_kesis.yetenek.0.aciklama": "Sonic wave: 60-180 (+90%% bonus AD) physical to the first enemy, marking it for 3 s. Press again: Echo Dash, dash to the marked target for 60-180 (+90%% bonus AD), up to double based on its missing health. (10-6 s, 50 + 25 energy)",
+	"sampiyonlar.sampiyon.kor_kesis.yetenek.1": "Guardian Step",
+	"sampiyonlar.sampiyon.kor_kesis.yetenek.1.aciklama": "Dash to the ally in your crosshair (champion, minion, your own ward); both of you get a 60-240 (+80%% AP) shield (2 s). With no one there, it is cast on yourself. Press again: Steel Resolve, 4 s of 10-26%% omnivamp. (8 s, 50 + 25 energy)",
+	"sampiyonlar.sampiyon.kor_kesis.yetenek.2": "Floorbreaker Palm",
+	"sampiyonlar.sampiyon.kor_kesis.yetenek.2.aciklama": "Strike the ground: 35-135 (+90%% AD) magic around you. Press again: Cripple, enemies hit are slowed by 35-75%%, decaying over 4 s. (8 s, 50 + 25 energy)",
+	"sampiyonlar.sampiyon.kor_kesis.yetenek.3": "Hurling Kick",
+	"sampiyonlar.sampiyon.kor_kesis.yetenek.3.aciklama": "Kick the nearby enemy in your crosshair: 150-550 (+200%% bonus AD) physical, sent flying 800 units. Enemies it hits are knocked up for 1 s and take the same damage + 12-18%% of the kicked target's bonus health. (110-60 s)",
+	"sampiyonlar.sampiyon.kor_kesis.pasif": "Rippling Vigor",
+	"sampiyonlar.sampiyon.kor_kesis.pasif.aciklama": "After each ability you gain 40%% attack speed for 3 s; your next 2 basic attacks restore 20-40 energy (the second one half).",
+	"sampiyonlar.yuk.kor_kesis": "✊ Rippling Vigor ×%s"
+}

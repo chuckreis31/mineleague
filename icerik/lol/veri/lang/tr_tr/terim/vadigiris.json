@@ -1,0 +1,12 @@
+{
+	"sampiyonlar.vadigiris.baslat_ipucu": "Tıkla: takım seçme lobisini aç (/vadi baslat)",
+	"sampiyonlar.vadigiris.cikilmaz": "Maç sürüyor: Vadi'nin dışına çıkamazsın",
+	"sampiyonlar.vadigiris.istek_geldi": "%s Sihirdar Vadisi'ne girdi, maç oynamak istiyor. %s",
+	"sampiyonlar.vadigiris.istek_iletildi": "Sihirdar Vadisi'ne girdin. Şu an maç yok; maç isteğin yöneticilere iletildi.",
+	"sampiyonlar.vadigiris.itildi": "Maç sürüyor: Vadi'ye yalnız maçın oyuncuları girebilir",
+	"sampiyonlar.vadigiris.katil_ipucu": "Tıkla: az kişili takıma katıl (/vadi katil)",
+	"sampiyonlar.vadigiris.lobi_acik": "Sihirdar Vadisi'ne girdin. Takım seçme lobisi açık: %s",
+	"sampiyonlar.vadigiris.mac_suruyor": "Sihirdar Vadisi'nde maç sürüyor; alana yalnız maçın oyuncuları girebilir. İzlemek ister misin? %s",
+	"sampiyonlar.vadigiris.mac_yok_op": "Sihirdar Vadisi'ne girdin. Şu an maç yok: %s",
+	"sampiyonlar.vadigiris.yonetici_yok": "Sihirdar Vadisi'ne girdin. Şu an maç yok; maç başlatmak için bir yöneticinin lobiyi açması gerekir."
+}

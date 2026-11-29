@@ -1,0 +1,19 @@
+{
+	"sampiyonlar.mac_sonu.alinan": "Taken",
+	"sampiyonlar.mac_sonu.baslik": "Post-Game",
+	"sampiyonlar.mac_sonu.berabere": "GAME OVER",
+	"sampiyonlar.mac_sonu.cs": "CS",
+	"sampiyonlar.mac_sonu.hasar": "Damage",
+	"sampiyonlar.mac_sonu.ipucu": "Esc: close  ·  /champion results: reopen",
+	"sampiyonlar.mac_sonu.iyilestirme": "Healing",
+	"sampiyonlar.mac_sonu.kazanan": "★ VICTORY",
+	"sampiyonlar.mac_sonu.kda": "K/D/A",
+	"sampiyonlar.mac_sonu.kirmizi_kazandi": "RED TEAM WINS",
+	"sampiyonlar.mac_sonu.mavi_kazandi": "BLUE TEAM WINS",
+	"sampiyonlar.mac_sonu.oyuncu": "Player",
+	"sampiyonlar.mac_sonu.sekme_grafik": "Damage Graph",
+	"sampiyonlar.mac_sonu.sekme_ozet": "Overview",
+	"sampiyonlar.mac_sonu.sure": "Duration %s",
+	"sampiyonlar.mac_sonu.totem": "Wards",
+	"sampiyonlar.mac_sonu.yok": "No match has finished yet."
+}

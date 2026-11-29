@@ -1,0 +1,20 @@
+{
+	"sampiyonlar.buyu_mesaj.bilinmeyen": "Unknown spell.",
+	"sampiyonlar.buyu_mesaj.bitkinlik_yok": "Exhaust: no enemy champion in range.",
+	"sampiyonlar.buyu_mesaj.carpma_yok": "Smite: no monster or enemy minion in range.",
+	"sampiyonlar.buyu_mesaj.hazir_degil": "%s is not ready (%s s)",
+	"sampiyonlar.buyu_mesaj.isinlanma_kesildi": "Teleport interrupted (%s)",
+	"sampiyonlar.buyu_mesaj.isinlanma_olmaz": "Teleport: you can't teleport there (only visible allied towers, minions, wards).",
+	"sampiyonlar.buyu_mesaj.isinlanma_yok": "Teleport: no allied tower, minion or ward in your crosshair.",
+	"sampiyonlar.buyu_mesaj.macta_degismez": "Summoner spells can't be changed during a match.",
+	"sampiyonlar.buyu_mesaj.once_sec": "Pick a champion first.",
+	"sampiyonlar.buyu_mesaj.sebep.bastirildin": "suppressed",
+	"sampiyonlar.buyu_mesaj.sebep.havaya_kalktin": "knocked up",
+	"sampiyonlar.buyu_mesaj.sebep.koklendin": "rooted",
+	"sampiyonlar.buyu_mesaj.sebep.oldun": "you died",
+	"sampiyonlar.buyu_mesaj.sebep.sersemledin": "stunned",
+	"sampiyonlar.buyu_mesaj.sebep.susturuldun": "silenced",
+	"sampiyonlar.buyu_mesaj.secili": "Summoner spells: [F] %s  [G] %s",
+	"sampiyonlar.buyu_mesaj.serbest": "Teleport became Unleashed Teleport.",
+	"sampiyonlar.buyu_mesaj.tutusturma_yok": "Ignite: no enemy champion in range."
+}

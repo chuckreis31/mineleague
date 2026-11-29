@@ -1,0 +1,9 @@
+{
+	"sampiyonlar.yardim.vadi": "Rift and match status",
+	"sampiyonlar.yardim.vadi.don": "Go back to where you were before the Rift",
+	"sampiyonlar.yardim.vadi.git": "Teleport to the Rift",
+	"sampiyonlar.yardim.vadi.kur.onay": "Install the ready-made map in the Rift dimension",
+	"sampiyonlar.yardim.vadi.yerlesim.durum": "Status of the Rift placement in this world and the last job's numbers",
+	"sampiyonlar.yardim.vadi.yerlesim.kaldir": "Remove the Rift placement: the backup is written back and the land returns to how it was",
+	"sampiyonlar.yardim.vadi.yerlestir": "Place the Rift in this world: template preview (or give a position: the Rift's center, floor at your feet)"
+}

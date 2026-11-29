@@ -1,0 +1,17 @@
+{
+	"sampiyonlar.sampiyon.hancer_dansci": "Hançer Dansçısı",
+	"sampiyonlar.sampiyon.hancer_dansci.rol": "Suikastçı · Büyücü",
+	"sampiyonlar.sampiyon.hancer_dansci.yetenek.0": "Fırlayan Çelik",
+	"sampiyonlar.sampiyon.hancer_dansci.yetenek.1": "Hokkabaz Adımı",
+	"sampiyonlar.sampiyon.hancer_dansci.yetenek.2": "Anlık Adım",
+	"sampiyonlar.sampiyon.hancer_dansci.yetenek.3": "Kızıl Kasırga",
+	"sampiyonlar.sampiyon.hancer_dansci.yetenek.0.aciklama": "Hedefe hançer: 80-220 (+%%40 YG) büyü, 2 düşmana daha seker. Hançer 1 sn sonra ilk hedefin arkasına düşer. (11-7 sn)",
+	"sampiyonlar.sampiyon.hancer_dansci.yetenek.1.aciklama": "Havaya hançer atarsın (1,25 sn sonra olduğun yere düşer); %%50-90 hareket hızı, 1,25 sn'de azalarak. (15-11 sn)",
+	"sampiyonlar.sampiyon.hancer_dansci.yetenek.2.aciklama": "Düşmana, dosta ya da yerdeki hançere ışınlanırsın: 20-60 (+%%40 SG, +%%25 YG) büyü en yakın düşmana. Normal vuruş sıfırlanır. (12-8 sn)",
+	"sampiyonlar.sampiyon.hancer_dansci.yetenek.3.aciklama": "2,5 sn kanallar: yakındaki 3 düşman şampiyona her 0,17 sn hançer: 25-50 (+%%19 YG) büyü + %%16 bonus SG fiziksel, %%40 İrinli Yara. Hareket, saldırı ya da başka yetenek kanalı keser (ilk ve son 0,25 sn hareket/saldırı yapılamaz). (75-45 sn)",
+	"sampiyonlar.sampiyon.hancer_dansci.pasif": "Bıçak Hasadı",
+	"sampiyonlar.sampiyon.hancer_dansci.pasif.aciklama": "Yerdeki hançerinin üstünden geçince alırsın: çevrendeki düşmanlara 68-240 (+%%60 bonus SG, +%%70-100 YG) büyü hasarı, Anlık Adım'ın beklemesi %%78-96 kısalır. Şampiyon katılımı bütün yetenek beklemelerini 15 sn azaltır.",
+	"sampiyonlar.mesaj.hancer_dansci.sunpo_hedef_yok": "Anlık Adım: menzilde hedef ya da hançer yok",
+	"sampiyonlar.mesaj.hancer_dansci.doymazlik": "Bıçak Hasadı! Yetenek beklemeleri %s sn azaldı",
+	"sampiyonlar.yuk.hancer_dansci": "Yerde hançer: %s"
+}

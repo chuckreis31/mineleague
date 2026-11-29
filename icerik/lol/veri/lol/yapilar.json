@@ -1,0 +1,165 @@
+{
+  "yikim": {
+    "sure": 2.5
+  },
+  "kuleler": {
+    "dis": {
+      "can": 9000,
+      "zirh": 60,
+      "buyuDirenci": 60,
+      "sg": [
+        182,
+        350
+      ],
+      "sgAdim": [
+        30,
+        12
+      ],
+      "kureselAltin": 50,
+      "yenilenme": 0,
+      "kusatmaHasari": 0.14
+    },
+    "ic": {
+      "can": 5000,
+      "zirh": 60,
+      "buyuDirenci": 60,
+      "sg": [
+        187,
+        427
+      ],
+      "sgAdim": [
+        180,
+        16
+      ],
+      "kureselAltin": 25,
+      "yenilenme": 0,
+      "kusatmaHasari": 0.11
+    },
+    "inhibKule": {
+      "can": 4750,
+      "zirh": 60,
+      "buyuDirenci": 60,
+      "sg": [
+        187,
+        427
+      ],
+      "sgAdim": [
+        180,
+        16
+      ],
+      "kureselAltin": 25,
+      "yenilenme": 3,
+      "yenilenmeEsikleri": [
+        0.3,
+        0.75,
+        1.0
+      ],
+      "kusatmaHasari": 0.08
+    },
+    "nexusKule": {
+      "can": 3500,
+      "zirh": 60,
+      "buyuDirenci": 60,
+      "sg": [
+        165,
+        405
+      ],
+      "sgAdim": [
+        180,
+        16
+      ],
+      "kureselAltin": 50,
+      "yenilenme": 6,
+      "yenilenmeEsikleri": [
+        0.4,
+        0.7,
+        1.0
+      ],
+      "kusatmaHasari": 0.08,
+      "yenidenDogma": 180,
+      "yenidenDogmaCan": 0.4
+    }
+  },
+  "kaplama": {
+    "sayi": 5,
+    "esikler": [
+      0.9,
+      0.75,
+      0.55,
+      0.3
+    ],
+    "altin": 120,
+    "yerelMenzil": 1200,
+    "asistSure": 10
+  },
+  "siper": {
+    "esikler": [
+      0.9,
+      0.75,
+      0.55,
+      0.3
+    ],
+    "sure": 20,
+    "enFazlaYuk": 4,
+    "yukBasi": [
+      30,
+      50
+    ],
+    "yakinMenzil": 850,
+    "enFazlaSampiyon": 5
+  },
+  "asinma": {
+    "baslangicDakika": 11,
+    "adim": 4,
+    "zirh": 10,
+    "buyuDirenci": 15,
+    "altin": 10
+  },
+  "kristal": {
+    "ilk": 100,
+    "bekleme": 90,
+    "enAzSure": 60,
+    "artisSure": 240,
+    "sv1": [
+      0.02,
+      0.033
+    ],
+    "sv18": [
+      0.088,
+      0.189
+    ]
+  },
+  "saldiriHizi": 0.833,
+  "menzil": 750,
+  "mermiHizi": 1200,
+  "yardimMenzili": 1400,
+  "isinma": 0.5,
+  "isinmaEnFazla": 1.5,
+  "isinmaSifirlama": 5,
+  "minyonaHasar": {
+    "yakin": 0.45,
+    "buyucu": 0.7,
+    "super": 0.07
+  },
+  "yakinSampiyonEk": 0.2,
+  "ilkKuleAltin": 300,
+  "yerelAltinMenzili": 1200,
+  "arkaKapiAzaltma": 0.8,
+  "arkaKapiMenzili": 1000,
+  "arkaKapiGecikme": 3,
+  "yapiApOrani": 0.6,
+  "inhibitor": {
+    "can": 4000,
+    "zirh": 20,
+    "buyuDirenci": 0,
+    "yenilenme": 15,
+    "yenidenDogma": 300,
+    "altin": 50
+  },
+  "nexus": {
+    "can": 5500,
+    "zirh": 20,
+    "buyuDirenci": 0,
+    "yenilenme": 20
+  }
+}

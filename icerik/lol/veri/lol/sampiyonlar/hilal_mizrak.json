@@ -1,0 +1,223 @@
+{
+  "roller": [
+    "orman"
+  ],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/HilalMizrakModeli), saniye. Düz vuruş (mizrak_kesme, mizrak_iki_el_saplama), Q (mizrak_hazir_durus, 3. vuruş mizrak_yukari_savurma) ve R (donerek_supurme: süpürme 0,3-0,52, 0,9 sn → 0,35 sn = R gecikme ortada) ortak kitaplıktan, süreleri animasyon.json'da; yelpaze_saplama: saplama 0,62'de (× 0,8 = 0,5 sn = W gecikme); hucum E.",
+  "mcKlipSuresi": {
+    "yelpaze_saplama": 0.8,
+    "hucum": 0.6
+  },
+  "can": [
+    620,
+    106
+  ],
+  "canYenileme": [
+    8,
+    0.7
+  ],
+  "mana": [
+    274,
+    55
+  ],
+  "manaYenileme": [
+    7.25,
+    0.45
+  ],
+  "zirh": [
+    35,
+    4.4
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    63,
+    3
+  ],
+  "saldiriHizi": 0.645,
+  "saldiriHiziOrani": 0.645,
+  "saldiriHiziArtisi": 3.5,
+  "menzil": 175,
+  "hareketHizi": 345,
+  "pasif": {
+    "adOrani": [
+      0.15,
+      0.3,
+      0.45,
+      0.6
+    ],
+    "apOrani": [
+      0.05,
+      0.1,
+      0.15,
+      0.2
+    ],
+    "seviyeler": [
+      1,
+      6,
+      11,
+      16
+    ],
+    "iyilesme": [
+      0.02,
+      0.035,
+      0.05
+    ],
+    "iyilesmeApOrani": [
+      0.4,
+      0.5,
+      0.7
+    ],
+    "iyilesmeSeviyeleri": [
+      1,
+      7,
+      13
+    ],
+    "meydanSure": 3
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "bekleme": [
+        7,
+        6.5,
+        6,
+        5.5,
+        5
+      ],
+      "sure": 5,
+      "hasar": [
+        15,
+        30,
+        45,
+        60,
+        75
+      ],
+      "bonusAdOrani": 0.45,
+      "beklemeAzaltma": 1,
+      "hava": 0.75
+    },
+    {
+      "ad": "W",
+      "mana": [
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "bekleme": [
+        12,
+        11,
+        10,
+        9,
+        8
+      ],
+      "gecikme": 0.5,
+      "koniAci": 160,
+      "koniMenzil": 275,
+      "kesikSayi": 4,
+      "kesikHasar": [
+        7.5,
+        10,
+        12.5,
+        15,
+        17.5
+      ],
+      "kesikAdOrani": 0.075,
+      "menzil": 1000,
+      "genislik": 80,
+      "hiz": 6250,
+      "hasar": [
+        50,
+        85,
+        120,
+        155,
+        190
+      ],
+      "adOrani": 0.9,
+      "apOrani": 0.65,
+      "yavas": 0.5,
+      "yavasSure": 1.5,
+      "yavasApEk": 0.5
+    },
+    {
+      "ad": "E",
+      "mana": [
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "bekleme": [
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "menzil": 650,
+      "meydanMenzil": 1100,
+      "hiz": 2500,
+      "yaricap": 250,
+      "hasar": [
+        50,
+        75,
+        100,
+        125,
+        150
+      ],
+      "apOrani": 1.2,
+      "yavas": 0.3,
+      "yavasSure": 0.5,
+      "saldiriHizi": [
+        0.38,
+        0.46,
+        0.54,
+        0.62,
+        0.7
+      ],
+      "saldiriHiziAp": 0.1,
+      "sure": 5
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        120,
+        110,
+        100
+      ],
+      "gecikme": 0.35,
+      "yaricap": 450,
+      "hasar": [
+        75,
+        175,
+        275
+      ],
+      "bonusAdOrani": 1.0,
+      "apOrani": 1.1,
+      "mevcutCanOrani": 0.15,
+      "birimSinir": 600,
+      "itme": 700,
+      "itmeSure": 0.75,
+      "sersem": 0.75,
+      "bagisiklikSure": 4,
+      "bagisiklikYaricap": 450
+    }
+  ]
+}

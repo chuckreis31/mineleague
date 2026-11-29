@@ -1,0 +1,9 @@
+{
+	"sampiyonlar.yardim.vadi": "Vadi ve maç durumu",
+	"sampiyonlar.yardim.vadi.don": "Vadi'den önceki yerine dön",
+	"sampiyonlar.yardim.vadi.git": "Vadi'ye ışınlan",
+	"sampiyonlar.yardim.vadi.kur.onay": "Hazır haritayı Vadi boyutuna kur",
+	"sampiyonlar.yardim.vadi.yerlesim.durum": "Dünyadaki Vadi yerleşiminin durumu ve son işin ölçümü",
+	"sampiyonlar.yardim.vadi.yerlesim.kaldir": "Vadi yerleşimini kaldır: yedek geri yazılır, yer eski hâline döner",
+	"sampiyonlar.yardim.vadi.yerlestir": "Vadi'yi bu dünyaya yerleştir: kalıp önizlemesi (ya da konum yaz: Vadi'nin merkezi, zemin ayak hizanda)"
+}

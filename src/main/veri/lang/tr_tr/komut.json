@@ -1,0 +1,16 @@
+{
+	"sampiyonlar.komut.ayar": "Denge: hasar x%s, oyunculara karşı x%s, bekleme x%s, şampiyon ayarı: %s (config/sampiyonlar.json)",
+	"sampiyonlar.komut.ayar_okunamadi": "Ayar dosyası okunamadı: %s",
+	"sampiyonlar.komut.ayar_yuklendi": "Ayarlar yeniden yüklendi.",
+	"sampiyonlar.komut.kirmizi_katildin": "Kırmızı takıma katıldın. Takım arkadaşların yeteneklerinden etkilenmez.",
+	"sampiyonlar.komut.kukla_dost": "%s dost kukla kondu. Kaldırmak için: /sampiyon kukla temizle",
+	"sampiyonlar.komut.kukla_dusman": "%s düşman kukla kondu. Kaldırmak için: /sampiyon kukla temizle",
+	"sampiyonlar.komut.kukla_kaldirildi": "%s kukla kaldırıldı.",
+	"sampiyonlar.komut.liste": "Şampiyonlar:",
+	"sampiyonlar.komut.mavi_katildin": "Mavi takıma katıldın. Takım arkadaşların yeteneklerinden etkilenmez.",
+	"sampiyonlar.komut.sampiyon_yok": "Böyle bir şampiyon yok: %s",
+	"sampiyonlar.komut.sifirlandi": "Bekleme süreleri sıfırlandı.",
+	"sampiyonlar.komut.takimdan_ciktin": "Takımdan çıktın.",
+	"sampiyonlar.komut.takimdan_ciktin2": "Takımdan ayrıldın.",
+	"sampiyonlar.komut.tus_gh": "Tuş f ya da g olmalı."
+}

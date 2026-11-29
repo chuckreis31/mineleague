@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.geri_cagir.donuldu": "Returned to base",
+	"sampiyonlar.geri_cagir.kesildi": "Recall interrupted (%s)",
+	"sampiyonlar.geri_cagir.sadece_macta": "Recall can only be used during a match.",
+	"sampiyonlar.geri_cagir.sebep.buyu": "summoner spell",
+	"sampiyonlar.geri_cagir.sebep.esya": "item",
+	"sampiyonlar.geri_cagir.sebep.gozcu_gozu": "Shattering Eye",
+	"sampiyonlar.geri_cagir.sebep.hareket": "movement",
+	"sampiyonlar.geri_cagir.sebep.hasar": "damage",
+	"sampiyonlar.geri_cagir.sebep.kitle_kontrol": "crowd control",
+	"sampiyonlar.geri_cagir.sebep.saldiri": "attack",
+	"sampiyonlar.geri_cagir.sebep.totem": "ward",
+	"sampiyonlar.geri_cagir.sebep.yetenek": "ability"
+}

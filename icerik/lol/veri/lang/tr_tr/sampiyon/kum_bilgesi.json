@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.kum_bilgesi": "Kum Bilgesi",
+	"sampiyonlar.sampiyon.kum_bilgesi.rol": "Dövüşçü · Tank",
+	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.0": "Kum Saati Darbesi",
+	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.1": "Kavuran Bakış",
+	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.2": "Mezar Alevi",
+	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.3": "Çöl Devi",
+	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.0.aciklama": "10 sn içindeki sonraki vuruşun +30-110 (+yük) fiziksel vurur, menzili artar, saldırı sayacı sıfırlanır. Bu vuruşla öldürdüğün birim +4 yük, şampiyon/büyük birim +10 yük verir. Yükler maç boyu kalıcıdır. (7,5-3,5 sn)",
+	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.1.aciklama": "Nişangahtaki düşmanı 5 sn yavaşlatır: %%35'ten başlar, saniyede %%3-15 artarak %%47-95'e çıkar; saldırı hızı da yavaşlatmanın %%75'i kadar düşer. (15-11 sn)",
+	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.2.aciklama": "Baktığın yerde ruh ateşi yakar: 50-170 (+%%60 YG) büyü, sonra 5 sn saniyede 10-34 (+%%12 YG). İçindeki rakip şampiyonların zırhı %%30-50 azalır. (12 sn)",
+	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.3.aciklama": "15 sn büyürsün: +300-600 can, +40-70 zırh ve büyü direnci, +menzil. Yarım saniyede bir çevrendeki düşmanlar azami canlarının %%1,5-2,5'i kadar büyü alır. Kum Saati Darbesi beklemesi yarıya iner. (120-80 sn)",
+	"sampiyonlar.sampiyon.kum_bilgesi.pasif": "Kumul Susuzluğu",
+	"sampiyonlar.sampiyon.kum_bilgesi.pasif.aciklama": "Normal vuruşların %%10-20 can çalar (seviyeyle artar).",
+	"sampiyonlar.yuk.kum_bilgesi": "✦ %s Yük"
+}

@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.geri_cagir.donuldu": "Üsse dönüldü",
+	"sampiyonlar.geri_cagir.kesildi": "Geri çağırma kesildi (%s)",
+	"sampiyonlar.geri_cagir.sadece_macta": "Geri çağırma sadece maçta kullanılabilir.",
+	"sampiyonlar.geri_cagir.sebep.buyu": "büyü",
+	"sampiyonlar.geri_cagir.sebep.esya": "eşya",
+	"sampiyonlar.geri_cagir.sebep.gozcu_gozu": "Parçalanan Göz",
+	"sampiyonlar.geri_cagir.sebep.hareket": "hareket",
+	"sampiyonlar.geri_cagir.sebep.hasar": "hasar",
+	"sampiyonlar.geri_cagir.sebep.kitle_kontrol": "kitle kontrol",
+	"sampiyonlar.geri_cagir.sebep.saldiri": "saldırı",
+	"sampiyonlar.geri_cagir.sebep.totem": "totem",
+	"sampiyonlar.geri_cagir.sebep.yetenek": "yetenek"
+}

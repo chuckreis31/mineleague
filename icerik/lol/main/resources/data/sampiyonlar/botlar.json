@@ -1,0 +1,405 @@
+{
+  "zorluk": {
+    "kolay": {
+      "karar": 10,
+      "geriCekil": 0.3,
+      "yetenekSans": 0.35,
+      "ulti": 0.3,
+      "savasMenzili": 1,
+      "sonVurus": 0,
+      "atilma": 0,
+      "takasCan": 0.7,
+      "takasFark": 0.3,
+      "takasMinyon": 1,
+      "takasSure": 1.5,
+      "takasBekleme": 9,
+      "oldurCan": 0.2,
+      "carpmaPayi": 1.4,
+      "karsilikEsik": 0.05,
+      "devamEsik": 0.3,
+      "karsilikSure": 1,
+      "iceriMesafe": 1.5,
+      "geriSure": 1.5,
+      "cezaCan": 2,
+      "oldurVurus": 1,
+      "ultiKalabalik": 3,
+      "ultiYaricap": 5,
+      "dostCan": 0.4,
+      "dostUltiCan": 0.25,
+      "iksirCan": 0.3,
+      "esyaCan": 0.15,
+      "sonVurusTahmin": 0,
+      "sonVurusBekle": 2.2,
+      "destekOrtakMenzil": 30,
+      "destekGeri": 2,
+      "hedefTasiyici": 0,
+      "hedefTank": 0,
+      "hedefMesafe": 0.5,
+      "itmeDakika": 10,
+      "kuleDalisVurus": 0,
+      "kuleDalisCan": 0.5,
+      "ultiTank": 0.3,
+      "durtFark": 1,
+      "cekilSure": 2,
+      "kuleArkasi": 4,
+      "katilimMesafe": 20,
+      "sayiFarki": 0,
+      "katilimCan": 0.6,
+      "epikUstunluk": 2,
+      "tehlikeMesafe": 12,
+      "tehlikePay": 0,
+      "kulePay": 0,
+      "canFark": 0.3,
+      "canFarkPay": 0
+    },
+    "orta": {
+      "karar": 4,
+      "geriCekil": 0.35,
+      "yetenekSans": 0.9,
+      "ulti": 0.6,
+      "savasMenzili": 2,
+      "sonVurus": 1,
+      "atilma": 1,
+      "takasCan": 0.5,
+      "takasFark": 0.12,
+      "takasMinyon": 2,
+      "takasSure": 2.5,
+      "takasBekleme": 4.5,
+      "oldurCan": 0.3,
+      "carpmaPayi": 1,
+      "karsilikEsik": -0.15,
+      "devamEsik": 0.2,
+      "karsilikSure": 2,
+      "iceriMesafe": 4,
+      "geriSure": 2.5,
+      "cezaCan": 0.5,
+      "oldurVurus": 2.5,
+      "ultiKalabalik": 2,
+      "ultiYaricap": 6,
+      "dostCan": 0.6,
+      "dostUltiCan": 0.35,
+      "iksirCan": 0.5,
+      "esyaCan": 0.25,
+      "sonVurusTahmin": 1,
+      "sonVurusBekle": 1.5,
+      "destekOrtakMenzil": 30,
+      "destekGeri": 1.5,
+      "hedefTasiyici": 0.25,
+      "hedefTank": 0.2,
+      "hedefMesafe": 0.2,
+      "itmeDakika": 8,
+      "kuleDalisVurus": 1,
+      "kuleDalisCan": 0.45,
+      "ultiTank": 0.85,
+      "durtFark": -0.05,
+      "cekilSure": 1.5,
+      "kuleArkasi": 4,
+      "katilimMesafe": 30,
+      "sayiFarki": 1,
+      "katilimCan": 0.45,
+      "epikUstunluk": 1,
+      "tehlikeMesafe": 12,
+      "tehlikePay": 0.1,
+      "kulePay": 0.1,
+      "canFark": 0.3,
+      "canFarkPay": 0.08
+    },
+    "zor": {
+      "karar": 3,
+      "geriCekil": 0.3,
+      "yetenekSans": 1,
+      "ulti": 0.65,
+      "savasMenzili": 3,
+      "sonVurus": 1,
+      "atilma": 1,
+      "takasCan": 0.45,
+      "takasFark": 0.08,
+      "takasMinyon": 3,
+      "takasSure": 3.5,
+      "takasBekleme": 4,
+      "oldurCan": 0.4,
+      "carpmaPayi": 1,
+      "karsilikEsik": -0.2,
+      "devamEsik": 0.15,
+      "karsilikSure": 2.5,
+      "iceriMesafe": 5,
+      "geriSure": 3,
+      "cezaCan": 0.45,
+      "oldurVurus": 3,
+      "ultiKalabalik": 2,
+      "ultiYaricap": 7,
+      "dostCan": 0.65,
+      "dostUltiCan": 0.4,
+      "iksirCan": 0.55,
+      "esyaCan": 0.3,
+      "sonVurusTahmin": 1,
+      "sonVurusBekle": 1.5,
+      "destekOrtakMenzil": 30,
+      "destekGeri": 1.5,
+      "hedefTasiyici": 0.35,
+      "hedefTank": 0.25,
+      "hedefMesafe": 0.2,
+      "itmeDakika": 7,
+      "kuleDalisVurus": 1.5,
+      "kuleDalisCan": 0.4,
+      "ultiTank": 0.9,
+      "durtFark": -0.1,
+      "cekilSure": 1,
+      "kuleArkasi": 4,
+      "katilimMesafe": 35,
+      "sayiFarki": 1,
+      "katilimCan": 0.4,
+      "epikUstunluk": 0.5,
+      "tehlikeMesafe": 12,
+      "tehlikePay": 0.12,
+      "kulePay": 0.1,
+      "canFark": 0.3,
+      "canFarkPay": 0.08
+    }
+  },
+  "takim": {
+    "evreDakika": 14,
+    "grupRoller": [
+      "orta",
+      "alt",
+      "destek"
+    ],
+    "grupEnAz": 3,
+    "grupUstunluk": 2,
+    "savunCan": 0.4,
+    "grupDagilma": 40,
+    "grupYenile": 45,
+    "odakTasiyici": 0.2,
+    "odakBonus": 0.5,
+    "savunma": {
+      "turler": [
+        "inhibKule",
+        "inhibitor",
+        "nexusKule",
+        "nexus"
+      ],
+      "mesafe": 24,
+      "minyon": 1,
+      "sampiyon": 2,
+      "hasar": 1,
+      "hasarSn": 3,
+      "nexusKat": 1.5,
+      "basla": 2,
+      "sur": 1,
+      "histerezis": 8,
+      "minyonBasina": 4,
+      "sampiyonPay": 1,
+      "yakin": 25,
+      "yapiskan": 30,
+      "savasSapma": 30
+    },
+    "epik": {
+      "yakin": 40,
+      "gizliPay": 0.5,
+      "can": 0.55,
+      "enUzun": 90,
+      "vazgecBekleme": 45,
+      "ejder": {
+        "dakika": 5,
+        "enAz": 3,
+        "roller": [
+          "orman",
+          "alt",
+          "destek",
+          "orta"
+        ]
+      },
+      "gozcu": {
+        "dakika": 15,
+        "enAz": 3,
+        "roller": [
+          "orman",
+          "ust",
+          "orta"
+        ]
+      },
+      "baron": {
+        "dakika": 20,
+        "enAz": 4,
+        "roller": [
+          "orman",
+          "ust",
+          "orta",
+          "alt",
+          "destek"
+        ]
+      }
+    }
+  },
+  "takasAgirlik": {
+    "can": 1,
+    "seviye": 0.08,
+    "minyon": 0.04,
+    "yetenek": 0.06,
+    "kule": 0.4
+  },
+  "dereceSirasi": {
+    "varsayilan": [
+      0,
+      1,
+      2
+    ]
+  },
+  "turler": {
+    "hancer_dansci": "buyucu",
+    "tilki_buyucu": "buyucu",
+    "golge_ustasi": "dovuscu",
+    "kasif": "nisanci",
+    "kor_kesis": "dovuscu"
+  },
+  "roller": {
+    "ust": [
+      "tank",
+      "dovuscu"
+    ],
+    "orman": [
+      "dovuscu",
+      "tank"
+    ],
+    "orta": [
+      "buyucu"
+    ],
+    "alt": [
+      "nisanci"
+    ],
+    "destek": [
+      "destek",
+      "tank"
+    ]
+  },
+  "secim": {
+    "anaRol": 3,
+    "yanRol": 1,
+    "gecmis": 3,
+    "gecmisCarpan": 0.15
+  },
+  "baskin": {
+    "esik": {
+      "kolay": 0.7,
+      "orta": 0.5,
+      "zor": 0.42
+    },
+    "can": 0.5,
+    "menzil": 110,
+    "canAgirlik": 0.7,
+    "dalga": 0.4,
+    "dost": 0.3,
+    "dostYok": 0.2,
+    "kalabalik": 0.35,
+    "rakipOrmanci": 0.3,
+    "ulti": 0.15,
+    "buyu": 0.1,
+    "mesafe": 0.3,
+    "kampVar": 0.1,
+    "vazgecPay": 0.25,
+    "vazgecCan": 0.35,
+    "yaklasma": 30,
+    "enUzun": 40,
+    "ara": 25,
+    "kuleDalisCan": 0.3,
+    "katilim": 15,
+    "koridorcuMenzil": 22
+  },
+  "buyuSecimi": {
+    "rol": {
+      "ust": [
+        "sicrama",
+        "isinlanma"
+      ],
+      "orman": [
+        "sicrama",
+        "carpma"
+      ],
+      "orta": [
+        "sicrama",
+        "tutusturma"
+      ],
+      "alt": [
+        "sicrama",
+        "iyilestirme"
+      ],
+      "destek": [
+        "sicrama",
+        "tutusturma"
+      ]
+    },
+    "sampiyon": {
+      "isik_buyucusu": {
+        "destek": [
+          "sicrama",
+          "iyilestirme"
+        ]
+      },
+      "peri_cadisi": {
+        "destek": [
+          "sicrama",
+          "iyilestirme"
+        ]
+      },
+      "kral_muhafizi": {
+        "ust": [
+          "sicrama",
+          "tutusturma"
+        ]
+      },
+      "ruzgar_kilici": {
+        "hepsi": [
+          "sicrama",
+          "bitkinlik"
+        ]
+      },
+      "kanli_balta": {
+        "ust": [
+          "sicrama",
+          "hayalet"
+        ]
+      },
+      "kum_bilgesi": {
+        "ust": [
+          "sicrama",
+          "hayalet"
+        ]
+      },
+      "olmez_savasci": {
+        "ust": [
+          "sicrama",
+          "tutusturma"
+        ]
+      },
+      "zehirli_izci": {
+        "ust": [
+          "sicrama",
+          "tutusturma"
+        ]
+      }
+    }
+  },
+  "buyuler": {
+    "tutusturmaCan": 0.35,
+    "sicramaCan": 0.25,
+    "kacisSicramaCan": 0.25,
+    "kurtarmaCan": 0.4,
+    "kurtarmaMesafe": 10,
+    "bitkinlikCan": 0.6,
+    "_isinlanma": "Üsten koridora Işınlanma (bütün zorluklar, ormancı hariç): can oranı isinlanmaCan üstünde, maç isinlanmaDakika'yı geçmiş, en öndeki dost kule (Serbest'te dost minyon da) isinlanmaMesafe bloktan uzak, varışın isinlanmaRakip blok çevresinde görünen rakip şampiyon ve menzilinde rakip kulesi yok.",
+    "isinlanmaCan": 0.9,
+    "isinlanmaDakika": 2,
+    "isinlanmaMesafe": 45,
+    "isinlanmaRakip": 14
+  },
+  "geriDonus": {
+    "can": 0.6,
+    "mana": 0.25,
+    "fazla": 700,
+    "rakipMesafe": 16,
+    "enAz": 900
+  },
+  "bosMac": {
+    "dakika": 3
+  }
+}

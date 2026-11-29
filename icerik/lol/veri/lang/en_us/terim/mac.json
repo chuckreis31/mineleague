@@ -1,0 +1,7 @@
+{
+	"sampiyonlar.mac.oyuncu_yok": "Not enough players (%s/%s). Join a team with /rift join.",
+	"sampiyonlar.mac.secim_basladi_vadi": "⚔ Summoner's Rift: champion select started! Pick within %s s (each champion once per team).",
+	"sampiyonlar.mac.takim_kalabalik": "%s has %s players; the limit is %s. Extra players should use /rift leave.",
+	"sampiyonlar.mac.us_yok": "Bases aren't set: /rift point blue, /rift point red (or /rift point map on the Summoner's Rift map).",
+	"sampiyonlar.mac.yasak_basladi": "⚔ Summoner's Rift: ban phase started! Within %s s, select and lock the champion you want to ban (unavailable to both teams)."
+}

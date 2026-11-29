@@ -1,0 +1,11 @@
+{
+	"sampiyonlar.bot.bilinmeyen_sampiyon": "Unknown champion: %s",
+	"sampiyonlar.bot.dolduruldu": "Added %s bots; teams are full.",
+	"sampiyonlar.bot.eklendi": "🤖 %s joined the team: %s · %s · %s",
+	"sampiyonlar.bot.liste": "Bots (%s):",
+	"sampiyonlar.bot.takim_dolu": "Team is full (5 players).",
+	"sampiyonlar.bot.temizlendi": "Removed %s bots.",
+	"sampiyonlar.bot.zorluk.kolay": "Easy",
+	"sampiyonlar.bot.zorluk.orta": "Normal",
+	"sampiyonlar.bot.zorluk.zor": "Hard"
+}

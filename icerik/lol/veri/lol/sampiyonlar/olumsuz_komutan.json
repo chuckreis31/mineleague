@@ -1,0 +1,257 @@
+{
+  "roller": [
+    "ust"
+  ],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/OlumsuzKomutanModeli), saniye. balta_yukleme ve hucum döngülü (bir tur; yük / hücum süresince döner); ruh_cagirma: W; bogurme: atılış 0,36'da (× 0,7 = 0,25 sn = E gecikme); yere_carpma: hücum sonu, çarpma 0,12'de (hasar yayın anında); gokten_indirme (ortak klip, hücumda sıçrayış): kaldırış 0,22 × 2,1 = 0,46 sn ≈ sıçrama 0,55 sn, inişte yere_carpma yerine geçer.",
+  "mcKlipSuresi": {
+    "balta_yukleme": 0.5,
+    "ruh_cagirma": 0.7,
+    "bogurme": 0.7,
+    "hucum": 0.5,
+    "yere_carpma": 0.8,
+    "gokten_indirme": 2.1
+  },
+  "can": [
+    655,
+    95
+  ],
+  "canYenileme": [
+    9,
+    0.8
+  ],
+  "mana": [
+    400,
+    52
+  ],
+  "manaYenileme": [
+    8,
+    0.6
+  ],
+  "zirh": [
+    36,
+    4.2
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    68,
+    4
+  ],
+  "saldiriHizi": 0.679,
+  "saldiriHiziOrani": 0.679,
+  "saldiriHiziArtisi": 1.3,
+  "menzil": 175,
+  "hareketHizi": 345,
+  "pasif": {
+    "durgunluk": 1.5,
+    "azalma": [
+      2,
+      21
+    ],
+    "azalmaArtis": 0.7,
+    "aralik": 0.264,
+    "enCokSure": 60,
+    "saldiriHizi": 1.75,
+    "canCalma": 1.0,
+    "canOrani": 0.1,
+    "canavarSiniri": 75,
+    "yapiCarpani": 0.4,
+    "atilmaHiz": 0.67,
+    "atilmaSure": 2.376,
+    "atilmaBekleme": 4
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        45,
+        45,
+        45,
+        45,
+        45
+      ],
+      "bekleme": [
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "yukSure": 2,
+      "menzilEnAz": 500,
+      "menzil": 850,
+      "genislik": 300,
+      "hasarEnAz": [
+        30,
+        45,
+        60,
+        75,
+        90
+      ],
+      "adEnAz": [
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8
+      ],
+      "hasarEnCok": [
+        90,
+        155,
+        220,
+        285,
+        350
+      ],
+      "adEnCok": [
+        1.2,
+        1.5,
+        1.8,
+        2.1,
+        2.4
+      ],
+      "minyonCarpani": 0.6,
+      "canavarCarpani": 1.65,
+      "sersemEsik": 1,
+      "havaEnAz": 0.5,
+      "havaEnCok": 1,
+      "sersemEnAz": 1.25,
+      "sersemEnCok": 2.25,
+      "kesilmeBekleme": 2
+    },
+    {
+      "ad": "W",
+      "mana": [
+        75,
+        80,
+        85,
+        90,
+        95
+      ],
+      "bekleme": [
+        15,
+        14,
+        13,
+        12,
+        11
+      ],
+      "kalkan": [
+        60,
+        75,
+        90,
+        105,
+        120
+      ],
+      "apOrani": 0.4,
+      "canOrani": [
+        0.08,
+        0.1,
+        0.12,
+        0.14,
+        0.16
+      ],
+      "sure": 6,
+      "tekrar": 3,
+      "yaricap": 525,
+      "hasar": [
+        40,
+        65,
+        90,
+        115,
+        140
+      ],
+      "patlamaApOrani": 0.4,
+      "hedefCanOrani": 0.14,
+      "canavarSiniri": 400,
+      "kucukCan": 4,
+      "buyukCan": 15
+    },
+    {
+      "ad": "E",
+      "mana": [
+        35,
+        40,
+        45,
+        50,
+        55
+      ],
+      "bekleme": [
+        12,
+        11,
+        10,
+        9,
+        8
+      ],
+      "gecikme": 0.25,
+      "menzil": 800,
+      "genislik": 160,
+      "hiz": 1800,
+      "hasar": [
+        65,
+        100,
+        135,
+        170,
+        205
+      ],
+      "apOrani": 0.55,
+      "yavas": [
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6
+      ],
+      "yavasSure": 2.5,
+      "zirhAzaltma": 0.25,
+      "zirhSure": 4,
+      "itmeMenzil": 1350,
+      "itmeSersem": 0.75,
+      "carpismaYaricap": 130
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        140,
+        100,
+        60
+      ],
+      "sure": 8,
+      "hizArtis": 40,
+      "hizEnCok": 950,
+      "donus": 83,
+      "hasarEnAz": [
+        150,
+        300,
+        450
+      ],
+      "bonusAdEnAz": 0.4,
+      "hasarEnCok": [
+        450,
+        900,
+        1350
+      ],
+      "bonusAdEnCok": 1.2,
+      "tamYuk": 3,
+      "yavas": [
+        0.4,
+        0.45,
+        0.5
+      ],
+      "yavasSure": 3,
+      "sersemEnAz": 0.25,
+      "sersemEnCok": 1.75,
+      "duvarSersem": 0.5,
+      "yaricap": 550,
+      "icYaricap": 275,
+      "sicrama": 300,
+      "sicramaSure": 0.55
+    }
+  ]
+}

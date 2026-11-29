@@ -1,0 +1,13 @@
+{
+	"sampiyonlar.run_mesaj.altinci_his": "%s Keskin Burun ile bir düşman totemi sezdi!",
+	"sampiyonlar.run_mesaj.ayakkabi_bekle": "Vaat Edilen Çizme: bedava çizmen gelene kadar çizme alamazsın (%s kaldı).",
+	"sampiyonlar.run_mesaj.gecersiz": "Geçersiz rün sayfası.",
+	"sampiyonlar.run_mesaj.kitap_bekleme": "Büyü Takası hazır değil (%s).",
+	"sampiyonlar.run_mesaj.kitap_degisti": "Büyü Takası: %s takıldı (tek kullanımlık).",
+	"sampiyonlar.run_mesaj.kitap_savasta": "Büyü Takası: büyü değiştirmek için 5 sn savaş dışında kalmalısın.",
+	"sampiyonlar.run_mesaj.kitap_takili": "%s zaten takılı.",
+	"sampiyonlar.run_mesaj.kitap_tekrar": "%s yakın zamanda seçildi: önce %s farklı büyü seçmelisin.",
+	"sampiyonlar.run_mesaj.macta_degismez": "Maç sırasında rünler değiştirilemez.",
+	"sampiyonlar.run_mesaj.secili": "Rünler: %s + %s",
+	"sampiyonlar.run_mesaj.uygulanmadi": "%s henüz oyunda yok."
+}

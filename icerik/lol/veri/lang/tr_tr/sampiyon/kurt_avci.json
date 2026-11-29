@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.kurt_avci": "Kurt Avcı",
+	"sampiyonlar.sampiyon.kurt_avci.rol": "Dövüşçü · Ormancı",
+	"sampiyonlar.sampiyon.kurt_avci.yetenek.0": "Kemiren Atılış",
+	"sampiyonlar.sampiyon.kurt_avci.yetenek.1": "Kızıl İz",
+	"sampiyonlar.sampiyon.kurt_avci.yetenek.2": "Tüy Kabartan Uluma",
+	"sampiyonlar.sampiyon.kurt_avci.yetenek.3": "Yere Seren Sıçrayış",
+	"sampiyonlar.sampiyon.kurt_avci.yetenek.0.aciklama": "Hedefe atılıp ısırırsın: en yüksek canının %%6-10'u (+%%120 SG, +%%100 YG) büyü; verdiğin hasarın %%25-75'i kadar iyileşirsin. İsabet etkilerini uygular. Basılı tutarsan 0,5 sn hedefe yapışıp arkasına atlarsın. (8-6 sn)",
+	"sampiyonlar.sampiyon.kurt_avci.yetenek.1.aciklama": "Pasif: canı %%50'nin altındaki düşmana %%70-110 saldırı hızı. Düşük canlı düşman şampiyonlara koşarken %%35-65 hareket hızı (%%25'in altındakilere iki katı). Etkin: en yakın düşman şampiyonu 8 sn av olarak işaretlersin. (80-40 sn)",
+	"sampiyonlar.sampiyon.kurt_avci.yetenek.2.aciklama": "2,75 sn boyunca %%35-55 daha az hasar alırsın. Tekrar bas (ya da süre bitsin): uluyup 6,7 bloktaki düşmanları 1 sn korkutursun. (15-11 sn)",
+	"sampiyonlar.sampiyon.kurt_avci.yetenek.3.aciklama": "Hareket hızının 2,5 katı kadar ileri sıçrarsın; çarptığın ilk düşman şampiyonu 1,5 sn bastırırsın: 175-525 (+%%167 bonus SG) büyü, verdiğin hasar kadar iyileşirsin. (110-70 sn)",
+	"sampiyonlar.sampiyon.kurt_avci.pasif": "Vahşi İştah",
+	"sampiyonlar.sampiyon.kurt_avci.pasif.aciklama": "Normal vuruşların 6-60,76 (+%%15 bonus SG, +%%10 YG) ek büyü hasarı verir. Canın %%50'nin altındaysa bu hasarın %%100'ü, %%25'in altındaysa %%250'si kadar iyileşirsin.",
+	"sampiyonlar.mesaj.kurt_avci.kan_avi_yok": "Kızıl İz: kokusu alınacak şampiyon yok (bekleme %%%s kısa)"
+}

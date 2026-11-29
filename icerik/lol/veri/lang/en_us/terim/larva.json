@@ -1,0 +1,7 @@
+{
+	"sampiyonlar.larva.aclik": " — Hunger of the Void: summons voidmites against structures!",
+	"sampiyonlar.larva.belirdi": "🐛 Voidgrubs appeared in the Baron pit! (each gives the team Touch of the Void, which burns structures)",
+	"sampiyonlar.larva.cekildi": "🐛 The Voidgrubs left the pit.",
+	"sampiyonlar.larva.kesti.dost": "🐛 Your team slew a Voidgrub: Touch of the Void %s/%s%s",
+	"sampiyonlar.larva.kesti.rakip": "🐛 The enemy team slew a Voidgrub: Touch of the Void %s/%s%s"
+}

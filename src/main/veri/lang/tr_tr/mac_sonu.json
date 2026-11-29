@@ -1,0 +1,19 @@
+{
+	"sampiyonlar.mac_sonu.alinan": "Alınan",
+	"sampiyonlar.mac_sonu.baslik": "Maç Sonu",
+	"sampiyonlar.mac_sonu.berabere": "MAÇ BİTTİ",
+	"sampiyonlar.mac_sonu.cs": "Minyon",
+	"sampiyonlar.mac_sonu.hasar": "Hasar",
+	"sampiyonlar.mac_sonu.ipucu": "Esc: kapat  ·  /sampiyon sonuc: yeniden aç",
+	"sampiyonlar.mac_sonu.iyilestirme": "İyileşt.",
+	"sampiyonlar.mac_sonu.kazanan": "★ ZAFER",
+	"sampiyonlar.mac_sonu.kda": "Ö/Ö/A",
+	"sampiyonlar.mac_sonu.kirmizi_kazandi": "KIRMIZI TAKIM KAZANDI",
+	"sampiyonlar.mac_sonu.mavi_kazandi": "MAVİ TAKIM KAZANDI",
+	"sampiyonlar.mac_sonu.oyuncu": "Oyuncu",
+	"sampiyonlar.mac_sonu.sekme_grafik": "Hasar Grafiği",
+	"sampiyonlar.mac_sonu.sekme_ozet": "Özet",
+	"sampiyonlar.mac_sonu.sure": "Süre %s",
+	"sampiyonlar.mac_sonu.totem": "Totem",
+	"sampiyonlar.mac_sonu.yok": "Henüz biten bir maç yok."
+}

@@ -1,0 +1,188 @@
+package com.kuzencraft.sampiyonlar.client;
+
+import com.kuzencraft.sampiyonlar.Sampiyonlar;
+import com.kuzencraft.sampiyonlar.network.DuyuruPayload;
+import java.util.ArrayDeque;
+import java.util.Iterator;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+
+/**
+ * Maç duyuruları (LoL duyurucusu gibi; sunucu {@code mac.Duyurular}): ekranın üst ortasında kısa süreli büyük başlık,
+ * solunda öldürenin, sağında ölenin portresi, altında adlar. Renk göreli: kazançlı takım senin takımınsa mavi, değilse
+ * kırmızı ({@link TakimRengi}). Duyurular sırayla gösterilir (en fazla {@link #KUYRUK} bekler), her biri başlarken
+ * vanilla seslerden kısa, abartısız bir işaret çalar (Riot ses dosyası yok).
+ */
+public class DuyuruHud implements HudElement {
+	private static final int KUYRUK = 4;
+	private static final int MAVI = 0x55AAFF, KIRMIZI = 0xFF5555;
+	private static final int PORTRE = 24;
+
+	private static final ArrayDeque<DuyuruPayload> BEKLEYEN = new ArrayDeque<>();
+	private static DuyuruPayload simdiki;
+	private static long baslangic;
+
+	/** Testler için: gösterilmeye başlanan duyuru sayısı ve son başlık (çevrilmiş). */
+	public static volatile int gosterilen;
+	public static volatile String sonBaslik = "";
+	public static volatile String sonAlt = "";
+	/** Testler için: son başlığın rengi dost (mavi) muydu. */
+	public static volatile boolean sonDost;
+
+	public static void kaydet() {
+		ClientPlayNetworking.registerGlobalReceiver(DuyuruPayload.TYPE, (payload, context) -> al(payload));
+		HudElementRegistry.addLast(Sampiyonlar.id("duyuru"), new DuyuruHud());
+	}
+
+	public static synchronized void al(DuyuruPayload d) {
+		BEKLEYEN.addLast(d);
+		// Kuyruk taşarsa önce sıradan öldürme başlıkları düşer, yoksa en eskisi
+		while (BEKLEYEN.size() > KUYRUK) {
+			boolean dustu = false;
+			for (Iterator<DuyuruPayload> it = BEKLEYEN.iterator(); it.hasNext();) {
+				String t = it.next().tur();
+				if (t.equals("oldurme") || t.equals("idam")) {
+					it.remove();
+					dustu = true;
+					break;
+				}
+			}
+			if (!dustu) BEKLEYEN.removeFirst();
+		}
+	}
+
+	public static synchronized void sifirla() {
+		BEKLEYEN.clear();
+		simdiki = null;
+	}
+
+	/** Gösterimde ya da sırada duyuru var mı (testler için). */
+	public static synchronized int bekleyen() {
+		return BEKLEYEN.size() + (simdiki == null ? 0 : 1);
+	}
+
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor g, DeltaTracker delta) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.level == null) return;
+		long simdi = mc.level.getGameTime();
+		DuyuruPayload d;
+		synchronized (DuyuruHud.class) {
+			if (simdiki != null && simdi - baslangic >= simdiki.sure()) simdiki = null;
+			if (simdiki == null && !BEKLEYEN.isEmpty()) {
+				simdiki = BEKLEYEN.removeFirst();
+				baslangic = simdi;
+				basla(mc, simdiki);
+			}
+			d = simdiki;
+		}
+		if (d == null) return;
+		float t = simdi - baslangic + delta.getGameTimeDeltaPartialTick(false);
+		float gorunur = Math.max(0, Math.min(1, Math.min(t / 4F, (d.sure() - t) / 8F)));
+		if (gorunur <= 0.02F) return;
+		boolean dost = TakimRengi.dost(d.takim());
+		int renk = dost ? MAVI : KIRMIZI, karsi = dost ? KIRMIZI : MAVI;
+		Font f = mc.font;
+		String baslik = baslik(mc, d, dost), alt = alt(d);
+		int a = (int) (gorunur * 255);
+
+		float buyuk = d.tur().equals("ace") || d.tur().equals("coklu") && d.sayi() >= 5 ? 2.6F : 2.1F;
+		// Açılışta hafif büyüyüp yerine oturur
+		float olcek = buyuk * (t < 4 ? 1.25F - 0.25F * t / 4F : 1F);
+		int cx = g.guiWidth() / 2, cy = Math.max(40, g.guiHeight() / 5);
+		int baslikW = (int) (f.width(baslik) * buyuk);
+		boolean solP = !d.oldurenSampiyon().isEmpty(), sagP = !d.kurbanSampiyon().isEmpty();
+		// Bant başlığa göre simetrik: tek portre olsa da iki yanda yer açılır
+		int bant = Math.max(baslikW, f.width(alt)) + 24 + (solP || sagP ? 2 * (PORTRE + 10) : 0);
+		int ust = cy - PORTRE / 2 - 4, alt0 = cy + PORTRE / 2 + 12;
+		// Koyu yarı saydam bant + takım rengi kenar çizgileri
+		g.fill(cx - bant / 2, ust, cx + bant / 2, alt0, ((int) (gorunur * 0x90) << 24));
+		g.fill(cx - bant / 2, ust - 1, cx + bant / 2, ust, (a << 24) | renk);
+		g.fill(cx - bant / 2, alt0, cx + bant / 2, alt0 + 1, (a << 24) | renk);
+
+		// Başlık (büyük, gölgeli)
+		g.pose().pushMatrix();
+		g.pose().translate(cx, cy - 4);
+		g.pose().scale(olcek, olcek);
+		g.text(f, baslik, -f.width(baslik) / 2, -4, (a << 24) | renk, true);
+		g.pose().popMatrix();
+		if (!alt.isEmpty()) g.centeredText(f, alt, cx, cy + PORTRE / 2 - 2, (a << 24) | 0xFFFFFF);
+
+		// Portreler: solda öldüren (kazançlı takım rengi çerçeve), sağda ölen (soluk, karşı renk çerçeve)
+		int px = cx - baslikW / 2 - 12 - PORTRE, py = cy - PORTRE / 2 - 2;
+		if (solP) portre(g, d.oldurenSampiyon(), px, py, renk, a, 0xFFFFFF);
+		if (sagP) portre(g, d.kurbanSampiyon(), cx + baslikW / 2 + 12, py, karsi, a, 0x8A8A8A);
+	}
+
+	private static void portre(GuiGraphicsExtractor g, String sampiyon, int x, int y, int cerceve, int a, int ton) {
+		g.fill(x - 2, y - 2, x + PORTRE + 2, y + PORTRE + 2, (a << 24) | cerceve);
+		g.blit(RenderPipelines.GUI_TEXTURED, Dokular.portre(sampiyon), x, y, 0, 0, PORTRE, PORTRE, PORTRE, PORTRE, (a << 24) | ton);
+	}
+
+	/** Bakana göre başlık metni. */
+	static String baslik(Minecraft mc, DuyuruPayload d, boolean dost) {
+		String ben = mc.player == null ? "" : mc.player.getScoreboardName();
+		String k = "sampiyonlar.duyuru.";
+		return switch (d.tur()) {
+			case "oldurme" -> I18n.get(k + (d.olduren().equals(ben) ? "oldurme.ben" : d.kurban().equals(ben) ? "oldurme.bana" : dost ? "oldurme.dost" : "oldurme.rakip"));
+			case "coklu" -> I18n.get(k + "coklu." + Math.min(5, d.sayi()));
+			case "seri" -> I18n.get(k + "seri." + Math.min(8, d.sayi()));
+			case "ace" -> I18n.get(k + (dost ? "ace.dost" : "ace.rakip"));
+			case "yapi" -> I18n.get(k + (dost ? "yapi.dost" : "yapi.rakip"), I18n.get("sampiyonlar.yapi." + d.ek()));
+			case "epik" -> I18n.get(k + "epik." + d.ek() + (dost ? ".dost" : ".rakip"));
+			default -> I18n.get(k + d.tur());
+		};
+	}
+
+	/** Alt satır: adlar. */
+	static String alt(DuyuruPayload d) {
+		String k = "sampiyonlar.duyuru.alt.";
+		return switch (d.tur()) {
+			case "seri" -> I18n.get(k + "seri", d.olduren(), d.sayi());
+			case "kapatma" -> I18n.get(k + "kapatma", d.olduren(), d.kurban(), d.sayi());
+			case "idam" -> d.kurban();
+			case "ace", "yapi", "epik" -> d.olduren().isEmpty() ? "" : I18n.get(k + "son_darbe", d.olduren());
+			default -> d.olduren().isEmpty() ? d.kurban() : d.olduren() + "  ⚔  " + d.kurban();
+		};
+	}
+
+	private static void basla(Minecraft mc, DuyuruPayload d) {
+		boolean dost = TakimRengi.dost(d.takim());
+		gosterilen++;
+		sonBaslik = baslik(mc, d, dost);
+		sonAlt = alt(d);
+		sonDost = dost;
+		switch (d.tur()) {
+			case "oldurme" -> ses(mc, dost ? SoundEvents.NOTE_BLOCK_CHIME.value() : SoundEvents.NOTE_BLOCK_BASS.value(), dost ? 1.4F : 0.8F, 0.5F);
+			case "idam" -> ses(mc, SoundEvents.NOTE_BLOCK_BASS.value(), 0.6F, 0.5F);
+			case "ilk_kan" -> ses(mc, SoundEvents.BELL_BLOCK, 1.2F, 0.45F);
+			case "coklu" -> {
+				if (d.sayi() >= 5) ses(mc, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, dost ? 1.0F : 0.75F, 0.45F);
+				else {
+					ses(mc, SoundEvents.NOTE_BLOCK_PLING.value(), 0.8F + 0.2F * d.sayi(), 0.55F);
+					ses(mc, SoundEvents.NOTE_BLOCK_HARP.value(), 0.6F + 0.2F * d.sayi(), 0.4F);
+				}
+			}
+			case "seri" -> ses(mc, SoundEvents.NOTE_BLOCK_HARP.value(), 0.9F + 0.1F * Math.min(8, d.sayi() - 3), 0.55F);
+			case "kapatma" -> ses(mc, SoundEvents.ANVIL_LAND, 1.5F, 0.25F);
+			case "ace" -> ses(mc, SoundEvents.BELL_RESONATE, dost ? 1.0F : 0.7F, 0.6F);
+			case "yapi" -> ses(mc, dost ? SoundEvents.NOTE_BLOCK_IRON_XYLOPHONE.value() : SoundEvents.NOTE_BLOCK_BASS.value(), dost ? 1.2F : 0.6F, 0.6F);
+			case "epik" -> ses(mc, dost ? SoundEvents.BEACON_POWER_SELECT : SoundEvents.BEACON_DEACTIVATE, dost ? 1.2F : 0.9F, 0.5F);
+			default -> {}
+		}
+	}
+
+	private static void ses(Minecraft mc, SoundEvent s, float perde, float ses) {
+		mc.getSoundManager().play(SimpleSoundInstance.forUI(s, perde, ses));
+	}
+}

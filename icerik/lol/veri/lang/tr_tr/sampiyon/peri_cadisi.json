@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.peri_cadisi": "Peri Cadısı",
+	"sampiyonlar.sampiyon.peri_cadisi.rol": "Destek · Büyücü",
+	"sampiyonlar.sampiyon.peri_cadisi.yetenek.0": "Peri Tozu Oku",
+	"sampiyonlar.sampiyon.peri_cadisi.yetenek.1": "Kaprisli Büyü",
+	"sampiyonlar.sampiyon.peri_cadisi.yetenek.2": "Kılavuz Peri",
+	"sampiyonlar.sampiyon.peri_cadisi.yetenek.3": "Dev Çiçeklenme",
+	"sampiyonlar.sampiyon.peri_cadisi.yetenek.0.aciklama": "Sen ve Pırıl nişan yönüne birer delici mızrak atarsınız: 60-200 (+%%50 YG) büyü, %%80 yavaşlatma (2 sn'de azalır). İkinci mızrak aynı hedefe %%50 vurur. (7 sn)",
+	"sampiyonlar.sampiyon.peri_cadisi.yetenek.1.aciklama": "Düşman: 1,2-2 sn zararsız bir hayvancığa döner (yetenek ve saldırı yok, yavaş). Dost/kendin: 3-4 sn %%20-30 saldırı hızı ve %%25 (+%%5/100 YG) hareket hızı. Kimseye bakmıyorsan kendine. (18 sn)",
+	"sampiyonlar.sampiyon.peri_cadisi.yetenek.2.aciklama": "Dost/kendin: 70-230 (+%%50 YG) kalkan (2,5 sn), Pırıl 6,25 sn onunla gider. Düşman: aynı miktar büyü hasarı, Pırıl 4 sn onu izler (mızrağı oradan atar). (10-8 sn)",
+	"sampiyonlar.sampiyon.peri_cadisi.yetenek.3.aciklama": "Dostunu ya da kendini 7 sn büyütürsün: +275-575 (+%%55 YG) can, %%40 boyut; çevresindeki düşmanlar 1 sn havaya kalkar, sonra çevresinde %%30-60 yavaşlar. (120-80 sn)",
+	"sampiyonlar.sampiyon.peri_cadisi.pasif": "Peri Kıvılcımları",
+	"sampiyonlar.sampiyon.peri_cadisi.pasif.aciklama": "Perin Pırıl yanında uçar. Taşıyıcısı (sen ya da Kılavuz Peri ile dostun) her normal vuruş yaptığında Pırıl hedefe 3 küçük mermi atar: her biri 5-39 (+%%5 YG) büyü. Yoldaki ilk düşmana çarparlar."
+}

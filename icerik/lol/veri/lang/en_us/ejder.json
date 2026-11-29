@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.ejder.bulut": "Cloud Drake",
+	"sampiyonlar.ejder.bulut.aciklama": "+5%% movement speed out of combat",
+	"sampiyonlar.ejder.cehennem": "Infernal Drake",
+	"sampiyonlar.ejder.cehennem.aciklama": "+3%% attack damage and ability power",
+	"sampiyonlar.ejder.dag": "Mountain Drake",
+	"sampiyonlar.ejder.dag.aciklama": "+5%% armor and magic resist",
+	"sampiyonlar.ejder.hextech": "Hextech Drake",
+	"sampiyonlar.ejder.hextech.aciklama": "+5 ability haste and +5%% attack speed",
+	"sampiyonlar.ejder.kimya": "Chemtech Drake",
+	"sampiyonlar.ejder.kimya.aciklama": "+6%% heal and shield power",
+	"sampiyonlar.ejder.okyanus": "Ocean Drake",
+	"sampiyonlar.ejder.okyanus.aciklama": "restores 2%% of missing health every 5 s"
+}

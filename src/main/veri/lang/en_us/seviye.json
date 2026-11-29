@@ -1,0 +1,7 @@
+{
+	"sampiyonlar.seviye.atladi": "Level %s!  Skill points: %s  (Ctrl + 1/2/3/4 to level up)",
+	"sampiyonlar.seviye.en_ust": "This ability is already at max rank.",
+	"sampiyonlar.seviye.puan_yok": "You have no skill points.",
+	"sampiyonlar.seviye.ulti": "Your ultimate can be leveled at levels 6, 11 and 16.",
+	"sampiyonlar.seviye.yuksek_seviye": "You need a higher level to unlock this rank."
+}

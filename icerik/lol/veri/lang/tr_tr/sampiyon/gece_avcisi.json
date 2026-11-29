@@ -1,0 +1,16 @@
+{
+	"sampiyonlar.sampiyon.gece_avcisi": "Gece Avcısı",
+	"sampiyonlar.sampiyon.gece_avcisi.rol": "Nişancı · Avcı",
+	"sampiyonlar.sampiyon.gece_avcisi.yetenek.0": "Gece Yarısı Taklası",
+	"sampiyonlar.sampiyon.gece_avcisi.yetenek.1": "Üçüncü Yara",
+	"sampiyonlar.sampiyon.gece_avcisi.yetenek.2": "Taşa Çakılı",
+	"sampiyonlar.sampiyon.gece_avcisi.yetenek.3": "Aysız Nöbet",
+	"sampiyonlar.sampiyon.gece_avcisi.yetenek.0.aciklama": "WASD yönüne yuvarlanırsın. 3 sn içindeki sonraki saldırın +%%75-115 SG (+%%50 YG) fiziksel hasar verir. (6-2 sn)",
+	"sampiyonlar.sampiyon.gece_avcisi.yetenek.1.aciklama": "Pasif: aynı hedefe 3. vuruş, en yüksek canının %%4-10'u kadar (en az 40-100) gerçek hasar verir.",
+	"sampiyonlar.sampiyon.gece_avcisi.yetenek.2.aciklama": "Hedefi geri itersin: 50-190 (+%%50 bonus SG). Duvara çarparsa +75-285 (+%%75 bonus SG) ve 1,5 sn sersemler. (20-12 sn)",
+	"sampiyonlar.sampiyon.gece_avcisi.yetenek.3.aciklama": "8-12 sn +35-65 saldırı gücü. Gece Yarısı Taklası seni 1 sn görünmez yapar, %%30-50 daha sık dolar. Son 3 sn'de vurduğun şampiyon ölürse süre 4 sn uzar (en çok ilk süresine). (100-70 sn)",
+	"sampiyonlar.mesaj.gece_avcisi.son_saat": "Aysız Nöbet! Gece Yarısı Taklası artık seni görünmez yapıyor.",
+	"sampiyonlar.mesaj.gece_avcisi.duvar": "Duvara çivilendi! Sersemledi.",
+	"sampiyonlar.sampiyon.gece_avcisi.pasif": "Av Sezgisi",
+	"sampiyonlar.sampiyon.gece_avcisi.pasif.aciklama": "Yakındaki görünür bir düşman şampiyona doğru giderken +30 hareket hızı (Aysız Nöbet'te 3 katı). Onu gözden kaybedince 2 sn sürer."
+}

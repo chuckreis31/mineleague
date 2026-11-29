@@ -1,0 +1,10 @@
+{
+	"sampiyonlar.isinlanma.dost_kontrol_totemi": "Dost kontrol totemi",
+	"sampiyonlar.isinlanma.dost_kule": "Dost kule",
+	"sampiyonlar.isinlanma.dost_minyon": "Dost minyon",
+	"sampiyonlar.isinlanma.dost_totem": "Dost totem",
+	"sampiyonlar.isinlanma.gecersiz": "Oraya ışınlanamazsın: dost kule, minyon ya da totem seç.",
+	"sampiyonlar.isinlanma.hedef": "%s  (can %%%s)",
+	"sampiyonlar.isinlanma.hedef_sec": "Işınlanma: hedefi seç",
+	"sampiyonlar.isinlanma.ipucu": "Sol tık: dost kule / minyon / totem   •   Sağ tık, Esc: vazgeç"
+}

@@ -1,0 +1,16 @@
+{
+	"sampiyonlar.sampiyon.lanetli_mumya": "Cursed Mummy",
+	"sampiyonlar.sampiyon.lanetli_mumya.rol": "Tank · Vanguard",
+	"sampiyonlar.sampiyon.lanetli_mumya.yetenek.0": "Linen Lasso",
+	"sampiyonlar.sampiyon.lanetli_mumya.yetenek.0.aciklama": "2 charges. A bandage hits the first enemy: 70-170 (+85%% AP) magic, 1 s stun; you are pulled to it. 3 s between casts. (charge: 16-12 s)",
+	"sampiyonlar.sampiyon.lanetli_mumya.yetenek.1": "Tearful Aura",
+	"sampiyonlar.sampiyon.lanetli_mumya.yetenek.1.aciklama": "Toggle: every 0.5 s, 5 + 0.5-1%% of your max health (+0.25%% per 100 AP) magic around you. 8 mana per second. (1 s)",
+	"sampiyonlar.sampiyon.lanetli_mumya.yetenek.2": "Crying Fit",
+	"sampiyonlar.sampiyon.lanetli_mumya.yetenek.2.aciklama": "Passive: physical damage you take is reduced by 5-13 (+3%% bonus armor and magic resist) (at most half). Active: 65-185 (+50%% AP) magic around you. Each basic attack you take shortens the cooldown by 0.75 s. (9-5 s)",
+	"sampiyonlar.sampiyon.lanetli_mumya.yetenek.3": "Lonely Wail",
+	"sampiyonlar.sampiyon.lanetli_mumya.yetenek.3.aciklama": "Everyone around you takes 200-400 (+80%% AP) magic, a 1.5 s stun and the curse. (150-100 s)",
+	"sampiyonlar.sampiyon.lanetli_mumya.pasif": "Wrapped Curse",
+	"sampiyonlar.sampiyon.lanetli_mumya.pasif.aciklama": "Your basic attacks curse for 3 s. A cursed enemy takes an extra 10%% of all magic damage it receives, from anyone, as true damage.",
+	"sampiyonlar.mesaj.lanetli_mumya.umutsuzluk_mana": "Tearful Aura: not enough mana",
+	"sampiyonlar.yuk.lanetli_mumya": "Bandage %s/%s"
+}

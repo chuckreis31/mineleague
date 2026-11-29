@@ -1,0 +1,222 @@
+{
+  "roller": [
+    "orman"
+  ],
+  "kaynak": "ENERJI",
+  "_mcKlipSuresi": "3B model klipleri (düz vuruş klibinin süresi saldırı aralığından, buradaki yalnız yedek; client/model/sampiyon/KorKesisModeli), saniye. avuc_itme: itiş 0,42'de (× 0,6 = 0,25 sn = Q gecikme); yere_yumruk ve donen_tekme vuruş 0,36'da (× 0,7 = 0,25 sn = E / R gecikme); atilma W atılması.",
+  "mcKlipSuresi": {
+    "avuc_itme": 0.6,
+    "atilma": 0.6,
+    "yere_yumruk": 0.7,
+    "donen_tekme": 0.7,
+    "sag_yumruk": 0.5,
+    "sol_yumruk": 0.5,
+    "on_tekme": 0.6
+  },
+  "can": [
+    645,
+    108
+  ],
+  "canYenileme": [
+    7.5,
+    0.7
+  ],
+  "mana": [
+    200,
+    0
+  ],
+  "manaYenileme": [
+    50,
+    0
+  ],
+  "zirh": [
+    36,
+    4.5
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    66,
+    3.4
+  ],
+  "saldiriHizi": 0.651,
+  "saldiriHiziOrani": 0.651,
+  "saldiriHiziArtisi": 3,
+  "menzil": 125,
+  "hareketHizi": 345,
+  "pasif": {
+    "saldiriHizi": 0.4,
+    "vurusSayisi": 2,
+    "sure": 3,
+    "enerji": [
+      20,
+      30,
+      40
+    ],
+    "enerjiSeviyeleri": [
+      1,
+      7,
+      13
+    ],
+    "ikinciVurusCarpani": 0.5
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "tekrarMana": 25,
+      "bekleme": [
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "gecikme": 0.25,
+      "menzil": 1200,
+      "genislik": 120,
+      "hiz": 1800,
+      "hasar": [
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "bonusAdOrani": 0.9,
+      "isaretSure": 3,
+      "tekrarSure": 3,
+      "tekrarMenzil": 1250,
+      "atilmaHizi": 1350,
+      "atilmaHareketOrani": 1.0,
+      "tekrarHasar": [
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "tekrarBonusAdOrani": 0.9,
+      "eksikCanCarpani": 1.0,
+      "kopmaMesafesi": 2000
+    },
+    {
+      "ad": "W",
+      "mana": [
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "tekrarMana": 25,
+      "bekleme": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "menzil": 700,
+      "atilmaHizi": 1350,
+      "atilmaHareketOrani": 1.0,
+      "kalkan": [
+        60,
+        105,
+        150,
+        195,
+        240
+      ],
+      "kalkanApOrani": 0.8,
+      "kalkanSure": 2,
+      "tekrarSure": 3,
+      "totemAramaYaricap": 100,
+      "omnivamp": [
+        0.1,
+        0.14,
+        0.18,
+        0.22,
+        0.26
+      ],
+      "omnivampSure": 4
+    },
+    {
+      "ad": "E",
+      "mana": [
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "tekrarMana": 25,
+      "bekleme": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "gecikme": 0.25,
+      "yaricap": 450,
+      "hasar": [
+        35,
+        60,
+        85,
+        110,
+        135
+      ],
+      "adOrani": 0.9,
+      "gorusSure": 4,
+      "tekrarSure": 3,
+      "tekrarGecikme": 0.1,
+      "yavasYaricap": 550,
+      "yavas": [
+        0.35,
+        0.45,
+        0.55,
+        0.65,
+        0.75
+      ],
+      "yavasSure": 4
+    },
+    {
+      "ad": "R",
+      "mana": [
+        0,
+        0,
+        0
+      ],
+      "bekleme": [
+        110,
+        85,
+        60
+      ],
+      "gecikme": 0.25,
+      "menzil": 375,
+      "tekmeMesafe": 800,
+      "tekmeSure": 0.8,
+      "carpismaYaricap": 160,
+      "hasar": [
+        150,
+        350,
+        550
+      ],
+      "bonusAdOrani": 2.0,
+      "bonusCanOrani": [
+        0.12,
+        0.15,
+        0.18
+      ],
+      "havaSure": 1
+    }
+  ]
+}

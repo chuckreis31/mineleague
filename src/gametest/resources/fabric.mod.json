@@ -1,0 +1,12 @@
+{
+	"schemaVersion": 1,
+	"id": "sampiyonlar-test",
+	"version": "1.0.0",
+	"name": "Şampiyon Yetenekleri Testleri",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.kuzencraft.sampiyonlar.test.YabanciTestModu"],
+		"client": ["com.kuzencraft.sampiyonlar.test.YabanciTestModuIstemci", "com.kuzencraft.sampiyonlar.test.BaslangicBekcisi"],
+		"fabric-client-gametest": ["com.kuzencraft.sampiyonlar.test.TumTestler"]
+	}
+}

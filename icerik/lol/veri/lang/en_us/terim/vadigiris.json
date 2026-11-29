@@ -1,0 +1,12 @@
+{
+	"sampiyonlar.vadigiris.baslat_ipucu": "Click: open the team lobby (/rift start)",
+	"sampiyonlar.vadigiris.cikilmaz": "Match in progress: you can't leave the Rift",
+	"sampiyonlar.vadigiris.istek_geldi": "%s entered Summoner's Rift and wants to play a match. %s",
+	"sampiyonlar.vadigiris.istek_iletildi": "You entered Summoner's Rift. There is no match right now; your request was sent to the admins.",
+	"sampiyonlar.vadigiris.itildi": "A match is in progress: only its players can enter the Rift",
+	"sampiyonlar.vadigiris.katil_ipucu": "Click: join the smaller team (/rift join)",
+	"sampiyonlar.vadigiris.lobi_acik": "You entered Summoner's Rift. The team lobby is open: %s",
+	"sampiyonlar.vadigiris.mac_suruyor": "A match is in progress on Summoner's Rift; only its players can enter. Want to spectate? %s",
+	"sampiyonlar.vadigiris.mac_yok_op": "You entered Summoner's Rift. There is no match right now: %s",
+	"sampiyonlar.vadigiris.yonetici_yok": "You entered Summoner's Rift. There is no match right now; an admin has to open the lobby to start one."
+}

@@ -1,0 +1,185 @@
+{
+  "roller": [
+    "destek"
+  ],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/ZincirBekcisiModeli), saniye. Düz vuruş sol_supurme / sol_atis saldırı aralığına gerilir (buradaki yedek). kanca_atma Q: fırlatma 0,36 × 0,6 = 0,22 sn; fener_atma W (savurma 0,4 × 0,6 = 0,24 sn); zincir_cekme E (çekiş 0,35 × 0,6 = 0,21 sn); R ortak yere_vurma (animasyon.json).",
+  "mcKlipSuresi": {
+    "sol_supurme": 0.6,
+    "sol_atis": 0.6,
+    "kanca_atma": 0.6,
+    "fener_atma": 0.6,
+    "zincir_cekme": 0.6
+  },
+  "can": [
+    620,
+    120
+  ],
+  "canYenileme": [
+    7,
+    0.55
+  ],
+  "mana": [
+    274,
+    44
+  ],
+  "manaYenileme": [
+    6,
+    0.8
+  ],
+  "zirh": [
+    33,
+    0
+  ],
+  "buyuDirenci": [
+    30,
+    1.55
+  ],
+  "saldiriGucu": [
+    54,
+    2.2
+  ],
+  "saldiriHizi": 0.625,
+  "saldiriHiziOrani": 0.625,
+  "saldiriHiziArtisi": 3.5,
+  "menzil": 450,
+  "hareketHizi": 330,
+  "pasif": {
+    "ruhBasiZirh": 1,
+    "ruhBasiAp": 1,
+    "menzil": 1900
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mcAtilmaHizi": 1.4,
+      "mcAtilmaSure": 1,
+      "mcCekisHizi": 0.7,
+      "mcCekisSure": 0.7,
+      "mana": [
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "bekleme": [
+        19,
+        16.5,
+        14,
+        11.5,
+        9
+      ],
+      "menzil": 1100,
+      "genislik": 140,
+      "hiz": 1900,
+      "hasar": [
+        100,
+        150,
+        200,
+        250,
+        300
+      ],
+      "apOrani": 0.9,
+      "sersem": 1.5,
+      "pencere": 1.5,
+      "beklemeIadesi": 2,
+      "kendiYavas": 0.2,
+      "kendiYavasSure": 1
+    },
+    {
+      "ad": "W",
+      "mcCekisHizi": 1.3,
+      "mcCekisSure": 1.25,
+      "mana": [
+        50,
+        55,
+        60,
+        65,
+        70
+      ],
+      "bekleme": [
+        21,
+        20,
+        19,
+        18,
+        17
+      ],
+      "menzil": 950,
+      "yaricap": 150,
+      "sure": 6,
+      "kalkan": [
+        50,
+        70,
+        90,
+        110,
+        130
+      ],
+      "ruhBasiKalkan": 2,
+      "kalkanSure": 4
+    },
+    {
+      "ad": "E",
+      "mcSavurmaGucu": 0.9,
+      "mana": [
+        60,
+        65,
+        70,
+        75,
+        80
+      ],
+      "bekleme": [
+        13,
+        12.25,
+        11.5,
+        10.75,
+        10
+      ],
+      "menzil": 550,
+      "genislik": 220,
+      "savurma": 200,
+      "hasar": [
+        65,
+        110,
+        155,
+        200,
+        245
+      ],
+      "apOrani": 0.6,
+      "yavaslatma": [
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4
+      ],
+      "yavasSure": 1
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        120,
+        100,
+        80
+      ],
+      "duvarBoyu": 470,
+      "yaricap": 400,
+      "sure": 4,
+      "hasar": [
+        200,
+        350,
+        500
+      ],
+      "apOrani": 1.0,
+      "yavaslatma": 0.99,
+      "ilkSure": 2,
+      "sonrakiSure": 1,
+      "kirmaBekleme": 1
+    }
+  ]
+}

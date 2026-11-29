@@ -1,0 +1,8 @@
+{
+	"sampiyonlar.istemci.atis_gostergeli": "Cast mode: INDICATOR (hold, release to cast, right-click to cancel)",
+	"sampiyonlar.istemci.atis_hizli": "Cast mode: QUICK (casts on press)",
+	"sampiyonlar.istemci.buyu_macta": "Summoner spells can't be changed during a match; choose them with U in champion select or outside a match.",
+	"sampiyonlar.istemci.menzil_acik": "Attack range ring: on",
+	"sampiyonlar.istemci.menzil_kapali": "Attack range ring: off",
+	"sampiyonlar.istemci.yetenek_iptal": "Ability cancelled"
+}

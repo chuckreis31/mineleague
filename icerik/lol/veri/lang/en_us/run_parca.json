@@ -1,0 +1,16 @@
+{
+	"sampiyonlar.run_parca.adaptif": "Adaptive Force",
+	"sampiyonlar.run_parca.adaptif.aciklama": "+9 adaptive force (5.4 AD or 9 AP).",
+	"sampiyonlar.run_parca.can": "Health",
+	"sampiyonlar.run_parca.can.aciklama": "+65 health.",
+	"sampiyonlar.run_parca.can_olcekli": "Growing Health",
+	"sampiyonlar.run_parca.can_olcekli.aciklama": "+10-180 health (by level).",
+	"sampiyonlar.run_parca.hareket": "Move Speed",
+	"sampiyonlar.run_parca.hareket.aciklama": "+2.5%% move speed.",
+	"sampiyonlar.run_parca.saldiri_hizi": "Attack Speed",
+	"sampiyonlar.run_parca.saldiri_hizi.aciklama": "+10%% attack speed.",
+	"sampiyonlar.run_parca.sebat": "Tenacity and Slow Resist",
+	"sampiyonlar.run_parca.sebat.aciklama": "+15%% tenacity and slow resist.",
+	"sampiyonlar.run_parca.yetenek_hizi": "Ability Haste",
+	"sampiyonlar.run_parca.yetenek_hizi.aciklama": "+8 ability haste."
+}

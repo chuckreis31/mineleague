@@ -1,0 +1,57 @@
+{
+  "asistPenceresi": 10,
+  "_dogma": "Yeniden doğma (wiki Death, Summoner's Rift; wiki.leagueoflegends.com, Kasım 2026, V26.22'de değişmedi): süre = BRW[seviye] × (1 + TIF). BRW seviye 1-18 (sn). TIF 15:00'ten önce 0; sonra her yarım dakikada bir artar: dilim [başlangıç dk, bitiş dk, yarım dakika başına artış]; artış sayısı = tavan(2 × (dk − başlangıç)), dilim sonunda durur; TIF en çok %50 (18. seviyede en çok 78,75 sn). Çevrimdışı ölü de sayar (Mac).",
+  "dogma": {
+    "brw": [
+      10,
+      10,
+      12,
+      12,
+      14,
+      16,
+      20,
+      25,
+      28,
+      32.5,
+      35,
+      37.5,
+      40,
+      42.5,
+      45,
+      47.5,
+      50,
+      52.5
+    ],
+    "tifDilimleri": [
+      [
+        15,
+        30,
+        0.00425
+      ],
+      [
+        30,
+        45,
+        0.003
+      ],
+      [
+        45,
+        55,
+        0.0145
+      ]
+    ],
+    "tifEnFazla": 0.5
+  },
+  "bitisBekleme": 10,
+  "fiskiyeAralik": 0.25,
+  "fiskiyeCanOrani": 0.02,
+  "fiskiyeManaOrani": 0.025,
+  "fiskiyeEnerji": 50,
+  "fiskiyeEnerjiOrani": 0.03,
+  "mcDusmanFiskiyeHasari": 4,
+  "mcLobiIstekSuresi": 10,
+  "_botSecim": "Şampiyon seçiminde botlar takımlarındaki insanların hepsi kilitledikten sonra seçer (insan önce). Seçim süresi dolduğunda kilitlemeyen insana LoL'deki gibi ön seçimi (yoksa rastgele) verilir; kilitlemeyen bot varsa mcBotSecimSuresi sn ek süre başlar (botlar seçsin), sonra maç başlar.",
+  "mcBotSecimSuresi": 8,
+  "_vadiGiris": "Vadi normal dünyaya kuruluyken (Ar-Ge 13, mac/yerlesim/VadiGirisi): mcVadiGirisBeklemesi = alana giren oyuncuya giriş isteği (Maça katıl / Maç başlat) en sık bu kadar saniyede bir; mcVadiItmePayi = maç sürerken alana giren yabancının kenardan kaç blok dışarı konduğu.",
+  "mcVadiGirisBeklemesi": 60,
+  "mcVadiItmePayi": 3
+}

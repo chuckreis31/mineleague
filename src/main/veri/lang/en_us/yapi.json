@@ -1,0 +1,18 @@
+{
+	"sampiyonlar.yapi.dis": "Outer Turret",
+	"sampiyonlar.yapi.dogdu.dost": "↺ Allied %s respawned",
+	"sampiyonlar.yapi.dogdu.rakip": "↺ Enemy %s respawned",
+	"sampiyonlar.yapi.ic": "Inner Turret",
+	"sampiyonlar.yapi.ilk_kule": "  First Tower! (+%s gold)",
+	"sampiyonlar.yapi.inhibKule": "Inhibitor Turret",
+	"sampiyonlar.yapi.inhibitor": "Inhibitor",
+	"sampiyonlar.yapi.kaplama": "  Plating destroyed! +%s gold%s",
+	"sampiyonlar.yapi.kaplama_cok": "  %s platings destroyed! +%s gold%s",
+	"sampiyonlar.yapi.nexusKule": "Nexus Turret",
+	"sampiyonlar.yapi.paylasim": " (%s gold, split between %s)",
+	"sampiyonlar.yapi.super.dost": "  Your team will spawn super minions in the %s lane",
+	"sampiyonlar.yapi.super.rakip": "  The enemy team will spawn super minions in the %s lane",
+	"sampiyonlar.yapi.yer": " (%s)",
+	"sampiyonlar.yapi.yikildi.dost": "💥 Allied %s%s destroyed!",
+	"sampiyonlar.yapi.yikildi.rakip": "💥 Enemy %s%s destroyed!"
+}

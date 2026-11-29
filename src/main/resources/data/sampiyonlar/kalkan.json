@@ -1,0 +1,55 @@
+{
+  "katmanlar": {
+    "ag": true,
+    "tuslar": true,
+    "harita": true,
+    "esya": true,
+    "ekYuvalar": true,
+    "statlar": true,
+    "etkiler": true,
+    "binme": true,
+    "blokEtkilesimi": true
+  },
+  "sunucu": {
+    "izinliAdAlanlari": [],
+    "macVanilyaEtkileri": [
+      "invisibility",
+      "mining_fatigue",
+      "slowness",
+      "speed"
+    ]
+  },
+  "ag": {
+    "_gerekce": {
+      "voicechat": "Simple Voice Chat: sesin kendisi UDP'den gider, ama grup/bağlantı/durum paketleri C2S özel paket; susturulursa maçta sesli sohbet kopar. Oyun kuralını değiştirmez (takım içi konuşma LoL'de de var).",
+      "emotecraft": "Emotecraft: yalnız görsel ifade animasyonu (emote) paylaşır; vuruş, hareket, envanter değiştirmez.",
+      "elenen": "Ping-Wheel (ping-wheel): sunucusu oyuncu takibi yapabiliyor (player_tracking), sisin arkasındaki konumu sızdırabilir; Vadi'nin kendi pingi var. Xaero (xaerominimap/xaeroworldmap): oyuncu izleyici paketleri radar gibi konum alabilir. JEI/REI/EMI: eşya verme ve tarif aktarma envanteri değiştirir. servux/syncmatica/litematica: yapı/varlık verisi ister. Hepsi maçta susar; isteyen sunucu sahibi config ile ekler."
+    },
+    "izinli": [
+      "voicechat",
+      "emotecraft"
+    ]
+  },
+  "tuslar": {
+    "izinli": [
+      "iris",
+      "sodium",
+      "dynamic_fps",
+      "distanthorizons"
+    ]
+  },
+  "harita": {
+    "_kodlar": {
+      "§f§a§i§r§x§a§e§r§o": "Xaero adil oyun (minimap: setFairPlayOnlyMessageReceived → isFairPlay: varlık radarı RadarStateUpdater'da, mağara modu MinimapConfigClientUtils.isFairPlayForCaveMode'da kapalı; world map: setFairplayMessageReceived)",
+      "§r§e§s§e§t§x§a§e§r§o": "Xaero sıfırlama: adil oyun, minimap kapatma ve Nether adil oyun bayraklarını kaldırır (sunucunun başka sebeple yolladığı Xaero kodu da kalkar)",
+      "§n§o§m§i§n§i§m§a§p": "Xaero minimapi tümden gizler (varsayılanda yok: Vadi'nin kendi minimapi var, Xaero'nun arazi haritası kural bozmaz; isteyen config 'harita.baslangic'a ekler). Xaero sunucuda da kuruluysa (yapılandırma kanalı) yok sayılır.",
+      "VoxelMap": "Jar'ı incelenemedi (kullanıcının kurulumlarında yok): kodu doğrulanmadığı için eklenmedi. Sunucu sahibi bildiği kodu config 'harita.baslangic'/'bitis'e yazabilir."
+    },
+    "baslangic": [
+      "§f§a§i§r§x§a§e§r§o"
+    ],
+    "bitis": [
+      "§r§e§s§e§t§x§a§e§r§o"
+    ]
+  }
+}

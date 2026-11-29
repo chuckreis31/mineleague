@@ -1,0 +1,23 @@
+{
+	"sampiyonlar.buyu.arindirma": "Arındırma",
+	"sampiyonlar.buyu.arindirma.aciklama": "Bütün kitle kontrol etkilerini (sersemletme, kökleme, yavaşlatma, susturma...) ve Tutuşturma/Bitkinlik'i kaldırır (havaya kaldırma ve bastırma hariç), 3 sn %%75 sebat verir.",
+	"sampiyonlar.buyu.bariyer": "Bariyer",
+	"sampiyonlar.buyu.bariyer.aciklama": "2.5 sn boyunca 100-502 hasar emen kalkan.",
+	"sampiyonlar.buyu.bitkinlik": "Bitkinlik",
+	"sampiyonlar.buyu.bitkinlik.aciklama": "Düşman şampiyonu 3 sn %%40 yavaşlatır, verdiği hasarı %%35 azaltır.",
+	"sampiyonlar.buyu.carpma": "Çarpma",
+	"sampiyonlar.buyu.carpma.aciklama": "Nişangahtaki canavara ya da düşman minyona 600 gerçek hasar. 2 yük, 90 sn'de bir dolar.",
+	"sampiyonlar.buyu.hayalet": "Hayalet",
+	"sampiyonlar.buyu.hayalet.aciklama": "10 sn boyunca %%24-51 hareket hızı.",
+	"sampiyonlar.buyu.hexflash": "Hexflash",
+	"sampiyonlar.buyu.hexflash.aciklama": "Sıçrama beklemedeyken gelir: bas, 1-2 sn kanal (yerinde), yeniden bas ya da bekle: 200-400 birim ışınlanırsın. Bekleme 20 sn; şampiyon savaşına girince 10 sn.",
+	"sampiyonlar.buyu.isinlanma": "Işınlanma",
+	"sampiyonlar.buyu.isinlanma.aciklama": "3 sn kanal, sonra haritadan tıkladığın dost kuleye, minyona veya totemine atılır (atılırken hedef alınamaz). 10:00'da Serbest Işınlanma olur: bekleme 330-240 sn, varınca 3 sn %%50 hız.",
+	"sampiyonlar.buyu.isinlanma.serbest": "Serbest Işınlanma",
+	"sampiyonlar.buyu.iyilestirme": "İyileştirme",
+	"sampiyonlar.buyu.iyilestirme.aciklama": "Seni ve en yaralı dostunu 80-346 iyileştirir, 1 sn %%30 hızlandırır.",
+	"sampiyonlar.buyu.sicrama": "Sıçrama",
+	"sampiyonlar.buyu.sicrama.aciklama": "Baktığın yöne 400 birim ışınlanır (duvarların üstünden).",
+	"sampiyonlar.buyu.tutusturma": "Tutuşturma",
+	"sampiyonlar.buyu.tutusturma.aciklama": "Düşman şampiyonu 5 sn boyunca yakar (70-525 gerçek hasar), iyileşmesini %%40 azaltır."
+}

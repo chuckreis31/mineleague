@@ -1,0 +1,17 @@
+{
+	"entity.sampiyonlar.epik_ejder": "Dragon",
+	"entity.sampiyonlar.gizli_tuzak": "Hidden Trap",
+	"entity.sampiyonlar.inhibitor": "Inhibitor",
+	"entity.sampiyonlar.kukla": "Training Dummy",
+	"entity.sampiyonlar.kule": "Turret",
+	"entity.sampiyonlar.minyon": "Minion",
+	"entity.sampiyonlar.nexus": "Nexus",
+	"entity.sampiyonlar.orman_golem": "Jungle Golem",
+	"entity.sampiyonlar.orman_kaya": "Rock Beast",
+	"entity.sampiyonlar.orman_kurbaga": "Jungle Toad",
+	"entity.sampiyonlar.orman_kurt": "Jungle Wolf",
+	"entity.sampiyonlar.orman_ravager": "Jungle Ravager",
+	"entity.sampiyonlar.orman_tavuk": "Jungle Raptor",
+	"entity.sampiyonlar.totem": "Ward",
+	"entity.sampiyonlar.yoldas": "Companion"
+}

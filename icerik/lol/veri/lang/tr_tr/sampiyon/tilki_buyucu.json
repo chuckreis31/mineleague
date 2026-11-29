@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.tilki_buyucu": "Tilki Büyücü",
+	"sampiyonlar.sampiyon.tilki_buyucu.rol": "Büyücü · Suikastçı",
+	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.0": "Gezgin İnci",
+	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.1": "Tilki Işıkları",
+	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.2": "Büyüleyici Öpücük",
+	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.3": "Tilki Sıçrayışları",
+	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.0.aciklama": "Gidip dönen küre: gidişte 35-135 (+%%50 YG) büyü, dönüşte aynı kadar gerçek hasar. (7 sn)",
+	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.1.aciklama": "3 tilki ateşi yakındaki düşmanlara uçar: 40-120 (+%%40 YG); aynı hedefe sonrakiler %%40. %%40 hızlanırsın. (9-5 sn)",
+	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.2.aciklama": "Öpücük: 80-240 (+%%85 YG) büyü hasarı; hedef 1,2-1,8 sn büyülenip sana yürür. (12 sn)",
+	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.3.aciklama": "Atılırsın; 15 sn içinde 2 kez daha. Her atılma yakındaki 3 düşmana 75-175 (+%%35 YG). (140-100 sn)",
+	"sampiyonlar.sampiyon.tilki_buyucu.pasif": "Ay Işığında Onarım",
+	"sampiyonlar.sampiyon.tilki_buyucu.pasif.aciklama": "Yeteneklerinin her 9 isabetinde 35-95 (seviyeye göre) +%%20 YG iyileşirsin.",
+	"sampiyonlar.yuk.tilki_buyucu": "✿ %s/%s Ruh"
+}

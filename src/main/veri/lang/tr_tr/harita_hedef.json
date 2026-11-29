@@ -1,0 +1,9 @@
+{
+	"sampiyonlar.harita_hedef.dost_ipucu": "Sol tık: dost şampiyon   •   Sağ tık, Esc: vazgeç",
+	"sampiyonlar.harita_hedef.dost_olmaz": "Yaşayan bir dost şampiyon seç.",
+	"sampiyonlar.harita_hedef.dost_sec": "%s: dost şampiyon seç",
+	"sampiyonlar.harita_hedef.dost_yok": "Seçilecek takım arkadaşın yok.",
+	"sampiyonlar.harita_hedef.menzil_disi": "Orası menzil dışında.",
+	"sampiyonlar.harita_hedef.nokta_ipucu": "Sol tık: hedef nokta (çemberin içi)   •   Sağ tık, Esc: vazgeç",
+	"sampiyonlar.harita_hedef.nokta_sec": "%s: hedef noktayı seç"
+}

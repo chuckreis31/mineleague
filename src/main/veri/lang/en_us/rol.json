@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.rol.alt": "Bot",
+	"sampiyonlar.rol.alt.kisa": "BOT",
+	"sampiyonlar.rol.bilinmeyen": "Unknown role.",
+	"sampiyonlar.rol.destek": "Support",
+	"sampiyonlar.rol.destek.kisa": "SUP",
+	"sampiyonlar.rol.macta_degismez": "Your role can't be changed during a match.",
+	"sampiyonlar.rol.orman": "Jungle",
+	"sampiyonlar.rol.orman.kisa": "JGL",
+	"sampiyonlar.rol.orta": "Mid",
+	"sampiyonlar.rol.orta.kisa": "MID",
+	"sampiyonlar.rol.ust": "Top",
+	"sampiyonlar.rol.ust.kisa": "TOP"
+}

@@ -1,0 +1,7 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "sampiyonlar:item/silah/olmez_savasci"
+ },
+ "hand_animation_on_swap": false
+}

@@ -1,0 +1,32 @@
+{
+	"required": true,
+	"package": "com.kuzencraft.sampiyonlar.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AvatarRendererMixin",
+		"SkinOnceligiMixin",
+		"OyuncuSkiniMixin",
+		"PelerinMixin",
+		"PlayerModelMixin",
+		"AvatarRenderStateMixin",
+		"BirinciSahisElMixin",
+		"BirinciSahisSilahMixin",
+		"ElEsyasiKatmaniMixin",
+		"GameRendererMixin",
+		"EntityRendererMixin",
+		"EntityRenderStateMixin",
+		"EntityRenderDispatcherMixin",
+		"LivingEntityRendererMixin",
+		"MouseHandlerMixin",
+		"TusKalkaniMixin",
+		"VadiGunduzHavaMixin",
+		"VadiGunduzSaatiMixin",
+		"SohbetYeriMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

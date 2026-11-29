@@ -1,0 +1,10 @@
+{
+	"sampiyonlar.epik.baron_kesti.dost": "☠ Takımın Baron'u kesti! Baron Eli: +%s SG, +%s YG, yarı sürede geri çağırma, güçlü minyonlar (3 dk)",
+	"sampiyonlar.epik.baron_kesti.rakip": "☠ Rakip takım Baron'u kesti! Baron Eli: +%s SG, +%s YG, yarı sürede geri çağırma, güçlü minyonlar (3 dk)",
+	"sampiyonlar.epik.baron_uyandi": "☠ Baron çukurunda uyandı!",
+	"sampiyonlar.epik.kadim_belirdi": "🐲 Kadim Ejderha çukurunda belirdi! (Ejderha Yönü: yakma ve infaz)",
+	"sampiyonlar.epik.kadim_kesti.dost": "🐲 Takımın Kadim Ejderha'yı kesti! Ejderha Yönü: vuruşlar yakar, canı %%20'nin altına düşen şampiyon infaz edilir (2.5 dk)",
+	"sampiyonlar.epik.kadim_kesti.rakip": "🐲 Rakip takım Kadim Ejderha'yı kesti! Ejderha Yönü: vuruşlar yakar, canı %%20'nin altına düşen şampiyon infaz edilir (2.5 dk)",
+	"sampiyonlar.epik.ruh.dost": "✦ Takımın %s'nu kazandı! Artık Kadim Ejderha çıkacak.",
+	"sampiyonlar.epik.ruh.rakip": "✦ Rakip takım %s'nu kazandı! Artık Kadim Ejderha çıkacak."
+}

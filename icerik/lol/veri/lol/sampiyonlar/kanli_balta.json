@@ -1,0 +1,190 @@
+{
+  "roller": [
+    "ust"
+  ],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/KanliBaltaModeli), saniye. kiyim: ağız 0,68'de önden geçer (0,68 × 1,1 = 0,75 sn = Q gecikme); cekis: geri çekiş 0,38'de (× 0,65 = 0,25 sn = E gecikme); gokten_indirme (ortak klip, buradaki süre önce okunur): indirme 0,26'da (× 1,4 = 0,364 sn ≈ R gecikme 0,367); kavrama W'nin kurulması.",
+  "mcKlipSuresi": {
+    "kiyim": 1.1,
+    "kavrama": 0.45,
+    "cekis": 0.65,
+    "gokten_indirme": 1.4
+  },
+  "can": [
+    652,
+    114
+  ],
+  "canYenileme": [
+    10,
+    0.95
+  ],
+  "mana": [
+    263,
+    58
+  ],
+  "manaYenileme": [
+    6.6,
+    0.35
+  ],
+  "zirh": [
+    37,
+    5.2
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    64,
+    5
+  ],
+  "saldiriHizi": 0.625,
+  "saldiriHiziOrani": 0.625,
+  "saldiriHiziArtisi": 1,
+  "menzil": 175,
+  "hareketHizi": 340,
+  "pasif": {
+    "tikHasari": [
+      3.25,
+      7.5
+    ],
+    "bonusAdOrani": 0.075,
+    "sure": 5,
+    "aralik": 1.25,
+    "maksYigin": 5,
+    "canavarCarpani": 2.5,
+    "gucAd": [
+      30,
+      230
+    ],
+    "gucSure": 5
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        25,
+        30,
+        35,
+        40,
+        45
+      ],
+      "bekleme": [
+        9,
+        7.75,
+        6.5,
+        5.25,
+        4
+      ],
+      "gecikme": 0.75,
+      "yaricap": 460,
+      "icYaricap": 240,
+      "hasar": [
+        50,
+        80,
+        110,
+        140,
+        170
+      ],
+      "adOrani": [
+        1.0,
+        1.1,
+        1.2,
+        1.3,
+        1.4
+      ],
+      "sapCarpani": 0.35,
+      "iyilesme": 0.17,
+      "maksIyilesmeHedef": 3
+    },
+    {
+      "ad": "W",
+      "mana": [
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "bekleme": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "sure": 4,
+      "adOrani": [
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6
+      ],
+      "yavas": 0.9,
+      "yavasSure": 1,
+      "menzilEk": 25,
+      "iadeOrani": 0.5
+    },
+    {
+      "ad": "E",
+      "mcCekisHizi": 1.3,
+      "mcCekisSure": 0.5,
+      "mana": [
+        70,
+        60,
+        50,
+        40,
+        30
+      ],
+      "bekleme": [
+        26,
+        23.5,
+        21,
+        18.5,
+        16
+      ],
+      "gecikme": 0.25,
+      "menzil": 535,
+      "aci": 50,
+      "zirhDelme": [
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4
+      ],
+      "yavas": 0.4,
+      "yavasSure": 1,
+      "geriSekme": 150,
+      "kilit": 0.4
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        0
+      ],
+      "bekleme": [
+        120,
+        100,
+        80
+      ],
+      "gecikme": 0.3667,
+      "menzil": 475,
+      "hasar": [
+        125,
+        250,
+        375
+      ],
+      "bonusAdOrani": 0.75,
+      "yiginBasi": 0.2,
+      "pencere": 20,
+      "olumPayi": 0.15,
+      "korku": 3,
+      "korkuYavas": 0.99,
+      "korkuYaricap": 600
+    }
+  ]
+}

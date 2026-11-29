@@ -1,0 +1,18 @@
+{
+	"sampiyonlar.mesaj.ah_agit_gec": "Funeral Chorus can only be cast in the first 4 seconds of Unfinished Verse",
+	"sampiyonlar.mesaj.dusman_sampiyon_yok": "%s: no enemy champion in range",
+	"sampiyonlar.mesaj.hedef_yok": "%s: no target in range",
+	"sampiyonlar.mesaj.menzilde_hedef_yok": "No target in range",
+	"sampiyonlar.mesaj.nisangahta_dost_yok": "No ally under your crosshair.",
+	"sampiyonlar.mesaj.nisangahta_dusman_yok": "%s: no enemy in your crosshair",
+	"sampiyonlar.mesaj.nisangahta_dusman_yok_genel": "No enemy in your crosshair.",
+	"sampiyonlar.mesaj.nisangahta_yakin_dusman_yok": "No nearby enemy in your crosshair.",
+	"sampiyonlar.mesaj.nisangahta_yer_yok": "No ground under your crosshair.",
+	"sampiyonlar.mesaj.ok_olumde_san": "Restless Corpse: you rise again!",
+	"sampiyonlar.mesaj.sampiyon_yok": "%s: no champion in range",
+	"sampiyonlar.mesaj.sifirlandi": "%s reset!",
+	"sampiyonlar.mesaj.sp_sancak_yer_yok": "Rally Pennant: no ground under your crosshair.",
+	"sampiyonlar.mesaj.yakinda_dusman_sampiyon_yok": "%s: no enemy champion nearby",
+	"sampiyonlar.mesaj.yakinda_dusman_sampiyon_yok_genel": "No enemy champion nearby.",
+	"sampiyonlar.mesaj.yere_nisan": "%s: aim at the ground"
+}

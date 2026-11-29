@@ -1,0 +1,232 @@
+{
+  "roller": [
+    "destek",
+    "alt"
+  ],
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/SisNisancisiModeli), saniye. Düz vuruş kalca_atisi / gogus_atisi (atış 0,2'de; gerçek süre saldırı aralığından); delici_isin Q (atış 0,53 × 0,75 = 0,4 sn = Q gecikme); sis_firlatma W (savurma 0,42 × 0,6 = 0,25 sn = W gecikme); sis_cagirma E (sis 0,83 × 1,2 = 1 sn = E hazırlık); gok_isini R (atış 0,714 × 1,4 = 1 sn = R hazırlık).",
+  "mcKlipSuresi": {
+    "kalca_atisi": 0.8,
+    "gogus_atisi": 0.8,
+    "delici_isin": 0.75,
+    "sis_firlatma": 0.6,
+    "sis_cagirma": 1.2,
+    "gok_isini": 1.4
+  },
+  "kaynak": "MANA",
+  "can": [
+    530,
+    89
+  ],
+  "canYenileme": [
+    3.5,
+    0.55
+  ],
+  "mana": [
+    350,
+    45
+  ],
+  "manaYenileme": [
+    11.5,
+    0.7
+  ],
+  "zirh": [
+    25,
+    4
+  ],
+  "buyuDirenci": [
+    33,
+    1.1
+  ],
+  "saldiriGucu": [
+    50,
+    0
+  ],
+  "saldiriHizi": 0.625,
+  "saldiriHiziOrani": 0.4,
+  "saldiriHiziArtisi": 2.6,
+  "menzil": 600,
+  "hareketHizi": 330,
+  "kritikHasarCarpani": 0.8,
+  "pasif": {
+    "isaretSure": 4,
+    "isaretBagisiklik": 2,
+    "canYuzde": [
+      0.01,
+      0.1
+    ],
+    "sisSg": 0.75,
+    "menzilAdim": 20,
+    "menzilEk": 20,
+    "kritikEk": 0.1,
+    "fazlaKritikCanCalma": 0.35,
+    "vurusOran": 0.2,
+    "hizCalma": [
+      0.1,
+      0.15,
+      0.2
+    ],
+    "seviyeler": [
+      1,
+      7,
+      13
+    ],
+    "hizSure": 0.5,
+    "ruhSure": 8,
+    "sans": 0.32,
+    "kendiSans": 0.05,
+    "toplamaMenzil": 150,
+    "ruhMenzil": 1400
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        70,
+        80,
+        90,
+        100,
+        110
+      ],
+      "bekleme": [
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "gecikme": 0.4,
+      "menzil": 1300,
+      "genislik": 100,
+      "hasar": [
+        30,
+        55,
+        80,
+        105,
+        130
+      ],
+      "bonusAdOrani": 0.6,
+      "yavas": 0.15,
+      "yavasBonusAd": 0.15,
+      "yavasAp": 0.07,
+      "yavasSure": [
+        1,
+        1.25,
+        1.5,
+        1.75,
+        2
+      ],
+      "iyilestirme": [
+        40,
+        60,
+        80,
+        100,
+        120
+      ],
+      "iyiBonusAd": 0.4,
+      "iyiAp": 0.35,
+      "vurusIade": 1
+    },
+    {
+      "ad": "W",
+      "mana": [
+        50,
+        55,
+        60,
+        65,
+        70
+      ],
+      "bekleme": [
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "gecikme": 0.25,
+      "menzil": 1300,
+      "genislik": 140,
+      "hiz": 1200,
+      "yaricap": 280,
+      "hasar": [
+        70,
+        110,
+        150,
+        190,
+        230
+      ],
+      "bonusAdOrani": 0.9,
+      "yapisma": 1,
+      "kok": [
+        1.25,
+        1.5,
+        1.75,
+        2,
+        2.25
+      ]
+    },
+    {
+      "ad": "E",
+      "mana": [
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "bekleme": [
+        26,
+        24.5,
+        23,
+        21.5,
+        20
+      ],
+      "hazirlik": 1,
+      "yaricap": 400,
+      "sure": [
+        6,
+        6.5,
+        7,
+        7.5,
+        8
+      ],
+      "hareket": 0.2,
+      "hareketAp": 0.05,
+      "acigaMenzil": 400
+    },
+    {
+      "ad": "R",
+      "mcDikeyPay": 12,
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        140,
+        120,
+        100
+      ],
+      "hazirlik": 1,
+      "menzil": 12000,
+      "genislik": 320,
+      "dostGenislik": 2400,
+      "hiz": 20000,
+      "hasar": [
+        250,
+        400,
+        550
+      ],
+      "bonusAdOrani": 1.15,
+      "apOrani": 0.7,
+      "kalkan": [
+        120,
+        160,
+        200
+      ],
+      "kalkanAp": 0.5,
+      "kalkanSis": 1.5,
+      "kalkanSure": 3,
+      "gorus": 3
+    }
+  ]
+}

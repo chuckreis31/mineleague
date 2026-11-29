@@ -1,0 +1,18 @@
+{
+	"sampiyonlar.sampiyon.ruzgar_kilici": "Wind Blade",
+	"sampiyonlar.sampiyon.ruzgar_kilici.rol": "Fighter · Assassin",
+	"sampiyonlar.sampiyon.ruzgar_kilici.yetenek.0": "Gale Thrust",
+	"sampiyonlar.sampiyon.ruzgar_kilici.yetenek.0.aciklama": "Thrust: 20-120 (+100%% AD) physical. After 2 hits, the 3rd press is a tornado that knocks up. While dashing: circular. (4 s)",
+	"sampiyonlar.sampiyon.ruzgar_kilici.yetenek.1": "Deflecting Draft",
+	"sampiyonlar.sampiyon.ruzgar_kilici.yetenek.1.aciklama": "A wind wall that lasts 4 s (5.7-10.7 blocks): destroys enemy projectiles, ranged basic attacks and minion shots (not tower shots). (25-17 s)",
+	"sampiyonlar.sampiyon.ruzgar_kilici.yetenek.2": "Drifting Slash",
+	"sampiyonlar.sampiyon.ruzgar_kilici.yetenek.2.aciklama": "Dash through an enemy: 70-130 (+20%% bonus AD, +60%% AP) magic; +25%% for each consecutive dash (up to 4). Not again on the same enemy for 10-6 s.",
+	"sampiyonlar.sampiyon.ruzgar_kilici.yetenek.3": "Midair Reckoning",
+	"sampiyonlar.sampiyon.ruzgar_kilici.yetenek.3.aciklama": "Blink to an airborne enemy: 200-500 (+150%% bonus AD) physical, and it stays airborne 1 s longer. (70-30 s)",
+	"sampiyonlar.sampiyon.ruzgar_kilici.pasif": "Breeze Guard",
+	"sampiyonlar.sampiyon.ruzgar_kilici.pasif.aciklama": "Moving fills your Flow (instead of a mana bar). When it is full and an enemy hits you, you gain a 125-600 (by level) shield for 1 s.",
+	"sampiyonlar.mesaj.ruzgar_kilici.akis_yok": "Drifting Slash: no enemy to dash through",
+	"sampiyonlar.mesaj.ruzgar_kilici.son_nefes_yok": "Midair Reckoning: no airborne enemy (Gale Thrust tornado first!)",
+	"sampiyonlar.yuk.ruzgar_kilici.dolu": "≋ Flow FULL",
+	"sampiyonlar.yuk.ruzgar_kilici": "≋ Flow %s%%"
+}

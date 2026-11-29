@@ -1,0 +1,23 @@
+{
+	"sampiyonlar.buyu.arindirma": "Cleanse",
+	"sampiyonlar.buyu.arindirma.aciklama": "Removes all crowd control (stun, root, slow, silence...) and Ignite/Exhaust (except airborne and suppression), and grants 75%% tenacity for 3 s.",
+	"sampiyonlar.buyu.bariyer": "Barrier",
+	"sampiyonlar.buyu.bariyer.aciklama": "Shield that absorbs 100-502 damage for 2.5 s.",
+	"sampiyonlar.buyu.bitkinlik": "Exhaust",
+	"sampiyonlar.buyu.bitkinlik.aciklama": "Slows an enemy champion by 40%% and reduces its damage dealt by 35%% for 3 s.",
+	"sampiyonlar.buyu.carpma": "Smite",
+	"sampiyonlar.buyu.carpma.aciklama": "Deals 600 true damage to the monster or enemy minion under your crosshair. 2 charges, recharging every 90 s.",
+	"sampiyonlar.buyu.hayalet": "Ghost",
+	"sampiyonlar.buyu.hayalet.aciklama": "24-51%% movement speed for 10 s.",
+	"sampiyonlar.buyu.hexflash": "Hexflash",
+	"sampiyonlar.buyu.hexflash.aciklama": "While Flash is on cooldown: press, channel 1-2 s (rooted in place), press again or wait: blink 200-400 units. Cooldown 20 s; 10 s on entering champion combat.",
+	"sampiyonlar.buyu.isinlanma": "Teleport",
+	"sampiyonlar.buyu.isinlanma.aciklama": "3 s channel, then dashes to the allied turret, minion or ward you click on the map (untargetable while dashing). Becomes Unleashed Teleport at 10:00: 330-240 s cooldown, 50%% speed for 3 s on arrival.",
+	"sampiyonlar.buyu.isinlanma.serbest": "Unleashed Teleport",
+	"sampiyonlar.buyu.iyilestirme": "Heal",
+	"sampiyonlar.buyu.iyilestirme.aciklama": "Heals you and your most wounded ally for 80-346 and grants 30%% movement speed for 1 s.",
+	"sampiyonlar.buyu.sicrama": "Flash",
+	"sampiyonlar.buyu.sicrama.aciklama": "Teleports you 400 units in the direction you're looking (over walls).",
+	"sampiyonlar.buyu.tutusturma": "Ignite",
+	"sampiyonlar.buyu.tutusturma.aciklama": "Burns an enemy champion for 5 s (70-525 true damage) and reduces its healing by 40%%."
+}

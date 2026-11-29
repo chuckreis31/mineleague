@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.kara_melek": "Dark Angel",
+	"sampiyonlar.sampiyon.kara_melek.rol": "Support · Mage",
+	"sampiyonlar.sampiyon.kara_melek.yetenek.0": "Night Fetter",
+	"sampiyonlar.sampiyon.kara_melek.yetenek.0.aciklama": "Throw a straight orb of shadow: the first enemy takes 80-300 (+90%% AP) magic and is rooted for 2-3 s. (10 s)",
+	"sampiyonlar.sampiyon.kara_melek.yetenek.1": "Mire of Anguish",
+	"sampiyonlar.sampiyon.kara_melek.yetenek.1.aciklama": "A pool of shadow on the ground for 5 s: enemies inside take 9-35 (+10%% AP) magic every 0.5 s, up to double based on their missing health. 170%% against monsters. (12 s)",
+	"sampiyonlar.sampiyon.kara_melek.yetenek.2": "Raven Veil",
+	"sampiyonlar.sampiyon.kara_melek.yetenek.2.aciklama": "A 5 s spell shield on an ally or yourself: absorbs 100-320 (+70%% AP) magic damage and blocks crowd control until it breaks. (26-16 s)",
+	"sampiyonlar.sampiyon.kara_melek.yetenek.3": "Torment Links",
+	"sampiyonlar.sampiyon.kara_melek.yetenek.3.aciklama": "Chain nearby (575) enemy champions: 200-350 (+80%% AP) magic, 20%% slow; you gain 20-60%% move speed. After 3 s, those who could not get 625 units away take the same damage and are stunned for 1.5-2 s. (120-100 s)",
+	"sampiyonlar.sampiyon.kara_melek.pasif": "Shade Thirst",
+	"sampiyonlar.sampiyon.kara_melek.pasif.aciklama": "Heal for 18%% of the ability damage you deal to champions and large monsters; each time, Mire of Anguish's remaining cooldown drops by 5%% of its total."
+}

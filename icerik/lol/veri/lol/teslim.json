@@ -1,0 +1,15 @@
+{
+  "baslangic": 900,
+  "oySure": 25,
+  "oran": 0.7,
+  "takimBekleme": 180,
+  "cagiranBekleme": 360,
+  "afkBaslangic": 210,
+  "yenidenBaslatma": {
+    "acilis": 55,
+    "kapanis": 145,
+    "kopukSure": 55,
+    "oySure": 30,
+    "oran": 0.3
+  }
+}

@@ -1,0 +1,645 @@
+{
+  "tasma": 650,
+  "sifirlamaYenilenme": 0.06,
+  "carpanlar": {
+    "can": [
+      1,
+      1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8,
+      1.9,
+      2.0,
+      2.05,
+      2.1,
+      2.15,
+      2.2,
+      2.25,
+      2.3,
+      2.35
+    ],
+    "canGuclendirme": [
+      1,
+      1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8,
+      1.9,
+      2.0,
+      2.1,
+      2.2,
+      2.3,
+      2.4,
+      2.5,
+      2.6,
+      2.7
+    ],
+    "sg": [
+      1,
+      1,
+      1.1,
+      1.15,
+      1.2,
+      1.25,
+      1.35,
+      1.45,
+      1.55,
+      1.65,
+      1.8,
+      1.95,
+      2.1,
+      2.25,
+      2.4,
+      2.6,
+      2.8,
+      3
+    ],
+    "tp": [
+      1,
+      1,
+      1.25,
+      1.3,
+      1.35,
+      1.4,
+      1.45,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5
+    ]
+  },
+  "bitkiler": {
+    "patlangac": {
+      "yaricap": 325,
+      "mesafe": 900,
+      "ic": {
+        "ilk": [
+          75,
+          85
+        ],
+        "yeniden": [
+          300,
+          420
+        ]
+      },
+      "dis": {
+        "ilk": [
+          540,
+          570
+        ],
+        "yeniden": [
+          330,
+          390
+        ]
+      },
+      "kimyaCarpani": 2,
+      "yukseklik": 1.0
+    },
+    "balMeyvesi": {
+      "ilk": [
+        360,
+        390
+      ],
+      "yeniden": [
+        330,
+        420
+      ],
+      "enFazla": 2,
+      "yavaslatma": 0.35,
+      "yavaslatmaSure": 0.25
+    }
+  },
+  "yengec": {
+    "cs": 4,
+    "ilk": 175,
+    "yeniden": 150,
+    "can": [
+      1550,
+      5270
+    ],
+    "ilkCanAzaltma": 0.35,
+    "ilkBoyAzaltma": 0.13,
+    "zirh": 42,
+    "buyuDirenci": 42,
+    "yuruyusHizi": 155,
+    "kacmaHizi": 255,
+    "kacmaSuresi": 4,
+    "kacmaYakin": 3,
+    "altin": [
+      55,
+      121
+    ],
+    "tp": [
+      100,
+      150
+    ],
+    "boy": 1.4,
+    "yolBasi": 0.22,
+    "yolSonu": 0.55,
+    "yolGenislik": 4,
+    "yolNokta": 5,
+    "turbe": {
+      "sure": 90,
+      "yaricap": 500,
+      "hiz": 0.3,
+      "hizSure": 1.5,
+      "savasYok": 5,
+      "konum": 0.22,
+      "gorus": 525
+    },
+    "bosluk": {
+      "yaricap": 1000,
+      "yayilma": 1.5,
+      "kalanGorus": 3,
+      "sampiyonAciga": 3,
+      "digerAciga": 12
+    }
+  },
+  "turler": {
+    "mavi_bekci": {
+      "cs": 4,
+      "tablolar": {
+        "can": "canGuclendirme",
+        "sg": "sg",
+        "tp": "tp"
+      },
+      "can": [
+        2300,
+        6210
+      ],
+      "sg": [
+        66,
+        198
+      ],
+      "zirh": 42,
+      "buyuDirenci": 42,
+      "saldiriHizi": 0.493,
+      "menzil": 150,
+      "hareketHizi": 275,
+      "altin": 90,
+      "tp": [
+        95,
+        142.5
+      ],
+      "guclendirme": "mavi",
+      "model": "golem",
+      "boy": 1.0
+    },
+    "kizil_diken": {
+      "cs": 4,
+      "tablolar": {
+        "can": "canGuclendirme",
+        "sg": "sg",
+        "tp": "tp"
+      },
+      "can": [
+        2300,
+        6210
+      ],
+      "sg": [
+        66,
+        198
+      ],
+      "zirh": 42,
+      "buyuDirenci": 42,
+      "saldiriHizi": 0.493,
+      "menzil": 150,
+      "hareketHizi": 275,
+      "altin": 90,
+      "tp": [
+        95,
+        142.5
+      ],
+      "guclendirme": "kirmizi",
+      "model": "ravager",
+      "boy": 0.9
+    },
+    "kurbaga": {
+      "cs": 4,
+      "tablolar": {
+        "can": "can",
+        "sg": "sg",
+        "tp": "tp"
+      },
+      "can": [
+        2050,
+        4817.5
+      ],
+      "sg": [
+        70,
+        210
+      ],
+      "zirh": 42,
+      "buyuDirenci": 42,
+      "saldiriHizi": 0.425,
+      "menzil": 150,
+      "hareketHizi": 330,
+      "altin": 80,
+      "tp": [
+        120,
+        180
+      ],
+      "buyuHasari": true,
+      "anlikCanBuyu": 0.05,
+      "model": "kurbaga",
+      "boy": 2.6
+    },
+    "buyuk_kurt": {
+      "cs": 2,
+      "tablolar": {
+        "can": "can",
+        "sg": "sg",
+        "tp": "tp"
+      },
+      "can": [
+        1600,
+        3760
+      ],
+      "sg": [
+        30,
+        90
+      ],
+      "zirh": 42,
+      "buyuDirenci": 42,
+      "saldiriHizi": 0.625,
+      "menzil": 150,
+      "hareketHizi": 443,
+      "altin": 55,
+      "tp": [
+        50,
+        75
+      ],
+      "model": "kurt",
+      "boy": 1.5
+    },
+    "kurt": {
+      "cs": 1,
+      "tablolar": {
+        "can": "can",
+        "sg": "sg",
+        "tp": "tp"
+      },
+      "can": [
+        630,
+        1480.5
+      ],
+      "sg": [
+        10,
+        30
+      ],
+      "zirh": 20,
+      "buyuDirenci": 20,
+      "saldiriHizi": 0.625,
+      "menzil": 150,
+      "hareketHizi": 443,
+      "altin": 15,
+      "tp": [
+        15,
+        22.5
+      ],
+      "model": "kurt",
+      "boy": 1.0
+    },
+    "kizil_yirtici": {
+      "cs": 2,
+      "tablolar": {
+        "can": "can",
+        "sg": "sg",
+        "tp": "tp"
+      },
+      "can": [
+        1200,
+        2820
+      ],
+      "sg": [
+        17,
+        51
+      ],
+      "zirh": 42,
+      "buyuDirenci": 42,
+      "saldiriHizi": 0.667,
+      "menzil": 200,
+      "hareketHizi": 450,
+      "altin": 35,
+      "tp": [
+        20,
+        30
+      ],
+      "anlikCanFiziksel": 0.03,
+      "model": "tavuk",
+      "boy": 2.4
+    },
+    "yirtici": {
+      "cs": 0.4,
+      "tablolar": {
+        "can": "can",
+        "sg": "sg",
+        "tp": "tp"
+      },
+      "can": [
+        500,
+        1175
+      ],
+      "sg": [
+        7,
+        21
+      ],
+      "zirh": 20,
+      "buyuDirenci": 20,
+      "saldiriHizi": 1.0,
+      "menzil": 150,
+      "hareketHizi": 525,
+      "altin": 8,
+      "tp": [
+        10,
+        15
+      ],
+      "model": "tavuk",
+      "boy": 1.5
+    },
+    "kadim_kaya": {
+      "cs": 2,
+      "tablolar": {
+        "can": "can",
+        "sg": "sg",
+        "tp": "tp"
+      },
+      "can": [
+        1350,
+        3172.5
+      ],
+      "sg": [
+        57,
+        171
+      ],
+      "zirh": 42,
+      "buyuDirenci": 42,
+      "saldiriHizi": 0.613,
+      "menzil": 150,
+      "hareketHizi": 285,
+      "altin": 15,
+      "tp": [
+        15,
+        22.5
+      ],
+      "bolunme": {
+        "kucuk_kaya": 4
+      },
+      "model": "kaya",
+      "boy": 1.1
+    },
+    "kaya": {
+      "cs": 0.5,
+      "tablolar": {
+        "can": "can",
+        "sg": "sg",
+        "tp": "tp"
+      },
+      "can": [
+        650,
+        1527.5
+      ],
+      "sg": [
+        20,
+        60
+      ],
+      "zirh": 20,
+      "buyuDirenci": 20,
+      "saldiriHizi": 0.613,
+      "menzil": 150,
+      "hareketHizi": 285,
+      "altin": 10,
+      "tp": [
+        10,
+        15
+      ],
+      "bolunme": {
+        "kucuk_kaya": 2
+      },
+      "model": "kaya",
+      "boy": 0.8
+    },
+    "kucuk_kaya": {
+      "cs": 0.25,
+      "tablolar": {
+        "can": "can",
+        "sg": "sg",
+        "tp": "tp"
+      },
+      "can": [
+        60,
+        141
+      ],
+      "sg": [
+        13,
+        39
+      ],
+      "zirh": 20,
+      "buyuDirenci": 20,
+      "saldiriHizi": 0.613,
+      "menzil": 150,
+      "hareketHizi": 285,
+      "altin": 14,
+      "tp": [
+        16,
+        24
+      ],
+      "model": "kaya",
+      "boy": 0.45
+    }
+  },
+  "kamplar": {
+    "mavi_bekci": {
+      "uyeler": [
+        "mavi_bekci"
+      ],
+      "ilk": 55,
+      "yeniden": 300
+    },
+    "kizil_diken": {
+      "uyeler": [
+        "kizil_diken"
+      ],
+      "ilk": 55,
+      "yeniden": 300
+    },
+    "kurbaga": {
+      "uyeler": [
+        "kurbaga"
+      ],
+      "ilk": 67,
+      "yeniden": 135
+    },
+    "kurtlar": {
+      "uyeler": [
+        "buyuk_kurt",
+        "kurt",
+        "kurt"
+      ],
+      "ilk": 55,
+      "yeniden": 135
+    },
+    "yirticilar": {
+      "uyeler": [
+        "kizil_yirtici",
+        "yirtici",
+        "yirtici",
+        "yirtici",
+        "yirtici",
+        "yirtici"
+      ],
+      "ilk": 55,
+      "yeniden": 135
+    },
+    "kayalar": {
+      "uyeler": [
+        "kadim_kaya",
+        "kaya"
+      ],
+      "ilk": 67,
+      "yeniden": 135
+    }
+  },
+  "draconic": {
+    "ruhSure": 60,
+    "toplama": 100
+  },
+  "yavru": {
+    "buyukler": [
+      "mavi_bekci",
+      "kizil_diken",
+      "kurbaga",
+      "buyuk_kurt",
+      "kizil_yirtici",
+      "kadim_kaya"
+    ],
+    "evrim": [
+      15,
+      35
+    ],
+    "bonusIlk": 150,
+    "bonusAralik": 60,
+    "bonusAralikSon": 90,
+    "bonusAltin": 20,
+    "carpma": [
+      600,
+      1000,
+      1400
+    ],
+    "sampiyonaHasar": 40,
+    "sampiyonYavaslatma": 0.2,
+    "sampiyonYavasSure": 2,
+    "ilkelYaricap": 500,
+    "saldiriMenzil": 650,
+    "saldiriHasar": [
+      20,
+      150
+    ],
+    "bonusAdOrani": 0.1,
+    "apOrani": 0.16,
+    "bonusZirhOrani": 0.25,
+    "bonusBuyuDirenciOrani": 0.25,
+    "bonusCanOrani": 0.04,
+    "saldiriIyilesme": [
+      6,
+      36
+    ],
+    "canavaraHasar": 0.1,
+    "canavardanHasar": 0.5,
+    "iyilesme": [
+      90,
+      250
+    ],
+    "mana": [
+      19,
+      87
+    ],
+    "eksikCarpani": 1.25,
+    "tp": 80,
+    "ilkTp": 150,
+    "avciEsik": 0.4,
+    "avciAltin": 13,
+    "avciTp": 0.5,
+    "avciSon": 840,
+    "minyonTpAzaltma": 0.7,
+    "minyonTpSon": 20,
+    "minyonTpGeride": 1.5,
+    "ruzgar": {
+      "cali": 0.3,
+      "oldurme": 0.45,
+      "azalma": 1.5
+    },
+    "yosun": {
+      "kalkan": [
+        200,
+        360
+      ],
+      "yenilenme": 10
+    },
+    "kor": {
+      "yukSure": 0.5,
+      "yukArtis": 3,
+      "enFazla": 100,
+      "yuzde": 0.05,
+      "sure": 4,
+      "yaricap": 250,
+      "yavaslatma": 0.3,
+      "yavasSure": 2
+    }
+  },
+  "maviGuc": {
+    "sure": 120,
+    "yetenekHizi": [
+      10,
+      15,
+      20
+    ],
+    "basamaklar": [
+      1,
+      7,
+      13
+    ],
+    "manaYuzde": 0.05,
+    "manaDuz": 25,
+    "manaAraligi": 5
+  },
+  "kirmiziGuc": {
+    "sure": 120,
+    "yanma": [
+      5,
+      20
+    ],
+    "yanmaVurus": 3,
+    "yavaslatmaYakin": [
+      0.1,
+      0.15,
+      0.25
+    ],
+    "yavaslatmaUzak": [
+      0.05,
+      0.075,
+      0.125
+    ],
+    "basamaklar": [
+      1,
+      7,
+      13
+    ],
+    "yavasSure": 3
+  }
+}

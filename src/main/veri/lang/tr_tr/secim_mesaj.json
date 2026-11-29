@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.secim_mesaj.birakildi": "Şampiyon bırakıldı.",
+	"sampiyonlar.secim_mesaj.istemci_yok": "Seçim ekranı için modun istemcide de kurulu olması gerekir. /sampiyon sec <ad> kullan.",
+	"sampiyonlar.secim_mesaj.kilitledin": "Şampiyonunu kilitledin.",
+	"sampiyonlar.secim_mesaj.kilitledin_bekle": "Şampiyonunu kilitledin; maç başlayana kadar değiştiremezsin.",
+	"sampiyonlar.secim_mesaj.kilitlendi": "%s takım arkadaşın %s tarafından kilitlendi.",
+	"sampiyonlar.secim_mesaj.macta_degismez": "Maç sırasında şampiyon değiştirilemez.",
+	"sampiyonlar.secim_mesaj.oldun": "Artık %s oldun! Yetenekler: %s",
+	"sampiyonlar.secim_mesaj.once_yasak": "Önce yasaklama aşaması bitsin.",
+	"sampiyonlar.secim_mesaj.secildi": "%s takım arkadaşın %s tarafından seçildi.",
+	"sampiyonlar.secim_mesaj.yasak_kilitli": "Yasağını kilitledin.",
+	"sampiyonlar.secim_mesaj.yasakli": "%s bu maçta yasaklandı.",
+	"sampiyonlar.secim_mesaj.zaten_yasakli": "%s takım arkadaşın %s tarafından zaten yasaklandı."
+}

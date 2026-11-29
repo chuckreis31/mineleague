@@ -1,0 +1,12 @@
+{
+	"sampiyonlar.esya_mesaj.aktif_yok": "This item has no active.",
+	"sampiyonlar.esya_mesaj.and_baglandi": "%s is now Worthy.",
+	"sampiyonlar.esya_mesaj.and_bagli": "That ally is bound by their own vow and cannot be Worthy.",
+	"sampiyonlar.esya_mesaj.and_hedef_yok": "No allied champion in your crosshair.",
+	"sampiyonlar.esya_mesaj.atilamaz": "You can't dash while grounded or immobilized.",
+	"sampiyonlar.esya_mesaj.duragan": "You can't use items while in stasis.",
+	"sampiyonlar.esya_mesaj.hazir_degil": "%s is not ready (%s s)",
+	"sampiyonlar.esya_mesaj.isik_zemin": "Look at the ground where the light should land.",
+	"sampiyonlar.esya_mesaj.simsek_hedef_yok": "No enemy champion in your crosshair.",
+	"sampiyonlar.esya_mesaj.zaman_durdu": "⏳ Time stopped"
+}

@@ -1,0 +1,12 @@
+{
+	"sampiyonlar.esya_mesaj.aktif_yok": "Bu eşyanın kullanılan bir özelliği yok.",
+	"sampiyonlar.esya_mesaj.and_baglandi": "%s artık Layık.",
+	"sampiyonlar.esya_mesaj.and_bagli": "Bu dost kendi andıyla bağlı, Layık olamaz.",
+	"sampiyonlar.esya_mesaj.and_hedef_yok": "Nişan aldığın bir dost şampiyon yok.",
+	"sampiyonlar.esya_mesaj.atilamaz": "Yere bağlıyken ya da kıpırdayamazken atılamazsın.",
+	"sampiyonlar.esya_mesaj.duragan": "Durağanken eşya kullanılamaz.",
+	"sampiyonlar.esya_mesaj.hazir_degil": "%s hazır değil (%s sn)",
+	"sampiyonlar.esya_mesaj.isik_zemin": "Işığın ineceği bir zemine bak.",
+	"sampiyonlar.esya_mesaj.simsek_hedef_yok": "Nişan aldığın bir rakip şampiyon yok.",
+	"sampiyonlar.esya_mesaj.zaman_durdu": "⏳ Zaman durdu"
+}

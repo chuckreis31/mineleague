@@ -1,0 +1,173 @@
+{
+  "roller": [
+    "destek"
+  ],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/DemirBoynuzModeli), saniye. Düz vuruş (sag_yumruk, sol_yumruk, boynuz_tosu) saldırı aralığına gerilir (buradaki yedek). Q ortak yere_vurma: vuruş 0,42 × 0,6 = 0,25 sn = Q gecikme. W atilip_tos: varış 0,82 × 0,65 = 0,53 sn ≈ atılma (650 / 1200). E toynak_vurma iki basış (0,25 / 0,55). R gogus_germe: en açık an 0,2 × 1,25 = 0,25 sn = R gecikme.",
+  "mcKlipSuresi": {
+    "sag_yumruk": 0.8,
+    "sol_yumruk": 0.8,
+    "boynuz_tosu": 0.8,
+    "yere_vurma": 0.6,
+    "atilip_tos": 0.65,
+    "toynak_vurma": 1.0,
+    "gogus_germe": 1.25
+  },
+  "can": [
+    685,
+    120
+  ],
+  "canYenileme": [
+    8.5,
+    0.85
+  ],
+  "mana": [
+    350,
+    40
+  ],
+  "manaYenileme": [
+    8.5,
+    0.8
+  ],
+  "zirh": [
+    40,
+    4.7
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    62,
+    3.75
+  ],
+  "saldiriHizi": 0.625,
+  "saldiriHiziOrani": 0.625,
+  "saldiriHiziArtisi": 2.125,
+  "menzil": 125,
+  "hareketHizi": 335,
+  "pasif": {
+    "yiginEnCok": 7,
+    "kendiIyilesme": 0.05,
+    "dostIyilesme": 0.07,
+    "yaricap": 1000,
+    "bekleme": 3
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        50,
+        55,
+        60,
+        65,
+        70
+      ],
+      "bekleme": [
+        14,
+        13,
+        12,
+        11,
+        10
+      ],
+      "gecikme": 0.25,
+      "yaricap": 375,
+      "hasar": [
+        60,
+        100,
+        140,
+        180,
+        220
+      ],
+      "apOrani": 0.8,
+      "sure": 1
+    },
+    {
+      "ad": "W",
+      "mana": [
+        50,
+        55,
+        60,
+        65,
+        70
+      ],
+      "bekleme": [
+        14,
+        13,
+        12,
+        11,
+        10
+      ],
+      "menzil": 650,
+      "hiz": 1200,
+      "varisMenzil": 400,
+      "hasar": [
+        55,
+        110,
+        165,
+        220,
+        275
+      ],
+      "apOrani": 1.0,
+      "itme": 700,
+      "itmeSure": 0.5,
+      "sersem": 0.75,
+      "kombinItme": 200
+    },
+    {
+      "ad": "E",
+      "mana": [
+        50,
+        55,
+        60,
+        65,
+        70
+      ],
+      "bekleme": [
+        12,
+        11.5,
+        11,
+        10.5,
+        10
+      ],
+      "yaricap": 350,
+      "sure": 5,
+      "aralik": 0.5,
+      "hasar": [
+        8,
+        11,
+        14,
+        17,
+        20
+      ],
+      "apOrani": 0.07,
+      "yiginEnCok": 5,
+      "guclenmeSure": 6,
+      "vurusHasar": [
+        20,
+        275
+      ],
+      "sersem": 1
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        120,
+        100,
+        80
+      ],
+      "gecikme": 0.25,
+      "azaltma": [
+        0.55,
+        0.65,
+        0.75
+      ],
+      "sure": 7
+    }
+  ]
+}

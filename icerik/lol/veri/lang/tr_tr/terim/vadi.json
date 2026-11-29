@@ -1,0 +1,22 @@
+{
+	"sampiyonlar.vadi.boyut_yok": "Vadi boyutu (sampiyonlar:vadi) yüklenmemiş; modun veri paketi kapalı olabilir.",
+	"sampiyonlar.vadi.boyut_yuklenmemis": "Vadi boyutu (sampiyonlar:vadi) yüklenmemiş.",
+	"sampiyonlar.vadi.dondun": "Vadiden döndün.",
+	"sampiyonlar.vadi.durum": "Sihirdar Vadisi — durum: %s\nTakımlar: Mavi %s oyuncu, Kırmızı %s oyuncu\nÜsler: %s\nHedef: %s öldürme\nKomutlar: /vadi katil [mavi|kirmizi], /vadi ayril, /vadi skor, (op) /vadi baslat, /vadi bitir, /vadi nokta, /vadi kur, /vadi git, /vadi don",
+	"sampiyonlar.vadi.geldin": "Sihirdar Vadisi'ne geldin.",
+	"sampiyonlar.vadi.geldin_don": "Sihirdar Vadisi'ne geldin. Geri dönmek için: /vadi don",
+	"sampiyonlar.vadi.harita_usleri": "Sihirdar Vadisi üsleri ayarlandı: mavi (-37, -55), kırmızı (217, 187).",
+	"sampiyonlar.vadi.harita_yok": "Harita kurulmamış: /vadi kur onay",
+	"sampiyonlar.vadi.kamp_ipucu": "Kampın ortasında durup /vadi kamp yaz: en yakın kamp oraya taşınır.",
+	"sampiyonlar.vadi.kapi_yok": "Kayıtlı giriş kapısı yok. Açıklığı bariyerle kapat, sonra: /vadi kapi ekle <köşe> <köşe>",
+	"sampiyonlar.vadi.kur_bilgi": "Sihirdar Vadisi kurulumu: hazır harita ayrı bir boyuta (sampiyonlar:vadi) kurulur, normal dünyaya dokunulmaz; önceki vadi kurulumu silinir. Vadi'deki oyuncular önce eski yerlerine döner.\nOnaylamak için: /vadi kur onay",
+	"sampiyonlar.vadi.kuruldu_harita": "Sihirdar Vadisi kuruldu (%s parça, %s sn). /vadi katil ile takımlara girip /vadi baslat.",
+	"sampiyonlar.vadi.kuruldu_ozgun": "Sihirdar Vadisi kuruldu (%s blok, %s sn). Üsler, koridorlar, kuleler, kamplar ve çukurlar dünyaya kaydedildi. /vadi katil ile takımlara girip /vadi baslat.",
+	"sampiyonlar.vadi.kuruluyor": "Sihirdar Vadisi kuruluyor...",
+	"sampiyonlar.vadi.macta_kurulmaz": "Maç sürerken harita kurulamaz (/vadi bitir).",
+	"sampiyonlar.vadi.onar_yok": "Onarılacak hazır harita yok (önce /vadi kur onay).",
+	"sampiyonlar.vadi.ozgun_bilgi": "Özgün Vadi kurulumu: modun ürettiği harita ayrı bir boyuta (sampiyonlar:vadi) kurulur, normal dünyaya dokunulmaz. O boyutta x %s..%s, z %s..%s alanı zemin y=%s seviyesinde yeniden yapılır (önceki vadi kurulumu silinir).\nOnaylamak için: /vadi kur ozgun onay  (zemini seçmek için: /vadi kur ozgun onay <y>)",
+	"sampiyonlar.vadi.parca_yuklu": "Vadi boyutunda hâlâ yüklü %s parça var (zorla yüklenmiş olabilir); kurulum iptal. Biraz sonra tekrar dene.",
+	"sampiyonlar.vadi.us_ayarsiz": "AYARLANMAMIŞ (/vadi nokta ...)",
+	"sampiyonlar.vadi.yuzde": "Vadi kuruluyor... %%%s"
+}

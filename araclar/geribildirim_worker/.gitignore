@@ -1,0 +1,6 @@
+# Hesap/veritabanı kimliklerini içeren gerçek ayar dosyası depoya girmez (örneği: wrangler.toml.ornek)
+wrangler.toml
+.wrangler/
+.dev.vars
+node_modules/
+dist/

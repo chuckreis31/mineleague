@@ -1,0 +1,21 @@
+{
+  "roller": ["destek"],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/YildizSifacisiModeli), saniye. Düz vuruş ortak buyu_firlatma + sol_el_atis (saldırı aralığına gerilir; buradaki yedek). goge_isaret Q: el 0,45 × 0,8 = 0,36 sn'de hedefe iner (yıldız 0,25-1 sn'de düşer); el_uzatma W (şifa itişi 0,3 × 0,7 = 0,21 sn); kollari_acma E (kollar 0,45 × 0,8 = 0,36 sn'de açık); dua R (kollar 0,55 × 1,1 = 0,6 sn'de göğe açık).",
+  "mcKlipSuresi": {"sol_el_atis": 0.45, "goge_isaret": 0.8, "el_uzatma": 0.7, "kollari_acma": 0.8, "dua": 1.1},
+  "can": [605, 88], "canYenileme": [2.5, 0.5], "mana": [425, 40], "manaYenileme": [11.5, 0.4],
+  "zirh": [32, 5], "buyuDirenci": [30, 1.3], "saldiriGucu": [50, 3],
+  "saldiriHizi": 0.625, "saldiriHiziOrani": 0.625, "saldiriHiziArtisi": 2.14, "menzil": 550, "hareketHizi": 325,
+  "pasif": {"hiz": 0.9, "canEsigi": 0.4, "menzil": 2500},
+  "yetenekler": [
+    {"ad": "Q", "mana": [45, 50, 55, 60, 65], "bekleme": [8, 7, 6, 5, 4], "menzil": 800, "yaricap": 265, "dususEnAz": 0.25, "dususEnFazla": 1,
+     "hasar": [85, 120, 155, 190, 225], "apOrani": 0.35, "yavaslatma": 0.3, "yavasSure": 1.5,
+     "iyilesme": [60, 75, 90, 105, 120], "iyilesmeApOrani": 0.3, "iyilesmeSure": 2.5, "hiz": [0.2, 0.225, 0.25, 0.275, 0.3], "hizSure": 2.5},
+    {"ad": "W", "mana": [40, 45, 50, 55, 60], "bekleme": [6, 5, 4, 3, 2], "menzil": 550, "canBedeli": 0.10,
+     "bedelIndirimi": [0.8, 0.85, 0.9, 0.95, 1.0], "iyilesme": [90, 110, 130, 150, 170], "apOrani": 0.5, "enAzCan": 0.05},
+    {"ad": "E", "mana": [70, 75, 80, 85, 90], "bekleme": [20, 19, 18, 17, 16], "menzil": 925, "yaricap": 260, "sure": 1.5,
+     "hasar": [70, 95, 120, 145, 170], "apOrani": 0.4, "kok": [1, 1.25, 1.5, 1.75, 2]},
+    {"ad": "R", "mana": [100, 100, 100], "bekleme": [150, 135, 120], "iyilesme": [150, 250, 350], "apOrani": 0.5,
+     "dusukCarpan": 1.5, "canEsigi": 0.4}
+  ]
+}

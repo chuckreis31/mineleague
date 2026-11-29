@@ -1,0 +1,7 @@
+{
+	"sampiyonlar.surum.cevap_yok": "No reply to the {MOD} version check.\nServer: %s\nRestart the game and try again; if it keeps happening, install the server's version.",
+	"sampiyonlar.surum.eski": "Your {MOD} version is too old for this server.\nServer: %s\nInstall the server's version (if you use AutoModpack, restart the game).",
+	"sampiyonlar.surum.sunucu_eski": "{MOD}: this server runs an older version than yours (%s) with no version check; some things may not work.",
+	"sampiyonlar.surum.sunucu_farkli": "{MOD}: the server's version (%s) differs from yours (%s).",
+	"sampiyonlar.surum.uyusmuyor": "Your {MOD} version doesn't match the server.\nServer: %s, yours: %s\nInstall the server's version (if you use AutoModpack, restart the game)."
+}

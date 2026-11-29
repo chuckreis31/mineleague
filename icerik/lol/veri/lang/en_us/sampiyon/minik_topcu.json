@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.minik_topcu": "Little Cannoneer",
+	"sampiyonlar.sampiyon.minik_topcu.rol": "Marksman · Assassin",
+	"sampiyonlar.sampiyon.minik_topcu.yetenek.0": "Hot Barrel",
+	"sampiyonlar.sampiyon.minik_topcu.yetenek.1": "Blast Hop",
+	"sampiyonlar.sampiyon.minik_topcu.yetenek.2": "Fuse Satchel",
+	"sampiyonlar.sampiyon.minik_topcu.yetenek.3": "Blowback Ball",
+	"sampiyonlar.sampiyon.minik_topcu.yetenek.0.aciklama": "+40-120%% attack speed for 7 s. (20-16 s)",
+	"sampiyonlar.sampiyon.minik_topcu.yetenek.1.aciklama": "After 0.25 s, leap to your aim point: on landing nearby enemies take 70-210 (+100%% bonus AD) (+50%% AP) magic damage and are slowed by 40%% for 2 s. A takedown or a full Fuse Satchel on a champion resets the cooldown. (22-14 s)",
+	"sampiyonlar.sampiyon.minik_topcu.yetenek.2.aciklama": "Passive: enemies killed by your basic attacks explode for 45-105 (+25%% AP) magic to nearby enemies. Active: plant a bomb on the target (turrets too); after 4 s it explodes for 60-160 (+80%% bonus AD) (+50%% AP) physical. Each basic attack and ability hit adds 25%%; at 4 stacks it explodes at once. Up to +40%% with crit chance. (16-14 s)",
+	"sampiyonlar.sampiyon.minik_topcu.yetenek.3.aciklama": "Fire a cannonball at the target: 225-325 (+70%% bonus AD) (+100%% AP) magic; the target and enemies next to it are knocked back 600-1000 units and stunned for 0.4-0.7 s. (100 s)",
+	"sampiyonlar.sampiyon.minik_topcu.pasif": "Barrel Reach",
+	"sampiyonlar.sampiyon.minik_topcu.pasif.aciklama": "Your attack range grows with level: +0-168 (550 → 718). Fuse Satchel and Blowback Ball use this range too."
+}

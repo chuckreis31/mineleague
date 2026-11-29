@@ -1,0 +1,10 @@
+{
+	"sampiyonlar.isinlanma.dost_kontrol_totemi": "Allied control ward",
+	"sampiyonlar.isinlanma.dost_kule": "Allied turret",
+	"sampiyonlar.isinlanma.dost_minyon": "Allied minion",
+	"sampiyonlar.isinlanma.dost_totem": "Allied ward",
+	"sampiyonlar.isinlanma.gecersiz": "You can't teleport there: choose an allied turret, minion or ward.",
+	"sampiyonlar.isinlanma.hedef": "%s  (health %s%%)",
+	"sampiyonlar.isinlanma.hedef_sec": "Teleport: choose a target",
+	"sampiyonlar.isinlanma.ipucu": "Left click: allied turret / minion / ward   •   Right click, Esc: cancel"
+}

@@ -1,0 +1,16 @@
+{
+	"sampiyonlar.mesaj.dort_kursun.tuzak_yok": "Stage Snare: no traps (next in %s s)",
+	"sampiyonlar.sampiyon.dort_kursun": "Fourth Bullet",
+	"sampiyonlar.sampiyon.dort_kursun.pasif": "Perfect Four",
+	"sampiyonlar.sampiyon.dort_kursun.pasif.aciklama": "Your gun holds 4 bullets; when they run out you reload for 2.5 s (no basic attacks meanwhile), and it also reloads after 10 s without attacking. The 4th bullet always crits and deals bonus physical damage equal to 15-25%% of the target's missing health. Your attack speed only grows with level: your AD is increased by 4-44%% (by level), +0.35%% per 1%% crit chance and +0.3%% per 1%% bonus attack speed. Crits grant 14%% movement speed for 2 s.",
+	"sampiyonlar.sampiyon.dort_kursun.rol": "Marksman · Artillery",
+	"sampiyonlar.sampiyon.dort_kursun.yetenek.0": "Skipping Charge",
+	"sampiyonlar.sampiyon.dort_kursun.yetenek.0.aciklama": "Throw a charge at the enemy in your crosshair; it skips to up to 3 other nearby enemies: 44-144 (+44-74%% AD) (+60%% AP) physical to each. Every target that dies empowers the next skips by 35%%. (7-5 s)",
+	"sampiyonlar.sampiyon.dort_kursun.yetenek.1": "Far Verdict",
+	"sampiyonlar.sampiyon.dort_kursun.yetenek.1.aciklama": "Aim for 0.75 s, then fire a very long line: 70-210 (+50%% AD) physical to enemies in it (75%% to minions); it stops at the first champion. A champion damaged by you or an ally in the last 4 s (or caught by a trap) is rooted for 1.25-2.25 s. (12 s)",
+	"sampiyonlar.sampiyon.dort_kursun.yetenek.2": "Stage Snare",
+	"sampiyonlar.sampiyon.dort_kursun.yetenek.2.aciklama": "Plant an invisible flower trap where you aim (2 charges, 24-14 s each). When an enemy steps on it, enemies around are slowed by 35%% and revealed for 2 s, then it explodes: 20-260 (+120%% AD) (+100%% AP) magic. Killing an enemy champion blooms a free trap where they fell. (2 s)",
+	"sampiyonlar.sampiyon.dort_kursun.yetenek.3": "Grand Finale",
+	"sampiyonlar.sampiyon.dort_kursun.yetenek.3.aciklama": "Stand still for up to 10 s and set up your weapon; press again to fire a giant bullet where you look (within 30° of the first direction), up to 4 times. Each bullet stops at the first champion: 64-192 (+25%% AD), up to 4x based on the target's missing health; the 4th bullet deals double. Slows by 80%% and reveals for 2 s. The cooldown starts when the channel ends. (120-90 s)",
+	"sampiyonlar.yuk.dort_kursun": "• %s bullets"
+}

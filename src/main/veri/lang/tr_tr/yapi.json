@@ -1,0 +1,18 @@
+{
+	"sampiyonlar.yapi.dis": "Dış Kule",
+	"sampiyonlar.yapi.dogdu.dost": "↺ Müttefik %s yeniden doğdu",
+	"sampiyonlar.yapi.dogdu.rakip": "↺ Rakip %s yeniden doğdu",
+	"sampiyonlar.yapi.ic": "İç Kule",
+	"sampiyonlar.yapi.ilk_kule": "  İlk Kule! (+%s altın)",
+	"sampiyonlar.yapi.inhibKule": "İnhibitör Kulesi",
+	"sampiyonlar.yapi.inhibitor": "İnhibitör",
+	"sampiyonlar.yapi.kaplama": "  Kaplama yıkıldı! +%s altın%s",
+	"sampiyonlar.yapi.kaplama_cok": "  %s kaplama yıkıldı! +%s altın%s",
+	"sampiyonlar.yapi.nexusKule": "Nexus Kulesi",
+	"sampiyonlar.yapi.paylasim": " (%s altın, %s kişiye bölündü)",
+	"sampiyonlar.yapi.super.dost": "  Takımın %s koridoruna süper minyon çıkaracak",
+	"sampiyonlar.yapi.super.rakip": "  Rakip takım %s koridoruna süper minyon çıkaracak",
+	"sampiyonlar.yapi.yer": " (%s)",
+	"sampiyonlar.yapi.yikildi.dost": "💥 Müttefik %s%s yıkıldı!",
+	"sampiyonlar.yapi.yikildi.rakip": "💥 Rakip %s%s yıkıldı!"
+}

@@ -1,0 +1,20 @@
+{
+	"sampiyonlar.buyu_mesaj.bilinmeyen": "Bilinmeyen büyü.",
+	"sampiyonlar.buyu_mesaj.bitkinlik_yok": "Bitkinlik: menzilde düşman şampiyon yok.",
+	"sampiyonlar.buyu_mesaj.carpma_yok": "Çarpma: menzilde canavar ya da düşman minyon yok.",
+	"sampiyonlar.buyu_mesaj.hazir_degil": "%s hazır değil (%s sn)",
+	"sampiyonlar.buyu_mesaj.isinlanma_kesildi": "Işınlanma kesildi (%s)",
+	"sampiyonlar.buyu_mesaj.isinlanma_olmaz": "Işınlanma: oraya ışınlanamazsın (yalnız görünen dost kule, minyon, totem).",
+	"sampiyonlar.buyu_mesaj.isinlanma_yok": "Işınlanma: nişangahta dost kule, minyon ya da totem yok.",
+	"sampiyonlar.buyu_mesaj.macta_degismez": "Maç sırasında sihirdar büyüsü değiştirilemez.",
+	"sampiyonlar.buyu_mesaj.once_sec": "Önce bir şampiyon seç.",
+	"sampiyonlar.buyu_mesaj.sebep.bastirildin": "bastırıldın",
+	"sampiyonlar.buyu_mesaj.sebep.havaya_kalktin": "havaya kalktın",
+	"sampiyonlar.buyu_mesaj.sebep.koklendin": "köklendin",
+	"sampiyonlar.buyu_mesaj.sebep.oldun": "öldün",
+	"sampiyonlar.buyu_mesaj.sebep.sersemledin": "sersemledin",
+	"sampiyonlar.buyu_mesaj.sebep.susturuldun": "susturuldun",
+	"sampiyonlar.buyu_mesaj.secili": "Sihirdar büyüleri: [F] %s  [G] %s",
+	"sampiyonlar.buyu_mesaj.serbest": "Işınlanma, Serbest Işınlanma'ya dönüştü.",
+	"sampiyonlar.buyu_mesaj.tutusturma_yok": "Tutuşturma: menzilde düşman şampiyon yok."
+}

@@ -1,0 +1,164 @@
+{
+  "roller": [
+    "orta",
+    "ust",
+    "alt"
+  ],
+  "kaynak": "AKIS",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/RuzgarKiliciModeli), saniye. Düz vuruş klipleri (yatay_kesis, yukselen_kesis) saldırı aralığına gerilir (burada yedek); girdap_savurma yük dolu Q (hortum 0,36'da), daire_kesis atılırken Q (tam tur 0,06-0,32); suzulme E atılışı (475 / ~1000 birim/sn); havada_kesis R (1 sn havada).",
+  "mcKlipSuresi": {
+    "yatay_kesis": 0.45,
+    "yukselen_kesis": 0.45,
+    "girdap_savurma": 0.55,
+    "daire_kesis": 0.4,
+    "el_itme": 0.5,
+    "suzulme": 0.45,
+    "havada_kesis": 1.0
+  },
+  "_kritik": "Wiki V26.22 Way of the Wanderer: toplam kritik şansı ×2, %100'ü aşan her %1 kritik 0.5 bonus SG, kritik hasarı normalin %95'i.",
+  "kritikCarpani": 2,
+  "fazlaKritikAd": 50,
+  "kritikHasarCarpani": 0.95,
+  "can": [
+    590,
+    110
+  ],
+  "canYenileme": [
+    6.5,
+    0.9
+  ],
+  "mana": [
+    100,
+    0
+  ],
+  "manaYenileme": [
+    0,
+    0
+  ],
+  "zirh": [
+    32,
+    4.6
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    60,
+    2.5
+  ],
+  "saldiriHizi": 0.697,
+  "saldiriHiziOrani": 0.67,
+  "saldiriHiziArtisi": 3.5,
+  "menzil": 175,
+  "hareketHizi": 345,
+  "pasif": {
+    "kalkanSv1": 125,
+    "kalkanSv18": 600,
+    "akisBirim": [
+      55,
+      50,
+      45
+    ],
+    "akisEnFazla": 100,
+    "kalkanSure": 1
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "bekleme": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "menzil": 450,
+      "kasirgaMenzil": 1100,
+      "hasar": [
+        20,
+        45,
+        70,
+        95,
+        120
+      ],
+      "adOrani": 1.0,
+      "havada": 0.9,
+      "yukSure": 6,
+      "eqYaricap": 215,
+      "eqTampon": 0.25,
+      "genislik": 80,
+      "kasirgaGenislik": 180,
+      "kasirgaHiz": 1200,
+      "yukEnFazla": 2
+    },
+    {
+      "ad": "W",
+      "bekleme": [
+        25,
+        23,
+        21,
+        19,
+        17
+      ],
+      "genislik": [
+        320,
+        390,
+        460,
+        530,
+        600
+      ],
+      "sure": 4,
+      "kalinlik": 100
+    },
+    {
+      "ad": "E",
+      "bekleme": [
+        0.5,
+        0.4,
+        0.3,
+        0.2,
+        0.1
+      ],
+      "menzil": 475,
+      "hedefBekleme": [
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "hasar": [
+        70,
+        85,
+        100,
+        115,
+        130
+      ],
+      "bonusAdOrani": 0.2,
+      "apOrani": 0.6,
+      "yukArtisi": 0.25,
+      "yukSure": 5,
+      "yukEnFazla": 4,
+      "hiz": 750,
+      "hizHareketOrani": 0.6
+    },
+    {
+      "ad": "R",
+      "bekleme": [
+        70,
+        50,
+        30
+      ],
+      "menzil": 1400,
+      "yaricap": 400,
+      "hasar": [
+        200,
+        350,
+        500
+      ],
+      "bonusAdOrani": 1.5,
+      "havada": 1
+    }
+  ]
+}

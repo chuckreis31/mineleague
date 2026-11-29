@@ -1,0 +1,17 @@
+{
+	"sampiyonlar.sampiyon.yildiz_sifacisi": "Star Healer",
+	"sampiyonlar.sampiyon.yildiz_sifacisi.rol": "Support · Healer",
+	"sampiyonlar.sampiyon.yildiz_sifacisi.yetenek.0": "Comet Shard",
+	"sampiyonlar.sampiyon.yildiz_sifacisi.yetenek.0.aciklama": "Call down a star: 85-225 (+35%% AP), 30%% slow. On a champion hit: heal 60-120 (+30%% AP) over 2.5 s and gain 20-30%% decaying speed. (8-4 s)",
+	"sampiyonlar.sampiyon.yildiz_sifacisi.yetenek.1": "Lifelight Gift",
+	"sampiyonlar.sampiyon.yildiz_sifacisi.yetenek.1.aciklama": "Heal an ally for 90-170 (+50%% AP); costs 10%% of your max health (80-100%% less while the regeneration is active). (6-2 s)",
+	"sampiyonlar.sampiyon.yildiz_sifacisi.yetenek.2": "Hushed Constellation",
+	"sampiyonlar.sampiyon.yildiz_sifacisi.yetenek.2.aciklama": "A star field: 70-170 (+40%% AP), those inside are silenced; after 1.5 s those still inside take damage and are rooted for 1-2 s. (20-16 s)",
+	"sampiyonlar.sampiyon.yildiz_sifacisi.yetenek.3": "Firmament Blessing",
+	"sampiyonlar.sampiyon.yildiz_sifacisi.yetenek.3.aciklama": "Your whole team heals 150-350 (+50%% AP); those below 40%% health heal 50%% more. (150-120 s)",
+	"sampiyonlar.sampiyon.yildiz_sifacisi.pasif": "Hastening Light",
+	"sampiyonlar.sampiyon.yildiz_sifacisi.pasif.aciklama": "You gain speed when a nearby ally drops below 40%% health.",
+	"sampiyonlar.mesaj.yildiz_sifacisi.can_az": "Lifelight Gift: your health is too low",
+	"sampiyonlar.mesaj.yildiz_sifacisi.dost_nisan": "Lifelight Gift: aim at a teammate",
+	"sampiyonlar.mesaj.yildiz_sifacisi.dilek": "✦ The Star Healer's wish healed you"
+}

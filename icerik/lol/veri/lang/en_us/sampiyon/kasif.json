@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.kasif": "Explorer",
+	"sampiyonlar.sampiyon.kasif.rol": "Marksman · Mage",
+	"sampiyonlar.sampiyon.kasif.yetenek.0": "Compass Bolt",
+	"sampiyonlar.sampiyon.kasif.yetenek.0.aciklama": "Energy bolt: 20-120 (+130%% AD, +40%% AP) physical. On hit, all cooldowns drop by 1.5 s. (5.5-4.5 s)",
+	"sampiyonlar.sampiyon.kasif.yetenek.1": "Tracker Sigil",
+	"sampiyonlar.sampiyon.kasif.yetenek.1.aciklama": "A sticky orb (4 s). Your next hit detonates it: 80-300 (+100%% bonus AD, +90%% AP) magic; detonating it with an ability refunds mana. (8 s)",
+	"sampiyonlar.sampiyon.kasif.yetenek.2": "Map Skip",
+	"sampiyonlar.sampiyon.kasif.yetenek.2.aciklama": "Teleport 8.5 blocks and shoot a bolt at the nearest enemy: 80-280 (+60%% bonus AD, +75%% AP) magic. (26-14 s)",
+	"sampiyonlar.sampiyon.kasif.yetenek.3": "Expedition Wave",
+	"sampiyonlar.sampiyon.kasif.yetenek.3.aciklama": "Charge for 1 s, then a global wave that goes through walls: 350-750 (+100%% bonus AD, +110%% AP) magic. (120-90 s)",
+	"sampiyonlar.sampiyon.kasif.pasif": "Adventure Spark",
+	"sampiyonlar.sampiyon.kasif.pasif.aciklama": "Each ability hit increases your attack speed by 10%% (up to 5 times, 6 s). Shown left of the bar.",
+	"sampiyonlar.yuk.kasif": "⚡ Speed +%s%%"
+}

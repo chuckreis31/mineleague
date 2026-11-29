@@ -1,0 +1,20 @@
+{
+	"sampiyonlar.kalip.bin": "%s bin",
+	"sampiyonlar.kalip.donuk": "[DONDURULDU]",
+	"sampiyonlar.kalip.gonderildi": "[Gönderildi: son onay sohbette]",
+	"sampiyonlar.kalip.ipucu.coz": "Kalıp sabit · %s, sol tık: çöz",
+	"sampiyonlar.kalip.ipucu.dondur": "Bakış kaydırır · %s, sol tık: dondur",
+	"sampiyonlar.kalip.ipucu.kapat": "%s: kalıbı kapat",
+	"sampiyonlar.kalip.ipucu.onay": "%s, sağ tık: onayla · %s, Esc: iptal",
+	"sampiyonlar.kalip.ipucu.zemin": "Tekerlek, %s/%s: zemin ±1 (Shift ±5)",
+	"sampiyonlar.kalip.kirmizi_us": "Kırmızı üs",
+	"sampiyonlar.kalip.koken": "Köken %s, %s, %s · %s×%s×%s blok",
+	"sampiyonlar.kalip.mavi_us": "Mavi üs",
+	"sampiyonlar.kalip.milyon": "%s milyon",
+	"sampiyonlar.kalip.olcu": "%s × %s blok, %s yükseklik",
+	"sampiyonlar.kalip.su": "Alanın %%%s'i su (doldurulur)",
+	"sampiyonlar.kalip.tahmin": "Kaldırılacak ~%s · doldurulacak ~%s blok",
+	"sampiyonlar.kalip.yuklu_degil": "Alanın %%%s'i yüklü değil (tahmin eksik)",
+	"sampiyonlar.kalip.zemin": "Zemin y=%s (otomatik)",
+	"sampiyonlar.kalip.zemin_farkli": "Zemin y=%s (otomatik %s, %s)"
+}

@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.kurmali_bebek": "Kurmalı Bebek",
+	"sampiyonlar.sampiyon.kurmali_bebek.rol": "Büyücü · Kontrol",
+	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.0": "Küre Fırlatışı",
+	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.1": "Statik Uğultu",
+	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.2": "Refakatçi Küre",
+	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.3": "Ana Yay Patlaması",
+	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.0.aciklama": "Top nişangahtaki yere uçar; yolundaki ve vardığı yerin çevresindeki düşmanlara 60-180 (+%%60 YG) büyü (ilkinden sonrakilere %%70). Top orada kalır. (7-3 sn)",
+	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.1.aciklama": "Top çevresine elektrik yayar: 70-230 (+%%85 YG) büyü. 3 sn kalan alanda dostlar %%20-40 hızlanır, düşmanlar aynı oranda yavaşlar (çıkınca 2 sn'de azalır). (7 sn)",
+	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.2.aciklama": "Top nişangahtaki dosta (yoksa sana) uçar: yolundaki düşmanlara 60-180 (+%%30 YG) büyü, dosta 2,5 sn 55-195 (+%%45 YG) kalkan. Top ona bağlanır; bağlı olduğu birim +6-30 zırh ve büyü direnci kazanır. (9 sn)",
+	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.3.aciklama": "Yarım saniye sonra Top şok dalgası yayar: çevresindeki düşmanlar 225-475 (+%%110 YG) büyü alır, 0,75 sn sersemler ve Top'a doğru çekilir. (110-80 sn)",
+	"sampiyonlar.sampiyon.kurmali_bebek.pasif": "Kurgu Yayı",
+	"sampiyonlar.sampiyon.kurmali_bebek.pasif.aciklama": "Normal vuruşların 10-55 (+%%15 YG) ek büyü hasarı verir. Aynı hedefe art arda vuruşlar her yığında 1,5-8,2 (+%%2,25 YG) daha fazla vurur (en çok 2 yığın, 4 sn). Yetenekler yanında süzülen Top'un yerinde çalışır."
+}

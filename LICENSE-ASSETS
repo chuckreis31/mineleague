@@ -1,0 +1,22 @@
+MineLeague — görsel ve ses varlıkları / art assets
+
+Aşağıdaki dosyalar Creative Commons Atıf-GayriTicari-AynıLisanslaPaylaş 4.0 Uluslararası
+(CC BY-NC-SA 4.0) lisansıyla lisanslanmıştır:
+The following files are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International (CC BY-NC-SA 4.0):
+
+  src/main/resources/assets/sampiyonlar/**   (dokular, ikonlar, portreler, skinler, efektler, simge)
+  araclar/logo/**                             (logo taslakları)
+
+İSTİSNA / EXCEPTION:
+  src/main/resources/assets/sampiyonlar/textures/gui/minimap.png ve
+  src/main/resources/data/sampiyonlar/vadi_haritasi/** üçüncü kişiye ait haritadan türetilmiştir;
+  bu lisansın kapsamında DEĞİLDİR. Ayrıntı: NOTICE.md.
+  These are derived from a third-party map and are NOT covered by this licence. See NOTICE.md.
+
+Kaynak kodu (Java, Gradle, Python araçları, json verileri) LGPL-3.0 lisanslıdır: LICENSE ve LICENSE-GPL.
+Source code is licensed under LGPL-3.0: see LICENSE and LICENSE-GPL.
+
+Atıf / Attribution: "MineLeague by KuzenCraft"
+Lisans metni / Licence text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+Özet / Summary: https://creativecommons.org/licenses/by-nc-sa/4.0/

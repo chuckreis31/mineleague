@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.golge_ustasi": "Gölge Ustası",
+	"sampiyonlar.sampiyon.golge_ustasi.rol": "Suikastçı · Enerji",
+	"sampiyonlar.sampiyon.golge_ustasi.yetenek.0": "Gölge Yıldızı",
+	"sampiyonlar.sampiyon.golge_ustasi.yetenek.1": "Siluet Salma",
+	"sampiyonlar.sampiyon.golge_ustasi.yetenek.2": "Kasvet Girdabı",
+	"sampiyonlar.sampiyon.golge_ustasi.yetenek.3": "Ertelenmiş Hüküm",
+	"sampiyonlar.sampiyon.golge_ustasi.yetenek.0.aciklama": "Delen yıldız bıçak: ilk hedefe 80-240 (+%%100 bonus SG), sonrakilere %%60 fiziksel. Gölgelerin de aynı noktaya atar. 75-55 enerji. (6 sn)",
+	"sampiyonlar.sampiyon.golge_ustasi.yetenek.1.aciklama": "Gölgeni bakış yönüne gönderirsin (5,25 sn); gölge Gölge Yıldızı ve Kasvet Girdabı'nı taklit eder. Tekrar bas: yer değiştir. Sen ve gölge aynı hedefi vurursanız 30-50 enerji geri gelir. (20-16 sn)",
+	"sampiyonlar.sampiyon.golge_ustasi.yetenek.2.aciklama": "Sen ve gölgelerin çevreyi keser: 70-160 (+%%70 bonus SG) fiziksel (hedef başına bir kez). Gölge kesiği %%20-40 yavaşlatır, iki kesik %%30-60. Vurduğun her şampiyon Siluet Salma'yı 3 sn kısaltır. 40 enerji. (5-3 sn)",
+	"sampiyonlar.sampiyon.golge_ustasi.yetenek.3.aciklama": "Hedef alınamaz olup hedefin arkasına geçersin, eski yerinde gölge kalır. 3 sn sonra işaret patlar: %%100 SG + bu sürede verdiğin hasarın %%25-55'i fiziksel. Tekrar bas: gölgeyle yer değiştir. (120-100 sn)",
+	"sampiyonlar.sampiyon.golge_ustasi.pasif": "Zayıfı Ayıkla",
+	"sampiyonlar.sampiyon.golge_ustasi.pasif.aciklama": "Canı %%50'nin altındaki hedefe normal vuruşun, hedefin en yüksek canının %%5 / 7,5 / 10'u (seviyeye göre) kadar ek büyü hasarı verir. Aynı hedefe 10 sn'de bir."
+}

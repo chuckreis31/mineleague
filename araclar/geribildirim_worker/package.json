@@ -1,0 +1,14 @@
+{
+  "name": "mineleague-geribildirim-alicisi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MineLeague geri bildirim alıcısı (Cloudflare Worker + D1). Dış bağımlılık yok; Node yalnız testler ve tek dosya üretimi için.",
+  "scripts": {
+    "test": "node --test",
+    "tek-dosya": "node betik/tek-dosya.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

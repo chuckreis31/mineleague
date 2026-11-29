@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.agit_hortlagi": "Dirge Wraith",
+	"sampiyonlar.sampiyon.agit_hortlagi.rol": "Mage · Bard",
+	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.0": "Mourning Burst",
+	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.1": "Weeping Veil",
+	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.2": "Grave Hum",
+	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.3": "Funeral Chorus",
+	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.0.aciklama": "The aimed spot explodes after a short delay: 40-116 (+35%% AP) magic. If it hits only one unit, double: 80-232 (+70%% AP). (1 s)",
+	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.1.aciklama": "Raise a spirit wall at the aimed spot, perpendicular to your view (14-21 blocks, 5 s): enemies touching it are slowed by 40-80%% (decaying over 5 s) and lose 25%% magic resist. (15 s)",
+	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.2.aciklama": "Toggle: enemies around you (10 blocks) take 30-110 (+20%% AP) magic per second; burns 30-78 mana per second. Killing a unit restores 10-50 mana. (0.5 s)",
+	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.3.aciklama": "Sing for 3 s (channel, rooted): when it ends, every enemy champion on the map, even unseen ones, takes 200-500 (+70%% AP) magic damage. Stuns and silences interrupt it. (200-160 s)",
+	"sampiyonlar.sampiyon.agit_hortlagi.pasif": "Unfinished Verse",
+	"sampiyonlar.sampiyon.agit_hortlagi.pasif.aciklama": "When you die you linger for 7 s as a wraith: untargetable, immune to damage and crowd control; you cannot move or attack but your abilities are free (Funeral Chorus only in the first 4 s, Grave Hum stays on). Then you die."
+}

@@ -1,0 +1,193 @@
+{
+  "roller": [
+    "orta",
+    "orman"
+  ],
+  "kaynak": "ENERJI",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/GolgeUstasiModeli), saniye. Düz vuruş klipleri (sag_bicak, sol_bicak, cift_saplama) saldırı aralığına gerilir (burada yedek); arkadan_inis R: çöküş + atılış (0,35 sn) + 0,5'te inen çapraz kesik.",
+  "mcKlipSuresi": {
+    "sag_bicak": 0.4,
+    "sol_bicak": 0.4,
+    "cift_saplama": 0.45,
+    "yildiz_atma": 0.4,
+    "golge_gonderme": 0.45,
+    "donus_kesis": 0.4,
+    "arkadan_inis": 0.75
+  },
+  "can": [
+    654,
+    99
+  ],
+  "canYenileme": [
+    7,
+    0.65
+  ],
+  "mana": [
+    200,
+    0
+  ],
+  "manaYenileme": [
+    50,
+    0
+  ],
+  "zirh": [
+    32,
+    4.7
+  ],
+  "buyuDirenci": [
+    29,
+    2.05
+  ],
+  "saldiriGucu": [
+    63,
+    3.4
+  ],
+  "saldiriHizi": 0.651,
+  "saldiriHiziOrani": 0.651,
+  "saldiriHiziArtisi": 3.3,
+  "menzil": 125,
+  "hareketHizi": 345,
+  "pasif": {
+    "yuzde": [
+      0.05,
+      0.075,
+      0.1
+    ],
+    "esikler": [
+      1,
+      7,
+      17
+    ],
+    "canEsigi": 0.5,
+    "hedefBekleme": 10
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        75,
+        70,
+        65,
+        60,
+        55
+      ],
+      "bekleme": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "menzil": 925,
+      "genislik": 100,
+      "hiz": 1700,
+      "hasar": [
+        80,
+        120,
+        160,
+        200,
+        240
+      ],
+      "bonusAdOrani": 1.0,
+      "ikincilHasar": [
+        48,
+        72,
+        96,
+        120,
+        144
+      ],
+      "ikincilBonusAdOrani": 0.6
+    },
+    {
+      "ad": "W",
+      "mana": [
+        40,
+        35,
+        30,
+        25,
+        20
+      ],
+      "bekleme": [
+        20,
+        19,
+        18,
+        17,
+        16
+      ],
+      "menzil": 650,
+      "hiz": 2500,
+      "sure": 5.25,
+      "enerjiIadesi": [
+        30,
+        35,
+        40,
+        45,
+        50
+      ]
+    },
+    {
+      "ad": "E",
+      "mana": [
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "bekleme": [
+        5,
+        4.5,
+        4,
+        3.5,
+        3
+      ],
+      "yaricap": 315,
+      "golgeYaricap": 290,
+      "hasar": [
+        70,
+        92.5,
+        115,
+        137.5,
+        160
+      ],
+      "bonusAdOrani": 0.7,
+      "yavas": [
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4
+      ],
+      "yavasCift": [
+        0.3,
+        0.375,
+        0.45,
+        0.525,
+        0.6
+      ],
+      "yavasSure": 1.5,
+      "wAzaltma": 3
+    },
+    {
+      "ad": "R",
+      "bekleme": [
+        120,
+        110,
+        100
+      ],
+      "menzil": 625,
+      "isaretSure": 3,
+      "gecikme": 0.6,
+      "atilmaSure": 0.35,
+      "arkaMesafe": 125,
+      "adOrani": 1.0,
+      "birikimOrani": [
+        0.25,
+        0.4,
+        0.55
+      ],
+      "golgeSure": 9,
+      "tekrarSure": 7.5
+    }
+  ]
+}

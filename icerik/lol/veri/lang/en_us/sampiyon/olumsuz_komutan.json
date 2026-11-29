@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.olumsuz_komutan": "Deathless Warlord",
+	"sampiyonlar.sampiyon.olumsuz_komutan.rol": "Tank · Vanguard",
+	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.0": "Headsman Cleave",
+	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.1": "Bone Kiln",
+	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.2": "Grave Bellow",
+	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.3": "Battering March",
+	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.0.aciklama": "Charge your axe for up to 2 s (standing still), press again to bring it down: the area ahead reaches 9-15 blocks and deals between 30-90 (+40-80%% AD) and 90-350 (+120-240%% AD) physical. Charging longer than 1 s knocks up for 0.5-1 s and stuns for 1.25-2.25 s. (10-6 s)",
+	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.1.aciklama": "Gain a 60-120 (+40%% AP) (+8-16%% of your max health) shield for 6 s. After 3 s press again, or let it expire with shield left, to detonate: nearby enemies take 40-140 (+40%% AP) (+14%% of their max health) magic. Every unit you kill grants permanent health (+4 / +15). (15-11 s)",
+	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.2.aciklama": "A roaring wave: the first enemy hit takes 65-205 (+55%% AP) magic, is slowed by 40-60%% for 2.5 s and loses 25%% armor for 4 s. If it hits a minion or monster, that unit is knocked back and hits everyone in its path the same way. (12-8 s)",
+	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.3.aciklama": "Charge unstoppably for 8 s, speeding up and steering with your mouse. When you hit a champion or a wall, run out of time or press again, you slam the ground: 150-450 to 450-1350 (+40-120%% bonus AD) physical and a 40-50%% slow; nearby enemies are pulled in and stunned for 0.25-1.75 s. Hitting a wall stuns you too. (140-60 s)",
+	"sampiyonlar.sampiyon.olumsuz_komutan.pasif": "Restless Corpse",
+	"sampiyonlar.sampiyon.olumsuz_komutan.pasif.aciklama": "When you die you rise again after 1.5 s with full health that drains ever faster. Meanwhile your attack speed is 1.75, your attacks add 10%% of the target's max health and heal you for 100%% of the damage; your abilities become Death Surge (67%% speed)."
+}

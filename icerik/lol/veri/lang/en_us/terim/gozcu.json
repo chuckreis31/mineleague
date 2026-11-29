@@ -1,0 +1,12 @@
+{
+	"sampiyonlar.gozcu.belirdi": "👁 The Rift Herald appeared in the Baron pit! (hit its eye from behind; the eye summons an ally that destroys structures)",
+	"sampiyonlar.gozcu.binilemez": "The Herald can be ridden again once she has helped destroy an enemy turret (she must have hit it).",
+	"sampiyonlar.gozcu.binilir": "👁 Your Herald helped destroy a turret: she can be ridden again (right click).",
+	"sampiyonlar.gozcu.cagirdi.dost": "👁 Your team summoned a mercenary Herald (%s lane)!",
+	"sampiyonlar.gozcu.cagirdi.rakip": "👁 The enemy team summoned a mercenary Herald (%s lane)!",
+	"sampiyonlar.gozcu.cekildi": "👁 The Rift Herald left the pit.",
+	"sampiyonlar.gozcu.goz_aldin": "👁 Shattering Eye is in your ward slot (\" key): press → after 1 s a mercenary Herald is summoned where you look (within %s s).",
+	"sampiyonlar.gozcu.kesti.dost": "👁 Your team slew the Rift Herald! The Shattering Eye is in the middle of the pit (20 s): walk over it and it goes to your ward slot (\" key).",
+	"sampiyonlar.gozcu.kesti.rakip": "👁 The enemy team slew the Rift Herald!",
+	"sampiyonlar.gozcu.surus": "👁 The Herald charges where you look: steer with the mouse and slam her into an enemy structure!"
+}

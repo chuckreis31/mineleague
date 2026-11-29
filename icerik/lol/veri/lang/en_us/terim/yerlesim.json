@@ -1,0 +1,22 @@
+{
+	"sampiyonlar.yerlesim.basladi": "Placing the Rift (center %s, %s). Progress is in the bar at the top; the work is spread over ticks so the server doesn't freeze.",
+	"sampiyonlar.yerlesim.cubuk_kaldir": "Removing the Rift: %s%% (%s/%s chunks)",
+	"sampiyonlar.yerlesim.cubuk_kur": "Placing the Rift: %s%% (%s/%s chunks)",
+	"sampiyonlar.yerlesim.durum": "Placement: %s, center %s (origin %s), %s, backup %s. Active Rift: %s.",
+	"sampiyonlar.yerlesim.durum_yok": "No Rift placement in this world. Active Rift: %s.",
+	"sampiyonlar.yerlesim.etkin_ayri": "separate Rift dimension",
+	"sampiyonlar.yerlesim.kaldir_sor": "The Rift placement will be removed: %s, center %s. The backup (%s) is written back and the land returns to how it was before the Rift; backed-up item frames, paintings, armor stands and vehicles are put back (mobs moved outside stay outside); anything built in the area since is deleted.",
+	"sampiyonlar.yerlesim.kalip_acildi": "Template mode on: the area the Rift will cover is shown in front of you; pick a spot and confirm.",
+	"sampiyonlar.yerlesim.kenara": "Rift placement: you were moved outside the area.",
+	"sampiyonlar.yerlesim.kuruldu": "Rift placed: %s chunks, %s blocks, %s s (backup %s). This is now the active Rift; to go back to the separate Rift dimension use /rift setup confirm.",
+	"sampiyonlar.yerlesim.macta": "The Rift can't be placed or removed during a match.",
+	"sampiyonlar.yerlesim.nokta_baska_dunya": "The Rift is placed in %s: set base points there.",
+	"sampiyonlar.yerlesim.okunamayan": "The backup of %s chunks could not be read; those chunks still look like the Rift. The files were kept: %s",
+	"sampiyonlar.yerlesim.sor": "The Rift will be placed here (%s): center %s, area %s×%s blocks (%s – %s), with a %s-%s block edge slope around it. Everything above the area (trees, mountains, buildings) is deleted and gaps below it are filled. Animals, villagers, tamed and named mobs in the area are not deleted: they are moved outside the area (and stay there); item frames, paintings, armor stands, boats and minecarts are backed up and put back when the placement is removed; dropped items and unnamed hostile mobs are deleted. The land is backed up: %s restores it.",
+	"sampiyonlar.yerlesim.vadi_boyutu": "Can't place in the Rift dimension: that's already the separate Rift (/rift setup confirm).",
+	"sampiyonlar.yerlesim.yarim_insa": "A Rift placement was left unfinished (%s, center %s): the build was cut off when the server stopped, the land is half Rift. To restore it from the backup:",
+	"sampiyonlar.yerlesim.yarim_kaldirma": "Removing the Rift placement was left unfinished (%s, center %s). To run the removal again:",
+	"sampiyonlar.yerlesim.yok": "There's no Rift placement to remove.",
+	"sampiyonlar.yerlesim.yukseklik": "Height doesn't fit: the Rift's floor (the position's y) must be between %s and %s.",
+	"sampiyonlar.yerlesim.zaten_var": "This world already has a Rift placement (%s, center %s). Remove it first: %s"
+}

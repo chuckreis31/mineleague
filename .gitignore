@@ -1,0 +1,58 @@
+# gradle
+
+.gradle/
+build/
+out/
+classes/
+
+# eclipse
+
+*.launch
+
+# idea
+
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# vscode
+
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+
+# macos
+
+*.DS_Store
+
+# fabric
+
+run/
+
+# java
+
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+runcliente.log
+runcl*.log
+gametest.log
+araclar/onizleme.png
+haritalar/
+araclar/efekt_onizleme.png
+araclar/skin_onizleme.png
+harita*.log
+araclar/minyon_onizleme.png
+.claude/settings.local.json
+# Hazır harita paketi (sr.bin: üçüncü kişinin eseri, depoya girmez); tanım, maske ve yama commit'li (Ar-Ge 21)
+icerik/*/main/resources/data/sampiyonlar/vadi_haritasi/*.bin
+!icerik/*/main/resources/data/sampiyonlar/vadi_haritasi/maske.bin
+src/main/resources/data/sampiyonlar/vadi_haritasi/
+araclar/vadi_maskesi_onizleme.png
+*-test.log
+araclar/run_onizleme.png

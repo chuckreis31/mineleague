@@ -1,0 +1,18 @@
+{
+	"sampiyonlar.mesaj.ah_agit_gec": "Cenaze Korosu yalnız hortlaklığın ilk 4 saniyesinde kullanılabilir",
+	"sampiyonlar.mesaj.dusman_sampiyon_yok": "%s: menzilde düşman şampiyon yok",
+	"sampiyonlar.mesaj.hedef_yok": "%s: menzilde hedef yok",
+	"sampiyonlar.mesaj.menzilde_hedef_yok": "Menzilde hedef yok",
+	"sampiyonlar.mesaj.nisangahta_dost_yok": "Nişangahta dost yok.",
+	"sampiyonlar.mesaj.nisangahta_dusman_yok": "%s: nişangahta düşman yok",
+	"sampiyonlar.mesaj.nisangahta_dusman_yok_genel": "Nişangahta düşman yok.",
+	"sampiyonlar.mesaj.nisangahta_yakin_dusman_yok": "Nişangahta yakın bir düşman yok.",
+	"sampiyonlar.mesaj.nisangahta_yer_yok": "Nişangahta yer yok.",
+	"sampiyonlar.mesaj.ok_olumde_san": "Huzursuz Ceset: yeniden ayaktasın!",
+	"sampiyonlar.mesaj.sampiyon_yok": "%s: menzilde şampiyon yok",
+	"sampiyonlar.mesaj.sifirlandi": "%s sıfırlandı!",
+	"sampiyonlar.mesaj.sp_sancak_yer_yok": "Toplanma Flaması: nişangahta yer yok.",
+	"sampiyonlar.mesaj.yakinda_dusman_sampiyon_yok": "%s: yakında düşman şampiyon yok",
+	"sampiyonlar.mesaj.yakinda_dusman_sampiyon_yok_genel": "Yakında düşman şampiyon yok.",
+	"sampiyonlar.mesaj.yere_nisan": "%s: yere nişan al"
+}

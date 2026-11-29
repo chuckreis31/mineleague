@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.kurt_avci": "Wolf Hunter",
+	"sampiyonlar.sampiyon.kurt_avci.rol": "Fighter · Jungler",
+	"sampiyonlar.sampiyon.kurt_avci.yetenek.0": "Gnawing Lunge",
+	"sampiyonlar.sampiyon.kurt_avci.yetenek.0.aciklama": "Lunge at the target and bite: 6-10%% of its max health (+120%% AD, +100%% AP) magic; heal for 25-75%% of the damage dealt. Applies on-hit effects. Hold the key to latch on for 0.5 s and leap behind the target. (8-6 s)",
+	"sampiyonlar.sampiyon.kurt_avci.yetenek.1": "Red Trail",
+	"sampiyonlar.sampiyon.kurt_avci.yetenek.1.aciklama": "Passive: 70-110%% attack speed against enemies below 50%% health. 35-65%% move speed while running toward low-health enemy champions (double below 25%%). Active: mark the nearest enemy champion as prey for 8 s. (80-40 s)",
+	"sampiyonlar.sampiyon.kurt_avci.yetenek.2": "Bristling Howl",
+	"sampiyonlar.sampiyon.kurt_avci.yetenek.2.aciklama": "Take 35-55%% less damage for 2.75 s. Press again (or when it ends): howl and fear enemies within 6.7 blocks for 1 s. (15-11 s)",
+	"sampiyonlar.sampiyon.kurt_avci.yetenek.3": "Pinning Pounce",
+	"sampiyonlar.sampiyon.kurt_avci.yetenek.3.aciklama": "Leap forward 2.5 times your move speed; suppress the first enemy champion you hit for 1.5 s: 175-525 (+167%% bonus AD) magic, healing for the damage dealt. (110-70 s)",
+	"sampiyonlar.sampiyon.kurt_avci.pasif": "Feral Appetite",
+	"sampiyonlar.sampiyon.kurt_avci.pasif.aciklama": "Your basic attacks deal 6-60.76 (+15%% bonus AD, +10%% AP) bonus magic damage. Below 50%% health you heal for 100%% of it, below 25%% for 250%%.",
+	"sampiyonlar.mesaj.kurt_avci.kan_avi_yok": "Red Trail: no champion to scent (cooldown %s%% shorter)"
+}

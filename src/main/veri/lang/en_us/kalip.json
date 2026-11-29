@@ -1,0 +1,20 @@
+{
+	"sampiyonlar.kalip.bin": "%sk",
+	"sampiyonlar.kalip.donuk": "[FROZEN]",
+	"sampiyonlar.kalip.gonderildi": "[Sent: confirm in chat]",
+	"sampiyonlar.kalip.ipucu.coz": "Pinned · %s, left click: unfreeze",
+	"sampiyonlar.kalip.ipucu.dondur": "Look moves it · %s, left click: freeze",
+	"sampiyonlar.kalip.ipucu.kapat": "%s: close preview",
+	"sampiyonlar.kalip.ipucu.onay": "%s, right click: confirm · %s, Esc: cancel",
+	"sampiyonlar.kalip.ipucu.zemin": "Wheel, %s/%s: ground ±1 (Shift ±5)",
+	"sampiyonlar.kalip.kirmizi_us": "Red base",
+	"sampiyonlar.kalip.koken": "Origin %s, %s, %s · %s×%s×%s blocks",
+	"sampiyonlar.kalip.mavi_us": "Blue base",
+	"sampiyonlar.kalip.milyon": "%sM",
+	"sampiyonlar.kalip.olcu": "%s × %s blocks, %s tall",
+	"sampiyonlar.kalip.su": "%s%% of the area is water (will be filled)",
+	"sampiyonlar.kalip.tahmin": "Remove ~%s · fill ~%s blocks",
+	"sampiyonlar.kalip.yuklu_degil": "%s%% of the area isn't loaded (estimate incomplete)",
+	"sampiyonlar.kalip.zemin": "Ground y=%s (automatic)",
+	"sampiyonlar.kalip.zemin_farkli": "Ground y=%s (automatic %s, %s)"
+}

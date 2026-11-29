@@ -1,0 +1,16 @@
+{
+	"sampiyonlar.sampiyon.lanetli_mumya": "Lanetli Mumya",
+	"sampiyonlar.sampiyon.lanetli_mumya.rol": "Tank · Öncü",
+	"sampiyonlar.sampiyon.lanetli_mumya.yetenek.0": "Keten Kement",
+	"sampiyonlar.sampiyon.lanetli_mumya.yetenek.1": "Gözyaşı Halesi",
+	"sampiyonlar.sampiyon.lanetli_mumya.yetenek.2": "Ağlama Krizi",
+	"sampiyonlar.sampiyon.lanetli_mumya.yetenek.3": "Yalnızlık Feryadı",
+	"sampiyonlar.sampiyon.lanetli_mumya.yetenek.0.aciklama": "2 yük. Bandaj ilk düşmana: 70-170 (+%%85 YG) büyü, 1 sn sersemletme; ona çekilirsin. Atışlar arası 3 sn. (yük: 16-12 sn)",
+	"sampiyonlar.sampiyon.lanetli_mumya.yetenek.1.aciklama": "Aç/kapa: her 0,5 sn çevrene 5 + en yüksek canın %%0,5-1'i (+100 YG başına %%0,25) büyü. Saniyede 8 mana. (1 sn)",
+	"sampiyonlar.sampiyon.lanetli_mumya.yetenek.2.aciklama": "Pasif: aldığın fiziksel hasar 5-13 (+%%3 bonus zırh ve büyü direnci) azalır (en çok yarısı). Etkin: çevrene 65-185 (+%%50 YG) büyü. Normal vuruş yedikçe bekleme 0,75 sn kısalır. (9-5 sn)",
+	"sampiyonlar.sampiyon.lanetli_mumya.yetenek.3.aciklama": "Çevredeki herkese 200-400 (+%%80 YG) büyü, 1,5 sn sersemletme ve lanet. (150-100 sn)",
+	"sampiyonlar.sampiyon.lanetli_mumya.pasif": "Sargılı Lanet",
+	"sampiyonlar.sampiyon.lanetli_mumya.pasif.aciklama": "Normal vuruşların 3 sn lanetler. Lanetli düşman, kimden gelirse gelsin büyü hasarının %%10'unu ayrıca gerçek hasar olarak alır.",
+	"sampiyonlar.mesaj.lanetli_mumya.umutsuzluk_mana": "Gözyaşı Halesi: yetersiz mana",
+	"sampiyonlar.yuk.lanetli_mumya": "Bandaj %s/%s"
+}

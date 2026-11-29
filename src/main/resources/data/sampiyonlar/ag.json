@@ -1,0 +1,9 @@
+{
+  "paketSiniri": {
+    "pencereTick": 20,
+    "pencereBasinaAzami": 40
+  },
+  "surum": {
+    "cevapTick": 600
+  }
+}

@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.nehir_oburu": "River Glutton",
+	"sampiyonlar.sampiyon.nehir_oburu.rol": "Support · Tank",
+	"sampiyonlar.sampiyon.nehir_oburu.yetenek.0": "Mudtongue Snap",
+	"sampiyonlar.sampiyon.nehir_oburu.yetenek.1": "Riverbed Plunge",
+	"sampiyonlar.sampiyon.nehir_oburu.yetenek.2": "Blubber Layer",
+	"sampiyonlar.sampiyon.nehir_oburu.yetenek.3": "Swallow Whole",
+	"sampiyonlar.sampiyon.nehir_oburu.yetenek.0.aciklama": "Lash out with your tongue: the first enemy hit takes 75-255 (+100%% AP) magic (+Seasoning) and is slowed by 50%% for 2 s. On a champion you heal 10-50 (+5-7%% of missing health); at 3 stacks it is stunned for 1.5 s. (7-5 s)",
+	"sampiyonlar.sampiyon.nehir_oburu.yetenek.1.aciklama": "Dive in place for 1.35 s, then surface where you aimed: nearby enemies take 100-240 (+150%% AP) magic and are knocked up for 1 s. Hitting a champion refunds 40-50%% of the cooldown and 40%% of the mana. (21-17 s)",
+	"sampiyonlar.sampiyon.nehir_oburu.yetenek.2.aciklama": "15-47%% of damage taken becomes grey health (42-50%% with 2 enemy champions nearby). After 4 s without damage, grey health turns into healing (60-100%%). Press to turn grey health into a shield for 2.5 s. (3 s)",
+	"sampiyonlar.sampiyon.nehir_oburu.yetenek.3.aciklama": "Devour the ally under your crosshair, or an enemy with 3 stacks, for up to 3 s (untargetable, invisible). Ally: 650-950 (+100%% AP) decaying shield, you gain 60%% move speed for 3 s. Enemy: you are slowed by 40%%; press again after 1 s or wait to spit it out for 100-400 (+15%% of its max health) magic. (120-80 s)",
+	"sampiyonlar.sampiyon.nehir_oburu.pasif": "Seasoning",
+	"sampiyonlar.sampiyon.nehir_oburu.pasif.aciklama": "Your attacks and Mudtongue Snap deal 5-60 (+4%% of your bonus health) bonus magic and stack on enemy champions (up to 3, 5 s). Mudtongue Snap stuns a target at 3 stacks, and Swallow Whole can swallow it.",
+	"sampiyonlar.yuk.nehir_oburu": "▒ %s Grey"
+}

@@ -1,0 +1,7 @@
+{
+	"sampiyonlar.izleyici.boyut_yok": "Maç izleme yalnız Vadi boyutuna kurulu haritada çalışır (/vadi kur onay).",
+	"sampiyonlar.izleyici.davet": "Vadi'de maç başladı.",
+	"sampiyonlar.izleyici.izle_ipucu": "Tıkla: Vadi'ye izleyici olarak git (/vadi izle)",
+	"sampiyonlar.izleyici.izliyorsun": "Maçı izliyorsun. Tab: skor tablosu. Geri dönmek için /vadi don.",
+	"sampiyonlar.izleyici.oldun": "Maç sürüyor ve kadroda değilsin: yalnız izleyebilirsin. Maç bitince eski yerine ve oyun moduna dönersin (/vadi don ile hemen)."
+}

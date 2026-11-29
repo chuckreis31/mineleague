@@ -1,0 +1,14 @@
+{
+  "kilitKonumu": {
+    "yatayEsik": 1.0,
+    "dikeyEsik": 1.25,
+    "kaymaCarpani": 10,
+    "kaymaAzami": 4.0,
+    "gecikmeAzamiTick": 10,
+    "zorlaHizEsigi": 0.08,
+    "zorlaPayTick": 30
+  },
+  "sis": {
+    "takimsiz": "yetkili"
+  }
+}

@@ -1,0 +1,666 @@
+{
+  "ejder": {
+    "cs": 4,
+    "ilk": 300,
+    "yeniden": 300,
+    "enAzSeviye": 6,
+    "can": [
+      5106.25,
+      10000
+    ],
+    "zirh": [
+      65.6,
+      170
+    ],
+    "buyuDirenci": [
+      47.8,
+      100
+    ],
+    "menzil": 500,
+    "hiz": 330,
+    "tasma": 1200,
+    "mcCukurYaricapi": 9,
+    "_hareket": "LoL wiki Infernal Drake / Elemental drake (V26.13): move speed 330; ilk vurulunca 'begin attacking and chasing the closest champion'. Tasma halkası ve sabır çubuğu V13.17'den beri var, V13.20'de Kadim ile aynı. TAHMİN: tasma 1200 birim (wiki sayı vermiyor; Çukur Gözcüsü ile aynı alındı), sabır epik.sabir sn. Minecraft uyarlaması (kullanıcı kararı, 21 Kasım 2026 maçı: 'yerde kalsın, pitten çıkmasın, duvar aşmasın'): ejderha yerde yürür (yakın dövüşçü vurabilir), kampın merkezinden en çok mcCukurYaricapi blok uzaklaşır (Vadi haritasında çukurun içi), duvarlara çarpar. Hedefine yürüyemezse (sınır/duvar) tasma dışındaymış gibi sabrı azalır; 500 menzille tasmaya (≈21 blok) kadar vurur.",
+    "altin": 75,
+    "tp": [
+      160,
+      400
+    ],
+    "tpMenzil": 1600,
+    "turler": {
+      "cehennem": {
+        "ad": "Cehennem Ejderhası",
+        "sg": 70,
+        "saldiriHizi": 0.5,
+        "renk": "FF6A2A",
+        "yuk": {
+          "adYuzde": 0.03,
+          "apYuzde": 0.03
+        },
+        "aciklama": "+%3 saldırı gücü ve yetenek gücü"
+      },
+      "dag": {
+        "ad": "Dağ Ejderhası",
+        "sg": 105,
+        "saldiriHizi": 0.5,
+        "renk": "B09070",
+        "canCarpani": 1.15,
+        "yuk": {
+          "zirhYuzde": 0.05,
+          "buyuDirenciYuzde": 0.05
+        },
+        "aciklama": "+%5 zırh ve büyü direnci"
+      },
+      "okyanus": {
+        "ad": "Okyanus Ejderhası",
+        "sg": 70,
+        "saldiriHizi": 0.5,
+        "renk": "3A8AFF",
+        "yuk": {
+          "eksikCanYuzde": 0.02
+        },
+        "aciklama": "5 sn'de eksik canın %2'si yenilenir"
+      },
+      "bulut": {
+        "ad": "Bulut Ejderhası",
+        "sg": 35,
+        "saldiriHizi": 0.5,
+        "renk": "DDF4FF",
+        "yuk": {
+          "savasDisiHiz": 0.05
+        },
+        "aciklama": "savaş dışında +%5 hareket hızı"
+      },
+      "hextech": {
+        "ad": "Hextech Ejderhası",
+        "sg": 47,
+        "saldiriHizi": 0.75,
+        "renk": "3AE0E0",
+        "yuk": {
+          "yetenekHizi": 5,
+          "saldiriHizi": 0.05
+        },
+        "aciklama": "+5 yetenek hızı ve +%5 saldırı hızı"
+      },
+      "kimya": {
+        "ad": "Kimya Ejderhası",
+        "sg": 50,
+        "saldiriHizi": 0.5,
+        "renk": "8AE040",
+        "yuk": {
+          "iyilesmeGucu": 0.06
+        },
+        "aciklama": "+%6 iyileşme ve kalkan gücü"
+      }
+    }
+  },
+  "baron": {
+    "cs": 4,
+    "ilk": 1200,
+    "yeniden": 360,
+    "enAzSeviye": 11,
+    "can": [
+      17791.75,
+      19190
+    ],
+    "sg": [
+      350.5,
+      515
+    ],
+    "zirh": [
+      104.2,
+      170
+    ],
+    "buyuDirenci": [
+      67.1,
+      100
+    ],
+    "saldiriHizi": 0.625,
+    "menzil": 955,
+    "evrimBekleme": 30,
+    "kureselAltin": 150,
+    "oldurmeAltin": 100,
+    "kureselTp": 650,
+    "el": {
+      "sure": 180,
+      "sg": [
+        12,
+        48
+      ],
+      "yg": [
+        20,
+        80
+      ],
+      "dakika": [
+        20,
+        40
+      ],
+      "geriCagirmaCarpani": 0.5,
+      "minyon": {
+        "guclendirme": 600,
+        "yayilma": 1450,
+        "kayip": 1500,
+        "enAzHizOrani": 0.925,
+        "enAzHizSiniri": 500,
+        "sampiyonAzaltma": {
+          "dakika": [
+            20,
+            30,
+            40
+          ],
+          "deger": [
+            0.5,
+            0.58,
+            0.7
+          ]
+        },
+        "alanAzaltma": 0.15,
+        "yakin": {
+          "menzil": 75,
+          "boy": 0.3,
+          "hiz": 0.5,
+          "hizMenzili": 500,
+          "minyonAzaltma": 0.85,
+          "sampiyonAzaltma": true
+        },
+        "buyucu": {
+          "menzil": 100,
+          "mermiHizi": 900,
+          "sg": 20,
+          "sampiyonAzaltma": true
+        },
+        "kusatma": {
+          "menzil": 750,
+          "mermiHizi": 1600,
+          "saldiriHizi": -0.5,
+          "sg": 50,
+          "boy": 0.3,
+          "yapiTaban": 2,
+          "yapiBonus": 3,
+          "digerTaban": 1,
+          "digerBonus": 2,
+          "sicrama": 200
+        },
+        "super": {
+          "hiz": 0.5,
+          "hizMenzili": 800,
+          "saldiriHizi": 0.25,
+          "boy": 0.15
+        }
+      }
+    },
+    "kit": {
+      "asinma": {
+        "direnc": 0.5,
+        "enFazla": 100,
+        "sure": 8
+      },
+      "varlik": {
+        "dogusEk": 100,
+        "dogusItme": 0.8,
+        "dogusHavada": 0.75
+      },
+      "bakis": {
+        "azaltma": 0.5,
+        "sure": 8
+      },
+      "asindirma": {
+        "sg": 0.35,
+        "yuk": 1
+      },
+      "diken": {
+        "sg": 1.0
+      },
+      "tukuruk": {
+        "sg": 1.0,
+        "yuk": 2
+      },
+      "ezme": {
+        "menzil": 250,
+        "sg": 1.0,
+        "cevre": 0.5,
+        "cevreYaricap": 200
+      },
+      "yetenekAraligi": 6,
+      "asitHavuzu": {
+        "hazirlik": 2,
+        "inis": 0.75,
+        "sg": 1.0,
+        "sure": 2.5,
+        "yavaslatma": 0.6,
+        "adet": 3,
+        "yaricap": 175,
+        "uzaklik": 450,
+        "aci": 50
+      },
+      "asitAtisi": {
+        "hazirlik": 2,
+        "sure": 2,
+        "sg": 1.0,
+        "uzunluk": 1100,
+        "genislik": 200
+      },
+      "dokunac": {
+        "gecikme": 1.25,
+        "sg": 1.0,
+        "havada": 1.25,
+        "yaricap": 250
+      },
+      "arkaDiken": {
+        "sg": 0.5,
+        "sersemlik": 0.5,
+        "yaricap": 450
+      },
+      "bicimler": {
+        "avci": {
+          "ilk": 0.7,
+          "ara": 0.1,
+          "anlikCan": 0.2,
+          "azalma": 0.5,
+          "menzil": 1500
+        },
+        "bolgeci": {
+          "egilme": 0.5,
+          "bekleme": 1.0,
+          "cekme": 300,
+          "cekmeSure": 0.33,
+          "sg": 1.4,
+          "aci": 70,
+          "menzil": 900
+        },
+        "herGoren": {
+          "menzil": 2200,
+          "sure": 3,
+          "hasar": 1000,
+          "adet": 2,
+          "uzunluk": 1100,
+          "genislik": 150
+        }
+      }
+    }
+  },
+  "ruh": {
+    "yukSayisi": 4,
+    "cehennem": {
+      "taban": 100,
+      "bonusAd": 0.225,
+      "ap": 0.135,
+      "bonusCan": 0.0275,
+      "yaricap": 300,
+      "bekleme": 3
+    },
+    "dag": {
+      "taban": 220,
+      "bonusAd": 0.16,
+      "ap": 0.12,
+      "bonusCan": 0.12,
+      "bekleme": 5
+    },
+    "okyanus": {
+      "taban": 150,
+      "bonusAd": 0.26,
+      "ap": 0.17,
+      "bonusCan": 0.07,
+      "manaTaban": 100,
+      "manaYuzde": 0.035,
+      "sure": 4,
+      "sampiyonDisi": 0.3
+    },
+    "bulut": {
+      "hiz": 0.15,
+      "ultiHiz": 0.6,
+      "ultiSure": 6,
+      "ultiBekleme": 30
+    },
+    "hextech": {
+      "hasar": [
+        25,
+        52.94
+      ],
+      "yavasYakin": 0.45,
+      "yavasUzak": 0.35,
+      "zincir": 3,
+      "zincirMenzil": 500,
+      "bekleme": 8,
+      "yavasSure": 2
+    },
+    "kimya": {
+      "esik": 0.5,
+      "hasarArtisi": 0.13,
+      "hasarAzaltma": 0.13
+    }
+  },
+  "kadim": {
+    "cs": 4,
+    "yeniden": 360,
+    "enAzSeviye": 13,
+    "can": [
+      17796.25,
+      21275
+    ],
+    "zirh": [
+      121.6,
+      170
+    ],
+    "buyuDirenci": [
+      75.8,
+      100
+    ],
+    "sg": 105,
+    "saldiriHizi": 0.5,
+    "menzil": 500,
+    "hiz": 330,
+    "tasma": 1200,
+    "renk": "E8D0FF",
+    "kureselAltin": 150,
+    "oldurmeAltin": 100,
+    "kureselTp": 650,
+    "yon": {
+      "sure": 150,
+      "yanmaVurus": 3,
+      "yanmaArasi": 1,
+      "yanmaIlk": 0.25,
+      "yanma": [
+        25,
+        75
+      ],
+      "dakika": [
+        25,
+        45
+      ],
+      "infazEsik": 0.2,
+      "infazGecikme": 0.5,
+      "infazBekleme": 2
+    }
+  },
+  "sifirlamaSuresi": 5,
+  "sifirlamaYenilenme": 0.06,
+  "sabir": 3,
+  "_sabir": "LoL wiki Monster (patience): tasma dışına çekilen canavarın sabrı azalır; bitince 6 sn yumuşak sıfırlanma: kampına yürür, saniyede en yüksek canının %6'sını yeniler, tasma dışındaki saldırganları yok sayar; tasma içinden vurulursa döner. V13.17: 'Dragons no longer instantly reset aggression once they leave their leash range.' Baron sabittir, tasması yoktur ('Baron Nashor is stationary'). TAHMİN: sabır 3 sn (wiki süre vermiyor).",
+  "bolge": {
+    "cehennem": {
+      "aralik": 20,
+      "adet": [
+        2,
+        3
+      ],
+      "sure": 180,
+      "hiz": 1.5,
+      "hizSure": 2,
+      "yetenekHizi": 1,
+      "olumdeKalan": 5,
+      "dusenOran": 0.5,
+      "dusenSure": 30,
+      "toplamaGecikme": 0.85,
+      "toplama": 100,
+      "yanikYaricap": 6,
+      "kaybedenAgirlik": 2
+    },
+    "kimya": {
+      "meyve": {
+        "adet": 5,
+        "sure": 30,
+        "canYuzde": 0.035,
+        "iyilesme": [
+          14,
+          116
+        ],
+        "manaYuzde": 0.06,
+        "kalkanOrani": 1.0,
+        "kalkanSonme": 0.05,
+        "toplama": 50,
+        "yeniden": [
+          330,
+          420
+        ]
+      },
+      "cicek": {
+        "yeniden": [
+          300,
+          390
+        ],
+        "koniBoy": 1000,
+        "koniAci": 60,
+        "sampiyonAciga": 3,
+        "digerAciga": 12,
+        "hiz": 0.4,
+        "hizSure": 4.5
+      }
+    },
+    "bulut": {
+      "hiz": 0.2,
+      "savasDisiHiz": 0.35,
+      "yaricap": 450,
+      "savasSuresi": 5
+    },
+    "dag": {
+      "kaya": 3,
+      "yukseklik": 3,
+      "uzaklik": 6
+    },
+    "okyanus": {
+      "birikinti": 12,
+      "birikintiYaricap": 2,
+      "cali": 2
+    },
+    "hextech": {
+      "kanal": 1,
+      "bekleme": 10,
+      "yaricap": 70,
+      "cukurArkasi": 600
+    },
+    "baronCukuru": {
+      "duvarUzaklik": 700,
+      "duvarGenislik": 5,
+      "duvarYukseklik": 3,
+      "tunelUzunluk": 14,
+      "tunelYukseklik": 3
+    }
+  },
+  "larva": {
+    "cs": 2,
+    "ilk": 480,
+    "kaybolma": 885,
+    "savastaKaybolma": 895,
+    "adet": 3,
+    "enAzSeviye": 7,
+    "can": [
+      2269,
+      4700
+    ],
+    "sg": [
+      21.69,
+      46
+    ],
+    "zirh": [
+      72.76,
+      170
+    ],
+    "buyuDirenci": [
+      51.38,
+      100
+    ],
+    "saldiriHizi": 0.5,
+    "menzil": 500,
+    "hiz": 350,
+    "altin": 30,
+    "tp": 65,
+    "tpMenzil": 2000,
+    "sampiyonDisi": 0.5,
+    "suruAraligi": 12,
+    "suruAdet": 4,
+    "savunma": {
+      "enFazla": 0.3,
+      "eksik": 0.3,
+      "sure": 10
+    },
+    "renk": "B060FF",
+    "kiymik": {
+      "can": [
+        325.35,
+        690
+      ],
+      "sg": [
+        3.25,
+        6.9
+      ],
+      "saldiriHizi": 2.0,
+      "menzil": 125,
+      "hiz": 420,
+      "omur": 6,
+      "altin": 1
+    },
+    "dokunus": {
+      "enFazla": 3,
+      "sure": 4,
+      "ara": 0.5,
+      "yakin": [
+        4,
+        12,
+        16
+      ],
+      "menzilli": [
+        2,
+        6,
+        8
+      ]
+    },
+    "aclik": {
+      "yuk": 3,
+      "bekleme": 15,
+      "canOrani": 1.0,
+      "sgOrani": 1.0,
+      "saldiriHiziOrani": 0.4,
+      "hizOrani": 1.5,
+      "menzil": 125,
+      "erime": 100,
+      "erimeAraligi": 5,
+      "altin": 1
+    }
+  },
+  "gozcu": {
+    "cs": 4,
+    "ilk": 900,
+    "kaybolma": 1185,
+    "savastaKaybolma": 1195,
+    "enAzSeviye": 9,
+    "tasma": 1200,
+    "can": [
+      11718,
+      18900
+    ],
+    "sg": [
+      99.5,
+      250
+    ],
+    "zirh": [
+      87.92,
+      170
+    ],
+    "buyuDirenci": [
+      58.96,
+      100
+    ],
+    "saldiriHizi": 0.4,
+    "menzil": 250,
+    "hiz": 325,
+    "altin": 100,
+    "tp": 240,
+    "anlikCan": 0.2,
+    "sampiyonDisi": 0.5,
+    "renk": "A070FF",
+    "goz": {
+      "hasar": 0.12,
+      "kapali": 6,
+      "ara": 3,
+      "esik": 0.15
+    },
+    "hamle": {
+      "hazirlik": 2.5,
+      "sg": 2.0,
+      "mesafe": 700,
+      "genislik": 200
+    },
+    "pence": {
+      "esikler": [
+        0.6575,
+        0.3275
+      ],
+      "hazirlik": 1.5,
+      "sg": 1.25,
+      "aci": 90,
+      "menzil": 450
+    },
+    "gozEsyasi": {
+      "olusma": 1.66,
+      "sure": 20,
+      "toplama": 175,
+      "esyaSure": 240,
+      "uyari": 15,
+      "dokum": 1,
+      "mesafe": 350,
+      "ezilme": 5,
+      "savasBekleme": 3
+    },
+    "parali": {
+      "can": [
+        4319.8,
+        7090
+      ],
+      "sg": [
+        80,
+        200
+      ],
+      "saldiriHizi": 0.5,
+      "menzil": 250,
+      "hiz": 425,
+      "altin": 25,
+      "anlikCan": 0.0175,
+      "goz": {
+        "hasar": 0.4,
+        "ara": 3
+      },
+      "atilma": {
+        "hazirlik": 2.5,
+        "hasar": 3000,
+        "azalma": 0.6667,
+        "canKaybi": 0.66,
+        "sg": 2.0,
+        "menzil": 700,
+        "carpmaYaricap": 300
+      },
+      "itme": {
+        "menzil": 250,
+        "aci": 120,
+        "guc": 0.5
+      },
+      "rodeo": {
+        "hazirlik": 0.75,
+        "sure": 12.5,
+        "hizBaslangic": 150,
+        "hizSon": 600,
+        "hizlanma": 5,
+        "yapiHizi": 0.75,
+        "hizEnFazla": 1050,
+        "yapiAcisi": 30,
+        "hizliDonus": 3,
+        "donusIlk": 240,
+        "donus": 120,
+        "donusAzalma": 0.75,
+        "donusAzalmaAraligi": 2,
+        "donusEnAz": 30,
+        "carpmaYaricap": 150,
+        "hasar": 250,
+        "kontrol": 1,
+        "yapiCarpma": 100,
+        "kalkan": 550,
+        "kalkanSure": 4,
+        "kiymik": 5,
+        "duvarCanKaybi": 0.132,
+        "atilma": 200,
+        "yapiAtilma": 700,
+        "menzilOrani": 0.75
+      }
+    }
+  }
+}

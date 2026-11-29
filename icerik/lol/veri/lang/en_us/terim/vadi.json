@@ -1,0 +1,22 @@
+{
+	"sampiyonlar.vadi.boyut_yok": "The Rift dimension (sampiyonlar:vadi) isn't loaded; the mod's data pack may be disabled.",
+	"sampiyonlar.vadi.boyut_yuklenmemis": "The Rift dimension (sampiyonlar:vadi) isn't loaded.",
+	"sampiyonlar.vadi.dondun": "You left the Rift.",
+	"sampiyonlar.vadi.durum": "Summoner's Rift — state: %s\nTeams: Blue %s players, Red %s players\nBases: %s\nGoal: %s kills\nCommands: /rift join [blue|red], /rift leave, /rift score, (op) /rift start, /rift end, /rift point, /rift setup, /rift go, /rift back",
+	"sampiyonlar.vadi.geldin": "Welcome to Summoner's Rift.",
+	"sampiyonlar.vadi.geldin_don": "Welcome to Summoner's Rift. To go back: /rift back",
+	"sampiyonlar.vadi.harita_usleri": "Summoner's Rift bases set: blue (-37, -55), red (217, 187).",
+	"sampiyonlar.vadi.harita_yok": "The map isn't installed: /rift setup confirm",
+	"sampiyonlar.vadi.kamp_ipucu": "Stand in the middle of a camp and type /rift camp: the nearest camp moves there.",
+	"sampiyonlar.vadi.kapi_yok": "No entrance gates saved. Fill the opening with barriers, then: /rift gate add <from> <to>",
+	"sampiyonlar.vadi.kur_bilgi": "Summoner's Rift setup: the ready-made map is installed in a separate dimension (sampiyonlar:vadi) and the normal world is not touched; the previous Rift setup is deleted. Players in the Rift are first sent back to where they were.\nTo confirm: /rift setup confirm",
+	"sampiyonlar.vadi.kuruldu_harita": "Summoner's Rift is ready (%s chunks, %s s). Join teams with /rift join, then /rift start.",
+	"sampiyonlar.vadi.kuruldu_ozgun": "Summoner's Rift is ready (%s blocks, %s s). Bases, lanes, towers, camps and pits were saved to the world. Join teams with /rift join, then /rift start.",
+	"sampiyonlar.vadi.kuruluyor": "Building Summoner's Rift...",
+	"sampiyonlar.vadi.macta_kurulmaz": "The map can't be built during a match (/rift end).",
+	"sampiyonlar.vadi.onar_yok": "There is no ready-made map to repair (run /rift setup confirm first).",
+	"sampiyonlar.vadi.ozgun_bilgi": "Original Rift setup: the mod-generated map is built in a separate dimension (sampiyonlar:vadi) and the normal world is not touched. In that dimension the area x %s..%s, z %s..%s is rebuilt at ground level y=%s (the previous Rift setup is deleted).\nTo confirm: /rift setup original confirm  (to choose the ground: /rift setup original confirm <y>)",
+	"sampiyonlar.vadi.parca_yuklu": "%s chunks are still loaded in the Rift dimension (maybe force-loaded); setup cancelled. Try again a bit later.",
+	"sampiyonlar.vadi.us_ayarsiz": "NOT SET (/rift point ...)",
+	"sampiyonlar.vadi.yuzde": "Building the Rift... %s%%"
+}

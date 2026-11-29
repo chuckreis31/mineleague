@@ -1,0 +1,199 @@
+{
+  "roller": [
+    "alt"
+  ],
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/KorsanKraliceModeli), saniye. Düz vuruştaki yan_atis_sag / yan_atis_sol saldırı aralığına gerilir (buradaki yedek); sekme_atisi Q (atış 0,2); salinim W; havaya_atis E (0,5 × 0,5 = 0,25 sn = LoL gecikmesi); kursun_dalgasi R'nin bir turu (iki atış), kanal süresince döner.",
+  "mcKlipSuresi": {
+    "yan_atis_sag": 0.4,
+    "yan_atis_sol": 0.4,
+    "sekme_atisi": 0.7,
+    "salinim": 0.8,
+    "havaya_atis": 0.5,
+    "kursun_dalgasi": 0.4
+  },
+  "kaynak": "MANA",
+  "can": [
+    625,
+    100
+  ],
+  "canYenileme": [
+    3.75,
+    0.65
+  ],
+  "mana": [
+    300,
+    40
+  ],
+  "manaYenileme": [
+    8,
+    0.8
+  ],
+  "zirh": [
+    25,
+    4
+  ],
+  "buyuDirenci": [
+    33,
+    1.1
+  ],
+  "saldiriGucu": [
+    55,
+    2.4
+  ],
+  "saldiriHizi": 0.656,
+  "saldiriHiziOrani": 0.656,
+  "saldiriHiziArtisi": 3,
+  "menzil": 550,
+  "hareketHizi": 325,
+  "pasif": {
+    "adOraniSv1": 0.5,
+    "adOraniSv18": 1.0,
+    "minyonCarpani": 0.5,
+    "wAzalma": 2
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "bekleme": [
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "hiz": 2000,
+      "sekmeHiz": 1400,
+      "sekmeMenzil": 500,
+      "yakinSekme": 150,
+      "acilar": [
+        20,
+        40,
+        110
+      ],
+      "yakinAci": 160,
+      "hasar": [
+        20,
+        45,
+        70,
+        95,
+        120
+      ],
+      "adOrani": 1.0,
+      "apOrani": 0.35,
+      "olumKritik": 1.5
+    },
+    {
+      "ad": "W",
+      "mana": [
+        45,
+        45,
+        45,
+        45,
+        45
+      ],
+      "bekleme": [
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "saldiriHizi": [
+        0.4,
+        0.55,
+        0.7,
+        0.85,
+        1.0
+      ],
+      "sure": 4,
+      "hareket1": [
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "hareket2": [
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "savasDisi": 4,
+      "ikinciKademe": 3
+    },
+    {
+      "ad": "E",
+      "mana": [
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "bekleme": [
+        18,
+        17,
+        16,
+        15,
+        14
+      ],
+      "gecikme": 0.25,
+      "menzil": 1000,
+      "yaricap": 350,
+      "sure": 2,
+      "aralik": 0.25,
+      "hasar": [
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "apOrani": 1.2,
+      "yavas": 0.4,
+      "yavasYuzAp": 0.06
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        120,
+        110,
+        100
+      ],
+      "sure": 3,
+      "menzil": 1450,
+      "aci": 30,
+      "genislik": 40,
+      "hiz": 2000,
+      "dalga": [
+        14,
+        16,
+        18
+      ],
+      "ilkDalga": 0.066,
+      "sonDalga": 2.904,
+      "hasar": [
+        20,
+        30,
+        40
+      ],
+      "adOrani": 0.6,
+      "apOrani": 0.25,
+      "kritikCarpani": 1.45
+    }
+  ]
+}

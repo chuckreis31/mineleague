@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.fitil_cini": "Fitil Cini",
+	"sampiyonlar.sampiyon.fitil_cini.rol": "Büyücü · Kuşatmacı",
+	"sampiyonlar.sampiyon.fitil_cini.yetenek.0": "Langırt Patlaması",
+	"sampiyonlar.sampiyon.fitil_cini.yetenek.1": "Savurucu Fıçı",
+	"sampiyonlar.sampiyon.fitil_cini.yetenek.2": "Saçılan Torpiller",
+	"sampiyonlar.sampiyon.fitil_cini.yetenek.3": "Kıyamet Paketi",
+	"sampiyonlar.sampiyon.fitil_cini.yetenek.0.aciklama": "Nişan noktasına seken bir bomba atarsın: iki kez ileri seker, düşmana değince ya da son sekmede patlar: 80-280 (+%%60-80 YG) büyü. (6-4 sn)",
+	"sampiyonlar.sampiyon.fitil_cini.yetenek.1.aciklama": "Nişan noktasına çanta bombası atarsın; 4 sn bekler, tekrar basınca patlar: 70-210 (+%%50 YG) büyü, düşmanları dışarı iter (yakınındaysan seni de uzağa fırlatır). Canı %%25-35'in altındaki rakip kuleyi yıkar. (20-12 sn)",
+	"sampiyonlar.sampiyon.fitil_cini.yetenek.2.aciklama": "Nişan noktasına 11 mayın saçarsın (10 sn): değen düşman 30-190 (+%%25-45 YG) büyü alır ve 1,5 sn %%10-50 yavaşlar; aynı düşmana sonraki mayınlar %%40 vurur. (16 sn)",
+	"sampiyonlar.sampiyon.fitil_cini.yetenek.3.aciklama": "Haritanın uzağına (89 bloğa kadar) dev bir bomba atarsın: merkezdekiler 300-700 (+%%100 YG), çevredekiler bunun %%65'i büyü hasarı alır. (120-70 sn)",
+	"sampiyonlar.sampiyon.fitil_cini.pasif": "Kıvılcım Kapsülü",
+	"sampiyonlar.sampiyon.fitil_cini.pasif.aciklama": "12 sn'de bir sonraki normal vuruşun 20-184 (+%%50 YG) ek büyü hasarı verir; yapılara 35-322 (+%%87,5 YG). Her yetenek kullandığında bu bekleme 4/5/6 sn (1/7/13. seviye) kısalır."
+}

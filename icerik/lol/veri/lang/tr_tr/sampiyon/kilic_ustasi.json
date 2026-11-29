@@ -1,0 +1,16 @@
+{
+	"sampiyonlar.sampiyon.kilic_ustasi": "Kılıç Ustası",
+	"sampiyonlar.sampiyon.kilic_ustasi.rol": "Dövüşçü · Suikastçı",
+	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.0": "Hayalet Kesikler",
+	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.1": "İç Dinginlik",
+	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.2": "Saf Keskinlik",
+	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.3": "Dizginsiz Coşku",
+	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.0.aciklama": "Hedef alınamaz olup hedef ve yakınındaki 4 düşmana keser: 20-100 (+%%70 SG) fiziksel, aynı hedefe tekrar %%25. İsabet etkileri %%75 etkinlikle. Normal vuruşlar beklemeyi 1 sn kısaltır. (20-18 sn)",
+	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.1.aciklama": "4 sn kanallar: 120-440 (+%%100 YG) can, eksik canla artar; gelen hasar %%45-55 azalır (ilk 0,5 sn %%70; kulelere karşı yarısı). Hareket edince biter. (10 sn)",
+	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.2.aciklama": "5 sn boyunca normal vuruşların ek 20-40 (+%%35 bonus SG) gerçek hasar verir. (14 sn)",
+	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.3.aciklama": "7 sn +%%25-65 saldırı hızı, +%%40-60 hareket hızı, yavaşlatma bağışıklığı. Şampiyon katılımı süreyi 7 sn uzatır. (85 sn)",
+	"sampiyonlar.sampiyon.kilic_ustasi.pasif": "Yankılanan Kılıç",
+	"sampiyonlar.sampiyon.kilic_ustasi.pasif.aciklama": "Her 4. normal vuruş ikinci kez (%%50 SG) vurur. Şampiyon katılımı temel yeteneklerin kalan beklemesini %%70 azaltır.",
+	"sampiyonlar.mesaj.kilic_ustasi.katilim": "Katılım! Yetenek beklemeleri %%%s azaldı",
+	"sampiyonlar.yuk.kilic_ustasi": "Yankılanan Kılıç %s/%s"
+}

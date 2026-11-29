@@ -1,0 +1,20 @@
+{
+  "roller": ["ust"],
+  "kaynak": "YOK",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/KralMuhafiziModeli) ortak kitaplıktan (anim/Klipler: agir_*, goge_kaldirma, agir_indirme, siper, kilic_donme, gokten_indirme, diz_cokme); süreleri lol/animasyon.json. Farklı süre gerekirse buraya \"mcKlipSuresi\": {\"<klip>\": sn} yazılır (önce bu okunur).",
+  "can": [690, 98], "canYenileme": [8, 0.5], "mana": [0, 0], "manaYenileme": [0, 0],
+  "zirh": [38, 4.2], "buyuDirenci": [32, 1.55], "saldiriGucu": [69, 4.5],
+  "saldiriHizi": 0.625, "saldiriHiziOrani": 0.625, "saldiriHiziArtisi": 3.65, "menzil": 175, "hareketHizi": 340,
+  "pasif": {"mcAralik": 0.5, "yuzdeSv1": 0.015, "yuzdeArtislari": [[2, 0.002], [7, 0.008], [14, 0.004]], "gecikme": 8, "periyot": 5},
+  "yetenekler": [
+    {"ad": "Q", "bekleme": [8, 8, 8, 8, 8], "hasar": [30, 60, 90, 120, 150], "adOrani": 0.5, "sustur": 1.5,
+     "hizSure": [1.4, 1.95, 2.5, 3.05, 3.6], "hiz": 0.35, "sure": 4.5},
+    {"ad": "W", "bekleme": [22, 19.5, 17, 14.5, 12], "azaltma": [0.25, 0.29, 0.33, 0.37, 0.41], "sure": 4,
+     "kalkan": [65, 85, 105, 125, 145], "bonusCanOrani": 0.18, "kalkanSure": 0.75,
+     "yiginZirh": 0.2, "yiginBuyuDirenci": 0.2, "yiginEnFazla": 150},
+    {"ad": "E", "bekleme": [9, 8.25, 7.5, 6.75, 6], "yaricap": 325, "sure": 3, "donus": 7,
+     "hasar": [4, 7, 10, 13, 16], "adOrani": [0.4, 0.43, 0.46, 0.49, 0.52],
+     "donusSaldiriHizi": 0.25, "zirhKirmaVurus": 6, "zirhKirma": 0.25, "zirhKirmaSure": 6},
+    {"ad": "R", "bekleme": [120, 100, 80], "menzil": 400, "hasar": [125, 200, 275], "eksikCanOrani": [0.25, 0.3, 0.35]}
+  ]
+}

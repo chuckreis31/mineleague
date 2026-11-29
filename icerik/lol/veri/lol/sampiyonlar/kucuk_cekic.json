@@ -1,0 +1,235 @@
+{
+  "roller": [
+    "ust",
+    "orman"
+  ],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/KucukCekicModeli), saniye. Düz vuruş ortak kitaplıktan (minik_agir_indirme / minik_agir_capraz; süre saldırı aralığından); cekic_soku: vuruş %33 = Q gecikmesi; durus yalnız yedek (W süresi); yukleme bir tur (R kanalı boyunca döner); hukum_vurusu ve kalkan_firlatma sunucunun özel tetiğiyle; oturus bir tur.",
+  "mcKlipSuresi": {
+    "cekic_soku": 1.0,
+    "durus": 2.0,
+    "hucum": 0.6,
+    "yukleme": 0.8,
+    "hukum_vurusu": 0.8,
+    "kalkan_firlatma": 0.6,
+    "oturus": 1.8
+  },
+  "can": [
+    610,
+    110
+  ],
+  "canYenileme": [
+    9,
+    0.8
+  ],
+  "mana": [
+    300,
+    45
+  ],
+  "manaYenileme": [
+    7,
+    0.7
+  ],
+  "zirh": [
+    35,
+    5
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    56,
+    4
+  ],
+  "saldiriHizi": 0.658,
+  "saldiriHiziOrani": 0.625,
+  "saldiriHiziArtisi": 2.5,
+  "menzil": 125,
+  "hareketHizi": 345,
+  "pasif": {
+    "bekleme": [
+      16,
+      12,
+      8,
+      6
+    ],
+    "seviyeler": [
+      1,
+      7,
+      13,
+      16
+    ],
+    "ekMenzil": 350,
+    "hiz": 1600,
+    "hasar": [
+      20,
+      198.82
+    ],
+    "kalkanOrani": [
+      0.11,
+      0.2106
+    ],
+    "kalkanSure": 3,
+    "yerdeSure": 4,
+    "dusmeSure": 1
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        35,
+        40,
+        45,
+        50,
+        55
+      ],
+      "bekleme": [
+        8,
+        7,
+        6,
+        5,
+        4
+      ],
+      "gecikme": 0.3325,
+      "menzil": 460,
+      "genislik": 160,
+      "hasar": [
+        30,
+        55,
+        80,
+        105,
+        130
+      ],
+      "bonusAdOrani": 0.75,
+      "canOrani": [
+        0.07,
+        0.075,
+        0.08,
+        0.085,
+        0.09
+      ],
+      "canavarSiniri": [
+        70,
+        105,
+        140,
+        175,
+        210
+      ],
+      "patlama": 1,
+      "yavas": [
+        0.2,
+        0.23,
+        0.26,
+        0.29,
+        0.32
+      ],
+      "yavasBonusCan": 0.008
+    },
+    {
+      "ad": "W",
+      "mana": [
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "bekleme": [
+        20,
+        18,
+        16,
+        14,
+        12
+      ],
+      "direnc": 0.16,
+      "direncDusuk": 0.32,
+      "dusukCan": 0.4,
+      "hareket": 0.4,
+      "sure": 2,
+      "yaricap": 400,
+      "hava": 0.5,
+      "hasar": [
+        70,
+        110,
+        150,
+        190,
+        230
+      ],
+      "apOrani": 0.7,
+      "yereBagli": 2,
+      "yavas": 0.25
+    },
+    {
+      "ad": "E",
+      "mana": [
+        70,
+        70,
+        70,
+        70,
+        70
+      ],
+      "bekleme": [
+        14,
+        13,
+        12,
+        11,
+        10
+      ],
+      "menzil": 475,
+      "hiz": 1800,
+      "hasar": [
+        40,
+        60,
+        80,
+        100,
+        120
+      ],
+      "bonusAdOrani": 0.6,
+      "itme": 400,
+      "sersem": [
+        1.6,
+        1.7,
+        1.8,
+        1.9,
+        2
+      ]
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        140,
+        120,
+        100
+      ],
+      "kanal": 4,
+      "yavas": 0.15,
+      "kisaMenzil": 500,
+      "kisaHasar": [
+        100,
+        150,
+        200
+      ],
+      "kisaBonusAd": 0.45,
+      "hava": 1,
+      "yukEsik": 0.5,
+      "menzilEnAz": 850,
+      "menzil": 1200,
+      "hasar": [
+        200,
+        300,
+        400
+      ],
+      "bonusAdOrani": 0.9,
+      "itme": 3400,
+      "genislik": 180,
+      "hiz": 2500,
+      "kesilmeBekleme": 30
+    }
+  ]
+}

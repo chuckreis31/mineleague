@@ -1,0 +1,18 @@
+{
+	"sampiyonlar.sampiyon.ruzgar_kilici": "Rüzgar Kılıcı",
+	"sampiyonlar.sampiyon.ruzgar_kilici.rol": "Dövüşçü · Suikastçı",
+	"sampiyonlar.sampiyon.ruzgar_kilici.yetenek.0": "Bora Hamlesi",
+	"sampiyonlar.sampiyon.ruzgar_kilici.yetenek.1": "Saptıran Hava Akımı",
+	"sampiyonlar.sampiyon.ruzgar_kilici.yetenek.2": "Süzülen Kesik",
+	"sampiyonlar.sampiyon.ruzgar_kilici.yetenek.3": "Havada Hesaplaşma",
+	"sampiyonlar.sampiyon.ruzgar_kilici.yetenek.0.aciklama": "Saplama: 20-120 (+%%100 SG) fiziksel. 2 isabetten sonra 3. basış havaya kaldıran kasırga. Atılırken: dairesel. (4 sn)",
+	"sampiyonlar.sampiyon.ruzgar_kilici.yetenek.1.aciklama": "4 sn duran rüzgar duvarı (5,7-10,7 blok): düşman mermilerini, menzilli normal vuruşları ve minyon atışlarını yok eder (kule atışlarını değil). (25-17 sn)",
+	"sampiyonlar.sampiyon.ruzgar_kilici.yetenek.2.aciklama": "Düşmanın içinden geçersin: 70-130 (+%%20 bonus SG, +%%60 YG) büyü; art arda her atılma +%%25 (en çok 4). Aynı düşmana 10-6 sn tekrar olmaz.",
+	"sampiyonlar.sampiyon.ruzgar_kilici.yetenek.3.aciklama": "Havadaki düşmana ışınlanırsın: 200-500 (+%%150 bonus SG) fiziksel, 1 sn daha havada. (70-30 sn)",
+	"sampiyonlar.sampiyon.ruzgar_kilici.pasif": "Esinti Kalkanı",
+	"sampiyonlar.sampiyon.ruzgar_kilici.pasif.aciklama": "Hareket ettikçe Akış dolar (mana barı yerine). Doluyken düşman sana vurursa 1 sn süren 125-600 (seviyeye göre) kalkan kazanırsın.",
+	"sampiyonlar.mesaj.ruzgar_kilici.akis_yok": "Süzülen Kesik: atılacak düşman yok",
+	"sampiyonlar.mesaj.ruzgar_kilici.son_nefes_yok": "Havada Hesaplaşma: havada düşman yok (önce Bora Hamlesi kasırgası!)",
+	"sampiyonlar.yuk.ruzgar_kilici.dolu": "≋ Akış DOLU",
+	"sampiyonlar.yuk.ruzgar_kilici": "≋ Akış %%%s"
+}

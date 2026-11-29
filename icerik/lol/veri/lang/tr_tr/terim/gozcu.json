@@ -1,0 +1,12 @@
+{
+	"sampiyonlar.gozcu.belirdi": "👁 Çukur Gözcüsü Baron çukurunda belirdi! (gözüne arkadan vur; gözü yapıları yıkan bir müttefik çağırır)",
+	"sampiyonlar.gozcu.binilemez": "Paralı Gözcü'ye yeniden binmek için bir rakip kulenin yıkılmasına yardım etmeli (kuleye vurmuş olmalı).",
+	"sampiyonlar.gozcu.binilir": "👁 Paralı Gözcü bir kulenin yıkılmasına yardım etti: yeniden binilebilir (sağ tık).",
+	"sampiyonlar.gozcu.cagirdi.dost": "👁 Takımın paralı Gözcü çağırdı (%s koridoru)!",
+	"sampiyonlar.gozcu.cagirdi.rakip": "👁 Rakip takım paralı Gözcü çağırdı (%s koridoru)!",
+	"sampiyonlar.gozcu.cekildi": "👁 Çukur Gözcüsü çukurdan çekildi.",
+	"sampiyonlar.gozcu.goz_aldin": "👁 Parçalanan Göz totem yuvanda (\" tuşu): bas → 1 sn sonra baktığın yönde paralı Gözcü çağrılır (%s sn içinde).",
+	"sampiyonlar.gozcu.kesti.dost": "👁 Takımın Çukur Gözcüsü'nü kesti! Parçalanan Göz çukurun ortasında (20 sn): üstünden geç, totem yuvana (\" tuşu) geçer.",
+	"sampiyonlar.gozcu.kesti.rakip": "👁 Rakip takım Çukur Gözcüsü'nü kesti!",
+	"sampiyonlar.gozcu.surus": "👁 Gözcü baktığın yöne koşar: fareyle yönlendir, rakip yapıya çarptır!"
+}

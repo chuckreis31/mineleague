@@ -1,0 +1,16 @@
+{
+	"sampiyonlar.tab.altin": "Gold",
+	"sampiyonlar.tab.baslik": "SUMMONER'S RIFT  ·  %s  ·  Nexus: Allies %s%%  Enemy %s%%",
+	"sampiyonlar.tab.ejder_yok": "No drakes",
+	"sampiyonlar.tab.esyalar": "Items",
+	"sampiyonlar.tab.kda": "K / D / A",
+	"sampiyonlar.tab.kirmizi_taraf": " (red side)",
+	"sampiyonlar.tab.mavi_taraf": " (blue side)",
+	"sampiyonlar.tab.minyon": "CS",
+	"sampiyonlar.tab.nexus": "Nexus %s%%",
+	"sampiyonlar.tab.objektif_canli": "Alive",
+	"sampiyonlar.tab.oyuncu_yok": "(no players)",
+	"sampiyonlar.tab.rakip": "ENEMY TEAM",
+	"sampiyonlar.tab.seciliyor": "picking...",
+	"sampiyonlar.tab.takimin": "YOUR TEAM"
+}

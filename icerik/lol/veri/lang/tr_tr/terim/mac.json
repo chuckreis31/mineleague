@@ -1,0 +1,7 @@
+{
+	"sampiyonlar.mac.oyuncu_yok": "Yeterli oyuncu yok (%s/%s). /vadi katil ile takıma girin.",
+	"sampiyonlar.mac.secim_basladi_vadi": "⚔ Sihirdar Vadisi: şampiyon seçimi başladı! %s sn içinde seç (aynı takımda bir şampiyon bir kez).",
+	"sampiyonlar.mac.takim_kalabalik": "%s: %s oyuncu var, en çok %s olabilir. Fazla olanlar /vadi ayril yazsın.",
+	"sampiyonlar.mac.us_yok": "Üsler ayarlanmamış: /vadi nokta mavi, /vadi nokta kirmizi (ya da Sihirdar Vadisi haritasında /vadi nokta harita).",
+	"sampiyonlar.mac.yasak_basladi": "⚔ Sihirdar Vadisi: yasaklama başladı! %s sn içinde yasaklamak istediğin şampiyonu seç ve kilitle (iki takıma da kapanır)."
+}

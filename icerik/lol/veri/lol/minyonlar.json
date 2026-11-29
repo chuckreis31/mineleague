@@ -1,0 +1,219 @@
+{
+  "_super_not": "Super minion (wiki, güncel): Super Mech Power Field 'Grants nearby minions (excluding super minions) 35 armor and 35 magic resistance' (menzil wiki'de yok: 700 TAHMİN); can yenilenmesi 67.5 – 80.68 / 5 sn (yükseltmeyle; wiki 'estimated'); kulenin vuruşu %7 (yapilar.minyonaHasar.super). Siege minion (V10.23, güncel): orta koridor kuşatma minyonu kuleye vururken %30 bonus saldırı hızı (ortaKuleSaldiriHizi). Minyonların minyona ek hasarı (minyonaEk, hedefin ANLIK canının yüzdesi): yakın 2%, büyücü 3.5% (26.09), kuşatma 5% (26.09), süper yok.",
+  "ilkDalga": 30,
+  "itme": {
+    "baslangic": 210,
+    "seviyeSiniri": 3,
+    "ekHasar": 0.05,
+    "kuleBasinaEkHasar": 0.05,
+    "azaltma": 1
+  },
+  "dalgaAraligi": [
+    [
+      0,
+      30
+    ],
+    [
+      840,
+      25
+    ],
+    [
+      1800,
+      20
+    ]
+  ],
+  "dogmaArasi": 0.792,
+  "kusatmaSikligi": [
+    [
+      0,
+      3
+    ],
+    [
+      840,
+      2
+    ],
+    [
+      1500,
+      1
+    ]
+  ],
+  "kusatmaIlkDalga": 3,
+  "superDurmaDalga": 2,
+  "eksikYakinSonra": 840,
+  "eksikBuyucuSonra": 1800,
+  "yukseltmeBaslangic": 30,
+  "yukseltmeAraligi": 90,
+  "yukseltmeSiniri": 32,
+  "hareketHizi": [
+    [
+      0,
+      350
+    ],
+    [
+      660,
+      375
+    ],
+    [
+      960,
+      400
+    ],
+    [
+      1260,
+      425
+    ],
+    [
+      1560,
+      450
+    ]
+  ],
+  "yanKoridorHizi": {
+    "ikinciDalga": 111,
+    "dalgaBasiAzalma": 4.5,
+    "sonSn": 840,
+    "asamalar": [
+      7,
+      7,
+      7,
+      4
+    ],
+    "asamaAzalma": 15
+  },
+  "edinmeMenzili": 500,
+  "tasma": 800,
+  "yardimMenzili": 1000,
+  "sampiyonaHasar": 0.6,
+  "yapiyaHasar": 0.6,
+  "kuleyeHasar": 0.6,
+  "turler": {
+    "yakin": {
+      "can": {
+        "taban": 430,
+        "artis": 35,
+        "enFazla": 1550
+      },
+      "sg": {
+        "taban": 11,
+        "ilkBasamak": 5,
+        "ilkArtis": 0,
+        "artis": 3,
+        "enFazla": 80
+      },
+      "zirh": {
+        "taban": 0,
+        "ilkBasamak": 5,
+        "ilkArtis": 0,
+        "artis": 0,
+        "karesel": 0.085,
+        "enFazla": 20
+      },
+      "buyuDirenci": [
+        0,
+        0
+      ],
+      "saldiriHizi": 1.25,
+      "menzil": 110,
+      "yaricap": 48,
+      "minyonaEk": 0.02,
+      "altin": 20,
+      "altinArtisi": 0,
+      "mermiHizi": 0
+    },
+    "buyucu": {
+      "can": {
+        "taban": 275,
+        "artis": 9,
+        "enFazla": 600
+      },
+      "sg": {
+        "taban": 19.5,
+        "ilkBasamak": 5,
+        "ilkArtis": 1.5,
+        "artis": 4,
+        "enFazla": 125
+      },
+      "zirh": [
+        0,
+        0
+      ],
+      "buyuDirenci": [
+        0,
+        0
+      ],
+      "saldiriHizi": 0.667,
+      "menzil": 550,
+      "yaricap": 48,
+      "minyonaEk": 0.035,
+      "altin": 14,
+      "altinArtisi": 0,
+      "mermiHizi": 650
+    },
+    "kusatma": {
+      "can": {
+        "taban": 750,
+        "artis": 85,
+        "enFazla": 5850
+      },
+      "sg": {
+        "taban": 36,
+        "ilkBasamak": 5,
+        "ilkArtis": 1.5,
+        "artis": 4,
+        "enFazla": 126
+      },
+      "zirh": [
+        0,
+        0
+      ],
+      "buyuDirenci": [
+        0,
+        0
+      ],
+      "saldiriHizi": 1.0,
+      "menzil": 300,
+      "yaricap": 65,
+      "minyonaEk": 0.05,
+      "kuleyeHasar": 0.84,
+      "ortaKuleSaldiriHizi": 0.3,
+      "altin": 50,
+      "altinArtisi": 1,
+      "mermiHizi": 1200
+    },
+    "super": {
+      "can": {
+        "taban": 1500,
+        "artis": 100,
+        "enFazla": 7500
+      },
+      "sg": {
+        "taban": 180,
+        "artis": 5,
+        "enFazla": 480
+      },
+      "yapiyaHasar": 0.125,
+      "canYenilenmesi": [
+        67.5,
+        80.68
+      ],
+      "gucAlani": {
+        "zirh": 35,
+        "buyuDirenci": 35,
+        "menzil": 700
+      },
+      "zirh": [
+        100,
+        100
+      ],
+      "buyuDirenci": [
+        -30,
+        -30
+      ],
+      "saldiriHizi": 0.85,
+      "menzil": 170,
+      "yaricap": 65,
+      "minyonaEk": 0.0,
+      "altin": 50,
+      "altinArtisi": 1,
+      "mermiHizi": 0
+    }
+  }
+}

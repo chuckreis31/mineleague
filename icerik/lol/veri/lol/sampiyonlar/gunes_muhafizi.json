@@ -1,0 +1,20 @@
+{
+  "roller": ["destek"],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (düz vuruş klibinin süresi saldırı aralığından, buradaki yalnız yedek; client/model/sampiyon/GunesMuhafiziModeli), saniye. kalkan_kaldirma Q; kalkan_darbesi Q'nun güçlenen vuruşu (ozel, vuruş 0,3'te); kalkan_siperi W; kilic_firlatma E (fırlatış 0,3'te); goge_isaret: kılıç 0,625'te iner (× 1,0 = 0,625 sn = R gecikme).",
+  "mcKlipSuresi": {"kalkan_kaldirma": 0.6, "kalkan_darbesi": 0.6, "kalkan_siperi": 0.8, "kilic_firlatma": 0.6, "goge_isaret": 1.0, "ters_kesis": 0.6},
+  "can": [646, 101], "canYenileme": [8.5, 0.85], "mana": [302, 40], "manaYenileme": [6, 0.8],
+  "zirh": [43, 4.8], "buyuDirenci": [32, 2.05], "saldiriGucu": [60, 3],
+  "saldiriHizi": 0.625, "saldiriHiziOrani": 0.625, "saldiriHiziArtisi": 2.9, "menzil": 125, "hareketHizi": 335,
+  "pasif": {"hasarSv1": 32, "hasarSv18": 151, "sure": 2.5},
+  "yetenekler": [
+    {"ad": "Q", "mana": [30, 35, 40, 45, 50], "bekleme": [5, 5, 5, 5, 5], "hasar": [10, 35, 60, 85, 110], "apOrani": 0.3, "sersem": 1, "sure": 6},
+    {"ad": "W", "mana": [60, 60, 60, 60, 60], "bekleme": [14, 13, 12, 11, 10], "yaricap": 450, "sure": 3,
+     "zirh": [20, 27.5, 35, 42.5, 50], "buyuDirenci": [20, 27.5, 35, 42.5, 50], "bonusDirencOrani": 0.2,
+     "hasar": [55, 85, 115, 145, 175], "apOrani": 0.4, "azaltma": [8, 12, 16, 20, 24], "azaltmaEnFazla": 0.5},
+    {"ad": "E", "mcAtilmaHizi": 1.5, "mcAtilmaSure": 0.7, "mana": [40, 45, 50, 55, 60], "bekleme": [12, 10.5, 9, 7.5, 6], "menzil": 900, "genislik": 140, "hiz": 2000,
+     "hasar": [50, 90, 130, 170, 210], "apOrani": 0.4, "kok": 0.5},
+    {"ad": "R", "mana": [100, 100, 100], "bekleme": [90, 75, 60], "menzil": 1200, "yaricap": 325, "merkez": 100, "gecikme": 0.625,
+     "hasar": [150, 225, 300], "apOrani": 0.8, "yavaslatma": 0.8, "sersem": 1.75}
+  ]
+}

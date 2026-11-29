@@ -1,0 +1,190 @@
+{
+  "roller": [
+    "orta"
+  ],
+  "kaynak": "YOK",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/HancerDansciModeli), saniye. Düz vuruş klipleri (sag_kesis, sol_kesis) saldırı aralığına gerilir (burada yedek); bicak_kasirgasi döngülü (bir tur), R'nin sure'si boyunca döner; hancer_donusu yerdeki hançeri alınca (pasif).",
+  "mcKlipSuresi": {
+    "sag_kesis": 0.4,
+    "sol_kesis": 0.4,
+    "yandan_atis": 0.4,
+    "havaya_atis": 0.5,
+    "beliris_kesis": 0.45,
+    "bicak_kasirgasi": 0.5,
+    "hancer_donusu": 0.4
+  },
+  "can": [
+    672,
+    108
+  ],
+  "canYenileme": [
+    7.5,
+    0.7
+  ],
+  "mana": [
+    0,
+    0
+  ],
+  "manaYenileme": [
+    0,
+    0
+  ],
+  "zirh": [
+    32,
+    4.7
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    58,
+    3.2
+  ],
+  "saldiriHizi": 0.658,
+  "saldiriHiziOrani": 0.658,
+  "saldiriHiziArtisi": 2.74,
+  "menzil": 125,
+  "hareketHizi": 335,
+  "pasif": {
+    "hancerHasar": [
+      68.18,
+      72.14,
+      76.86,
+      82.35,
+      88.62,
+      95.65,
+      103.45,
+      112.02,
+      121.35,
+      131.46,
+      142.34,
+      153.98,
+      166.4,
+      179.58,
+      193.54,
+      208.26,
+      223.75,
+      240.02
+    ],
+    "bonusAdOrani": 0.6,
+    "apOrani": [
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "eIadesi": [
+      0.78,
+      0.84,
+      0.9,
+      0.96
+    ],
+    "esikler": [
+      1,
+      6,
+      11,
+      16
+    ],
+    "yaricap": 340,
+    "almaYaricap": 150,
+    "yerdeSure": 4,
+    "katilimIade": 15,
+    "katilimPencere": 3
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "bekleme": [
+        11,
+        10,
+        9,
+        8,
+        7
+      ],
+      "menzil": 625,
+      "sekme": 450,
+      "hiz": 1600,
+      "sekmeSayisi": 2,
+      "hasar": [
+        80,
+        115,
+        150,
+        185,
+        220
+      ],
+      "apOrani": 0.4,
+      "inis": 1.023,
+      "inisUzaklik": 350
+    },
+    {
+      "ad": "W",
+      "bekleme": [
+        15,
+        14,
+        13,
+        12,
+        11
+      ],
+      "hiz": [
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "sure": 1.25
+    },
+    {
+      "ad": "E",
+      "bekleme": [
+        12,
+        11,
+        10,
+        9,
+        8
+      ],
+      "menzil": 725,
+      "hasar": [
+        20,
+        30,
+        40,
+        50,
+        60
+      ],
+      "adOrani": 0.4,
+      "apOrani": 0.25,
+      "varisMesafe": 39.2
+    },
+    {
+      "ad": "R",
+      "bekleme": [
+        75,
+        60,
+        45
+      ],
+      "yaricap": 550,
+      "baslatma": 500,
+      "hiz": 2400,
+      "sure": 2.5,
+      "aralik": 0.166,
+      "hedefSayisi": 3,
+      "bonusAdOrani": 0.16,
+      "saldiriHiziBasinaOran": 0.5,
+      "buyuHasar": [
+        25,
+        37.5,
+        50
+      ],
+      "apOrani": 0.19,
+      "agirYara": 0.4,
+      "agirYaraSure": 3,
+      "isabetCarpan": [
+        0.25,
+        0.3,
+        0.35
+      ],
+      "kesilmezSure": 0.25
+    }
+  ]
+}

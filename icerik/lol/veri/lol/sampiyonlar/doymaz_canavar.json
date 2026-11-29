@@ -1,0 +1,220 @@
+{
+  "roller": [
+    "ust"
+  ],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/DoymazCanavarModeli). Ortak kitaplıktan bağlananlar (pence, isirik, kukreme, cokme) süreyi lol/animasyon.json'dan alır; kukreme 1,4 sn: kafa 0,36 × 1,4 = 0,5 sn'de atılır (= W gecikme). Buradakiler kendi klipleri: düz vuruş klibi diken_savurma saldırı aralığından süre alır (buradaki yedek); yarilma: yumruk 0,63'te iner (= Q gecikme 0,627 sn).",
+  "mcKlipSuresi": {
+    "diken_savurma": 0.6,
+    "yarilma": 1.0,
+    "kabarma": 0.8,
+    "ziyafet": 1.3
+  },
+  "can": [
+    644,
+    94
+  ],
+  "canYenileme": [
+    9,
+    0.85
+  ],
+  "mana": [
+    270,
+    60
+  ],
+  "manaYenileme": [
+    7.2,
+    0.45
+  ],
+  "zirh": [
+    38,
+    4.5
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    69,
+    4.2
+  ],
+  "saldiriHizi": 0.658,
+  "saldiriHiziOrani": 0.625,
+  "saldiriHiziArtisi": 1.44,
+  "menzil": 125,
+  "hareketHizi": 345,
+  "pasif": {
+    "iyilesme": [
+      18,
+      52
+    ],
+    "mana": [
+      4.72,
+      9.48
+    ]
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "bekleme": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "menzil": 950,
+      "yaricap": 125,
+      "gecikme": 0.627,
+      "hasar": [
+        80,
+        135,
+        190,
+        245,
+        300
+      ],
+      "apOrani": 1,
+      "havada": 1,
+      "yavas": 0.6,
+      "yavasSure": 1.5
+    },
+    {
+      "ad": "W",
+      "mana": [
+        70,
+        75,
+        80,
+        85,
+        90
+      ],
+      "bekleme": [
+        11,
+        10.5,
+        10,
+        9.5,
+        9
+      ],
+      "gecikme": 0.5,
+      "menzil": 650,
+      "aci": 60,
+      "hasar": [
+        80,
+        130,
+        180,
+        230,
+        280
+      ],
+      "apOrani": 0.7,
+      "susturma": [
+        1.6,
+        1.7,
+        1.8,
+        1.9,
+        2
+      ]
+    },
+    {
+      "ad": "E",
+      "mana": [
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "bekleme": [
+        8,
+        7,
+        6,
+        5,
+        4
+      ],
+      "sure": 6,
+      "vurus": 3,
+      "menzil": 650,
+      "genislik": 340,
+      "genislikEnCok": 500,
+      "ekMenzil": 50,
+      "hasar": [
+        30,
+        50,
+        70,
+        90,
+        110
+      ],
+      "apOrani": 0.3,
+      "canOrani": [
+        0.025,
+        0.0285,
+        0.032,
+        0.0355,
+        0.039
+      ],
+      "yigCanOrani": 0.005,
+      "canavarHasar": [
+        110,
+        160,
+        210,
+        260,
+        310
+      ],
+      "yavas": [
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5
+      ],
+      "yavasSure": 1.5
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        80,
+        70,
+        60
+      ],
+      "menzil": 175,
+      "yigMenzil": 2.5,
+      "yigMenzilEnCok": 25,
+      "hasar": [
+        300,
+        475,
+        650
+      ],
+      "apOrani": 0.5,
+      "bonusCanOrani": 0.1,
+      "birimHasar": 1200,
+      "yigCan": [
+        80,
+        120,
+        160
+      ],
+      "yigBoyut": [
+        0.06,
+        0.08,
+        0.1
+      ],
+      "boyutEnCok": 1.0,
+      "yigSaldiriMenzili": [
+        4.7,
+        6.2,
+        7.7
+      ],
+      "saldiriMenziliEnCok": 75,
+      "birimYigEnCok": 6
+    }
+  ]
+}

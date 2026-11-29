@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.kanli_balta": "Kanlı Balta",
+	"sampiyonlar.sampiyon.kanli_balta.rol": "Dövüşçü · Üst koridor",
+	"sampiyonlar.sampiyon.kanli_balta.yetenek.0": "Biçen Çember",
+	"sampiyonlar.sampiyon.kanli_balta.yetenek.1": "Topallatan Darbe",
+	"sampiyonlar.sampiyon.kanli_balta.yetenek.2": "Balta Kancası",
+	"sampiyonlar.sampiyon.kanli_balta.yetenek.3": "Son Savuruş",
+	"sampiyonlar.sampiyon.kanli_balta.yetenek.0.aciklama": "0,75 sn sonra baltanı çevrende savurursun: dış halkadakiler 50-170 (+%%100-140 SG) fiziksel alır ve kanar, iç halkadakiler %%35. Bıçağın vurduğu her şampiyon için eksik canının %%17'si kadar iyileşirsin (en çok 3). (9-4 sn)",
+	"sampiyonlar.sampiyon.kanli_balta.yetenek.1.aciklama": "Sonraki normal vuruşun (4 sn) +25 menzil kazanır, %%140-160 SG vurur ve 1 sn %%90 yavaşlatır; saldırı sayacını sıfırlar. Öldürürse bekleme yarıya iner, mana geri gelir. (5 sn)",
+	"sampiyonlar.sampiyon.kanli_balta.yetenek.2.aciklama": "Pasif: %%20-40 zırh delme. Etkin: 0,25 sn sonra önündeki 50° konideki düşmanları önüne çekersin; 1 sn %%40 yavaşlarlar. (26-16 sn)",
+	"sampiyonlar.sampiyon.kanli_balta.yetenek.3.aciklama": "Düşman şampiyona sıçrayıp baltanı indirirsin: 125-375 (+%%75 bonus SG) gerçek hasar, her kanama yığını için +%%20. Öldürürsen bekleme sıfırlanır: 20 sn içinde tekrar kullanabilirsin (3. derecede kalıcı); yakındaki minyon ve canavarlar 3 sn korkar, giderek %%99'a kadar yavaşlar. (120-80 sn)",
+	"sampiyonlar.sampiyon.kanli_balta.pasif": "Sızan Yara",
+	"sampiyonlar.sampiyon.kanli_balta.pasif.aciklama": "Vuruşların ve hasar veren yeteneklerin 5 sn kanatır (en çok 5 yığın): 1,25 sn'de bir yığın başı 3,25-7,5 (+%%7,5 bonus SG) fiziksel. Bir şampiyonu 5 yığına ulaştırınca Kan Kızgınlığı: 5 sn +30-230 SG ve her vuruşun doğrudan 5 yığın.",
+	"sampiyonlar.mesaj.kanli_balta.nox_kudreti": "Kan Kızgınlığı!"
+}

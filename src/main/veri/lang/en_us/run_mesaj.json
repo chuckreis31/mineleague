@@ -1,0 +1,13 @@
+{
+	"sampiyonlar.run_mesaj.altinci_his": "%s sensed an enemy ward with Keen Nose!",
+	"sampiyonlar.run_mesaj.ayakkabi_bekle": "Promised Boots: you can't buy boots until your free pair arrives (%s left).",
+	"sampiyonlar.run_mesaj.gecersiz": "Invalid rune page.",
+	"sampiyonlar.run_mesaj.kitap_bekleme": "Spell Swapper is not ready (%s).",
+	"sampiyonlar.run_mesaj.kitap_degisti": "Spell Swapper: %s equipped (single use).",
+	"sampiyonlar.run_mesaj.kitap_savasta": "Spell Swapper: stay out of combat for 5 s to swap a spell.",
+	"sampiyonlar.run_mesaj.kitap_takili": "%s is already equipped.",
+	"sampiyonlar.run_mesaj.kitap_tekrar": "%s was picked recently: pick %s different spells first.",
+	"sampiyonlar.run_mesaj.macta_degismez": "Runes can't be changed during a match.",
+	"sampiyonlar.run_mesaj.secili": "Runes: %s + %s",
+	"sampiyonlar.run_mesaj.uygulanmadi": "%s is not in the game yet."
+}

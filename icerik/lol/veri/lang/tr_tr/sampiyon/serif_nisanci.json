@@ -1,0 +1,17 @@
+{
+	"sampiyonlar.sampiyon.serif_nisanci": "Şerif Nişancı",
+	"sampiyonlar.sampiyon.serif_nisanci.rol": "Nişancı · Kuşatmacı",
+	"sampiyonlar.sampiyon.serif_nisanci.yetenek.0": "Kanunun Uzun Kolu",
+	"sampiyonlar.sampiyon.serif_nisanci.yetenek.1": "Demir Çeneli Kapan",
+	"sampiyonlar.sampiyon.serif_nisanci.yetenek.2": "Geri Tepen Ağ",
+	"sampiyonlar.sampiyon.serif_nisanci.yetenek.3": "Son Yakalama Emri",
+	"sampiyonlar.sampiyon.serif_nisanci.yetenek.0.aciklama": "0,6 sn nişan alıp delici bir mermi atarsın: 50-230 (+%%125-205 SG) fiziksel. İlk isabetten sonra mermi genişler ve sonrakilere %%60 vurur. (10-6 sn)",
+	"sampiyonlar.sampiyon.serif_nisanci.yetenek.1.aciklama": "Nişan noktasına kapan kurarsın (1 sn'de kurulur, 30-50 sn durur). Basan düşman şampiyonu 1,5 sn köklenir; ona atacağın Tetik Disiplini 35-215 (+%%30 bonus SG) fazla vurur. Yükler 26-10 sn'de bir dolar (en çok 3-5). (0,5 sn)",
+	"sampiyonlar.sampiyon.serif_nisanci.yetenek.2.aciklama": "İleri bir ağ atıp 390 birim geri sıçrarsın. İlk düşman: 80-280 (+%%80 YG) büyü, %%50 yavaşlatma (1 sn) ve iki kat menzilden bir Tetik Disiplini. (16-8 sn)",
+	"sampiyonlar.sampiyon.serif_nisanci.yetenek.3.aciklama": "Nişangahtaki düşman şampiyona 1 sn kanal yaparsın (yerinden kıpırdamazsın), sonra kurşun: 300-650 (+%%100 bonus SG, +kritikle %%30'a kadar) fiziksel. Araya giren düşman şampiyon kurşunu yer. Kesilirse bekleme 5 sn. (90 sn)",
+	"sampiyonlar.sampiyon.serif_nisanci.pasif": "Tetik Disiplini",
+	"sampiyonlar.sampiyon.serif_nisanci.pasif.aciklama": "Normal vuruşların yük biriktirir (çalıdayken iki kat). 5 yükte (çalıda 4) sonraki vuruş SG'nin %%60-80'i (+kritik şansına göre %%0-80) ek fiziksel hasar verir; şampiyon olmayanlara %%110. Kapana ya da ağa yakalanan hedefe 1,8 sn içinde iki kat uzaktan (1300) yük harcamadan bir Tetik Disiplini daha atarsın.",
+	"sampiyonlar.mesaj.serif_nisanci.kapan_yok": "Kapan yükü yok (%s sn)",
+	"sampiyonlar.mesaj.serif_nisanci.koz_yok": "Nişangahta menzil içinde düşman şampiyon yok.",
+	"sampiyonlar.yuk.serif_nisanci": "◎ %s Tetik Disiplini"
+}

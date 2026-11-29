@@ -1,0 +1,139 @@
+{
+  "tuslar": [
+    "G",
+    "H"
+  ],
+  "varsayilan": [
+    "sicrama",
+    "tutusturma"
+  ],
+  "buyuler": {
+    "sicrama": {
+      "ad": "Sıçrama",
+      "ikon": "minecraft:ender_pearl",
+      "bekleme": 300,
+      "menzil": 400,
+      "aciklama": "Baktığın yöne 400 birim ışınlanır (duvarların üstünden)."
+    },
+    "carpma": {
+      "ad": "Çarpma",
+      "ikon": "minecraft:lightning_rod",
+      "bekleme": 15,
+      "yukSuresi": 90,
+      "enFazlaYuk": 2,
+      "ilkYukSaniye": 48,
+      "menzil": 500,
+      "canavaraHasar": 600,
+      "sampiyonaHasar": 0,
+      "aciklama": "Nişangahtaki canavara ya da düşman minyona 600 gerçek hasar. 2 yük, 90 sn'de bir dolar."
+    },
+    "tutusturma": {
+      "ad": "Tutuşturma",
+      "ikon": "minecraft:blaze_powder",
+      "bekleme": 180,
+      "menzil": 600,
+      "sure": 5,
+      "iyilesmeAzaltma": 0.4,
+      "hasar": {
+        "sv1": 70,
+        "ilkArtis": 20,
+        "ikinciArtisSeviye": 6,
+        "ikinciTaban": 175,
+        "ikinciArtis": 25
+      },
+      "aciklama": "Düşman şampiyonu 5 sn boyunca yakar (70-525 gerçek hasar), iyileşmesini %40 azaltır."
+    },
+    "iyilestirme": {
+      "ad": "İyileştirme",
+      "ikon": "minecraft:golden_apple",
+      "bekleme": 240,
+      "dostMenzil": 900,
+      "taban": 66,
+      "seviyeBasi": 14,
+      "hiz": 0.3,
+      "hizSure": 1,
+      "tekrarSure": 35,
+      "tekrarOran": 0.5,
+      "aciklama": "Seni ve en yaralı dostunu 80-346 iyileştirir, 1 sn %30 hızlandırır."
+    },
+    "bariyer": {
+      "ad": "Bariyer",
+      "ikon": "minecraft:shulker_shell",
+      "bekleme": 180,
+      "sure": 2.5,
+      "sv1": 100,
+      "sv20": 502.35,
+      "aciklama": "2.5 sn boyunca 100-502 hasar emen kalkan."
+    },
+    "hayalet": {
+      "ad": "Hayalet",
+      "ikon": "minecraft:sugar",
+      "bekleme": 240,
+      "sure": 10,
+      "sv1": 0.24,
+      "sv20": 0.5082,
+      "aciklama": "10 sn boyunca %24-51 hareket hızı."
+    },
+    "bitkinlik": {
+      "ad": "Bitkinlik",
+      "ikon": "minecraft:fermented_spider_eye",
+      "bekleme": 240,
+      "menzil": 650,
+      "sure": 3,
+      "yavaslatma": 0.4,
+      "hasarAzaltma": 0.35,
+      "aciklama": "Düşman şampiyonu 3 sn %40 yavaşlatır, verdiği hasarı %35 azaltır."
+    },
+    "arindirma": {
+      "ad": "Arındırma",
+      "ikon": "minecraft:milk_bucket",
+      "bekleme": 240,
+      "sebat": 0.75,
+      "sebatSure": 3,
+      "aciklama": "Bütün kitle kontrol etkilerini (sersemletme, kökleme, yavaşlatma, susturma...) ve Tutuşturma/Bitkinlik'i kaldırır (havaya kaldırma ve bastırma hariç), 3 sn %75 sebat verir."
+    },
+    "isinlanma": {
+      "ad": "Işınlanma",
+      "ikon": "minecraft:ender_eye",
+      "bekleme": 300,
+      "kanal": 3,
+      "uzakHedef": 3000,
+      "uzakTolerans": 400,
+      "atilma": {
+        "enAz": 0.5,
+        "enFazla": 5,
+        "mesafe": 5000
+      },
+      "serbest": {
+        "ad": "Serbest Işınlanma",
+        "dakika": 10,
+        "ilkBekleme": 2,
+        "beklemeSv1": 330,
+        "beklemeAzalis": 10,
+        "beklemeSonSeviye": 10,
+        "hiz": 0.5,
+        "hizSure": 3,
+        "atilma": {
+          "enAz": 0.5,
+          "enFazla": 4,
+          "mesafe": 18000
+        }
+      },
+      "aciklama": "3 sn kanal, sonra haritadan tıkladığın dost kuleye, minyona veya totemine atılır (atılırken hedef alınamaz). 10:00'da Serbest Işınlanma olur: bekleme 330-240 sn, varınca 3 sn %50 hız."
+    },
+    "hexflash": {
+      "ad": "Hexflash",
+      "ikon": "minecraft:amethyst_shard",
+      "secilmez": true,
+      "bekleme": 20,
+      "savasBekleme": 10,
+      "kanal": 2,
+      "enAzKanal": 1,
+      "menzilEnAz": 200,
+      "menzilEnCok": 400,
+      "hiz": 0.5,
+      "hizSure": 0.25,
+      "aciklama": "Sıçrama beklemedeyken gelir: bas, 1-2 sn kanal (yerinde), yeniden bas ya da bekle: 200-400 birim ışınlanırsın. Bekleme 20 sn; şampiyon savaşına girince 10 sn."
+    }
+  }
+}

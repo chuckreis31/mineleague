@@ -1,0 +1,22 @@
+{
+  "roller": ["orta"],
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/KaraBuyucuModeli), saniye. asa_savurma yalnız yedek (düz vuruşta süre saldırı aralığından); asa_itme bırakış %18 (mermi basışta çıkar); kaldirip_indirme yere gösteriş %87 = W düşüş gecikmesi (1,22 sn); asa_dikme kollar %55 = E gecikmesi (0,5 sn); iki_elle_hedefleme itiş %25; asaya_yaslanma bir tur.",
+  "mcKlipSuresi": {"asa_savurma": 0.8, "asa_itme": 0.7, "kaldirip_indirme": 1.4, "asa_dikme": 0.9, "iki_elle_hedefleme": 0.9, "asaya_yaslanma": 2.0},
+  "kaynak": "MANA",
+  "can": [580, 108], "canYenileme": [6.5, 0.6], "mana": [490, 26], "manaYenileme": [8, 0.8],
+  "zirh": [18, 5.2], "buyuDirenci": [32, 1.3], "saldiriGucu": [52, 2.7],
+  "saldiriHizi": 0.625, "saldiriHiziOrani": 0.625, "saldiriHiziArtisi": 2.24, "menzil": 550, "hareketHizi": 340,
+  "pasif": {"yetenekIsabeti": 1, "oldurme": 5, "yetenekOldurme": 6, "qOldurme": 1, "qBuyukOldurme": 3, "ygBasina": 1,
+            "maddeBeklemeGuc": 50, "maddeBeklemeAzalma": 0.1},
+  "yetenekler": [
+    {"ad": "Q", "mana": [30, 35, 40, 45, 50], "bekleme": [6, 5.5, 5, 4.5, 4], "menzil": 1050, "genislik": 140, "hiz": 2200, "isabetSayisi": 2,
+     "hasar": [80, 120, 160, 200, 240], "apOrani": [0.5, 0.55, 0.6, 0.65, 0.7]},
+    {"ad": "W", "mana": [60, 65, 70, 75, 80], "bekleme": [8, 8, 8, 8, 8], "menzil": 950, "yaricap": 240, "gecikme": 1.221,
+     "hasar": [85, 140, 195, 250, 305], "apOrani": [0.7, 0.8, 0.9, 1.0, 1.1]},
+    {"ad": "E", "mana": [70, 75, 80, 85, 90], "bekleme": [20, 18.5, 17, 15.5, 14], "menzil": 725, "yaricap": 390,
+     "gecikme": 0.5, "sure": 3, "sersem": [1.5, 1.75, 2, 2.25, 2.5]},
+    {"ad": "R", "mana": [100, 100, 100], "bekleme": [120, 90, 60], "menzil": 650,
+     "hasar": [175, 250, 325], "apOrani": [0.65, 0.7, 0.75],
+     "hiz": 500, "ivme": 4000, "enFazlaHiz": 4000, "eksikCanCarpani": 1.5, "enFazlaCarpan": 2}
+  ]
+}

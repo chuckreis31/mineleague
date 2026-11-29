@@ -1,0 +1,11 @@
+{
+	"sampiyonlar.imza.fener.alindi": "✦ Your team took a watch point: you see its surroundings for %s s",
+	"sampiyonlar.imza.fener.cekisme": "Watch point: contested",
+	"sampiyonlar.imza.fener.ilerleme": "Taking the watch point: %s%%",
+	"sampiyonlar.imza.fener.kapali": "Watch point opens in %s s",
+	"sampiyonlar.imza.fener.kaybedildi": "✦ The enemy seized your watch point",
+	"sampiyonlar.imza.fener.kesildi": "Watch point: in combat",
+	"sampiyonlar.imza.fener.sizde": "Watch point is yours: %s s",
+	"sampiyonlar.imza.fener.sondu": "✦ Your watch point expired: it can be taken again",
+	"sampiyonlar.imza.yol.girdi": "Speed road: +%s%% movement speed"
+}

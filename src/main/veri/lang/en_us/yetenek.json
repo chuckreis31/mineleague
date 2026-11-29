@@ -1,0 +1,13 @@
+{
+	"sampiyonlar.yetenek.hazir_degil": "%s is not ready (%s s)",
+	"sampiyonlar.yetenek.koklu": "Can't use %s while rooted (movement ability).",
+	"sampiyonlar.yetenek.ogrenilmedi": "%s is not learned yet (Ctrl + key to spend a point).",
+	"sampiyonlar.yetenek.once_sec": "Pick a champion first: /champion pick <name>",
+	"sampiyonlar.yetenek.pasif": "%s is a passive ability.",
+	"sampiyonlar.yetenek.sersem": "You can't use abilities while stunned!",
+	"sampiyonlar.yetenek.susturuldu": "Silenced: you can't use abilities!",
+	"sampiyonlar.yetenek.yere_bagli": "Can't use %s while grounded (movement ability).",
+	"sampiyonlar.yetenek.yetersiz_can": "Not enough health (%s / %s)",
+	"sampiyonlar.yetenek.yetersiz_enerji": "Not enough energy (%s / %s)",
+	"sampiyonlar.yetenek.yetersiz_mana": "Not enough mana (%s / %s)"
+}

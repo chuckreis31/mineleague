@@ -1,0 +1,8 @@
+{
+	"sampiyonlar.orman.kirmizi_guc": "✦ Crest of Cinders (red buff): your hits burn and slow, 2 min",
+	"sampiyonlar.orman.mavi_guc": "✦ Crest of Insight (blue buff): ability haste and mana regeneration, 2 min",
+	"sampiyonlar.orman.yavru_evrim1": "Your pet grew: Unleashed Smite (1000 damage, also hits champions)!",
+	"sampiyonlar.orman.yavru_evrim2": "Your pet is fully grown: Primal Smite (1400, also nearby) and the pet's final power!",
+	"sampiyonlar.orman.yavru_odul": "Pet treats: %s / %s",
+	"sampiyonlar.orman.yavru_tuketildi": "Pet item consumed: its slot is free and its power is permanent."
+}

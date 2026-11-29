@@ -1,0 +1,476 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+repositories {
+	// Add repositories to retrieve artifacts from in here.
+	// You should only use this when depending on other mods because
+	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
+	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
+	// for more information about repositories.
+}
+
+// Bu depo yalnız MineLeague (LoL kopyası; Ar-Ge 20, 29.11.2026 ayrı klasör kararı): ortak motor src/ altında, içerik
+// (şampiyonlar, sayılar, içerik metinleri, dokular, şampiyon testleri) icerik/lol/ altında. Özgün mod (Ironvale) ayrı depoda
+// (github.com/chuckreis31/ironvale). Dizin düzeni iki depoda aynı kalır (motor yamaları taşınabilsin); -Picerik yalnız "lol".
+def icerik = providers.gradleProperty("icerik").getOrElse("lol")
+if (icerik != "lol") throw new GradleException("Bu depo yalnız MineLeague (-Picerik=lol); '" + icerik + "' seti burada yok. Ironvale (özgün mod) ayrı depoda: github.com/chuckreis31/ironvale")
+def icerikKok = file("icerik/" + icerik)
+if (!icerikKok.isDirectory()) throw new GradleException("İçerik seti yok: " + icerikKok)
+ext.icerik = icerik
+// Setin görünen kimliği (Java: Kimlik): fabric.mod.json adı/sayfası ve dil dosyalarındaki {MOD} / {KOMUT}
+def kimlikDosya = new File(icerikKok, "main/resources/data/sampiyonlar/kimlik.json")
+def kimlik = new groovy.json.JsonSlurper().parse(kimlikDosya, "UTF-8")
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"sampiyonlar" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+sourceSets {
+	main {
+		java.srcDir(new File(icerikKok, "main/java"))
+		resources.srcDir(new File(icerikKok, "main/resources"))
+	}
+	client {
+		java.srcDir(new File(icerikKok, "client/java"))
+	}
+}
+
+// Otomatik istemci testleri: oyunu açıp dünya kurar, ekran görüntüsü alır (gradlew runClientGameTest)
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "sampiyonlar-test"
+		enableClientGameTests = true
+		// Kullanıcı onayıyla (2026-11-13): yalnızca build/run/clientGameTest içindeki test sunucusu için
+		eula = true
+	}
+}
+sourceSets.matching { it.name == "gametest" }.configureEach { java.srcDir(new File(icerikKok, "gametest/java")) }
+
+// Hazır dünya kaydını testte açmak için: gradlew runClientGameTest -Pharita=haritalar/sr
+tasks.named("runClientGameTest") {
+	// Rünler: testlerde yalnız bilerek seçilen sayfa çalışsın (önerilen varsayılan sayfa şampiyon ölçümlerini bozmasın; RunTest açar)
+	jvmArgs("-Dsampiyonlar.runOneriKapali=true")
+	// Maç verisi: ilk maç bildirim ekranı testlerde kendiliğinden açılmasın (VeriTest açar)
+	jvmArgs("-Dsampiyonlar.veriBildirimiKapali=true")
+	if (project.hasProperty("harita")) {
+		jvmArgs("-Dsampiyonlar.harita=" + file(project.property("harita")).absolutePath)
+	}
+	if (project.hasProperty("haritaTara")) {
+		jvmArgs("-Dsampiyonlar.haritaTara=" + project.property("haritaTara"))
+	}
+	if (project.hasProperty("haritaSutun")) {
+		jvmArgs("-Dsampiyonlar.haritaSutun=" + project.property("haritaSutun"))
+	}
+	// Modun kendi haritasını (VadiUretici) düz dünyaya kurup ölçer: gradlew runClientGameTest -PvadiUret
+	if (project.hasProperty("vadiUret")) {
+		jvmArgs("-Dsampiyonlar.vadiUret=true", "-Dsampiyonlar.harita=uret") // diğer testler harita varken atlanır
+	}
+	if (project.hasProperty("haritaBekle")) {
+		jvmArgs("-Dsampiyonlar.haritaBekle=" + project.property("haritaBekle"))
+	}
+	if (project.hasProperty("haritaNoktalari")) {
+		jvmArgs("-Dsampiyonlar.haritaNoktalari=" + project.property("haritaNoktalari"))
+	}
+}
+
+// Test seçimi (TumTestler testleri sınıf yolundan bulur; liste dosyası yok, yeni test eklemek ortak dosyaya dokunmaz):
+//   gradlew runClientGameTest -Ptest=@hizli            ~5 dk   (katmanlar: @Katman notu; @orta ~20 dk, @gece = hepsi)
+//   gradlew runClientGameTest -Ptest=VadiHaritasiTest   ad(lar), virgülle; "@orta,-GorusTest" çıkarır, @elle/@deneme yalnız adla
+//   -PharitasizIzin: sr.bin yokken harita testleri hata değil "atlandı" sayılır
+//   -PtestSira=ters | karisik | karisik:<tohum>: sırayı değiştirir (testler arası sızıntı avı; tohum log'da yazar)
+// Özet: build/run/clientGameTest/test-ozeti.txt (düşen test sonrakileri durdurmaz; sonda hepsi raporlanır)
+def testSecimi = providers.gradleProperty("test") // project.hasProperty("test") "test" görevini de bulur
+tasks.named("runClientGameTest") {
+	if (testSecimi.isPresent()) {
+		jvmArgs("-Dsampiyonlar.test=" + testSecimi.get())
+	}
+	if (project.hasProperty("haritasizIzin")) {
+		jvmArgs("-Dsampiyonlar.haritasizIzin=true")
+	}
+	if (project.hasProperty("testSira")) {
+		jvmArgs("-Dsampiyonlar.testSira=" + project.property("testSira"))
+	}
+	// 3B model önizleme (ModelTest): -Pmodel=kral_muhafizi,zehirli_izci (yoksa modeli olan bütün şampiyonlar)
+	if (project.hasProperty("model")) {
+		jvmArgs("-Dsampiyonlar.model=" + project.property("model"))
+	}
+	// -PmodelKitaplik: seçilen modellerde ortak klip kitaplığının bütün kliplerini de çek
+	if (project.hasProperty("modelKitaplik")) {
+		jvmArgs("-Dsampiyonlar.modelKitaplik=true")
+	}
+}
+
+// Makine geneli test kilidi (Ar-Ge 15 F7; 22 Kasım 2026: 3 yuva): bilgisayarda aynı anda en çok 3 Minecraft (worktree'ler,
+// oturumlar). araclar/test_kilidi.py ile aynı dosya ve baytlar: ~/.sampiyonlar/test.kilit (SAMPIYONLAR_TEST_KILIDI ile
+// değişir), yuva i = YER + i (yuva sayısı SAMPIYONLAR_TEST_YUVA, varsayılan 3). Bu koşu ilk boş yuvayı alır; paralel_test
+// parça sayısı kadarını. İşletim sistemi kilidi: süreç ölünce düşer; bu servis yapı bitince (başarılı, hatalı, iptal)
+// bırakır. Yer yoksa bekler ve kimin tuttuğunu yazar. Yalnız kilit bozulursa: -PtestKilidiYok
+abstract class TestKilidi implements org.gradle.api.services.BuildService<org.gradle.api.services.BuildServiceParameters.None>, AutoCloseable {
+	static final long YER = 1L << 30 // araclar/test_kilidi.py KILIT_YERI
+	java.nio.channels.FileChannel kanal
+	java.nio.channels.FileLock kilit
+	int yuva = -1
+
+	static File dosya() {
+		def env = System.getenv("SAMPIYONLAR_TEST_KILIDI")
+		return env ? new File(env) : new File(System.getProperty("user.home"), ".sampiyonlar/test.kilit")
+	}
+
+	static int yuvaSayisi() {
+		try {
+			return Math.max(1, Integer.parseInt(System.getenv("SAMPIYONLAR_TEST_YUVA") ?: "3"))
+		} catch (NumberFormatException ignored) {
+			return 3
+		}
+	}
+
+	static File bilgiDosyasi(int i) {
+		return new File(dosya().parentFile, dosya().name + "." + i + ".json")
+	}
+
+	private java.nio.channels.FileLock dene() {
+		for (int i = 0; i < yuvaSayisi(); i++) {
+			try {
+				def k = kanal.tryLock(YER + i, 1, false)
+				if (k != null) {
+					yuva = i
+					return k
+				}
+			} catch (java.nio.channels.OverlappingFileLockException ignored) {
+				// aynı JVM'de (Gradle cini) başka yapı bu yuvayı tutuyor
+			}
+		}
+		return null
+	}
+
+	synchronized void al(String klasor, String secim, org.gradle.api.logging.Logger log) {
+		if (kilit != null) return
+		def f = dosya()
+		f.parentFile.mkdirs()
+		kanal = java.nio.channels.FileChannel.open(f.toPath(), java.nio.file.StandardOpenOption.READ,
+				java.nio.file.StandardOpenOption.WRITE, java.nio.file.StandardOpenOption.CREATE)
+		long basla = System.currentTimeMillis(), sonYazi = -1000000L
+		while ((kilit = dene()) == null) {
+			if (System.currentTimeMillis() - sonYazi >= 120000) {
+				def bilgi = []
+				for (int i = 0; i < yuvaSayisi(); i++) {
+					try { bilgi << ("yuva " + i + ": " + bilgiDosyasi(i).getText("UTF-8")) } catch (Exception ignored) {}
+				}
+				log.lifecycle("Test kilidi dolu (" + yuvaSayisi() + " yuva, " + f + "): " + bilgi.join("; ") + " — bekleniyor ("
+						+ (System.currentTimeMillis() - basla).intdiv(60000) + " dk). Kim: python araclar/test_kilidi.py")
+				sonYazi = System.currentTimeMillis()
+			}
+			Thread.sleep(5000)
+		}
+		def bilgi = groovy.json.JsonOutput.toJson([pid: ProcessHandle.current().pid(), arac: "gradlew runClientGameTest",
+				klasor: klasor, secim: secim, baslangic: new Date().format("yyyy-MM-dd HH:mm:ss")])
+		try { bilgiDosyasi(yuva).setText(bilgi, "UTF-8") } catch (Exception ignored) {}
+		if (yuva == 0) { // eski sürüm okuyucuları (tek kilit) için bilgi kilit dosyasında da
+			kanal.truncate(0)
+			kanal.write(java.nio.ByteBuffer.wrap(bilgi.getBytes("UTF-8")), 0)
+		}
+		if (System.currentTimeMillis() - basla > 5000) log.lifecycle("Test kilidi alındı (yuva " + yuva + ").")
+	}
+
+	@Override
+	synchronized void close() {
+		if (kilit != null) {
+			try { bilgiDosyasi(yuva).setText("", "UTF-8") } catch (Exception ignored) {}
+			if (yuva == 0) try { kanal.truncate(0) } catch (Exception ignored) {}
+			kilit.release()
+			kilit = null
+			yuva = -1
+		}
+		kanal?.close()
+		kanal = null
+	}
+}
+def testKilidi = gradle.sharedServices.registerIfAbsent("testKilidi", TestKilidi) {}
+def testKilidiYok = project.hasProperty("testKilidiYok")
+def testKlasoru = projectDir.absolutePath
+tasks.named("runClientGameTest") {
+	usesService(testKilidi)
+	doFirst {
+		if (!testKilidiYok) testKilidi.get().al(testKlasoru, testSecimi.getOrElse(""), logger)
+	}
+}
+
+// Testte başka modlarla birlikte dene (ör. kullanıcının kurulumundaki Moonrise/Lithium; ";" ile ayrılmış jar yolları):
+// gradlew runClientGameTest -Ptest=VadiHaritasiTest -PekMod="C:/.../Moonrise.jar;C:/.../lithium.jar"
+// (build/run/clientGameTest/mods klasörü her çalıştırmada temizlendiği için oraya kopyalamak işe yaramaz.)
+if (project.hasProperty("ekMod")) {
+	dependencies {
+		gametestRuntimeOnly files(project.property("ekMod").toString().split(";").collect { it.trim() }.findAll { !it.isEmpty() })
+	}
+}
+
+dependencies {
+	// To change the versions see the gradle.properties file
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Fabric API. This is technically optional, but you probably want it anyway.
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+// "_aciklama"/"_not" vb. kaynak notları (LoL wiki atıfları, Riot adları) yalnızca depoda kalır, jar'a girmez.
+// Kod "_" ile başlayan anahtar okumaz. @return notu vardı mı
+def notlariSil
+notlariSil = { o ->
+	boolean vardi = false
+	if (o instanceof Map) {
+		vardi = o.keySet().removeAll { it.toString().startsWith("_") }
+		o.values().each { if (notlariSil(it)) vardi = true }
+	} else if (o instanceof List) {
+		o.each { if (notlariSil(it)) vardi = true }
+	}
+	return vardi
+}
+
+// Parçalı veri (çakışmasın diye): src/main/veri → jar'daki tek dosyalar (içerik bölmeden öncekiyle aynı).
+//   veri/lol/kok.json + veri/lol/<bolum>.json + veri/lol/<bolum>/<alt>.json  → data/sampiyonlar/lol_degerleri.json
+//     (bir düğümde önce kendi dosyasının alanları, sonra klasöründekiler ad sırasıyla; ör. sampiyonlar/<id>.json)
+//   veri/lang/<dil>/**/*.json (sampiyon/<id>.json, <bolum>.json)            → assets/sampiyonlar/lang/<dil>.json
+// Aynı anahtar iki parçada = derleme hatası. Python eşi: araclar/parcalar.py
+def veriKaynak = file("src/main/veri")           // motor: ortak dil parçaları
+def icerikAnahtarDosya = file("src/main/veri/icerik_anahtarlari.txt")
+def icerikAnahtarlari = icerikAnahtarDosya.readLines("UTF-8").collect { it.trim() }.findAll { it && !it.startsWith("#") }
+def icerikVeri = new File(icerikKok, "veri")       // içerik: lol/ (bütün sayılar) + lang/ (şampiyon, eşya, rün, büyü, ejder metinleri)
+def veriCikti = layout.buildDirectory.dir("generated/veri")
+def veriBirlestir = tasks.register("veriBirlestir") {
+	group = "build"
+	description = "src/main/veri parçalarını lol_degerleri.json ve dil dosyalarına birleştirir"
+	inputs.dir(veriKaynak)
+	inputs.dir(icerikVeri)
+	inputs.property("icerik", icerik)
+	inputs.file(kimlikDosya)
+	outputs.dir(veriCikti)
+	def eskiler = ["src/main/resources/data/sampiyonlar/lol_degerleri.json",
+	               "src/main/resources/assets/sampiyonlar/lang/tr_tr.json",
+	               "src/main/resources/assets/sampiyonlar/lang/en_us.json"].collect { file(it) }
+	doLast {
+		eskiler.each { f ->
+			if (f.exists()) throw new GradleException("Eski tek parça dosya geri gelmiş: " + f + "\nİçeriğini src/main/veri altındaki "
+					+ "parçalara taşı (python araclar/parcalar.py: lol_oku/dil_yaz) ve dosyayı sil.")
+		}
+		def cikti = veriCikti.get().asFile
+		cikti.deleteDir()
+		def slurper = new groovy.json.JsonSlurper()
+		def json = new groovy.json.JsonGenerator.Options().disableUnicodeEscaping().build()
+		def oku = { File f ->
+			try {
+				return slurper.parse(f, "UTF-8")
+			} catch (Exception e) {
+				throw new GradleException("Bozuk json: " + f + " (" + e.message + ")", e)
+			}
+		}
+
+		// LoL değerleri
+		if (new File(veriKaynak, "lol").exists()) throw new GradleException("src/main/veri/lol olmamalı: sayılar içerik setinde (icerik/<set>/veri/lol)")
+		def lolKlasor = new File(icerikVeri, "lol")
+		def dugum
+		dugum = { File dosya, File klasor, String yol ->
+			def m = dosya != null && dosya.exists() ? oku(dosya) : new LinkedHashMap()
+			if (klasor == null || !klasor.isDirectory()) return m
+			if (!(m instanceof Map)) throw new GradleException(dosya.toString() + ": klasörü de olan parça nesne olmalı")
+			def adlar = new TreeSet<String>()
+			klasor.listFiles().each { f ->
+				if (f.isDirectory()) adlar << f.name
+				else if (f.name.endsWith(".json")) adlar << f.name.substring(0, f.name.length() - 5)
+			}
+			def sonuc = new LinkedHashMap(m)
+			adlar.each { ad ->
+				if (yol.isEmpty() && ad == "kok") return
+				def tamYol = yol.isEmpty() ? ad : yol + "." + ad
+				if (sonuc.containsKey(ad)) throw new GradleException("lol: '" + tamYol + "' iki yerde tanımlı (" + klasor + ")")
+				sonuc[ad] = dugum(new File(klasor, ad + ".json"), new File(klasor, ad), tamYol)
+			}
+			return sonuc
+		}
+		def lol = dugum(new File(lolKlasor, "kok.json"), lolKlasor, "")
+		notlariSil(lol)
+		def lolDosya = new File(cikti, "data/sampiyonlar/lol_degerleri.json")
+		lolDosya.parentFile.mkdirs()
+		lolDosya.setText(json.toJson(lol), "UTF-8")
+
+		// Dil dosyaları
+		// Motor + içerik parçaları, göreli yol sırasıyla (tek kökteki eski sırayla aynı). Aynı yol iki kökte = hata.
+		new File(veriKaynak, "lang").listFiles().findAll { it.isDirectory() }.each { dilKlasor ->
+			def yollar = [:] // göreli yol -> dosya
+			[dilKlasor, new File(icerikVeri, "lang/" + dilKlasor.name)].findAll { it.isDirectory() }.each { kok ->
+				kok.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+					if (!f.name.endsWith(".json")) return
+					def gorece = kok.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+					if (yollar.containsKey(gorece)) throw new GradleException("lang/" + dilKlasor.name + ": '" + gorece + "' hem motorda hem içerikte")
+					yollar[gorece] = f
+				}
+			}
+			def birlesik = new LinkedHashMap()
+			yollar.keySet().sort().collect { yollar[it] }.each { f ->
+				oku(f).each { k, v ->
+					if (birlesik.containsKey(k)) throw new GradleException("lang/" + dilKlasor.name + ": '" + k + "' iki parçada (" + f + ")")
+					birlesik[k] = v
+				}
+			}
+			// İçerik setinin tanımlaması gereken terimli anahtarlar (src/main/veri/icerik_anahtarlari.txt)
+			def eksik = icerikAnahtarlari.findAll { !birlesik.containsKey(it) }
+			if (!eksik.isEmpty()) throw new GradleException("lang/" + dilKlasor.name + ": içerik seti '" + icerik + "' şu anahtarları tanımlamıyor (icerik/" + icerik + "/veri/lang/" + dilKlasor.name + "/terim/): " + eksik.take(10))
+			// Yer tutucular: {MOD} = görünen mod adı, {KOMUT} = yardım komutu (kimlik.json)
+			birlesik = birlesik.collectEntries { k, v -> [k, v instanceof String ? v.replace("{MOD}", kimlik.modAdi).replace("{KOMUT}", kimlik.komut) : v] }
+			def satirlar = birlesik.collect { k, v -> "\t" + json.toJson(k) + ": " + json.toJson(v) }
+			def dilDosya = new File(cikti, "assets/sampiyonlar/lang/" + dilKlasor.name + ".json")
+			dilDosya.parentFile.mkdirs()
+			dilDosya.setText("{\n" + satirlar.join(",\n") + "\n}\n", "UTF-8")
+		}
+	}
+}
+sourceSets.main.resources.srcDir(veriBirlestir)
+
+// Hazır harita (Ar-Ge 21 §3.2): tanım + paket (sr.bin, gitignore'da) + maske + yama setin data/sampiyonlar/vadi_haritasi/
+// klasöründe, minimap dokusu setin textures/gui/minimap.png'si.
+def haritaSeti = icerik
+ext.haritaSeti = haritaSeti
+def haritaKlasoru = file("icerik/" + haritaSeti + "/main/resources/data/sampiyonlar/vadi_haritasi")
+// Paket eskiden motordaydı (src/main/resources/.../vadi_haritasi/sr.bin): orada kalmamalı (içerik setinde durur)
+def eskiHaritaKlasoru = file("src/main/resources/data/sampiyonlar/vadi_haritasi")
+tasks.named("processResources") {
+	def eski = eskiHaritaKlasoru
+	doFirst {
+		if (eski.exists()) {
+			throw new GradleException("Hazır harita artık içerik setinde: " + eski + " klasörünü icerik/lol/main/resources/data/sampiyonlar/vadi_haritasi/'na taşı (sr.bin dahil) ve sil.")
+		}
+	}
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+	inputs.property "icerik", icerik
+	def modAdi = kimlik.modAdi
+	def sayfa = kimlik.sayfa
+	inputs.property "modAdi", modAdi
+	inputs.property "sayfa", sayfa
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version, "modAdi": modAdi, "sayfa": sayfa
+	}
+
+	// D7: "_" notlarını bütün mod veri json'larından sil (yalnız notu olan dosya yeniden yazılır)
+	doLast {
+		def klasor = new File(destinationDir, "data/sampiyonlar")
+		if (!klasor.isDirectory()) return
+		klasor.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+			if (!f.name.endsWith(".json")) return
+			def veri = new groovy.json.JsonSlurper().parse(f, "UTF-8")
+			if (notlariSil(veri)) {
+				f.setText(new groovy.json.JsonGenerator.Options().disableUnicodeEscaping().build().toJson(veri), "UTF-8")
+			}
+		}
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
+	// if it is present.
+	// If you remove this line, sources will not be generated.
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from(files("LICENSE", "LICENSE-GPL", "LICENSE-ASSETS", "NOTICE.md")) {
+		rename { "${it}_$projectName"}
+	}
+}
+
+// Yayın paketi: gradlew yayin → build/yayin/MineLeague-<sürüm>-<kanal>+mc<mc>.jar. Kaynak jar'ı (LoL adlı yorumlar,
+// wiki notlu veri parçaları) yayına girmez (D7); gerekirse `gradlew sourcesJar` → build/libs. Sync: eski dosyalar silinir.
+// Setin hazır haritası varsa (harita.json; lol: sr.bin, gitignore'da) paketi jar'a girmeli: yoksa önce
+// `python araclar/harita_paketle.py`.
+def yayinKanali = providers.gradleProperty("yayin_kanali").orElse("alpha")
+tasks.register("yayin", Sync) {
+	group = "yayin"
+	description = "Modrinth/CurseForge'a yüklenecek jar'ı build/yayin altına koyar"
+	dependsOn("jar")
+	def tanimDosya = new File(haritaKlasoru, "harita.json")
+	def paketKlasoru = haritaKlasoru
+	def ad = kimlik.modAdi + "-${project.version}-${yayinKanali.get()}+mc${project.minecraft_version}"
+	def setAdi = haritaSeti
+	doFirst {
+		if (!tanimDosya.exists()) {
+			println("UYARI: '" + setAdi + "' setinin hazır haritası yok: jar haritasız (/vadi kur onay 'bu sürümde hazır harita yok' der)")
+			return
+		}
+		def harita = new File(paketKlasoru, new groovy.json.JsonSlurper().parse(tanimDosya, "UTF-8").paket)
+		if (!harita.exists()) {
+			throw new GradleException("Harita paketi yok (" + harita + "): önce `python araclar/harita_paketle.py` çalıştır (set: " + setAdi + ").")
+		}
+	}
+	from(tasks.named("yayinJar")) { rename { "${ad}.jar" } }
+	into(layout.buildDirectory.dir("yayin"))
+}
+
+// Herkese açık jar, sunucu jar'ının aynısı; yalnız Riot şampiyon adlarını içeren arama takma adları dosyası çıkarılır
+// (Fable F9, 21 Kasım 2026: arama yayında özgün adlarla çalışır; arkadaş sunucusuna kurulan build/libs jar'ında kalır).
+tasks.register("yayinJar", Zip) {
+	group = "yayin"
+	dependsOn("jar")
+	from(zipTree(tasks.named("jar").flatMap { it.archiveFile })) {
+		exclude("assets/sampiyonlar/arama_takma_adlari.json")
+	}
+	archiveExtension = "jar"
+	archiveFileName = "yayin-ara.jar"
+	destinationDirectory = layout.buildDirectory.dir("yayin-ara")
+}
+
+// configure the maven publication
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+
+	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
+	repositories {
+		// Add repositories to publish to here.
+		// Notice: This block does NOT have the same function as the block in the top level.
+		// The repositories here will be used for publishing your artifact, not for
+		// retrieving dependencies.
+	}
+}
+
+// Paralel test (python araclar/paralel_test.py): oyunu başlatma komutunu build/test-komutu.json'a yazar; betik testleri
+// önceki sürelere göre parçalara bölüp her parçayı kendi klasöründe (build/run/parca-N) aynı anda başlatır.
+tasks.register("testKomutu") {
+	def kosu = tasks.named("runClientGameTest", JavaExec)
+	dependsOn("gametestClasses", "classes", "clientClasses", "configureClientLaunch") // runClientGameTest'in hazırlığı (kendisi değil)
+	def cikti = layout.buildDirectory.file("test-komutu.json")
+	outputs.upToDateWhen { false }
+	notCompatibleWithConfigurationCache("runClientGameTest ayarlarını okur")
+	doLast {
+		def t = kosu.get()
+		def komut = [java: t.javaLauncher.get().executablePath.asFile.absolutePath,
+		             jvm: t.allJvmArgs, ana: t.mainClass.get(), args: t.args]
+		cikti.get().asFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(komut))
+	}
+}

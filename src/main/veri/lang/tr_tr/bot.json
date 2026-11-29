@@ -1,0 +1,11 @@
+{
+	"sampiyonlar.bot.bilinmeyen_sampiyon": "Bilinmeyen şampiyon: %s",
+	"sampiyonlar.bot.dolduruldu": "%s bot eklendi; takımlar tamamlandı.",
+	"sampiyonlar.bot.eklendi": "🤖 %s takıma katıldı: %s · %s · %s",
+	"sampiyonlar.bot.liste": "Botlar (%s):",
+	"sampiyonlar.bot.takim_dolu": "Takım dolu (5 kişi).",
+	"sampiyonlar.bot.temizlendi": "%s bot çıkarıldı.",
+	"sampiyonlar.bot.zorluk.kolay": "Kolay",
+	"sampiyonlar.bot.zorluk.orta": "Orta",
+	"sampiyonlar.bot.zorluk.zor": "Zor"
+}

@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.kart_falcisi": "Card Seer",
+	"sampiyonlar.sampiyon.kart_falcisi.pasif": "Lucky Coin",
+	"sampiyonlar.sampiyon.kart_falcisi.pasif.aciklama": "When you kill an enemy champion you roll a die: 1-6 bonus gold. With a chance equal to your crit chance you roll once more.",
+	"sampiyonlar.sampiyon.kart_falcisi.rol": "Mage · Roamer",
+	"sampiyonlar.sampiyon.kart_falcisi.yetenek.0": "Card Fan",
+	"sampiyonlar.sampiyon.kart_falcisi.yetenek.0.aciklama": "After 0.25 s throw three cards in a fan; the cards pass through enemies: 60-240 (+50%% bonus AD) (+85%% AP) magic to each. (6-5 s)",
+	"sampiyonlar.sampiyon.kart_falcisi.yetenek.1": "Three Colors",
+	"sampiyonlar.sampiyon.kart_falcisi.yetenek.1.aciklama": "Cards start cycling (blue, red, gold; every 0.5 s). Press again to pick that card (if you do not pick within 6 s, the current one is picked) and reset your attack timer. Your next basic attack deals magic damage: Blue 40-120 (+100%% AD) (+100%% AP) and restores 70-150 mana; Red 30-90 (+100%% AD) (+70%% AP) around the target and slows by 30-50%% for 2.5 s; Gold 15-45 (+100%% AD) (+50%% AP) and stuns for 1-2 s. The cooldown starts when a card is picked. (6 s)",
+	"sampiyonlar.sampiyon.kart_falcisi.yetenek.2": "Quick Hand",
+	"sampiyonlar.sampiyon.kart_falcisi.yetenek.2.aciklama": "Passive: +15-55%% attack speed. After every 3 basic attacks, the next one deals +65-165 (+20%% bonus AD) (+40%% AP) bonus magic damage (half to structures).",
+	"sampiyonlar.sampiyon.kart_falcisi.yetenek.3": "Road Omen",
+	"sampiyonlar.sampiyon.kart_falcisi.yetenek.3.aciklama": "All enemy champions are revealed for 6-10 s. Press again during that time to channel for 1.5 s and teleport to a location within 5500 units (in a match you pick it on the map; stuns, silences and roots interrupt the channel). (170-110 s)",
+	"sampiyonlar.yuk.kart_falcisi": "🂠 %s/3"
+}

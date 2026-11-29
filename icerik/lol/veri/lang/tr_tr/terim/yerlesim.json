@@ -1,0 +1,22 @@
+{
+	"sampiyonlar.yerlesim.basladi": "Vadi yerleştiriliyor (merkez %s, %s). İlerleme üstteki çubukta; iş sunucuyu dondurmadan tick'lere yayılır.",
+	"sampiyonlar.yerlesim.cubuk_kaldir": "Vadi kaldırılıyor: %%%s (%s/%s parça)",
+	"sampiyonlar.yerlesim.cubuk_kur": "Vadi yerleştiriliyor: %%%s (%s/%s parça)",
+	"sampiyonlar.yerlesim.durum": "Yerleşim: %s, merkez %s (köken %s), %s, yedek %s. Etkin Vadi: %s.",
+	"sampiyonlar.yerlesim.durum_yok": "Bu dünyada Vadi yerleşimi yok. Etkin Vadi: %s.",
+	"sampiyonlar.yerlesim.etkin_ayri": "ayrı Vadi boyutu",
+	"sampiyonlar.yerlesim.kaldir_sor": "Vadi yerleşimi kaldırılacak: %s, merkez %s. Yedek (%s) geri yazılır, yer Vadi'den önceki hâline döner; yedeğe alınan eşya çerçevesi, tablo, zırh askısı ve araçlar yerine konur (dışarı taşınan yaratıklar dışarıda kalır); alanda sonradan yapılan her şey silinir.",
+	"sampiyonlar.yerlesim.kalip_acildi": "Kalıp açıldı: Vadi'nin kaplayacağı alan önünde görünür; yeri seçip onayla.",
+	"sampiyonlar.yerlesim.kenara": "Vadi yerleşimi: alanın dışına taşındın.",
+	"sampiyonlar.yerlesim.kuruldu": "Vadi yerleştirildi: %s parça, %s blok, %s sn (yedek %s). Etkin Vadi artık burası; ayrı Vadi boyutuna dönmek için /vadi kur onay.",
+	"sampiyonlar.yerlesim.macta": "Maç sürerken Vadi yerleştirilmez ya da kaldırılmaz.",
+	"sampiyonlar.yerlesim.nokta_baska_dunya": "Vadi %s dünyasına yerleştirilmiş: üs noktası orada ayarlanır.",
+	"sampiyonlar.yerlesim.okunamayan": "%s parçanın yedeği okunamadı; o parçalar Vadi'nin hâlinde kaldı. Dosyalar saklandı: %s",
+	"sampiyonlar.yerlesim.sor": "Vadi buraya yerleştirilecek (%s): merkez %s, alan %s×%s blok (%s – %s), çevresinde %s-%s blok kenar yamacı. Alanın üstündeki her şey (ağaç, dağ, yapı) silinir, altındaki boşluklar doldurulur. Alandaki hayvanlar, köylüler, evcil ve adlandırılmış yaratıklar silinmez, alanın dışına taşınır (orada kalır); eşya çerçevesi, tablo, zırh askısı, kayık ve vagonlar yedeğe alınır, kaldırınca yerine döner; yerdeki eşyalar ve adsız düşman yaratıklar silinir. Yer yedeklenir: %s ile eski hâline döner.",
+	"sampiyonlar.yerlesim.vadi_boyutu": "Vadi boyutuna yerleştirilmez: orası zaten ayrı Vadi (/vadi kur onay).",
+	"sampiyonlar.yerlesim.yarim_insa": "Vadi yerleşimi yarıda kaldı (%s, merkez %s): inşa sunucu kapanırken kesildi, yer yarı Vadi. Yedekle eski hâline döndürmek için:",
+	"sampiyonlar.yerlesim.yarim_kaldirma": "Vadi yerleşiminin kaldırılması yarıda kaldı (%s, merkez %s). Kaldırmayı baştan yapmak için:",
+	"sampiyonlar.yerlesim.yok": "Kaldırılacak Vadi yerleşimi yok.",
+	"sampiyonlar.yerlesim.yukseklik": "Yükseklik uygun değil: Vadi'nin zemini (konumun y'si) %s ile %s arasında olmalı.",
+	"sampiyonlar.yerlesim.zaten_var": "Bu dünyada zaten bir Vadi yerleşimi var (%s, merkez %s). Önce kaldır: %s"
+}

@@ -1,0 +1,7 @@
+{
+	"sampiyonlar.surum.cevap_yok": "{MOD} sürüm denetimine cevap gelmedi.\nSunucu: %s\nOyunu yeniden başlatıp tekrar dene; sürerse sunucudaki sürümü kur.",
+	"sampiyonlar.surum.eski": "{MOD} sürümün bu sunucu için çok eski.\nSunucu: %s\nSunucudaki sürümü kur (AutoModpack kullanıyorsan oyunu kapatıp yeniden aç).",
+	"sampiyonlar.surum.sunucu_eski": "{MOD}: bu sunucudaki sürüm seninkinden (%s) eski ve sürüm denetimi yok; bazı şeyler çalışmayabilir.",
+	"sampiyonlar.surum.sunucu_farkli": "{MOD}: sunucunun sürümü (%s) seninkinden (%s) farklı.",
+	"sampiyonlar.surum.uyusmuyor": "{MOD} sürümün sunucuyla uyuşmuyor.\nSunucu: %s, seninki: %s\nSunucudaki sürümü kur (AutoModpack kullanıyorsan oyunu kapatıp yeniden aç)."
+}

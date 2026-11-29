@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.buhar_golemi": "Steam Golem",
+	"sampiyonlar.sampiyon.buhar_golemi.rol": "Support · Catcher",
+	"sampiyonlar.sampiyon.buhar_golemi.yetenek.0": "Piston Claw",
+	"sampiyonlar.sampiyon.buhar_golemi.yetenek.1": "Steam Rush",
+	"sampiyonlar.sampiyon.buhar_golemi.yetenek.2": "Hammer Knuckle",
+	"sampiyonlar.sampiyon.buhar_golemi.yetenek.3": "Galvanic Burst",
+	"sampiyonlar.sampiyon.buhar_golemi.yetenek.0.aciklama": "Fire a hook: the first enemy hit takes 110-310 (+120%% AP) magic, is pulled in front of you and stunned for 0.65 s. (20-16 s)",
+	"sampiyonlar.sampiyon.buhar_golemi.yetenek.1.aciklama": "Gain 30-70%% attack speed for 5 s and 60-80%% move speed that decays to 10%% over 2.9 s. When it ends you are slowed by 30%% for 1.5 s. (15 s)",
+	"sampiyonlar.sampiyon.buhar_golemi.yetenek.2.aciklama": "Your next attack within 5 s deals +100%% AD (+25%% AP) physical and knocks the target up for 1 s; resets your attack timer. (7-5 s)",
+	"sampiyonlar.sampiyon.buhar_golemi.yetenek.3.aciklama": "Nearby enemies take 275-525 (+100%% AP) magic, are silenced for 0.5 s and lose their shields. While off cooldown, your attacks mark the target to explode 1 s later for 50-150 (+30-50%% AP) (+2%% of your max mana) magic. (60-20 s)",
+	"sampiyonlar.sampiyon.buhar_golemi.pasif": "Emergency Valve",
+	"sampiyonlar.sampiyon.buhar_golemi.pasif.aciklama": "When damage would bring you below 30%% health, first gain a shield equal to 35%% of your max mana (10 s). Once every 90 s."
+}

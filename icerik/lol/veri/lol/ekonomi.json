@@ -1,0 +1,65 @@
+{
+  "baslangicAltini": 500,
+  "pasifAltin": 20.4,
+  "pasifAltinAraligi": 10,
+  "pasifAltinBaslangic": 65,
+  "yuvaSayisi": 6,
+  "oldurmeAltini": {
+    "taban": 300,
+    "seviyeBasi": 10,
+    "artisBaslangicSeviye": 6,
+    "enFazla": 420
+  },
+  "ilkKan": 100,
+  "duyurular": {
+    "cokluPencere": 10,
+    "pentaPencere": 30,
+    "seriEsikleri": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "kapatmaSerisi": 3,
+    "aceEnAz": 2,
+    "baslikSure": 3
+  },
+  "odul": {
+    "oldurmeOrani": 3,
+    "gvOrani": 20,
+    "gvOraniEksi": 7,
+    "olumOrani": 3.5,
+    "tampon": 100,
+    "enFazlaEk": 700,
+    "enAz": 50,
+    "savasDisi": 5,
+    "bastirma": {
+      "baslangic": 360,
+      "esikler": [
+        0.04,
+        0.07,
+        0.1,
+        0.13
+      ],
+      "oranlar": [
+        1.0,
+        0.9,
+        0.6,
+        0.3
+      ]
+    },
+    "asistAzaltma": {
+      "baslangicOrani": 0.5,
+      "bitisDk": 14
+    }
+  },
+  "asistOrani": 0.5,
+  "satisOrani": 0.7,
+  "iksirCan": 120,
+  "iksirSure": 15,
+  "kritikHasarTaban": 2.0,
+  "agirYara": 0.4,
+  "sampiyonSavasiSure": 3
+}

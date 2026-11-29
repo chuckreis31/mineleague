@@ -1,0 +1,29 @@
+{
+  "sampiyonTek": [
+    42,
+    990
+  ],
+  "sampiyonPaylasim": [
+    27.97,
+    891
+  ],
+  "sampiyonMenzil": 1600,
+  "seviyeFarkiCarpani": 0.2,
+  "enAzCarpan": 0.4,
+  "minyon": {
+    "yakin": 62,
+    "buyucu": 31,
+    "kusatma": 75,
+    "super": 75
+  },
+  "minyonMenzil": 1500,
+  "minyonPaylasimCarpani": 1.3,
+  "minyonTelafi": {
+    "aktifMinyonSeviyesi": 6,
+    "esik": 1,
+    "ilkCarpan": 0.2,
+    "sicrama": 2,
+    "sonrakiCarpan": 0.4,
+    "enFazla": 2.4
+  }
+}

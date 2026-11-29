@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.alev_lordu": "Flame Lord",
+	"sampiyonlar.sampiyon.alev_lordu.rol": "Mage · Burner",
+	"sampiyonlar.sampiyon.alev_lordu.yetenek.0": "Cinder Bolt",
+	"sampiyonlar.sampiyon.alev_lordu.yetenek.1": "Magma Geyser",
+	"sampiyonlar.sampiyon.alev_lordu.yetenek.2": "Ash Bloom",
+	"sampiyonlar.sampiyon.alev_lordu.yetenek.3": "Hopping Inferno",
+	"sampiyonlar.sampiyon.alev_lordu.yetenek.0.aciklama": "Throw a fireball ahead: 70-190 (+65%% AP) magic to the first enemy. If the target is ablaze, it is stunned for 1.75 s. (8-6 s)",
+	"sampiyonlar.sampiyon.alev_lordu.yetenek.1.aciklama": "After a short delay a pillar of flame erupts at the aimed spot: 75-255 (+70%% AP) magic; 25%% more to ablaze enemies. (10-8 s)",
+	"sampiyonlar.sampiyon.alev_lordu.yetenek.2.aciklama": "Blast the enemy under your crosshair: it and those around it take 55-155 (+60%% AP) magic. If the target is ablaze, the blast spreads twice as wide. (13-9 s)",
+	"sampiyonlar.sampiyon.alev_lordu.yetenek.3.aciklama": "A bouncing fireball at the enemy under your crosshair: up to 5 hits, each 100-250 (+30%% AP) magic (at most 3 on one target). Ablaze enemies are briefly slowed by 30-60%%; after an ablaze target it prefers champions. (100-80 s)",
+	"sampiyonlar.sampiyon.alev_lordu.pasif": "Kindling Mark",
+	"sampiyonlar.sampiyon.alev_lordu.pasif.aciklama": "Your abilities set targets ablaze: per stack, 2%% of max health as magic damage over 4 s (max 3 stacks). A champion reaching 3 stacks gets a ring that explodes after 2 s: 6-12%% of max health (+2%% per 100 AP) magic, igniting those nearby. Killing an ablaze enemy restores 20-40 mana."
+}
