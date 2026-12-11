@@ -25,9 +25,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * 5. parti: Gölge Ustası (Gölge Ustası) ve Kurt Avcı (Kurt Avcı). Hedefler antrenman kuklası (1000 can, 0 zırh / büyü direnci:
+ * 5. parti: Gölge Ustası (Zed) ve Kurt Avcı (Warwick). Hedefler antrenman kuklası (1000 can, 0 zırh / büyü direnci:
  * LoL hasarı olduğu gibi düşer). Oyuncu mavi takımda, (0.5, -60, 0.5)'te güneye (+Z) bakar; seviye 18 kum havuzu
- * (dereceler en üstte, eşya yok: YG 0, bonus SG 0). Gölge Ustası SG 120,8; Kurt Avcı SG 107,5, en yüksek can 2303.
+ * (dereceler en üstte, eşya yok: YG 0, bonus SG 0). Zed SG 120,8; Warwick SG 107,5, en yüksek can 2303.
  */
 public class Parti5Test extends TestTabani {
 

@@ -48,7 +48,7 @@ final class BotDukkan {
 			String sira = null;
 			for (String e : Oneriler.botSirasi(c, z.rol)) {
 				// Grup sınırına takılan eşya (LoL "Limited to 1": ör. iki Hayat Çizgisi eşyası) atlanır; yoksa parçalarını alıp takılırdı
-				List<String> yuvalar = s.esyalar.subList(0, Dukkan.yuvaSayisi());
+				List<String> yuvalar = s.esyalar.subList(0, Dukkan.yuvaSayisi(s));
 				if (!s.esyalar.contains(e) && DukkanKurali.sinirEngeli(e, yuvalar, Dukkan.parcalar(e, yuvalar)) == null) {
 					sira = e;
 					break;

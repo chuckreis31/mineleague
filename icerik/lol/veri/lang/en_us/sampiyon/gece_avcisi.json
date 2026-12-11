@@ -1,16 +1,16 @@
 {
-	"sampiyonlar.sampiyon.gece_avcisi": "Night Hunter",
+	"sampiyonlar.sampiyon.gece_avcisi": "Vayne",
 	"sampiyonlar.sampiyon.gece_avcisi.rol": "Marksman · Hunter",
-	"sampiyonlar.sampiyon.gece_avcisi.yetenek.0": "Midnight Roll",
+	"sampiyonlar.sampiyon.gece_avcisi.yetenek.0": "Tumble",
 	"sampiyonlar.sampiyon.gece_avcisi.yetenek.0.aciklama": "Roll in your WASD direction. Your next attack within 3 s deals +75-115%% AD (+50%% AP) bonus physical damage. (6-2 s)",
-	"sampiyonlar.sampiyon.gece_avcisi.yetenek.1": "Third Wound",
+	"sampiyonlar.sampiyon.gece_avcisi.yetenek.1": "Silver Bolts",
 	"sampiyonlar.sampiyon.gece_avcisi.yetenek.1.aciklama": "Passive: every 3rd hit on the same target deals true damage equal to 4-10%% of its max health (at least 40-100).",
-	"sampiyonlar.sampiyon.gece_avcisi.yetenek.2": "Nailed to Stone",
+	"sampiyonlar.sampiyon.gece_avcisi.yetenek.2": "Condemn",
 	"sampiyonlar.sampiyon.gece_avcisi.yetenek.2.aciklama": "Knock the target back: 50-190 (+50%% bonus AD). If it hits a wall: +75-285 (+75%% bonus AD) and a 1.5 s stun. (20-12 s)",
-	"sampiyonlar.sampiyon.gece_avcisi.yetenek.3": "Moonless Vigil",
-	"sampiyonlar.sampiyon.gece_avcisi.pasif": "Prey Sense",
+	"sampiyonlar.sampiyon.gece_avcisi.yetenek.3": "Final Hour",
+	"sampiyonlar.sampiyon.gece_avcisi.pasif": "Night Hunter",
 	"sampiyonlar.sampiyon.gece_avcisi.pasif.aciklama": "+30 movement speed while moving toward a nearby visible enemy champion (3 times during Moonless Vigil). Lasts 2 s after losing sight of it.",
 	"sampiyonlar.sampiyon.gece_avcisi.yetenek.3.aciklama": "Gain +35-65 attack damage for 8-12 s. Midnight Roll makes you invisible for 1 s and recharges 30-50%% faster. If a champion you damaged in the last 3 s dies, it lasts 4 s longer (up to its initial duration). (100-70 s)",
-	"sampiyonlar.mesaj.gece_avcisi.son_saat": "Moonless Vigil! Midnight Roll now makes you invisible.",
+	"sampiyonlar.mesaj.gece_avcisi.son_saat": "Final Hour! Tumble now makes you invisible.",
 	"sampiyonlar.mesaj.gece_avcisi.duvar": "Pinned to the wall! Stunned."
 }

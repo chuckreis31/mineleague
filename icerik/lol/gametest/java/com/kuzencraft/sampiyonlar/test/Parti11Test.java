@@ -33,7 +33,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * 11. parti: Denge Bekçisi (Denge Bekçisi), Ölümsüz Komutan (Ölümsüz Komutan), Küçük Çekiç (Küçük Çekiç). Hedefler antrenman kuklası (1000 can, 0 zırh /
+ * 11. parti: Denge Bekçisi (Shen), Ölümsüz Komutan (Sion), Küçük Çekiç (Poppy). Hedefler antrenman kuklası (1000 can, 0 zırh /
  * büyü direnci, şampiyon sayılır). Oyuncu mavi takımda, (0.5, -60, 0.5)'te güneye (+Z) bakar; seviye 18 kum havuzu (dereceler
  * en üstte, eşya yok: YG 0, bonus SG 0, bonus can 0, kritik 0). 1 blok = 56 LoL birimi.
  * SG (18): Denge Bekçisi 64 + 3×17 = 115; Ölümsüz Komutan 68 + 4×17 = 136; Küçük Çekiç 56 + 4×17 = 124.

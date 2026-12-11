@@ -1,5 +1,11 @@
 {
+	"sampiyonlar.izleyici.gorus_ikisi": "Both teams",
+	"sampiyonlar.izleyici.gorus_kirmizi": "Red team",
+	"sampiyonlar.izleyici.gorus_mavi": "Blue team",
+	"sampiyonlar.izleyici.gorus_tam": "Full vision",
 	"sampiyonlar.izleyici.izle_dugme": "[Spectate]",
 	"sampiyonlar.izleyici.kadroda": "You are on this match's roster; you can't spectate.",
-	"sampiyonlar.izleyici.mac_yok": "There is no match to spectate right now."
+	"sampiyonlar.izleyici.kamera_serbest": "free",
+	"sampiyonlar.izleyici.mac_yok": "There is no match to spectate right now.",
+	"sampiyonlar.izleyici.serit_ipucu": "Vision: %s [%s]  ·  Camera: %s [%s / %s, release: %s]"
 }

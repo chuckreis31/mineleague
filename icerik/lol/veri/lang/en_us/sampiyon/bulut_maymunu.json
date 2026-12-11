@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.bulut_maymunu": "Cloud Ape",
+	"sampiyonlar.sampiyon.bulut_maymunu": "Wukong",
 	"sampiyonlar.sampiyon.bulut_maymunu.rol": "Jungle · Fighter · Diver",
-	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.0": "Stretching Staff",
-	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.1": "Phantom Double",
-	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.2": "Cloud Hop",
-	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.3": "Staff Tempest",
+	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.0": "Crushing Blow",
+	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.1": "Warrior Trickster",
+	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.2": "Nimbus Strike",
+	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.3": "Cyclone",
 	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.0.aciklama": "Your next attack reaches 135-175 units farther: +20-120 (+50%% bonus AD) physical, and the target's armor is reduced by 10-30%% for 3 s. Each attack by you or your clone shortens the cooldown by 0.5 s. (8-6 s)",
 	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.1.aciklama": "Dash a short distance and become invisible for 1 s (attacking breaks it). A clone stays behind for 4 s, striking nearby enemies for 40-60%% of your normal damage and copying your Staff Tempest. (22-18 s)",
 	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.2.aciklama": "Ride a cloud to the enemy under your crosshair: it and up to 2 enemies next to it take 80-240 (+100%% AP) magic damage. On arrival gain 40-60%% attack speed for 5 s. (10-7 s)",
 	"sampiyonlar.sampiyon.bulut_maymunu.yetenek.3.aciklama": "Spin for 2 s: enemies around you take 1-2%% of their max health (+34%% AD) physical damage every 0.25 s and are knocked up once; you gain 20%% move speed. Can be cast once more within 8 s. (130-90 s)",
-	"sampiyonlar.sampiyon.bulut_maymunu.pasif": "Hardened Fur",
+	"sampiyonlar.sampiyon.bulut_maymunu.pasif": "Stone Skin",
 	"sampiyonlar.sampiyon.bulut_maymunu.pasif.aciklama": "4.5-10 bonus armor and 0.35%% of your max health regenerated every 5 s. Damaging a champion or monster grants a stack for 5 s (up to 5); each stack adds the full effect again."
 }

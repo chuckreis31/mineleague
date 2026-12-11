@@ -61,5 +61,40 @@
   "iksirSure": 15,
   "kritikHasarTaban": 2.0,
   "agirYara": 0.4,
-  "sampiyonSavasiSure": 3
+  "sampiyonSavasiSure": 3,
+  "destekGorevi": {
+    "yukAralik": 20,
+    "azamiYuk": 3,
+    "yakindaDostMenzil": 1050,
+    "_destek": "Wiki World Atlas / Runic Compass (V26.07 aşırılık cezası kalktı; V26.16 Dünya Atlası 18g, Rünik Pusula 21g — hem dürtme hem minyon paylaşımı).",
+    "minyonInfazYakin": 0.5,
+    "minyonInfazUzak": 0.3,
+    "atlasAltin": 18,
+    "pusulaAltin": 21,
+    "pusulaEsik": 400,
+    "odulEsik": 800,
+    "pusulaTotem": 3,
+    "sonTotem": 4,
+    "_mcInfaz": "mc* = uyarlama: infaz, eşiğin altına inen minyona kalan canının mcInfazCarpani katı + mcInfazEk gerçek hasarla verilir (kalkan/azaltma kalsa da kesin ölsün).",
+    "mcInfazCarpani": 4,
+    "mcInfazEk": 10
+  },
+  "hedefOdulu": {
+    "baslangicDk": 14,
+    "sonme": 5,
+    "yenileme": 60,
+    "enFazlaArtis": 0.6,
+    "altinEsik": 0.15,
+    "kuleEsik": 2,
+    "ejderEsik": 2,
+    "_skor": "TAHMİN (wiki Objective bounties formül vermiyor): üstünlük skoru = altın oranı/altinEsik + kule farkı/kuleEsik + ejder farkı/ejderEsik; bir eşik aşılmışken skor skorEsik'i geçerse gerideki takıma açılır; artış = (skor − 1) × artisEgimi, en çok enFazlaArtis.",
+    "skorEsik": 0.5,
+    "artisEgimi": 0.25,
+    "baron": 500,
+    "ejder": 500,
+    "gozcu": 300,
+    "disKule": 250,
+    "icKule": 400,
+    "inhibKule": 400
+  }
 }

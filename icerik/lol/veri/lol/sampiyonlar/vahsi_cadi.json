@@ -1,0 +1,222 @@
+{
+  "roller": [
+    "orman"
+  ],
+  "kaynak": "MANA",
+  "mcKlipSuresi": {
+    "vc_sicrayis": 0.6
+  },
+  "ultiSeviyeleri": [
+    1,
+    6,
+    11,
+    16
+  ],
+  "can": [
+    610,
+    109
+  ],
+  "canYenileme": [
+    6,
+    0.6
+  ],
+  "mana": [
+    295,
+    45
+  ],
+  "manaYenileme": [
+    6,
+    0.8
+  ],
+  "zirh": [
+    32,
+    5
+  ],
+  "buyuDirenci": [
+    30,
+    1.45
+  ],
+  "saldiriGucu": [
+    58,
+    3.5
+  ],
+  "saldiriHizi": 0.638,
+  "saldiriHiziOrani": 0.638,
+  "saldiriHiziArtisi": 3.22,
+  "menzil": 525,
+  "pumaMenzil": 125,
+  "hareketHizi": 335,
+  "pasif": {
+    "caliHiz": 0.1,
+    "avHiz": 0.3,
+    "avMenzil": 1400,
+    "avSure": 4
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        50,
+        55,
+        60,
+        65,
+        70
+      ],
+      "bekleme": 6,
+      "gecikme": 0.25,
+      "menzil": 1500,
+      "genislik": 80,
+      "hiz": 1300,
+      "hasar": [
+        70,
+        90,
+        110,
+        130,
+        150
+      ],
+      "apOrani": 0.5,
+      "uzakArtis": 2.25,
+      "artisBas": 525,
+      "artisSon": 1300
+    },
+    {
+      "ad": "W",
+      "mana": [
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "bekleme": [
+        13,
+        12,
+        11,
+        10,
+        9
+      ],
+      "gecikme": 0.25,
+      "menzil": 900,
+      "kurulma": 1.5,
+      "omur": 120,
+      "can": 6,
+      "tetikYaricap": 75,
+      "sure": 4,
+      "saniyelik": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "apOrani": 0.05,
+      "enCok": [
+        4,
+        6,
+        8,
+        10
+      ]
+    },
+    {
+      "ad": "E",
+      "mana": [
+        50,
+        55,
+        60,
+        65,
+        70
+      ],
+      "bekleme": 12,
+      "gecikme": 0.25,
+      "menzil": 900,
+      "iyilesme": [
+        50,
+        75,
+        100,
+        125,
+        150
+      ],
+      "apOrani": 0.35,
+      "saldiriHizi": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6
+      ],
+      "sure": 7
+    },
+    {
+      "ad": "R",
+      "mana": 0,
+      "bekleme": 3
+    },
+    {
+      "ad": "Q2",
+      "mana": 0,
+      "bekleme": 6,
+      "sure": 10,
+      "ekMenzil": 75,
+      "hasar": [
+        5,
+        30,
+        55,
+        80
+      ],
+      "adOrani": 0.75,
+      "apOrani": 0.4,
+      "eksikCarpan": [
+        1,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "enCokArtis": [
+        1,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "avCarpan": 1.3
+    },
+    {
+      "ad": "W2",
+      "mana": 0,
+      "bekleme": 6,
+      "menzil": 375,
+      "avMenzil": 750,
+      "yaricap": 250,
+      "hasar": [
+        50,
+        90,
+        130,
+        170
+      ],
+      "bonusAdOrani": 0.5,
+      "apOrani": 0.3,
+      "kisaBekleme": [
+        3,
+        2.5,
+        2,
+        1.5
+      ],
+      "mcHiz": 1.1
+    },
+    {
+      "ad": "E2",
+      "mana": 0,
+      "bekleme": 6,
+      "gecikme": 0.25,
+      "yaricap": 310,
+      "aci": 180,
+      "hasar": [
+        70,
+        130,
+        190,
+        250
+      ],
+      "bonusAdOrani": 0.7,
+      "apOrani": 0.55
+    }
+  ]
+}

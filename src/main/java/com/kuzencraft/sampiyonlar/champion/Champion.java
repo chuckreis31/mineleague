@@ -50,6 +50,14 @@ public abstract class Champion {
 	}
 
 	/**
+	 * Sunucuda (botlar) oyuncunun durumuyla gösterge: varsayılan {@link #nisan(int, int[])} + HUD aktif süreleri. Gösterge
+	 * HUD'da görünmeyen bir duruma bağlıysa (dönüşümlü şampiyonun formu: {@link Donusum}) bunu da ez.
+	 */
+	public Nisan nisan(int slot, PlayerState durum) {
+		return nisan(slot, hudAktifSureler(durum));
+	}
+
+	/**
 	 * Oynandığı LoL pozisyonları ({@code ust/orman/orta/alt/destek}; ilki ana rol): json {@code "roller"}. Botların
 	 * şampiyon havuzu bundan kurulur. json'da yoksa eski tür eşlemesi ({@code botlar.json → roller}).
 	 */
@@ -79,7 +87,7 @@ public abstract class Champion {
 	/** Kullanım anındaki gerçek bekleme süresi; ulti gibi durumlar kısaltabilir. */
 	public int bekleme(int slot, PlayerState durum) {
 		if (durum != null && durum.statlar != null) {
-			var y = durum.statlar.veri.yetenek(slot);
+			var y = durum.yetenekVerisi(slot); // dönüşümlüde şu anki formun (Parti 21)
 			if (y != null && y.var("bekleme")) return (int) Math.round(y.bekleme(durum.derece(slot)) * 20);
 		}
 		return temelBekleme(slot);
@@ -107,6 +115,14 @@ public abstract class Champion {
 	 */
 	public double evrenselHasar(PlayerState durum, int slot) {
 		return 0;
+	}
+
+	/**
+	 * Bu şampiyona özel bot kuralı ({@code mac/BotKurali}: kanallı ulti, kart seçimi, ışınlanma gibi genel bot kararının yetmediği
+	 * yerler); <b>bot başına yeni örnek</b> döner, kuralı yoksa null. Kural kodu şampiyon sınıfına gömülmez: ayrı sınıfta durur.
+	 */
+	public com.kuzencraft.sampiyonlar.mac.BotKurali botKurali() {
+		return null;
 	}
 
 	/**
@@ -179,6 +195,38 @@ public abstract class Champion {
 		return null;
 	}
 
+	/** Beklemesi olmayan pasif. */
+	protected static final int[] PASIF_BEKLEMESIZ = {0, 0};
+
+	/**
+	 * {@link #pasifBeklemesi} için ortak hesap (Ar-Ge 23 A17): pasifin hazır olacağı oyun zamanından {kalan, toplam} tick.
+	 * Hazırsa beklemesiz. Toplam, bekleme sonradan kısaldıysa da kalandan küçük olmaz (saat gölgesi taşmasın).
+	 * @param toplamTick pasifin tam beklemesi (json'dan, tick)
+	 */
+	protected static int[] kalanBekleme(long hazir, long simdi, long toplamTick) {
+		long kalan = hazir - simdi;
+		if (kalan <= 0) return PASIF_BEKLEMESIZ;
+		int k = (int) Math.min(kalan, Integer.MAX_VALUE);
+		return new int[] {k, (int) Math.max(k, Math.min(toplamTick, Integer.MAX_VALUE))};
+	}
+
+	/**
+	 * Pasif yuvasının beklemesi (Ar-Ge 23 A7; LoL'deki pasif ikonu üstündeki saat gölgesi): {kalan, toplam} tick. Varsayılan
+	 * beklemesiz; beklemeli pasifi olan şampiyon kendi sayacını döndürür (HUD çizimi değil, yalnız veri). Alt panel
+	 * {@code StatPayload.pasifKalan/pasifToplam} ile çizer.
+	 */
+	public int[] pasifBeklemesi(ServerPlayer oyuncu, PlayerState durum) {
+		return PASIF_BEKLEMESIZ;
+	}
+
+	/**
+	 * Pasif yuvasının sağ altında yazılacak yük (Ar-Ge 23 A7): {@link #hudYuk} verisi, şampiyon onu sayaç olarak gösteriyorsa
+	 * ({@link #hudYukEtiketi} null değil); 0 = yazılmaz. Etiket metni yuvanın ipucunda kalır.
+	 */
+	public int pasifYuku(int yuk) {
+		return yuk > 0 && hudYukEtiketi(yuk) != null ? yuk : 0;
+	}
+
 	/** Her yuva için aktif etkinin kalan süresi (tick); HUD'da altın çerçeve ve geri sayım olarak görünür. */
 	public int[] hudAktifSureler(PlayerState durum) {
 		return new int[4];
@@ -206,6 +254,9 @@ public abstract class Champion {
 	 * görselleri; yoksa oyuncu dirilince kaldığı yerden sürer. Kalıcı yükler, şarjlar, yoldaş/tuzak ve beklemeler kalır.
 	 */
 	public void olunce(ServerPlayer oyuncu, PlayerState durum) {}
+
+	/** Bu şampiyonun oyuncusu geri çağırmayı tamamladı, üsse ışınlanmadan hemen önce (LoL "on Recall complete"). */
+	public void geriCagirildi(ServerPlayer oyuncu, PlayerState durum) {}
 
 	/**
 	 * Bu şampiyonun oyuncusu bir katılım (öldürme ya da asist) aldı: {@code olen}'e {@code tickOnce} tick önce hasar
@@ -247,7 +298,7 @@ public abstract class Champion {
 	 * saldırıya geçen şampiyon (Ak Melek 6. seviyede) geçersiz kılar. (Parti 14)
 	 */
 	public boolean uzakSaldiri(ServerPlayer oyuncu, PlayerState durum, LivingEntity hedef) {
-		return durum.statlar != null && !durum.statlar.veri.yakin();
+		return durum.statlar != null && !durum.statlar.yakin();
 	}
 
 	/** Uzak menzilli otomatik saldırının mermi görseli ({@link GorselEfekt} STIL_*) ve boyutu. */

@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.hilal_mizrak": "Hilal Mızrak",
+	"sampiyonlar.sampiyon.hilal_mizrak": "Xin Zhao",
 	"sampiyonlar.sampiyon.hilal_mizrak.rol": "Orman · Dövüşçü · Dalıcı",
-	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.0": "Ay Doğuşu Serisi",
-	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.1": "Dört Kesik Hamlesi",
-	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.2": "Sancak Sıçrayışı",
-	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.3": "Ay Halkası",
+	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.0": "Üç Pençe Darbesi",
+	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.1": "Rüzgâr Şimşek Olur",
+	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.2": "Cüretkâr Hücum",
+	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.3": "Hilal Muhafız",
 	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.0.aciklama": "Sonraki 3 vuruşun +15-75 (+%%45 bonus SG) fiziksel hasar verir; her biri diğer yeteneklerinin beklemesini 1 sn kısaltır. 3. vuruş hedefi 0,75 sn havaya kaldırır. (7-5 sn)",
 	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.1.aciklama": "Önüne 4 kesik savurursun (toplam 30-70 +%%30 SG), ardından mızrağını saplarsın: 50-190 (+%%90 SG) (+%%65 YG) fiziksel, %%50 yavaşlatma 1,5 sn. En uzaktaki şampiyon Düelloya Çağrılı olur. (12-8 sn)",
 	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.2.aciklama": "Nişangahtaki düşmana hücum edersin (Düelloya Çağrılıysa çok daha uzaktan): çevredekiler 50-150 (+%%120 YG) büyü hasarı alır, 0,5 sn %%30 yavaşlar. 5 sn %%38-70 saldırı hızı. (11 sn)",
 	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.3.aciklama": "Mızrağınla çevreni süpürürsün: 75-275 (+%%100 bonus SG) (+%%110 YG) + mevcut canlarının %%15'i fiziksel. Düelloya Çağrılı olmayanlar itilip 0,75 sn sersemler. 4 sn boyunca dairenin dışındaki şampiyonlardan hasar almazsın. (120-100 sn)",
-	"sampiyonlar.sampiyon.hilal_mizrak.pasif": "Mızrak Ritmi",
+	"sampiyonlar.sampiyon.hilal_mizrak.pasif": "Kararlılık",
 	"sampiyonlar.sampiyon.hilal_mizrak.pasif.aciklama": "Her 3. vuruşun %%15-60 SG (+%%5-20 YG) ek fiziksel hasar verir ve seni azami canının %%2-5'i (+%%40-70 YG) kadar iyileştirir. Normal vuruşla ya da Sancak Sıçrayışı'yla vurduğun son şampiyon 3 sn Düelloya Çağrılı olur."
 }

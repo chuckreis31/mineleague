@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.kart_falcisi": "Kart Falcısı",
-	"sampiyonlar.sampiyon.kart_falcisi.pasif": "Şans Parası",
+	"sampiyonlar.sampiyon.kart_falcisi": "Twisted Fate",
+	"sampiyonlar.sampiyon.kart_falcisi.pasif": "Hileli Zar",
 	"sampiyonlar.sampiyon.kart_falcisi.pasif.aciklama": "Rakip bir şampiyonu öldürünce zar atarsın: 1-6 ek altın. Kritik şansın kadar olasılıkla bir zar daha.",
 	"sampiyonlar.sampiyon.kart_falcisi.rol": "Büyücü · Gezgin",
-	"sampiyonlar.sampiyon.kart_falcisi.yetenek.0": "Yelpaze Kartlar",
+	"sampiyonlar.sampiyon.kart_falcisi.yetenek.0": "Koz: Ölüm",
 	"sampiyonlar.sampiyon.kart_falcisi.yetenek.0.aciklama": "0,25 sn sonra yelpaze biçiminde üç kart atarsın; kartlar düşmanların içinden geçer: her birine 60-240 (+%%50 bonus SG) (+%%85 YG) büyü. (6-5 sn)",
-	"sampiyonlar.sampiyon.kart_falcisi.yetenek.1": "Üç Renk",
+	"sampiyonlar.sampiyon.kart_falcisi.yetenek.1": "Bir Kart Seç",
 	"sampiyonlar.sampiyon.kart_falcisi.yetenek.1.aciklama": "Kartlar dönmeye başlar (mavi, kırmızı, altın; 0,5 sn'de bir). Tekrar basınca o kartı seçersin (6 sn'de seçmezsen o anki kart seçilir) ve saldırı zamanlayıcın sıfırlanır. Sonraki normal vuruşun büyü hasarı verir: Mavi 40-120 (+%%100 SG) (+%%100 YG) ve 70-150 mana; Kırmızı 30-90 (+%%100 SG) (+%%70 YG) hedefin çevresine ve 2,5 sn %%30-50 yavaşlatma; Altın 15-45 (+%%100 SG) (+%%50 YG) ve 1-2 sn sersemletme. Bekleme kart seçilince başlar. (6 sn)",
-	"sampiyonlar.sampiyon.kart_falcisi.yetenek.2": "Hızlı El",
+	"sampiyonlar.sampiyon.kart_falcisi.yetenek.2": "Şans Destesi",
 	"sampiyonlar.sampiyon.kart_falcisi.yetenek.2.aciklama": "Pasif: +%%15-55 saldırı hızı. Her 3 vuruştan sonraki vuruşun +65-165 (+%%20 bonus SG) (+%%40 YG) ek büyü verir (yapılara yarısı).",
-	"sampiyonlar.sampiyon.kart_falcisi.yetenek.3": "Yol Falı",
+	"sampiyonlar.sampiyon.kart_falcisi.yetenek.3": "Kader",
 	"sampiyonlar.sampiyon.kart_falcisi.yetenek.3.aciklama": "Bütün rakip şampiyonlar 6-10 sn açığa çıkar. Bu süre içinde tekrar basınca 1,5 sn kanal yapıp 5500 birim içindeki bir yere ışınlanırsın (maçta yeri haritadan seçersin; sersemletme, susturma ve kök kanalı keser). (170-110 sn)",
 	"sampiyonlar.yuk.kart_falcisi": "🂠 %s/3"
 }

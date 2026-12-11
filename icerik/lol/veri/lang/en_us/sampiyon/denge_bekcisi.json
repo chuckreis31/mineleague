@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.denge_bekcisi": "Balance Warden",
+	"sampiyonlar.sampiyon.denge_bekcisi": "Shen",
 	"sampiyonlar.sampiyon.denge_bekcisi.rol": "Tank · Protector",
-	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.0": "Blade Recall",
-	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.1": "Haven Circle",
-	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.2": "Provoking Rush",
-	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.3": "Kept Promise",
+	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.0": "Twilight Assault",
+	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.1": "Spirit's Refuge",
+	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.2": "Shadow Dash",
+	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.3": "Stand United",
 	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.0.aciklama": "Your spirit blade flies back to you from wherever it is; champions it passes are slowed by 25-45%% for 2 s. Your next 3 attacks within 8 s gain +75 range and deal 10-40 (+2-4%% of the target's max health) bonus magic; if the blade hit a champion, 5-7%% and +50%% attack speed. (8-5 s)",
 	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.1.aciklama": "A zone forms around your blade: after 2 s (or when you or an ally enters) basic attacks against allies inside miss for 1.75 s (turrets excluded). (16-10 s)",
 	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.2.aciklama": "Dash 4-11 blocks where you look: enemies you touch take 60-160 (+11%% of your bonus health) physical; champions and monsters are taunted for 1.5 s (they walk to you and can only attack you). Restores energy on hit. (18-10 s)",
 	"sampiyonlar.sampiyon.denge_bekcisi.yetenek.3.aciklama": "Shield an ally champion you choose (by portrait; with quick cast, the one under your crosshair), anywhere on the map, for 120-320 for 5 s, growing up to 60%% with their missing health. After a 3 s channel you teleport next to them (the shield stays even if the channel is interrupted). (200-160 s)",
-	"sampiyonlar.sampiyon.denge_bekcisi.pasif": "Calm Mantle",
+	"sampiyonlar.sampiyon.denge_bekcisi.pasif": "Ki Barrier",
 	"sampiyonlar.sampiyon.denge_bekcisi.pasif.aciklama": "Using an ability grants a 47-129 (+13%% of your bonus health) shield for 2.5 s (every 11 s). Hitting a champion with an ability shortens the cooldown by 4-8 s."
 }

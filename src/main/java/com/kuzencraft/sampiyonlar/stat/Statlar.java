@@ -12,68 +12,223 @@ import java.util.Map;
  */
 public final class Statlar {
 	public final LolVeri.Sampiyon veri;
-	public int seviye = 18;
+	public int seviye;
+	/** Seviye sınırı: olağan {@link LolVeri#seviyeTavani()} (18), Üst rol görevi tamamlanınca 20. */
+	public int azamiSeviye;
 	public int tp;
 	public int puan;
 	public final int[] derece = new int[4];
 	public double mana;
 	/** Bir sonraki otomatik saldırının yapılabileceği oyun tick'i. */
 	public long sonrakiSaldiri;
+	/**
+	 * Formun otomatik saldırı menzili (LoL birimi; Parti 21 {@code champion/Donusum}: Çekiç Mucit'in çekici 125, topu 500);
+	 * NaN = json {@code "menzil"}. Yakın / uzak dövüşçü kuralları ({@link #yakin}) da buna bakar.
+	 */
+	public double formMenzili = Double.NaN;
 
 	/** Kalıcı bonuslar (ör. Kara Büyücü'nün Gücü → "ap", Zincir Bekçisi'nin ruhları → "zirh"), adlarıyla. */
 	private final Map<String, Map<String, Double>> kalici = new HashMap<>();
 	/** Süreli bonuslar. */
 	private final List<Gecici> gecici = new ArrayList<>();
+	/**
+	 * Çatalsa ({@link #catalla}) asıl statlar; değilse null. Çatalda yetenek puanı ve ulti derecesi sahibine işler; temel
+	 * yetenek dereceleri değiştirilemez (ödünç kitin dereceleri kaynağından gelir).
+	 */
+	public Statlar catalSahibi;
+	/** Yetenekler mana / enerji harcamaz (ödünç kit; {@code StatMotoru.manaBedeli}). */
+	public boolean bedelsiz;
 
-	private record Gecici(String stat, double miktar, long bitis, String anahtar) {}
+	/** {@code misafir}: çatalda ödünç kitin kendi kodunun yazdığı bonus ({@link #misafirEtiketi}); çataldan dönüşte alınmaz. */
+	private record Gecici(String stat, double miktar, long bitis, String anahtar, boolean misafir) {}
+
+	/**
+	 * Yalnız çatalda ({@code champion/KitOdunc} kurar): süreli bonusu şu an ödünç şampiyonun kodu mu yazıyor? Öyleyse bonus
+	 * işaretlenir ve ödünç bitince hemen düşer (LoL: ele geçirilen şampiyonun yeteneklerinden gelen etkiler anında kalkar);
+	 * sahibin kendi kiti, eşyalar ve rünlerden gelenler kalır. Null: işaretleme yok.
+	 */
+	public java.util.function.BooleanSupplier misafirEtiketi;
+
+	/** Okuma (Ar-Ge 23 A1, {@code stat/EtkiListesi}): süreli bonusun görünümü; {@code kalan} tick. */
+	public record GeciciGorunum(String stat, String anahtar, double miktar, long kalan) {}
+
+	/** Okuma: şu an süren süreli bonuslar ({@code simdi} = oyun zamanı, {@link #geciciEkle} ile aynı saat). */
+	public List<GeciciGorunum> geciciler(long simdi) {
+		List<GeciciGorunum> l = new ArrayList<>(gecici.size());
+		for (Gecici g : gecici) if (g.bitis > simdi) l.add(new GeciciGorunum(g.stat, g.anahtar, g.miktar, g.bitis - simdi));
+		return l;
+	}
 
 	public Statlar(LolVeri.Sampiyon veri) {
 		this.veri = veri;
 		kumHavuzu();
 	}
 
+	/**
+	 * Çatal (ödünç kit, {@code champion/KitOdunc}): başka bir şampiyonun taban istatistikleriyle ({@code yeniVeri}) bu statların
+	 * kopyası. Seviye, TP, puan, saldırı sırası ve bütün bonuslar (eşya, rün, güçlendirme; kalıcı + süreli) kopyalanır; yetenek
+	 * dereceleri ve kaynak çağırana kalır. Çatal ayrı nesnedir: ona yazılan hiçbir bonus bu nesneye dokunmaz; süre bitince
+	 * {@link #catalDon} ile yalnız seçilmiş alanlar geri alınır. Yetenek puanı çatalda tutulmaz: {@link #puanVer} ve ulti
+	 * derecesi ({@code StatMotoru.dereceArtir}) {@link #catalSahibi} üzerinden bu nesneye işler.
+	 */
+	public Statlar catalla(LolVeri.Sampiyon yeniVeri) {
+		Statlar c = new Statlar(yeniVeri);
+		c.catalSahibi = this;
+		c.seviye = seviye;
+		c.azamiSeviye = azamiSeviye;
+		c.tp = tp;
+		c.puan = puan;
+		c.sonrakiSaldiri = sonrakiSaldiri;
+		for (Map.Entry<String, Map<String, Double>> e : kalici.entrySet()) c.kalici.put(e.getKey(), new HashMap<>(e.getValue()));
+		c.gecici.addAll(gecici);
+		return c;
+	}
+
+	/** Çatalın seviye / TP'sini sahibine yazar, sahibin puanını çatala (HUD) alır; her tick çağrılabilir. Çatal değilse etkisiz. */
+	public void catalEsitle() {
+		Statlar a = catalSahibi;
+		if (a == null) return;
+		a.seviye = seviye;
+		a.azamiSeviye = azamiSeviye;
+		a.tp = tp;
+		puan = a.puan;
+	}
+
+	/**
+	 * Çataldan dönüş: seviye / TP / azami seviye / saldırı sırası çataldaki son hâliyle, <b>bu nesnede zaten olan</b> kalıcı
+	 * bonus kaynakları (rün yükleri, eşya yığınları...) çataldaki güncel değerle, ödünç kitin kendi yazdıkları dışındaki süreli
+	 * bonuslar ({@link #misafirEtiketi}; kendiliğinden biter) geri alınır. Çatalda doğan yeni kalıcı kaynaklar (ödünç kitin kendi bonusları) <b>alınmaz</b>: ödünç kit bu
+	 * statlarda kalıcı iz bırakamaz. Periyodik yazan motor kaynakları (ejder, baron, eşya) sonraki yazışta kendiliğinden gelir.
+	 */
+	public void catalDon(Statlar c) {
+		seviye = Math.max(seviye, c.seviye);
+		azamiSeviye = Math.max(azamiSeviye, c.azamiSeviye);
+		tp = c.tp;
+		sonrakiSaldiri = c.sonrakiSaldiri;
+		for (Map.Entry<String, Map<String, Double>> e : kalici.entrySet()) {
+			Map<String, Double> cm = c.kalici.get(e.getKey());
+			if (cm == null) continue;
+			for (Map.Entry<String, Double> k : e.getValue().entrySet()) {
+				Double v = cm.get(k.getKey());
+				if (v != null) k.setValue(v);
+			}
+		}
+		gecici.clear();
+		for (Gecici g : c.gecici) if (!g.misafir) gecici.add(g);
+		c.catalSahibi = null;
+		c.misafirEtiketi = null;
+	}
+
 	/** Maç dışı: seviye 18, dereceler en üstte. */
 	public void kumHavuzu() {
-		seviye = 18;
+		seviye = LolVeri.seviyeTavani();
+		azamiSeviye = LolVeri.seviyeTavani();
 		tp = 0;
 		puan = 0;
 		for (int i = 0; i < 4; i++) derece[i] = enFazlaDerece(i);
 		mana = maxMana();
 	}
 
+	/**
+	 * Ultisi puan almayan şampiyon (json {@code "ultiPuansiz": true}; Çekiç Mucit: dönüşüm seviyeyle güçlenir, temel yetenekler
+	 * 6 derece): ulti derecesi seviyeden ({@code ultiSeviyeleri}). Her tick çağrılır ({@code StatMotoru.tick}); değilse dokunmaz.
+	 */
+	public void puansizUltiyiAyarla() {
+		if (!veri.var("ultiPuansiz") || seviye <= 0) return;
+		int d = 0;
+		for (int esik : ultiSeviyeleri(veri)) if (seviye >= esik) d++;
+		derece[3] = d;
+	}
+
+	/** Temel yeteneklerin derece sayısı: json {@code "temelDereceSayisi"} (Çekiç Mucit 6), yoksa 5. İstemci HUD'u da okur. */
+	public static int temelDereceSayisi(LolVeri.Sampiyon veri) {
+		return veri != null && veri.var("temelDereceSayisi") ? (int) veri.sayi("temelDereceSayisi") : 5;
+	}
+
+	/** Ulti puanla mı artar ({@code "ultiPuansiz"} değilse)? */
+	public static boolean ultiPuanli(LolVeri.Sampiyon veri) {
+		return veri == null || !veri.var("ultiPuansiz");
+	}
+
 	/** Maç başı: seviye 1, 1 yetenek puanı, hiçbir yetenek öğrenilmemiş. */
 	public void macBasi() {
 		seviye = 1;
+		azamiSeviye = LolVeri.seviyeTavani();
 		tp = 0;
 		puan = 1;
 		java.util.Arrays.fill(derece, 0);
+		// Ultisi 1. seviyede başlayan şampiyon (Mantra Bilgesi) ilk dereceyi puansız alır (LoL)
+		if (ultiSeviyeleri(veri)[0] <= 1) derece[3] = 1;
+		puansizUltiyiAyarla();
 		mana = maxMana();
 	}
 
+	private static final int[] ULTI_SEVIYELERI = {6, 11, 16};
+
+	/**
+	 * Ultinin derece seviyeleri: json {@code "ultiSeviyeleri"} (ör. [1, 6, 11, 16]: 1. seviyede bedava ilk derece, 4 derece;
+	 * Parti 18), yoksa LoL'ün olağan 6/11/16'sı. İstemci HUD'u da bunu okur.
+	 */
+	public static int[] ultiSeviyeleri(LolVeri.Sampiyon veri) {
+		if (veri == null || !veri.var("ultiSeviyeleri")) return ULTI_SEVIYELERI;
+		var a = veri.dizi("ultiSeviyeleri");
+		int[] s = new int[a.size()];
+		for (int i = 0; i < s.length; i++) s[i] = a.get(i).getAsInt();
+		return s.length == 0 ? ULTI_SEVIYELERI : s;
+	}
+
 	public int enFazlaDerece(int slot) {
-		return slot == 3 ? 3 : 5;
+		return slot == 3 ? ultiSeviyeleri(veri).length : temelDereceSayisi(veri);
 	}
 
 	/** Bu seviyede bu yuva bir derece daha artırılabilir mi? (LoL: temel yetenek derece r için seviye 2r-1; ulti 6/11/16) */
 	public boolean artirilabilir(int slot) {
 		if (puan <= 0 || derece[slot] >= enFazlaDerece(slot)) return false;
+		if (slot == 3 && !ultiPuanli(veri)) return false;
 		int sonraki = derece[slot] + 1;
-		int gerekli = slot == 3 ? new int[] {6, 11, 16}[sonraki - 1] : 2 * sonraki - 1;
+		int gerekli = slot == 3 ? ultiSeviyeleri(veri)[sonraki - 1] : 2 * sonraki - 1;
 		return seviye >= gerekli;
+	}
+
+	/** Puanla artırılabilecek kalan derece sayısı (puansız ulti sayılmaz). */
+	public int kalanDerece() {
+		int t = 0;
+		for (int i = 0; i < 4; i++) {
+			if (i == 3 && !ultiPuanli(veri)) continue;
+			t += Math.max(0, enFazlaDerece(i) - derece[i]);
+		}
+		return t;
+	}
+
+	/**
+	 * Harcanabilecek derece kaldıysa bir yetenek puanı verir. LoL'de seviye atlamaktan en çok 18 puan gelir (wiki Champion
+	 * ability: "a maximum of 18 possible from leveling up"): Üst rol görevinin 19–20. seviyeleri yalnız stat büyütür, puan
+	 * vermez; erken puan veren etkiler (iksir, Zamansız) de toplamı aşamaz. Harcanamayan puan birikmez (HUD'da kalıcı "+").
+	 * @return puan verildiyse true
+	 */
+	public boolean puanVer() {
+		if (catalSahibi != null) { // çatal (ödünç kit): puan sahibinin; onun dereceleriyle ölçülür
+			boolean verildi = catalSahibi.puanVer();
+			puan = catalSahibi.puan;
+			return verildi;
+		}
+		if (puan >= kalanDerece()) return false;
+		puan++;
+		return true;
 	}
 
 	/** @return seviye atlandıysa kaç seviye */
 	public int tpEkle(int miktar) {
-		if (seviye >= 18) return 0;
+		if (seviye >= azamiSeviye) return 0;
 		tp += miktar;
 		int atlanan = 0;
-		while (seviye < 18 && tp >= LolVeri.sonrakiTp(seviye)) {
-			tp -= LolVeri.sonrakiTp(seviye);
+		while (seviye < azamiSeviye && tp >= LolVeri.sonrakiTp(seviye, azamiSeviye)) {
+			tp -= LolVeri.sonrakiTp(seviye, azamiSeviye);
 			seviye++;
-			puan++;
+			puanVer();
 			atlanan++;
 		}
-		if (seviye >= 18) tp = 0;
+		if (seviye >= azamiSeviye) tp = 0;
 		return atlanan;
 	}
 
@@ -86,7 +241,7 @@ public final class Statlar {
 	/** Süreli bonus; aynı anahtar varsa yenilenir. @param tick süre (tick) @param simdi oyun zamanı */
 	public void geciciEkle(String stat, String anahtar, double miktar, int tick, long simdi) {
 		gecici.removeIf(g -> g.anahtar.equals(anahtar));
-		gecici.add(new Gecici(stat, miktar, simdi + tick, anahtar));
+		gecici.add(new Gecici(stat, miktar, simdi + tick, anahtar, misafirEtiketi != null && misafirEtiketi.getAsBoolean()));
 	}
 
 	/** Bir kalıcı bonusun tek kaynaktan gelen payı (yoksa 0). */
@@ -164,8 +319,8 @@ public final class Statlar {
 
 	public double maxMana() {
 		if (veri.kaynak == LolVeri.Kaynak.YOK || veri.kaynak == LolVeri.Kaynak.CAN) return 0;
-		// Enerji eşyalardan artmaz (LoL: Gölge Ustası 200 enerji)
-		return veri.stat("mana", seviye) + (veri.kaynak == LolVeri.Kaynak.ENERJI ? 0 : bonus("mana"));
+		// Enerji eşyalardan artmaz (LoL: Zed 200 enerji); yetenekle geçici artabilir ("maksEnerji": Akali'nin Alacakaranlık Örtüsü)
+		return veri.stat("mana", seviye) + (veri.kaynak == LolVeri.Kaynak.ENERJI ? bonus("maksEnerji") : bonus("mana"));
 	}
 
 	public double canYenileme() {
@@ -182,7 +337,7 @@ public final class Statlar {
 	}
 
 	public double bonusAd() {
-		return bonus("ad") + fazlaKritikAd();
+		return (bonus("ad") + fazlaKritikAd()) * (1 + bonus("bonusAdCarpan"));
 	}
 
 	/** Ham kritik şansı × şampiyonun kritik çarpanı (json "kritikCarpani"; Rüzgar Kılıcı ×2), sınırsız. */
@@ -263,6 +418,16 @@ public final class Statlar {
 
 	/** Otomatik saldırı menzili (blok). */
 	public double menzilBlok() {
-		return LolVeri.blok(veri.sayi("menzil") + bonus("menzil"));
+		return LolVeri.blok(menzil() + bonus("menzil"));
+	}
+
+	/** Temel otomatik saldırı menzili (LoL birimi, bonussuz): formun menzili ya da json. */
+	public double menzil() {
+		return Double.isNaN(formMenzili) ? veri.sayi("menzil") : formMenzili;
+	}
+
+	/** Yakın dövüşçü mü (menzil ≤ 250; dönüşümlüde şu anki forma göre)? Eşya/rün "yakın / uzak" kuralları bunu sorar. */
+	public boolean yakin() {
+		return menzil() <= 250;
 	}
 }

@@ -16,7 +16,8 @@ public final class DukkanKurali {
 	private DukkanKurali() {}
 
 	/**
-	 * @param sahip    yuvalardaki eşyalar (yuva sayısı kadar; boş yuva "")
+	 * @param sahip    yuvalardaki eşyalar (yuva sayısı kadar; boş yuva ""). Bir fazlaysa son eleman görev yuvasıdır (Alt rol
+	 *                 görevi tamamlandı: yalnız çizme alır; {@link Dukkan#yuvayaUyar})
 	 * @param adetler  yuvaların adetleri (sahip ile aynı sırada; eksikse 1 sayılır)
 	 * @param totem    totem yuvasındaki eşya (tuş eşyası değiştirme)
 	 * @param carpmali oyuncunun sihirdar büyülerinde Çarpma var mı
@@ -39,21 +40,33 @@ public final class DukkanKurali {
 
 	/** @param seviye şampiyon seviyesi (json "seviye": karışımlar 9. seviyeden alınır; LoL) */
 	public static String engel(String id, List<String> sahip, List<Integer> adetler, String totem, boolean carpmali, boolean yavruTuketildi, int seviye) {
+		return engel(id, sahip, adetler, totem, carpmali, yavruTuketildi, seviye, "");
+	}
+
+	/** @param rolTamam oyuncunun tamamladığı rol görevi ("orta" ise 3. kademe çizmeler açılır) */
+	public static String engel(String id, List<String> sahip, List<Integer> adetler, String totem, boolean carpmali, boolean yavruTuketildi, int seviye, String rolTamam) {
 		JsonObject e = LolVeri.esya(id);
 		if (e == null) return Ceviri.kod("sampiyonlar.dukkan.bilinmeyen");
 		String tur = e.has("tur") ? e.get("tur").getAsString() : "";
 		if (e.has("seviye") && seviye < e.get("seviye").getAsInt()) return Ceviri.kod("sampiyonlar.dukkan.seviye_gerek", e.get("seviye").getAsInt());
 		if ("donusum".equals(tur)) return Ceviri.kod("sampiyonlar.dukkan.donusum");
 		if (Totemler.tusEsyasi(id)) return id.equals(totem) ? Ceviri.kod("sampiyonlar.mercek.zaten") : null;
-		if ("totem".equals(tur) || Dukkan.dukkandaYok(e)) return Ceviri.kod("sampiyonlar.dukkan.alinmaz"); // rün eşyaları dükkânda yok
+		boolean destekSon = e.has("destekSon") && e.get("destekSon").getAsBoolean() && sahip.contains("dunyanin_odulu");
+		boolean rolAcik = e.has("rolGorevi") && e.get("rolGorevi").getAsString().equals(rolTamam);
+		if ("totem".equals(tur) || Dukkan.dukkandaYok(e) && !destekSon && !rolAcik) return Ceviri.kod("sampiyonlar.dukkan.alinmaz"); // rün eşyaları dükkânda yok
 		boolean yavruVar = yavruTuketildi;
+		boolean destekVar = false;
 		for (String s : sahip) {
 			JsonObject se = s == null || s.isEmpty() ? null : LolVeri.esya(s);
 			if (se != null && se.has("yavru")) yavruVar = true;
+			if (DestekGorevi.destekEsyasiMi(s)) destekVar = true;
 		}
 		if ("orman".equals(tur)) {
 			if (!carpmali) return Ceviri.kod("sampiyonlar.dukkan.yavru_carpma");
 			if (yavruVar) return Ceviri.kod("sampiyonlar.dukkan.tek_yavru");
+			if (destekVar) return Ceviri.kod("sampiyonlar.dukkan.sinir_grubu", Ceviri.ref("sampiyonlar.esya.dunya_atlasi"));
+		} else if (DestekGorevi.destekEsyasiMi(id) && yavruVar) {
+			return Ceviri.kod("sampiyonlar.dukkan.sinir_grubu", Ceviri.ref("sampiyonlar.esya.ruzgar_yavrusu"));
 		} else if (carpmali && !yavruVar && !"tuketim".equals(tur)) {
 			return Ceviri.kod("sampiyonlar.dukkan.once_yavru");
 		}
@@ -72,7 +85,7 @@ public final class DukkanKurali {
 		if (cizme(id)) {
 			for (int i = 0; i < sahip.size(); i++) if (cizme(sahip.get(i)) && !tuketilen.contains(i)) return Ceviri.kod("sampiyonlar.dukkan.tek_cizme");
 		}
-		for (int i = 0; i < sahip.size(); i++) if (sahip.get(i).isEmpty() || tuketilen.contains(i)) return null;
+		for (int i = 0; i < sahip.size(); i++) if (Dukkan.yuvayaUyar(i, id) && (sahip.get(i).isEmpty() || tuketilen.contains(i))) return null;
 		return Ceviri.kod("sampiyonlar.dukkan.yuva_dolu");
 	}
 

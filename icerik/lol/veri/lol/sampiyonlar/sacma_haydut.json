@@ -2,6 +2,15 @@
   "roller": [
     "orman"
   ],
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/SacmaHaydutModeli), saniye. sacma_atis düz vuruş (yedek; gerçek süre saldırı aralığından); dolum şarjör boşalınca (yedek; sunucu kalan dolum süresini yollar); omuzdan_atis Q (atış 0,36 × 0,7 = 0,25 sn = Q gecikme); kutu_atma W (fırlatma 0,36 × 0,7 = 0,25 sn = W gecikme); yana_kayis E (375 birimlik atılma); son_fisek R (atış 0,28 × 0,9 = 0,25 sn = R gecikme, sonra geri tepme).",
+  "mcKlipSuresi": {
+    "sacma_atis": 0.6,
+    "dolum": 1.4,
+    "omuzdan_atis": 0.7,
+    "kutu_atma": 0.7,
+    "yana_kayis": 0.4,
+    "son_fisek": 0.9
+  },
   "kaynak": "MANA",
   "can": [
     625,

@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.isik_buyucusu": "Işık Büyücüsü",
+	"sampiyonlar.sampiyon.isik_buyucusu": "Lux",
 	"sampiyonlar.sampiyon.isik_buyucusu.rol": "Büyücü · Destek",
-	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.0": "Nur Kapanı",
-	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.1": "Bumerang Siperi",
-	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.2": "Işıltı Havuzu",
-	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.3": "Işıma Topu",
+	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.0": "Işık Bağı",
+	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.1": "Prizma Kalkanı",
+	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.2": "Işık Kıvılcımı",
+	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.3": "Son Kıvılcım",
 	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.0.aciklama": "İki düşmana kadar delen ışık topu: 80-240 (+%%75 YG) büyü hasarı ve 2 sn kökleme. (10 sn)",
 	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.1.aciklama": "Asanı ileri fırlatırsın, geri döner. Sana ve yolundaki dostlara 40-100 (+%%40 YG) kalkan. (12-10 sn)",
 	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.2.aciklama": "Yere %%25-45 yavaşlatan ışık alanı. Tekrar basınca ya da 5 sn sonra patlar: 65-265 (+%%80 YG). (10-8 sn)",
 	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.3.aciklama": "1 sn şarj, sonra 60 bloklık dev ışın: 300-500 (+%%120 YG) büyü hasarı. (60-40 sn)",
-	"sampiyonlar.sampiyon.isik_buyucusu.pasif": "Parıltı İzi",
+	"sampiyonlar.sampiyon.isik_buyucusu.pasif": "Aydınlanma",
 	"sampiyonlar.sampiyon.isik_buyucusu.pasif.aciklama": "Yeteneklerin düşmanı 6 sn işaretler. Otomatik saldırın işareti patlatır: 30-200 (seviyeye göre) +%%35 YG büyü hasarı."
 }

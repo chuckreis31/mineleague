@@ -50,6 +50,8 @@ import net.minecraft.world.phys.Vec3;
  * </ul>
  * Hızlandırma: sunucu tick'i test görevi içinden art arda çağrılır (oyuncu haritadan uzakta, istemci pek bir şey çizmez).
  * Çıktı: konsol "[MDENGE]" + build/run/clientGameTest/minyon_denge_&lt;senaryo&gt;.txt.
+ * <p>
+ * Ek harita (Ar-Ge 26): MDENGE_HARITA = kimlik (ör. aram) kurulumdan önce {@code /vadi harita <kimlik>} seçer.
  */
 @Katman(Katman.ELLE)
 public class MinyonDengeTest extends TestTabani {
@@ -63,6 +65,8 @@ public class MinyonDengeTest extends TestTabani {
 	private static final int YIK_DK = YIK_ENV == null || !YIK_ENV.contains(":") ? -1 : Integer.parseInt(YIK_ENV.substring(0, YIK_ENV.indexOf(':')).trim());
 	private static final Set<String> YIK = YIK_DK < 0 ? Set.of() : Set.of(YIK_ENV.substring(YIK_ENV.indexOf(':') + 1).trim().split("\\s*,\\s*"));
 	private final List<String> satirlar = new ArrayList<>();
+	/** Ek harita (Ar-Ge 26): MDENGE_HARITA = kimlik; yoksa varsayılan harita (SR). */
+	private static final String HARITA = System.getenv("MDENGE_HARITA");
 
 	private void yaz(String s) {
 		System.out.println("[MDENGE] " + s);
@@ -72,7 +76,7 @@ public class MinyonDengeTest extends TestTabani {
 	@Override
 	public void runTest(ClientGameTestContext c) {
 		if (System.getProperty("sampiyonlar.harita") != null) return;
-		TumTestler.haritaGerekli();
+		if (HARITA == null) TumTestler.haritaGerekli(); // ek haritanın paketi jar'da (commit'li)
 		String env = System.getenv("MDENGE");
 		String[] senaryolar = (env == null || env.isBlank() ? "bos,mavi18" : env).split(",");
 		for (int i = 0; i < senaryolar.length; i++) senaryo(c, senaryolar[i].trim(), i + 1);
@@ -89,6 +93,10 @@ public class MinyonDengeTest extends TestTabani {
 			dunya.getConnection().waitForChunksRender();
 			TestServerContext sv = dunya.getServer();
 			sv.runCommand("gamerule advance_time false");
+			if (HARITA != null) {
+				sv.runCommand("vadi harita " + HARITA);
+				yaz("harita " + com.kuzencraft.sampiyonlar.mac.HaritaTanimi.hazir().kimlik());
+			}
 			sv.runCommand("vadi kur onay");
 			int bekle = 0;
 			while (sv.computeOnServer(s -> VadiHaritasi.kuruluyor()) && bekle < 20 * 180) {
@@ -230,6 +238,7 @@ public class MinyonDengeTest extends TestTabani {
 			VadiNoktalari n = VadiNoktalari.get(s);
 			for (String kor : VadiNoktalari.KORIDOR_ADLARI) {
 				List<Vec3> y = n.koridor(kor);
+				if (y == null || y.isEmpty()) continue; // tek koridorlu harita (ARAM)
 				yollar.put(kor, y);
 				yaz(String.format(Locale.ROOT, "koridor %s: %d nokta, uzunluk %.1f blok", kor, y.size(), uzunluk(y)));
 			}

@@ -163,11 +163,11 @@ public class RuhTest extends TestTabani {
 				return new double[] {c2 - m2.getHealth(), beklenen, yavas ? 1 : 0};
 			});
 			kontrol("hextech ruhu: simsek zincirle sicradi ve yavaslatti", hextech[0], Math.abs(hextech[0] - hextech[1]) < 0.5 && hextech[2] == 1);
-			double kimya = ruhDene("kimya", (sv, p, m1, m2) -> {
+			double[] kimya = ruhDene("kimya", (sv, p, m1, m2) -> {
 				p.setHealth(p.getMaxHealth() * 0.4F);
-				return new double[] {Hasar.sonMiktar(p, m1, 100, Hasar.Tur.GERCEK)};
-			})[0];
-			kontrol("kimya ruhu: %50 alti %13 fazla hasar", kimya, Math.abs(kimya - 113) < 0.01);
+				return new double[] {Hasar.sonMiktar(p, m1, 100, Hasar.Tur.BUYU), Hasar.sonMiktar(p, m1, 100, Hasar.Tur.GERCEK)};
+			});
+			kontrol("kimya ruhu: %50 alti %13 fazla buyu hasari, gercek 100", kimya[0], Math.abs(kimya[0] - 113) < 0.01 && Math.abs(kimya[1] - 100) < 0.01);
 			s.runOnServer(sv -> {
 				com.kuzencraft.sampiyonlar.mac.EjderRuhu.sifirla();
 				Epikler.ruhVer("mavi", "bulut");

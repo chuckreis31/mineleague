@@ -31,7 +31,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Derin Dalgıç (Derin Dalgıç esinli): okyanusun dibinden çıkmış, dev çapasını sürükleyen zırhlı dalgıç.
+ * Derin Dalgıç (Nautilus esinli): okyanusun dibinden çıkmış, dev çapasını sürükleyen zırhlı dalgıç.
  * <ul>
  *   <li>Pasif – Sarsan Darbe: bir hedefe ilk normal vuruşun ek fiziksel hasar verir ve onu 0,75-1,5 sn kökler
  *       (aynı hedefe 6 sn'de bir).</li>
@@ -62,7 +62,7 @@ public class DerinDalgic extends Champion {
 	private static final int HALAT = 0, GAZAP = 1, GIRDAP = 2, BOMBA = 3;
 
 	public DerinDalgic() {
-		super("derin_dalgic", "Derin Dalgıç");
+		super("derin_dalgic", "Nautilus");
 	}
 
 	/** Gazap'ın 1,25 sn sonraki ikinci hasarı. */
@@ -102,7 +102,7 @@ public class DerinDalgic extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Çapa Fırlatışı", "Basınçlı Gövde", "Gelgit Halkaları", "Deniz Tabanı Patlaması"};
+		return new String[] {"Tarama Halatı", "Titanın Gazabı", "Girdap", "Derinlik Bombası"};
 	}
 
 	@Override
@@ -112,7 +112,7 @@ public class DerinDalgic extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Yosun Kapanı",
+		return new String[] {"Sarsan Darbe",
 				"Bir hedefe ilk normal vuruşun 14-128 ek fiziksel hasar verir ve onu 0,75-1,5 sn kökler (aynı hedefe 6 sn'de bir)."};
 	}
 
@@ -154,7 +154,7 @@ public class DerinDalgic extends Champion {
 		};
 	}
 
-	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). Q isabette atılma (wiki Derin Dalgıç: Grounded Disabled). */
+	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). Q isabette atılma (wiki Nautilus: Grounded Disabled). */
 	@Override
 	public boolean hareketYetenegi(ServerPlayer oyuncu, PlayerState durum, int slot) {
 		return slot == HALAT;

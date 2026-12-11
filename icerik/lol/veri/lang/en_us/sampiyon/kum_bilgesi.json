@@ -1,15 +1,15 @@
 {
 	"sampiyonlar.yuk.kum_bilgesi": "✦ %s Stacks",
-	"sampiyonlar.sampiyon.kum_bilgesi": "Sand Sage",
+	"sampiyonlar.sampiyon.kum_bilgesi": "Nasus",
 	"sampiyonlar.sampiyon.kum_bilgesi.rol": "Fighter · Tank",
-	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.0": "Hourglass Blow",
-	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.1": "Parching Gaze",
-	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.2": "Tomb Flame",
-	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.3": "Desert Colossus",
+	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.0": "Siphoning Strike",
+	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.1": "Wither",
+	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.2": "Spirit Fire",
+	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.3": "Fury of the Sands",
 	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.0.aciklama": "Your next attack within 10 s deals +30-110 (+stacks) physical, gains range and resets your attack timer. Each unit killed by it gives +4 stacks, champions and large units +10. Stacks last the whole match. (7.5-3.5 s)",
 	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.1.aciklama": "Slow the enemy under your crosshair for 5 s: starts at 35%% and grows by 3-15%% per second up to 47-95%%; their attack speed drops by 75%% of the slow. (15-11 s)",
 	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.2.aciklama": "Ignite spirit fire where you look: 50-170 (+60%% AP) magic, then 10-34 (+12%% AP) per second for 5 s. Enemy champions inside lose 30-50%% of their armor. (12 s)",
 	"sampiyonlar.sampiyon.kum_bilgesi.yetenek.3.aciklama": "Grow for 15 s: +300-600 health, +40-70 armor and magic resist, +range. Every half second nearby enemies take 1.5-2.5%% of their max health as magic. Hourglass Blow's cooldown is halved. (120-80 s)",
-	"sampiyonlar.sampiyon.kum_bilgesi.pasif": "Dune Thirst",
+	"sampiyonlar.sampiyon.kum_bilgesi.pasif": "Soul Eater",
 	"sampiyonlar.sampiyon.kum_bilgesi.pasif.aciklama": "Your basic attacks have 10-20%% life steal (grows with level)."
 }

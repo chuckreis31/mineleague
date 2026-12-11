@@ -118,7 +118,7 @@ public class RuzgarKilici extends Champion {
 	}
 
 	public RuzgarKilici() {
-		super("ruzgar_kilici", "Rüzgar Kılıcı");
+		super("ruzgar_kilici", "Yasuo");
 		// Büyü mermilerini (bizim Mermi sistemimiz) duvar durdurur
 		Mermi.ENGELLER.add((konum, atan) -> {
 			for (Duvar d : DUVARLAR) {
@@ -163,7 +163,7 @@ public class RuzgarKilici extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Bora Hamlesi", "Saptıran Hava Akımı", "Süzülen Kesik", "Havada Hesaplaşma"};
+		return new String[] {"Çelik Fırtına", "Rüzgar Duvarı", "Kılıç Akışı", "Son Nefes"};
 	}
 
 	@Override
@@ -183,7 +183,7 @@ public class RuzgarKilici extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Esinti Kalkanı",
+		return new String[] {"Rüzgarın Yolu",
 				"Hareket ettikçe Akış dolar (mana barı yerine). Doluyken düşman sana vurursa 1 sn süren 125-600 (seviyeye göre) kalkan kazanırsın."};
 	}
 
@@ -212,7 +212,7 @@ public class RuzgarKilici extends Champion {
 		};
 	}
 
-	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). E atılma, R ışınlanma (wiki Rüzgar Kılıcı: Grounded Disabled). */
+	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). E atılma, R ışınlanma (wiki Yasuo: Grounded Disabled). */
 	@Override
 	public boolean hareketYetenegi(ServerPlayer oyuncu, PlayerState durum, int slot) {
 		return slot == AKIS || slot == NEFES;

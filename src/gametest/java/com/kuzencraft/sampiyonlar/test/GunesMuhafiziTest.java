@@ -21,7 +21,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Güneş Muhafızı E (Zirve Kılıcı), kullanıcı: "şampiyona atınca arada minyon varsa minyona takılıyor". LoL (wiki Güneş Muhafızı,
+ * Güneş Muhafızı E (Zirve Kılıcı), kullanıcı: "şampiyona atınca arada minyon varsa minyona takılıyor". LoL (wiki Leona,
  * Zenith Blade): kılıç yoldaki bütün düşmanlara hasar verir; en az bir şampiyona isabet ederse vurulan SON şampiyona atılır
  * ve yalnız onu kökler; yalnız minyon vurursa atılmaz.
  * <ol>

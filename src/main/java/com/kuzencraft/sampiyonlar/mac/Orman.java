@@ -69,8 +69,12 @@ public final class Orman {
 
 	private record Yanma(UUID kaynak, LivingEntity hedef, double hasar, int zaman) {}
 
-	/** Draconic arma ruhu: kampta kalan güçlendirme (öldürenin takımından yavru sahibi alır). */
-	public record ArmaRuhu(Vec3 yer, String guc, String takim, UUID olduren, int bitis) {}
+	/** Draconic arma ruhu: kampta kalan güçlendirme ({@code yalnizOrmanci}: yalnız orman yavrusu sahibi dost alır). */
+	public record ArmaRuhu(Vec3 yer, String guc, String takim, UUID olduren, int bitis, boolean yalnizOrmanci) {
+		public ArmaRuhu(Vec3 yer, String guc, String takim, UUID olduren, int bitis) {
+			this(yer, guc, takim, olduren, bitis, true);
+		}
+	}
 
 	private static final List<ArmaRuhu> RUHLAR = new ArrayList<>();
 
@@ -183,8 +187,9 @@ public final class Orman {
 				level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, r.yer().x, r.yer().y + 1.2, r.yer().z, 1, 0.1, 0.1, 0.1, 0);
 			}
 			for (ServerPlayer p : Mac.katilimcilar(server)) {
-				if (Mac.oluMu(p) || p.getUUID().equals(r.olduren()) || !r.takim().equals(com.kuzencraft.sampiyonlar.champion.Takimlar.takimi(p))
-						|| OrmanYavrusu.yavru(p) == null || p.position().distanceTo(r.yer()) > al) continue;
+				String pTakim = takimBul(p);
+				if (Mac.oluMu(p) || p.getUUID().equals(r.olduren()) || r.takim() == null || !r.takim().equals(pTakim)
+						|| (r.yalnizOrmanci() && OrmanYavrusu.yavru(p) == null) || p.position().distanceTo(r.yer()) > al) continue;
 				guclendir(p, r.guc());
 				it.remove();
 				break;
@@ -192,10 +197,34 @@ public final class Orman {
 		}
 	}
 
+	private static String takimBul(ServerPlayer p) {
+		String t = com.kuzencraft.sampiyonlar.champion.Takimlar.takimi(p);
+		if (t != null) return t;
+		Mac.Istatistik ist = Mac.istatistik(p);
+		return ist == null ? null : ist.takim;
+	}
+
 	/** Testler için: kampta bir arma ruhu bırak. */
 	public static void ruhBirak(Vec3 yer, String guc, ServerPlayer olduren) {
-		RUHLAR.add(new ArmaRuhu(yer, guc, com.kuzencraft.sampiyonlar.champion.Takimlar.takimi(olduren), olduren.getUUID(),
-				Mac.oyunSuresi() + (int) Math.round(veri().getAsJsonObject("draconic").get("ruhSure").getAsDouble() * 20)));
+		ruhBirak(yer, guc, olduren, false);
+	}
+
+	/** Kampta bir arma ruhu bırak (@param yalnizOrmanci true: sadece yavrusu olanlar; false: tüm takım). */
+	public static void ruhBirak(Vec3 yer, String guc, ServerPlayer olduren, boolean yalnizOrmanci) {
+		RUHLAR.add(new ArmaRuhu(yer, guc, takimBul(olduren), olduren.getUUID(),
+				Mac.oyunSuresi() + (int) Math.round(veri().getAsJsonObject("draconic").get("ruhSure").getAsDouble() * 20), yalnizOrmanci));
+	}
+
+	/**
+	 * Güç kampı (Mavi Bekçi / Kızıl Dikenli) ölünce arma ruhu kuralı (wiki Red Brambleback, Crest of Cinders; V14.1'den beri):
+	 * ruh <b>yalnız Draconic kampta</b> kalır (yavrunun evrimine bakılmaz; o kural V13.11'di). Öldüren yavru sahibiyse herhangi bir
+	 * dost alır; değilse yalnız yavru sahibi dost alır. Öldürenin kendisi hiçbir durumda alamaz ({@link #ruhTick}).
+	 * @return ruh bırakıldı mı
+	 */
+	public static boolean olumdeRuhBirak(Vec3 yer, String guc, ServerPlayer olduren, boolean draconic) {
+		if (!draconic || takimBul(olduren) == null) return false;
+		ruhBirak(yer, guc, olduren, OrmanYavrusu.yavru(olduren) == null);
+		return true;
 	}
 
 	/** Şampiyonların ortalama seviyesi (yuvarlanmış; kimse yoksa 1). */
@@ -280,19 +309,21 @@ public final class Orman {
 				}
 			}
 		}
+		boolean buyuk = false;
+		for (var b : OrmanYavrusu.veri().getAsJsonArray("buyukler")) if (b.getAsString().equals(c.tur())) buyuk = true;
 		ServerPlayer yavruSahibi = null;
 		if (Mac.asama() == Mac.Asama.OYUN && kaynak.getEntity() instanceof ServerPlayer p && Mac.katilimciMi(p) && !Mac.oluMu(p)) {
 			yavruSahibi = p;
-			Dukkan.gvAltinVer(p, t.get("altin").getAsInt(), c);
+			Dukkan.gvAltinVer(p, t.get("altin").getAsInt(), buyuk ? RolGorevi.ormanKampEkAltin(p) : 0, c);
 			Mac.canavarCs(p, t);
 			PlayerState ps = AbilityManager.durum(p);
 			if (ps != null && ps.statlar != null) {
-				StatMotoru.tpVer(p, ps.statlar, (int) Math.round(OrmanCanavari.seviyeli(t, "tp", c.seviye())));
+				int tp = (int) Math.round(OrmanCanavari.seviyeli(t, "tp", c.seviye())) + (buyuk ? RolGorevi.ormanKampEkTp(p) : 0);
+				StatMotoru.tpVer(p, ps.statlar, tp);
 			}
 			if (t.has("guclendirme")) {
 				guclendir(p, t.get("guclendirme").getAsString());
-				// Draconic: kampta 60 sn'lik arma ruhu kalır (takımdan yavru sahibi biri daha alabilir)
-				if (c.draconic() != null && com.kuzencraft.sampiyonlar.champion.Takimlar.takimi(p) != null) ruhBirak(c.position(), t.get("guclendirme").getAsString(), p);
+				olumdeRuhBirak(c.position(), t.get("guclendirme").getAsString(), p, c.draconic() != null); // Draconic: 60 sn arma ruhu
 			}
 		}
 		if (k.uyeler.isEmpty()) {
@@ -303,8 +334,6 @@ public final class Orman {
 		}
 		// Orman yavrusu: büyük canavarda ödül, iyileşme, TP; kamp bitince Yosun kalkanı
 		if (yavruSahibi != null) {
-			boolean buyuk = false;
-			for (var b : OrmanYavrusu.veri().getAsJsonArray("buyukler")) if (b.getAsString().equals(c.tur())) buyuk = true;
 			OrmanYavrusu.canavarOldu(yavruSahibi, c.tur(), t.get("altin").getAsDouble(), buyuk, k.uyeler.isEmpty());
 		}
 	}
@@ -312,7 +341,11 @@ public final class Orman {
 	// --- Güçlendirmeler ---------------------------------------------------------------------------------------
 
 	private static int basamak(JsonObject g, int seviye) {
-		JsonArray b = g.getAsJsonArray("basamaklar");
+		return basamak(g, "basamaklar", seviye);
+	}
+
+	private static int basamak(JsonObject g, String alan, int seviye) {
+		JsonArray b = g.getAsJsonArray(alan);
 		int i = 0;
 		for (int j = 0; j < b.size(); j++) if (seviye >= b.get(j).getAsInt()) i = j;
 		return i;
@@ -372,9 +405,12 @@ public final class Orman {
 	}
 
 	private static void gucTick(MinecraftServer server, int oyunTick) {
-		// Mavi güç: 5 sn'de bir en yüksek mananın %5'i + 25
+		// Mavi güç: 5 sn'de bir en yüksek mananın %5'i + 25; Kırmızı güç: savaş dışı 5 sn'de bir %0.5 / %1 / %3 azami can
 		JsonObject mavi = veri().getAsJsonObject("maviGuc");
+		JsonObject kirmizi = veri().getAsJsonObject("kirmiziGuc");
 		int aralik = (int) Math.round(mavi.get("manaAraligi").getAsDouble() * 20);
+		int kirmiziAralik = (int) Math.round(kirmizi.get("canYenilemeAralik").getAsDouble() * 20);
+		int savasDisi = (int) Math.round(kirmizi.get("canYenilemeSavasDisi").getAsDouble() * 20);
 		for (Iterator<Map.Entry<UUID, Map<String, Integer>>> it = GUCLER.entrySet().iterator(); it.hasNext();) {
 			Map.Entry<UUID, Map<String, Integer>> e = it.next();
 			ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
@@ -383,6 +419,7 @@ public final class Orman {
 				continue;
 			}
 			boolean maviVar = e.getValue().getOrDefault("mavi", -1) > oyunTick;
+			boolean kirmiziVar = e.getValue().getOrDefault("kirmizi", -1) > oyunTick;
 			if (!maviVar && e.getValue().containsKey("mavi")) {
 				e.getValue().remove("mavi");
 				gucStatlari(p);
@@ -394,6 +431,15 @@ public final class Orman {
 					Statlar st = ps.statlar;
 					st.mana = Math.min(st.maxMana(), st.mana + st.maxMana() * mavi.get("manaYuzde").getAsDouble() + mavi.get("manaDuz").getAsDouble());
 				}
+			}
+			if (kirmiziVar && oyunTick % kirmiziAralik == 0 && !Mac.oluMu(p) && p.isAlive()
+					&& oyunTick - Epikler.sonSavasMinyonsuz(p) >= savasDisi && p.getHealth() < p.getMaxHealth()) {
+				int sv = seviyesi(p);
+				double oran = kirmizi.getAsJsonArray("canYenilemeOran").get(basamak(kirmizi, "canYenilemeBasamak", sv)).getAsDouble();
+				// Can yenilenmesiyle aynı yol (StatMotoru): uçan iyileşme sayısı yazmaz; Ağır Yara ve iyileşme gücü heal
+				// mixin'inde (LivingEntityHasarMixin) her iyileşmeye uygulanır (wiki Grievous Wounds: yenilenmeyi de azaltır)
+				float miktar = (float) (p.getMaxHealth() * oran);
+				com.kuzencraft.sampiyonlar.stat.SavasSayilari.yenilenme(() -> p.heal(miktar));
 			}
 			if (maviVar && oyunTick % 200 == 0) gucStatlari(p); // seviye atladıysa basamak güncellensin
 		}
@@ -419,7 +465,7 @@ public final class Orman {
 		Hasar.procHasar(p, hedef, toplam, Hasar.Tur.GERCEK);
 		for (int i = 1; i < vurus; i++) YANMALAR.add(new Yanma(p.getUUID(), hedef, toplam, Mac.oyunSuresi() + i * 20));
 		PlayerState ps = AbilityManager.durum(p);
-		boolean yakin = ps != null && ps.statlar != null && ps.statlar.veri.yakin();
+		boolean yakin = ps != null && ps.statlar != null && ps.statlar.yakin();
 		double oran = g.getAsJsonArray(yakin ? "yavaslatmaYakin" : "yavaslatmaUzak").get(basamak(g, sv)).getAsDouble();
 		KitleKontrol.yavaslat(hedef, (int) Math.round(g.get("yavasSure").getAsDouble() * 20), oran);
 	}

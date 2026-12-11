@@ -120,18 +120,18 @@ public final class VadiNoktalari {
 
 	public Us ejderCukuru() {
 		if (ejderCukuru != null) return dunyaya(ejderCukuru);
-		return tanimNoktasi(HaritaTanimi.hazir().cukur("ejder"));
+		return tanimNoktasi(tanim().cukur("ejder"));
 	}
 
 	public Us baronCukuru() {
 		if (baronCukuru != null) return dunyaya(baronCukuru);
-		return tanimNoktasi(HaritaTanimi.hazir().cukur("baron"));
+		return tanimNoktasi(tanim().cukur("baron"));
 	}
 
 	/** Gözcü ve Larvaların çukuru: ayrı ölçülmediyse Baron çukuru (SR ve eski dünyalar bugünkü gibi). */
 	public Us gozcuCukuru() {
 		if (gozcuCukuru != null) return dunyaya(gozcuCukuru);
-		Us t = tanimNoktasi(HaritaTanimi.hazir().cukur("gozcu"));
+		Us t = tanimNoktasi(tanim().cukur("gozcu"));
 		return t != null ? t : baronCukuru();
 	}
 
@@ -152,12 +152,12 @@ public final class VadiNoktalari {
 
 	public Us ejderTurbesi() {
 		if (ejderTurbesi != null) return dunyaya(ejderTurbesi);
-		return tanimNoktasi(HaritaTanimi.hazir().turbe("ejder"));
+		return tanimNoktasi(tanim().turbe("ejder"));
 	}
 
 	public Us baronTurbesi() {
 		if (baronTurbesi != null) return dunyaya(baronTurbesi);
-		return tanimNoktasi(HaritaTanimi.hazir().turbe("baron"));
+		return tanimNoktasi(tanim().turbe("baron"));
 	}
 
 	/**
@@ -165,7 +165,7 @@ public final class VadiNoktalari {
 	 * üretilen harita): çukur → iki çukurun ortası. Iron Vale'de nehirde üç çukur var; çizgi Gözcü çukurunun dışında kalır.
 	 */
 	public Us[] yengecYolu(String nehir) {
-		var l = HaritaTanimi.hazir().yengecYolu(nehir);
+		var l = tanim().yengecYolu(nehir);
 		if (l == null || l.size() < 2 || !hazirHarita()) return null;
 		return new Us[] {dunyaya(us(l.get(0))), dunyaya(us(l.get(1)))};
 	}
@@ -196,7 +196,7 @@ public final class VadiNoktalari {
 
 	/** Orman kampları (dünya koordinatı; köken 0'da alandaki liste olduğu gibi). */
 	public List<KampNoktasi> kamplar() {
-		List<KampNoktasi> l = kamplar != null ? kamplar : hazirHarita() ? vadiKamplari() : List.of();
+		List<KampNoktasi> l = kamplar != null ? kamplar : hazirHarita() ? vadiKamplari(tanim()) : List.of();
 		if (kokenSifir()) return l;
 		List<KampNoktasi> d = new ArrayList<>(l.size());
 		for (KampNoktasi k : l) {
@@ -208,9 +208,9 @@ public final class VadiNoktalari {
 	}
 
 	/** Setin hazır haritasının orman kampları ({@link HaritaTanimi#kamplar}; her çağrıda yeni nesneler). */
-	static List<KampNoktasi> vadiKamplari() {
+	static List<KampNoktasi> vadiKamplari(HaritaTanimi harita) {
 		List<KampNoktasi> l = new ArrayList<>();
-		for (HaritaTanimi.Kamp k : HaritaTanimi.hazir().kamplar()) {
+		for (HaritaTanimi.Kamp k : harita.kamplar()) {
 			KampNoktasi c = new KampNoktasi(k.tur, k.x, k.z);
 			c.y = k.y;
 			l.add(c);
@@ -223,7 +223,7 @@ public final class VadiNoktalari {
 
 	/** Kuleler ve inhibitörler (dünya koordinatı; dönüşsüz yerleşimde menzil şeridinin açısı aynı). */
 	public List<YapiNoktasi> yapilar() {
-		List<YapiNoktasi> l = yapilar != null ? yapilar : hazirHarita() ? vadiYapilari() : List.of();
+		List<YapiNoktasi> l = yapilar != null ? yapilar : hazirHarita() ? vadiYapilari(tanim()) : List.of();
 		if (kokenSifir()) return l;
 		List<YapiNoktasi> d = new ArrayList<>(l.size());
 		for (YapiNoktasi y : l) {
@@ -239,9 +239,9 @@ public final class VadiNoktalari {
 	 * Setin hazır haritasındaki yapılar ({@link HaritaTanimi#yapilar}; her çağrıda yeni nesneler). Haritaya özgü menzil json'da
 	 * blok cinsinden ({@code menzilBlok}), burada LoL birimine çevrilir.
 	 */
-	static List<YapiNoktasi> vadiYapilari() {
+	static List<YapiNoktasi> vadiYapilari(HaritaTanimi harita) {
 		List<YapiNoktasi> l = new ArrayList<>();
-		for (HaritaTanimi.Yapi y : HaritaTanimi.hazir().yapilar()) {
+		for (HaritaTanimi.Yapi y : harita.yapilar()) {
 			YapiNoktasi a = new YapiNoktasi(y.takim, y.koridor, y.tur, y.x, y.z);
 			if (y.menzilBlok != null) a.menzil = y.menzilBlok / com.kuzencraft.sampiyonlar.stat.LolVeri.blok(1);
 			a.serit = y.serit;
@@ -263,7 +263,7 @@ public final class VadiNoktalari {
 		if (gozetleme != null) {
 			for (Us u : gozetleme) l.add(dunyaya(u));
 		} else if (hazirHarita()) {
-			HaritaTanimi t = HaritaTanimi.hazir();
+			HaritaTanimi t = tanim();
 			for (HaritaTanimi.Yuva y : t.yuvalar("gozetleme")) {
 				if (y.x == null || y.z == null) continue;
 				double yy = t.zemin();
@@ -305,7 +305,7 @@ public final class VadiNoktalari {
 		if (hizYolu != null) return hizYolu;
 		List<Serit> l = new ArrayList<>();
 		if (hazirHarita()) {
-			for (HaritaTanimi.Yuva y : HaritaTanimi.hazir().yuvalar("hizYolu")) {
+			for (HaritaTanimi.Yuva y : tanim().yuvalar("hizYolu")) {
 				if (y.koridor != null && y.bas != null && y.son != null && y.genislik != null) l.add(new Serit(y.koridor, y.bas, y.son, y.genislik));
 			}
 		}
@@ -320,7 +320,11 @@ public final class VadiNoktalari {
 	 * (çağıran önce {@link HaritaTanimi#tanimli()}).
 	 */
 	public static VadiNoktalari vadiHaritasi() {
-		HaritaTanimi t = HaritaTanimi.hazir();
+		return vadiHaritasi(HaritaTanimi.hazir());
+	}
+
+	/** {@link #vadiHaritasi()}, verilen haritanın tanımından (seçili harita değil). */
+	public static VadiNoktalari vadiHaritasi(HaritaTanimi t) {
 		if (!t.var()) throw new IllegalStateException("bu içerik setinin hazır haritası yok");
 		VadiNoktalari n = new VadiNoktalari();
 		n.harita = t.kimlik();
@@ -329,6 +333,18 @@ public final class VadiNoktalari {
 		n.maviNexus = us(t.nexus(com.kuzencraft.sampiyonlar.champion.Takimlar.MAVI));
 		n.kirmiziNexus = us(t.nexus(com.kuzencraft.sampiyonlar.champion.Takimlar.KIRMIZI));
 		return n;
+	}
+
+	/**
+	 * Bu koridor haritada var mı? Hazır haritanın tanımı koridorları sayıyorsa yalnız onlar (ARAM: yalnız "orta", Ar-Ge 26);
+	 * kayıtta elle yazılmış koridor ve tanımsız (üretilen) haritada hepsi var. {@link #koridor} yoksa da genel düzeni uydurur:
+	 * minyon doğuşu bunu sorar.
+	 */
+	public boolean koridorVar(String ad) {
+		if (koridorlar != null && koridorlar.containsKey(ad)) return true;
+		if (!hazirHarita()) return true;
+		Map<String, List<double[]>> t = tanim().koridorlar();
+		return t.isEmpty() || t.containsKey(ad);
 	}
 
 	/** Bir koridorun maviden kırmızıya yol noktaları (dünya x, z; y = NaN, arazi yüksekliği yürürken bulunur). */
@@ -343,7 +359,7 @@ public final class VadiNoktalari {
 	/** {@link #koridor}, yerel koordinatta. */
 	public List<Vec3> koridorYerel(String ad) {
 		List<double[]> ham = koridorlar != null ? koridorlar.get(ad) : null;
-		if (ham == null && hazirHarita()) ham = HaritaTanimi.hazir().koridorlar().get(ad);
+		if (ham == null && hazirHarita()) ham = tanim().koridorlar().get(ad);
 		List<Vec3> l = new ArrayList<>();
 		if (ham != null) {
 			for (double[] p : ham) l.add(new Vec3(p[0], Double.NaN, p[1]));
@@ -379,19 +395,26 @@ public final class VadiNoktalari {
 	}
 
 	/**
-	 * Haritanın noktaları setin hazır haritasından mı gelir: {@link #harita} kimliği tanımınkiyle aynı; kimlik yazılmamış eski
-	 * json'da üsler tanımın üslerine 3 bloktan yakın. Setin hazır haritası yoksa hiçbir dünya değildir.
+	 * Bu kaydın haritasının tanımı: {@link #harita} kimliğiyle ({@link HaritaTanimi#al}); kimlik yazılmamış eski json'da
+	 * varsayılan harita (Ar-Ge 26 §2: kayıt kendi haritasını bilir, seçili haritaya bakmaz).
+	 */
+	public HaritaTanimi tanim() {
+		return harita == null ? HaritaTanimi.varsayilan() : HaritaTanimi.al(harita);
+	}
+
+	/**
+	 * Haritanın noktaları bir hazır haritadan mı gelir: {@link #harita} kimliğinin tanımı jar'da var; kimlik yazılmamış eski
+	 * json'da üsler varsayılan haritanın üslerine 3 bloktan yakın. Tanım yoksa hayır.
 	 */
 	public boolean hazirHarita() {
-		HaritaTanimi t = HaritaTanimi.hazir();
+		HaritaTanimi t = tanim();
 		if (!t.var()) return false;
-		if (harita != null) return harita.equals(t.kimlik());
+		if (harita != null) return true;
 		HaritaTanimi.Nokta m = t.us(com.kuzencraft.sampiyonlar.champion.Takimlar.MAVI), k = t.us(com.kuzencraft.sampiyonlar.champion.Takimlar.KIRMIZI);
 		return mavi != null && kirmizi != null && m != null && k != null && Math.abs(mavi.x - m.x) < 3 && Math.abs(mavi.z - m.z) < 3
 				&& Math.abs(kirmizi.x - k.x) < 3 && Math.abs(kirmizi.z - k.z) < 3;
 	}
 
-	/** Maçın oynandığı seviye: haritanın boyutu, yoksa (ya da yüklenemediyse) ana dünya. */
 	public static ServerLevel seviye(MinecraftServer server) {
 		String b = get(server).boyut;
 		if (b == null) return server.overworld();
@@ -408,35 +431,66 @@ public final class VadiNoktalari {
 
 	private static boolean boyutUyarisi;
 
+	/**
+	 * Haritanın dünya klasöründeki kurulum kaydı: varsayılan harita (SR) {@code sampiyonlar_vadi.json} (eski dünyalarla aynı),
+	 * ek harita {@code sampiyonlar_vadi_<kimlik>.json} (Ar-Ge 26 §2).
+	 */
+	public static String dosyaAdi(HaritaTanimi t) {
+		return t == HaritaTanimi.varsayilan() || t.kimlik() == null ? "sampiyonlar_vadi.json" : "sampiyonlar_vadi_" + t.kimlik() + ".json";
+	}
+
+	/** Seçili haritanın ({@link HaritaSecimi}) kurulum kaydı. */
 	public static VadiNoktalari get(MinecraftServer server) {
-		Path dosya = server.getWorldPath(LevelResource.ROOT).resolve("sampiyonlar_vadi.json");
+		HaritaSecimi.yukle(server);
+		Path dosya = server.getWorldPath(LevelResource.ROOT).resolve(dosyaAdi(HaritaTanimi.hazir()));
 		if (aktif == null || !dosya.equals(aktifDosya)) {
 			aktifDosya = dosya;
-			aktif = new VadiNoktalari();
-			if (Files.exists(dosya)) {
-				try (Reader r = Files.newBufferedReader(dosya, StandardCharsets.UTF_8)) {
-					VadiNoktalari okunan = GSON.fromJson(r, VadiNoktalari.class);
-					if (okunan != null) aktif = okunan;
-					// Hazır haritada eski sürümün kaydettiği koridorlar (üst/alt adları ters) yerine koddaki ölçüm
-					if (aktif.uretici == null && aktif.hazirHarita()) aktif.koridorlar = null;
-				} catch (IOException | RuntimeException e) {
-					Sampiyonlar.LOGGER.error("sampiyonlar_vadi.json okunamadı", e);
-				}
-			}
-			VadiAlani.sunucuAyarla(server, aktif.alanYerlesimi());
+			aktif = oku(dosya);
+			VadiAlani.sunucuAyarla(server, alanKaydi(server, aktif).alanYerlesimi());
 		}
 		return aktif;
 	}
 
+	private static VadiNoktalari oku(Path dosya) {
+		VadiNoktalari n = new VadiNoktalari();
+		if (Files.exists(dosya)) {
+			try (Reader r = Files.newBufferedReader(dosya, StandardCharsets.UTF_8)) {
+				VadiNoktalari okunan = GSON.fromJson(r, VadiNoktalari.class);
+				if (okunan != null) n = okunan;
+				// Hazır haritada eski sürümün kaydettiği koridorlar (üst/alt adları ters) yerine koddaki ölçüm
+				if (n.uretici == null && n.hazirHarita()) n.koridorlar = null;
+			} catch (IOException | RuntimeException e) {
+				Sampiyonlar.LOGGER.error("{} okunamadı", dosya.getFileName(), e);
+			}
+		}
+		return n;
+	}
+
+	/**
+	 * Gerçek dünyaya yerleşimin ({@link VadiAlani}) kaydı: yerleşim yalnız varsayılan haritada olur, ek harita seçiliyken de
+	 * varsayılanın yerleşim alanı korunur.
+	 */
+	private static VadiNoktalari alanKaydi(MinecraftServer server, VadiNoktalari secili) {
+		if (HaritaTanimi.varsayilanSecili()) return secili;
+		return oku(server.getWorldPath(LevelResource.ROOT).resolve(dosyaAdi(HaritaTanimi.varsayilan())));
+	}
+
+	/** Sunucunun Vadi alanını tanımlayan yerleşim ({@link VadiAlani}; ek harita seçiliyken de varsayılan haritanınki). */
+	public static VadiYerlesimi alanYerlesimi(MinecraftServer server) {
+		return alanKaydi(server, get(server)).alanYerlesimi();
+	}
+
+	/** Seçili haritanın kurulum kaydını yazar. */
 	public static void kaydet(MinecraftServer server, VadiNoktalari n) {
+		HaritaSecimi.yukle(server);
 		aktif = n;
-		aktifDosya = server.getWorldPath(LevelResource.ROOT).resolve("sampiyonlar_vadi.json");
+		aktifDosya = server.getWorldPath(LevelResource.ROOT).resolve(dosyaAdi(HaritaTanimi.hazir()));
 		try (Writer w = Files.newBufferedWriter(aktifDosya, StandardCharsets.UTF_8)) {
 			GSON.toJson(n, w);
 		} catch (IOException e) {
-			Sampiyonlar.LOGGER.error("sampiyonlar_vadi.json yazılamadı", e);
+			Sampiyonlar.LOGGER.error("{} yazılamadı", aktifDosya.getFileName(), e);
 		}
-		VadiAlani.sunucuAyarla(server, n.alanYerlesimi());
+		VadiAlani.sunucuAyarla(server, alanKaydi(server, n).alanYerlesimi());
 		VadiAlaniSunucu.degisti(server);
 	}
 

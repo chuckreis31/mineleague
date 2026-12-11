@@ -28,7 +28,11 @@ public final class TestSifirla {
 		MacDurumu.kancalariSifirla();
 		// İstemci durumu (bir önceki dünyadan kalan HUD paketleri, atış modu): testler gibi istemci iş parçacığında
 		c.runOnClient(mc -> {
-			SampiyonlarClient.hizliAtis = false;
+			// Atış ayarları ve dükkân tercihleri defterde (AtisAyari.ornek, DukkanEkrani.tercihler kancaları, yukarıda sıfırlandı);
+			// hızlı atış bayrağı sıfırlanan ayardan yeniden türetilir
+			SampiyonlarClient.modYenilendi();
+			// Fare yakalama defterde olamaz: statik alan değil, pencere durumu (GLFW; yalnız istemci iş parçacığında, mc ile)
+			if (mc.mouseHandler.isMouseGrabbed()) mc.mouseHandler.releaseMouse();
 			MacHud.durum = MacPayload.BOS;
 			TabEkrani.tablo = TabloPayload.BOS;
 			EsyaHud.durum = EnvanterPayload.BOS;

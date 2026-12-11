@@ -3,12 +3,12 @@
 	"sampiyonlar.secim_mesaj.istemci_yok": "The selection screen needs the mod on the client too. Use /champion pick <name>.",
 	"sampiyonlar.secim_mesaj.kilitledin": "You locked in your champion.",
 	"sampiyonlar.secim_mesaj.kilitledin_bekle": "You locked in your champion; you can't change it until the match starts.",
-	"sampiyonlar.secim_mesaj.kilitlendi": "The %s was locked in by your teammate %s.",
+	"sampiyonlar.secim_mesaj.kilitlendi": "%s was locked in by your teammate %s.",
 	"sampiyonlar.secim_mesaj.macta_degismez": "You can't change champions during a match.",
-	"sampiyonlar.secim_mesaj.oldun": "You are now the %s! Abilities: %s",
+	"sampiyonlar.secim_mesaj.oldun": "You are now %s! Abilities: %s",
 	"sampiyonlar.secim_mesaj.once_yasak": "Wait for the ban phase to end first.",
-	"sampiyonlar.secim_mesaj.secildi": "The %s was picked by your teammate %s.",
+	"sampiyonlar.secim_mesaj.secildi": "%s was picked by your teammate %s.",
 	"sampiyonlar.secim_mesaj.yasak_kilitli": "You locked in your ban.",
-	"sampiyonlar.secim_mesaj.yasakli": "The %s is banned this match.",
-	"sampiyonlar.secim_mesaj.zaten_yasakli": "The %s was already banned by your teammate %s."
+	"sampiyonlar.secim_mesaj.yasakli": "%s is banned this match.",
+	"sampiyonlar.secim_mesaj.zaten_yasakli": "%s was already banned by your teammate %s."
 }

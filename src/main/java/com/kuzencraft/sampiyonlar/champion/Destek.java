@@ -70,6 +70,7 @@ public final class Destek {
 		if (!e.isAlive() || miktar <= 0) return;
 		miktar *= (float) vereninGucu(e); // veren şampiyonun iyileştirme ve kalkan gücü
 		miktar = com.kuzencraft.sampiyonlar.stat.EsyaPasifleriBuyucu.destekVerildi(verici, e, miktar, tick); // Somut Mana; Kutsama, Akıntı, Ruh Emme, Yıldız Lütfu
+		com.kuzencraft.sampiyonlar.stat.EsyaPasifleriDestek.destekVerildi(verici, e); // Hayalperest, Kızıl İonia Çizmeleri
 		miktar = com.kuzencraft.sampiyonlar.stat.Hasar.olcekle(e, miktar); // LoL değeri → hedefin ölçeği
 		var st = com.kuzencraft.sampiyonlar.stat.Hasar.statlar(e);
 		if (st != null) miktar *= (float) (1 + st.bonus("iyilesmeGucu")); // Kimya ejderhası: kalkan gücü
@@ -160,6 +161,7 @@ public final class Destek {
 		if (!e.isAlive() || miktar <= 0) return;
 		miktar *= (float) vereninGucu(e); // veren şampiyonun iyileştirme ve kalkan gücü
 		miktar = com.kuzencraft.sampiyonlar.stat.EsyaPasifleriBuyucu.destekVerildi(verici, e, miktar, -1); // Somut Mana; Kutsama, Akıntı, Ruh Emme, Yıldız Lütfu
+		com.kuzencraft.sampiyonlar.stat.EsyaPasifleriDestek.destekVerildi(verici, e); // Hayalperest, Kızıl İonia Çizmeleri
 		miktar = com.kuzencraft.sampiyonlar.stat.Hasar.olcekle(e, miktar); // LoL değeri → hedefin ölçeği
 		miktar *= (float) com.kuzencraft.sampiyonlar.stat.Runler.iyilestirmeCarpani(e); // Canlandırma
 		if (com.kuzencraft.sampiyonlar.stat.Hasar.gecersiz(miktar, "Destek.iyilestir (çarpan sonrası)")) return;

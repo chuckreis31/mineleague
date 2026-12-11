@@ -1,15 +1,15 @@
 {
 	"sampiyonlar.yuk.sis_nisancisi": "☁ %s Sis",
-	"sampiyonlar.sampiyon.sis_nisancisi": "Sis Nişancısı",
+	"sampiyonlar.sampiyon.sis_nisancisi": "Senna",
 	"sampiyonlar.sampiyon.sis_nisancisi.rol": "Destek · Nişancı",
-	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.0": "Alacakaranlık Işını",
-	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.1": "Yapışkan Pus",
-	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.2": "Pus Peçesi",
-	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.3": "Diyar Aşan Işın",
+	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.0": "Delen Karanlık",
+	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.1": "Son Kucak",
+	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.2": "Kara Sis Laneti",
+	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.3": "Şafak Gölgesi",
 	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.0.aciklama": "0,4 sn sonra baktığın yöne delip geçen kara ışın: düşmanlara 30-130 (+%%60 bonus SG) fiziksel ve 1-2 sn %%15 yavaşlatma; sana ve değdiği dostlara 40-120 (+%%40 bonus SG) (+%%35 YG) şifa. Her vuruşun beklemeyi 1 sn kısaltır. (15 sn)",
 	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.1.aciklama": "Kara sis fırlatırsın: ilk düşmana 70-230 (+%%90 bonus SG) fiziksel; 1 sn sonra o ve yanındakiler 1,25-2,25 sn köklenir. (11 sn)",
 	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.2.aciklama": "1 sn sonra seni sis sarar: 6-8 sn kamufle olursun (yakındaki rakip açığa çıkarır), sise giren dost şampiyonlar da; kamufle olanlar %%20 hızlanır. Saldırınca kısa süre açıkta kalırsın. (26-20 sn)",
 	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.3.aciklama": "1 sn sonra haritayı geçen ışın: düşman şampiyonlara 250-550 (+%%115 bonus SG) (+%%70 YG) fiziksel ve 3 sn görüş; sana ve geniş şeritteki dost şampiyonlara 3 sn 120-200 (+%%50 YG) (+Sis başına 1,5) kalkan. (140-100 sn)",
-	"sampiyonlar.sampiyon.sis_nisancisi.pasif": "Sis Hasadı",
+	"sampiyonlar.sampiyon.sis_nisancisi.pasif": "Kurtuluş",
 	"sampiyonlar.sampiyon.sis_nisancisi.pasif.aciklama": "Düşman şampiyona isabetin 4 sn işaret koyar; sonraki isabet işareti tüketir: mevcut canının %%1-10'u ek fiziksel ve 1 Sis. Ölen düşmanlardan Sis hayaletleri çıkar (şampiyon hep, minyon bazen); üstünden geçince toplarsın. Sis başına +0,75 SG, her 20 Sis'te +20 menzil ve +%%10 kritik. Vuruşların +%%20 SG ek fiziksel verir ve hedefin hızının %%10-20'sini 0,5 sn çalar."
 }

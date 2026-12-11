@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.minik_topcu": "Minik Topçu",
+	"sampiyonlar.sampiyon.minik_topcu": "Tristana",
 	"sampiyonlar.sampiyon.minik_topcu.rol": "Nişancı · Suikastçı",
-	"sampiyonlar.sampiyon.minik_topcu.yetenek.0": "Kızgın Namlu",
-	"sampiyonlar.sampiyon.minik_topcu.yetenek.1": "Patlamalı Sıçrayış",
-	"sampiyonlar.sampiyon.minik_topcu.yetenek.2": "Fitilli Bomba Çantası",
-	"sampiyonlar.sampiyon.minik_topcu.yetenek.3": "Geri Savuran Gülle",
+	"sampiyonlar.sampiyon.minik_topcu.yetenek.0": "Hızlı Ateş",
+	"sampiyonlar.sampiyon.minik_topcu.yetenek.1": "Roket Zıplayışı",
+	"sampiyonlar.sampiyon.minik_topcu.yetenek.2": "Patlayıcı Yük",
+	"sampiyonlar.sampiyon.minik_topcu.yetenek.3": "Patlatıcı Atış",
 	"sampiyonlar.sampiyon.minik_topcu.yetenek.0.aciklama": "7 sn boyunca +%%40-120 saldırı hızı. (20-16 sn)",
 	"sampiyonlar.sampiyon.minik_topcu.yetenek.1.aciklama": "0,25 sn sonra nişan noktasına sıçrarsın: inişte çevredeki düşmanlara 70-210 (+%%100 bonus SG) (+%%50 YG) büyü hasarı ve 2 sn %%40 yavaşlatma. Öldürme/asist ya da şampiyonda dolu Fitilli Bomba Çantası patlaması beklemeyi sıfırlar. (22-14 sn)",
 	"sampiyonlar.sampiyon.minik_topcu.yetenek.2.aciklama": "Pasif: normal vuruşla öldürdüğün düşman patlar, çevreye 45-105 (+%%25 YG) büyü. Etkin: hedefe (kuleye de) bomba; 4 sn sonra 60-160 (+%%80 bonus SG) (+%%50 YG) fiziksel patlar. Her normal vuruş ve yetenek isabeti +%%25; 4 yığında hemen patlar. Kritik şansıyla +%%40'a kadar. (16-14 sn)",
 	"sampiyonlar.sampiyon.minik_topcu.yetenek.3.aciklama": "Hedefe gülle: 225-325 (+%%70 bonus SG) (+%%100 YG) büyü; hedef ve yanındakiler 600-1000 birim geri itilir ve 0,4-0,7 sn sersemler. (100 sn)",
-	"sampiyonlar.sampiyon.minik_topcu.pasif": "Namlu Menzili",
+	"sampiyonlar.sampiyon.minik_topcu.pasif": "Nişan Al",
 	"sampiyonlar.sampiyon.minik_topcu.pasif.aciklama": "Seviye arttıkça saldırı menzilin uzar: +0-168 (550 → 718). Fitilli Bomba Çantası ve Geri Savuran Gülle da bu menzilden atılır."
 }

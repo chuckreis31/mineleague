@@ -9,7 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
  * LoL "durdurulamaz" (unstoppable): süre boyunca kitle kontrol ve zorla yer değiştirme işlemez
  * ({@link KitleKontrol#bagisikMi} buraya sorar). Verilirken süren kitle kontroller de kalkar. Atılma kesen etkiler
  * ({@link AtilmaEngeli}, Küçük Çekiç'in Sarsılmaz Duruşu) durdurulamaz atılmayı durdurmaz (wiki Dash: knockdown kitle
- * kontrole bağışık birimi durdurmaz; wiki Küçük Çekiç: Malphite'ın Unstoppable Force'u durmaz, hasarı alır).
+ * kontrole bağışık birimi durdurmaz; wiki Poppy: Malphite'ın Unstoppable Force'u durmaz, hasarı alır).
  * <p>İlk kullanan: Ölümsüz Komutan'ın Durdurulamaz Saldırı'sı. Temizlik {@link KitleKontrol#hepsiniTemizle} üzerinden.
  */
 public final class Durdurulamaz {

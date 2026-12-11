@@ -28,7 +28,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Kurt Avcı (Kurt Avcı esinli): kan kokusunu alan, ısırdıkça iyileşen, avını yere çivileyen orman avcısı.
+ * Kurt Avcı (Warwick esinli): kan kokusunu alan, ısırdıkça iyileşen, avını yere çivileyen orman avcısı.
  * <ul>
  *   <li>Z – Canavarın Çenesi: hedefe atılıp ısırır: en yüksek canının %6-10'u + %120 SG + %100 YG büyü; verdiği hasarın
  *       %25-75'i kadar iyileşir. İsabet etkilerini uygular. Basılı tutulursa 0,5 sn hedefe yapışır, sonra arkasına atlar.</li>
@@ -47,7 +47,7 @@ import net.minecraft.world.phys.Vec3;
 @StilAraligi(1700)
 public class KurtAvci extends Champion {
 	// Görsel stiller (1700-1799; çizimleri istemcide client/efekt/stil/KurtAvciEfektleri)
-	// Kurt Avcı (Kurt Avcı esinli; kan kızılı, kurt grisi)
+	// Kurt Avcı (Warwick esinli; kan kızılı, kurt grisi)
 	public static final int STIL_KA_ISIRIK = 1701;      // Canavarın Çenesi: kapanan kızıl çene hilalleri (patlama)
 	public static final int STIL_KA_KAN_IZI = 1702;     // yerdeki kan izi lekesi (yer)
 	public static final int STIL_KA_AV = 1703;          // Kan Avı ile işaretli hedef: başında kızıl göz halkası (varlık)
@@ -62,7 +62,7 @@ public class KurtAvci extends Champion {
 	private static final int ANIM_BASKI = 0, ANIM_ULUMA = 1;
 
 	public KurtAvci() {
-		super("kurt_avci", "Kurt Avcı");
+		super("kurt_avci", "Warwick");
 	}
 
 	static final class Veri {
@@ -100,7 +100,7 @@ public class KurtAvci extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Kemiren Atılış", "Kızıl İz", "Tüy Kabartan Uluma", "Yere Seren Sıçrayış"};
+		return new String[] {"Canavarın Çenesi", "Kan Avı", "İlkel Uluma", "Sonsuz Baskı"};
 	}
 
 	@Override
@@ -110,7 +110,7 @@ public class KurtAvci extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Vahşi İştah",
+		return new String[] {"Sonsuz Açlık",
 				"Normal vuruşların 6-60,76 (+%15 bonus SG, +%10 YG) ek büyü hasarı verir. Canın %50'nin altındaysa bu hasarın %100'ü, "
 						+ "%25'in altındaysa %250'si kadar iyileşirsin."};
 	}
@@ -170,7 +170,7 @@ public class KurtAvci extends Champion {
 		return slot == ULUMA && v.eKalan > 0 && v.eTekrar == 0;
 	}
 
-	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). R sıçrama. Q değil: wiki Kurt Avcı "Jaws of the Beast's channel cannot be initiated while grounded or rooted. Kurt Avcı can only use the normal cast.". */
+	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). R sıçrama. Q değil: wiki Warwick "Jaws of the Beast's channel cannot be initiated while grounded or rooted. Warwick can only use the normal cast.". */
 	@Override
 	public boolean hareketYetenegi(ServerPlayer oyuncu, PlayerState durum, int slot) {
 		return slot == BASKI;
@@ -235,8 +235,8 @@ public class KurtAvci extends Champion {
 			return false;
 		}
 		v.qHedef = hedef;
-		// İstemci tuşu bırakınca tusBirakildi (Champion.tutulabilir). Wiki Kurt Avcı: "Jaws of the Beast's channel cannot be
-		// initiated while grounded or rooted. Kurt Avcı can only use the normal cast." → köklü/yere bağlıyken basılı tutma yok
+		// İstemci tuşu bırakınca tusBirakildi (Champion.tutulabilir). Wiki Warwick: "Jaws of the Beast's channel cannot be
+		// initiated while grounded or rooted. Warwick can only use the normal cast." → köklü/yere bağlıyken basılı tutma yok
 		v.qBasili = com.kuzencraft.sampiyonlar.champion.AtilmaEngeli.hareketEngeli(oyuncu) == null;
 		v.qKalan = durum.tick(CENE, "atilmaSure") + 2; // +2 tick: varış payı (MC)
 		if (oyuncu.distanceTo(hedef) <= 2.2) { // dibindeyse atılmadan ısır (MC yakın dövüş payı)
@@ -245,7 +245,7 @@ public class KurtAvci extends Champion {
 			// LoL: atılma süresi mesafeyle ölçeklenir, en uzak menzilde atilmaSure → sabit hız = menzil / atilmaSure
 			// (0,8 blok/tick: Minecraft'ta en düşük atılma hızı)
 			double hiz = Math.max(0.8, menzil / Math.max(1, durum.tick(CENE, "atilmaSure")));
-			// Normal basış köklüyken de çalışır (wiki Kurt Avcı: "Kurt Avcı can only use the normal cast"): emniyet kapısı dışında
+			// Normal basış köklüyken de çalışır (wiki Warwick: "Warwick can only use the normal cast"): emniyet kapısı dışında
 			com.kuzencraft.sampiyonlar.champion.AtilmaEngeli.kokeRagmen(
 					() -> Hareket.atil(oyuncu, hedef, hiz, v.qKalan, k -> isir(oyuncu, durum, v), p -> {}));
 		}

@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.ring_patronu": "Sett",
+	"sampiyonlar.sampiyon.ring_patronu.rol": "Dövüşçü · Üst koridor",
+	"sampiyonlar.sampiyon.ring_patronu.yetenek.0": "Yapıştır",
+	"sampiyonlar.sampiyon.ring_patronu.yetenek.1": "Balyoz Gibi",
+	"sampiyonlar.sampiyon.ring_patronu.yetenek.2": "Surat Dağıtan",
+	"sampiyonlar.sampiyon.ring_patronu.yetenek.3": "Yürek Hoplatan",
+	"sampiyonlar.sampiyon.ring_patronu.yetenek.0.aciklama": "Sonraki iki normal vuruşun (4 sn) +50 menzilden vurur ve 10-50 (+azami canın %%1'i + 100 SG başına %%1-3'ü) ek fiziksel hasar verir (canavarlara en çok 400). Yakında düşman şampiyon varsa 1,5 sn %%30 hızlanırsın. (9-5 sn)",
+	"sampiyonlar.sampiyon.ring_patronu.yetenek.1.aciklama": "Pasif: aldığın hasar İnat olarak birikir (azami canının %%50'sine kadar); 4 sn sonra hızla söner. Etkin: bütün İnatın 3 sn'de sönen kalkana dönüşür; 0,75 sn sonra önüne dev bir yumruk indirirsin: 80-160 (+harcanan İnatın %%25'i + 100 bonus SG başına %%25'i). Orta çizgidekiler gerçek, kenardakiler fiziksel hasar alır. (18-12 sn)",
+	"sampiyonlar.sampiyon.ring_patronu.yetenek.2.aciklama": "Önündeki ve arkandaki düşmanları kendine çekip çarpıştırırsın: 50-130 (+%%60 SG) fiziksel. İki yanında da düşman varsa hepsi 1 sn sersemler, yoksa 0,5 sn %%70 yavaşlar. (16-10 sn)",
+	"sampiyonlar.sampiyon.ring_patronu.yetenek.3.aciklama": "Bir düşman şampiyonu kavrayıp bastırırsın, onu ileri taşıyıp yere çarparsın: 200-400 (+%%120 bonus SG + kavrananın bonus canının %%40-60'ı) fiziksel. İniş yerinden uzaklaştıkça hasar %%50'ye iner; vurulanlar 1 sn %%99 yavaşlar. (120-80 sn)",
+	"sampiyonlar.sampiyon.ring_patronu.pasif": "Dövüşçü İnadı",
+	"sampiyonlar.sampiyon.ring_patronu.pasif.aciklama": "Normal vuruşların sırayla sol ve sağ yumruktur (2 sn sağ yumruk atmazsan sıra sola döner). Sağ yumruk +50 menzilden vurur ve 5-90 (seviyeye göre) (+%%55 bonus SG) ek fiziksel hasar verir. Eksik canının her %%1'i için saniyede 0,03-0,4 (seviyeye göre) ek can yenilersin.",
+	"sampiyonlar.yuk.ring_patronu": "💢 İnat %s"
+}

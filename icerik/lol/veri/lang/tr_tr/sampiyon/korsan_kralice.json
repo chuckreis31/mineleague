@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.korsan_kralice": "Korsan Kraliçe",
+	"sampiyonlar.sampiyon.korsan_kralice": "Miss Fortune",
 	"sampiyonlar.sampiyon.korsan_kralice.rol": "Nişancı · Kuşatmacı",
-	"sampiyonlar.sampiyon.korsan_kralice.yetenek.0": "Seken Kurşun",
-	"sampiyonlar.sampiyon.korsan_kralice.yetenek.1": "Güverte Edası",
-	"sampiyonlar.sampiyon.korsan_kralice.yetenek.2": "Kurşun Sağanağı",
-	"sampiyonlar.sampiyon.korsan_kralice.yetenek.3": "Bordadan Yaylım Ateşi",
+	"sampiyonlar.sampiyon.korsan_kralice.yetenek.0": "Çifte Atış",
+	"sampiyonlar.sampiyon.korsan_kralice.yetenek.1": "Salınım",
+	"sampiyonlar.sampiyon.korsan_kralice.yetenek.2": "Yağmur Yağdır",
+	"sampiyonlar.sampiyon.korsan_kralice.yetenek.3": "Kurşun Zamanı",
 	"sampiyonlar.sampiyon.korsan_kralice.yetenek.0.aciklama": "Nişangahtaki hedefe kurşun: 20-120 (+%%100 SG) (+%%35 YG) fiziksel; kurşun arkasındaki bir düşmana seker ve aynısını vurur. İlk hedef ölürse sekme kritik vurur (%%150). (7-3 sn)",
 	"sampiyonlar.sampiyon.korsan_kralice.yetenek.1.aciklama": "4 sn hasar almazsan +30-50 hareket hızı, 3 sn sonra +60-100. Basınca bonusun tamamı hemen gelir ve 4 sn +%%40-100 saldırı hızı kazanırsın. (12 sn)",
 	"sampiyonlar.sampiyon.korsan_kralice.yetenek.2.aciklama": "0,25 sn sonra nişan noktasına 2 sn boyunca kurşun yağar: toplam 90-210 (+%%120 YG) büyü hasarı ve %%40 (+100 YG başına %%6) yavaşlatma. (18-14 sn)",
 	"sampiyonlar.sampiyon.korsan_kralice.yetenek.3.aciklama": "3 sn kanal yaparsın (yerinde kalırsın): önündeki 30 derecelik koniye 14/16/18 dalga kurşun; dalga başı 20-40 (+%%60 SG) (+%%25 YG) fiziksel, her dalga ayrı kritik vurur (%%145). (120-100 sn)",
-	"sampiyonlar.sampiyon.korsan_kralice.pasif": "İlk İzlenim",
+	"sampiyonlar.sampiyon.korsan_kralice.pasif": "Aşk Dokunuşu",
 	"sampiyonlar.sampiyon.korsan_kralice.pasif.aciklama": "Yeni bir hedefe ilk normal vuruşun (ve Seken Kurşun'un) SG'nin %%50-100'ü (seviyeye göre) ek fiziksel hasar verir; minyonlara yarısı, yapılara yok. İşaret başka bir düşmana vurunca geçer. Her yeni işaret Güverte Edası'nın beklemesini 2 sn kısaltır."
 }

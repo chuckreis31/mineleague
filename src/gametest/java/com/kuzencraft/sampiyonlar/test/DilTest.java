@@ -33,12 +33,12 @@ public class DilTest extends TestTabani {
 			String[] json = context.computeOnClient(mc -> new String[] {com.kuzencraft.sampiyonlar.Ceviri.esyaAdi("uzun_kilic").getString(),
 					com.kuzencraft.sampiyonlar.Ceviri.esyaAciklamasi("ruzgar_yavrusu").getString(),
 					com.kuzencraft.sampiyonlar.Ceviri.buyuAdi("sicrama").getString()});
-			if (!json[0].equals("Demir Kısa Kılıç")) hatalar.add("tr esya adi: " + json[0]);
+			if (!json[0].equals("Uzun Kılıç")) hatalar.add("tr esya adi: " + json[0]);
 			if (!json[1].equals(com.kuzencraft.sampiyonlar.stat.LolVeri.esya("ruzgar_yavrusu").get("aciklama").getAsString())) {
 				hatalar.add("tr esya aciklamasi: " + json[1]);
 			}
 			if (!json[2].equals("Sıçrama")) hatalar.add("tr buyu adi: " + json[2]);
-			sampiyonKontrol(context, "Kara Büyücü", "Fesat Küresi", "Kara Büyücü bu maçta yasaklandı.", "Yetersiz altın (5 / 10).");
+			sampiyonKontrol(context, "Veigar", "Kötücül Darbe", "Veigar bu maçta yasaklandı.", "Yetersiz altın (5 / 10).");
 			// Türkçe ekranlar (İngilizceleri DukkanTest / BuyuTest görüntülerinde)
 			try (var dunya = context.worldBuilder().create()) { // eşya simgeleri dünya olmadan çizilemez
 				dunya.getConnection().waitForChunksRender();
@@ -56,8 +56,8 @@ public class DilTest extends TestTabani {
 			// İngilizcede de json adları çevrili
 			dilSec(context, "en_us");
 			String en = context.computeOnClient(mc -> com.kuzencraft.sampiyonlar.Ceviri.esyaAdi("uzun_kilic").getString());
-			if (!en.equals("Iron Shortblade")) hatalar.add("en esya adi: " + en);
-			sampiyonKontrol(context, "Dark Sorcerer", "Wicked Orb", "The Dark Sorcerer is banned this match.", "Not enough gold (5 / 10).");
+			if (!en.equals("Long Sword")) hatalar.add("en esya adi: " + en);
+			sampiyonKontrol(context, "Veigar", "Baleful Strike", "Veigar is banned this match.", "Not enough gold (5 / 10).");
 		} finally {
 			dilSec(context, "en_us");
 		}

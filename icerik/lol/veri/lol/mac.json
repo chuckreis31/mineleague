@@ -49,9 +49,79 @@
   "fiskiyeEnerjiOrani": 0.03,
   "mcDusmanFiskiyeHasari": 4,
   "mcLobiIstekSuresi": 10,
-  "_botSecim": "Şampiyon seçiminde botlar takımlarındaki insanların hepsi kilitledikten sonra seçer (insan önce). Seçim süresi dolduğunda kilitlemeyen insana LoL'deki gibi ön seçimi (yoksa rastgele) verilir; kilitlemeyen bot varsa mcBotSecimSuresi sn ek süre başlar (botlar seçsin), sonra maç başlar.",
-  "mcBotSecimSuresi": 8,
+  "_secimSirasi": "Sıralı seçim (Ar-Ge 23 A12-A14; wiki Draft Pick + Team drafting, wiki.leagueoflegends.com, 01.12.2026): secimSirasi = her turda seçen kişi sayısı, mavi takım ilk seçer, takımlar sırayla (1-2-2-2-2-1); secimTuruSuresi = tur başına süre (\"30s for 6 turns\"); sonlandirmaSuresi = seçimler bitince son hazırlık (Finalization 30 sn); takasIstekSuresi = takas isteği en çok bu kadar sürer (\"They last up to 30 seconds\"); takasKapanis = son hazırlığın son bu kadar saniyesinde takas istenemez, bekleyenler düşer. Bir şampiyon maçta bir kez (\"Each champion can only exist once in every match\"). LoL'de süresi dolan seçim maçı dağıtır; mc uyarlaması: ön seçim, yoksa rastgele kilitlenir (botlar kendi turunda seçer). mcSonBekleme = takas edebilecek kimse yoksa (hiçbir takımda insan + en az iki kişi yok) son hazırlık yerine bekleme (sn).",
+  "secimSirasi": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    1
+  ],
+  "secimTuruSuresi": 30,
+  "sonlandirmaSuresi": 30,
+  "takasIstekSuresi": 30,
+  "takasKapanis": 5,
+  "mcSonBekleme": 3,
   "_vadiGiris": "Vadi normal dünyaya kuruluyken (Ar-Ge 13, mac/yerlesim/VadiGirisi): mcVadiGirisBeklemesi = alana giren oyuncuya giriş isteği (Maça katıl / Maç başlat) en sık bu kadar saniyede bir; mcVadiItmePayi = maç sürerken alana giren yabancının kenardan kaç blok dışarı konduğu.",
   "mcVadiGirisBeklemesi": 60,
-  "mcVadiItmePayi": 3
+  "mcVadiItmePayi": 3,
+  "rolGorevi": {
+    "puanAralik": 1,
+    "pasifPuan": 2,
+    "minyonPuan": 15,
+    "katilimPuan": 100,
+    "yapiPuan": 50,
+    "_ust": "Wiki Role Quests + Yama 26.9 & 26.12 (leagueoflegends.com): seviye tavanı 20 + 600 TP; öldürme/asistte +80 sabit TP, diğer kaynaklardan +%11 TP; Işınlanma %35 azami can kalkanı (10 sn).",
+    "ust": {
+      "hedefPuan": 1200,
+      "seviyeTavani": 20,
+      "odulTp": 600,
+      "tpCarpan": 0.11,
+      "katilimTp": 80,
+      "isinlanmaKalkanOran": 0.35,
+      "isinlanmaKalkanSure": 10
+    },
+    "_orta": "Yama 26.9 & 26.11 (leagueoflegends.com): Güçlendirilmiş Geri Çağırma kalktı, yerine +%8 bonus SG ve +%8 YG geldi.",
+    "orta": {
+      "hedefPuan": 1350,
+      "bonusAdOran": 0.08,
+      "apOran": 0.08
+    },
+    "_orman": "Yama 26.1 (leagueoflegends.com): Primal Smite + büyük canavarda +10 altın ve +10 TP + orman/nehirde +%4 hareket hızı (savaş dışında +%8).",
+    "orman": {
+      "kampEkAltin": 10,
+      "kampEkTp": 10,
+      "hizSavas": 0.04,
+      "hizSavasDisi": 0.08,
+      "savasDisiSure": 5,
+      "mcOrmanYaricap": 14,
+      "mcNehirYaricap": 12
+    },
+    "_alt": "Wiki Role Quests → Bot Lane (V26.01: +300 altın, minyon başına +2, öldürme/asist başına +50; V26.09: 50 → 40). Ek altın yüzde değil sabittir ve ödül (bounty) birikimine girmez (wiki Champion gold bounties: altın üreten etkiler sayılmaz). Çizme yuvası (wiki: 'The Role Quest slot is now reserved for any equipped Boots item. Any Boots item in the inventory at the time of quest completion will be moved to this slot.'; Boots: 'thus freeing up a slot', 'also takes place proactively upon equipping any Boots item'): sayısı yok, kod mac/Dukkan.gorevYuvasiAc.",
+    "alt": {
+      "hedefPuan": 1350,
+      "odulAltin": 300,
+      "minyonEkAltin": 2,
+      "katilimEkAltin": 40
+    },
+    "destek": {
+      "kontrolFiyat": 40
+    }
+  },
+  "usKorumasi": {
+    "donemSn": 840,
+    "hizIlkOncesi": 0.8,
+    "hizSonOncesi": 0.4,
+    "hizIlkSonrasi": 1.5,
+    "hizSonSonrasi": 0.65,
+    "azalmaSn": 4,
+    "savasYok": 5,
+    "enUzunSn": 25,
+    "_mc": "mc* = Minecraft uyarlaması (blok / tick): mcAdimTick = denetim ve hız yenileme aralığı; koridor hizası = üsten en uzak ayakta dost yapının mesafesi − mcHizaPayi (yapı sayılması için en az mcYapiEnAzMesafe uzakta olmalı); hiç yapı yoksa üsten mcYapisizMesafe blok sonra biter.",
+    "mcAdimTick": 5,
+    "mcYapiEnAzMesafe": 15,
+    "mcHizaPayi": 3,
+    "mcYapisizMesafe": 120
+  }
 }

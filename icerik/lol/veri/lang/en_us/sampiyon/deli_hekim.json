@@ -1,15 +1,15 @@
 {
 	"sampiyonlar.yuk.deli_hekim": "♥ %s s",
-	"sampiyonlar.sampiyon.deli_hekim": "Mad Medic",
+	"sampiyonlar.sampiyon.deli_hekim": "Dr. Mundo",
 	"sampiyonlar.sampiyon.deli_hekim.rol": "Tank · Fighter",
-	"sampiyonlar.sampiyon.deli_hekim.yetenek.0": "Rusty Cleaver",
-	"sampiyonlar.sampiyon.deli_hekim.yetenek.1": "Crackling Pulse",
-	"sampiyonlar.sampiyon.deli_hekim.yetenek.2": "Splint Smack",
-	"sampiyonlar.sampiyon.deli_hekim.yetenek.3": "Miracle Tonic",
+	"sampiyonlar.sampiyon.deli_hekim.yetenek.0": "Infected Bonesaw",
+	"sampiyonlar.sampiyon.deli_hekim.yetenek.1": "Heart Zapper",
+	"sampiyonlar.sampiyon.deli_hekim.yetenek.2": "Blunt Force Trauma",
+	"sampiyonlar.sampiyon.deli_hekim.yetenek.3": "Maximum Dosage",
 	"sampiyonlar.sampiyon.deli_hekim.yetenek.0.aciklama": "50-90 health: throw a bonesaw; the first enemy takes 20-30%% of its current health (at least 80-280) as magic and is slowed by 40%% for 2 s. On hit half the cost is refunded, all of it on champions/monsters. (4 s)",
 	"sampiyonlar.sampiyon.deli_hekim.yetenek.1.aciklama": "8%% of current health: for 3 s deal 5-20 magic around you every 0.25 s; 80-95%% of damage you take becomes grey health (25%% after 0.75 s). Recast or let it end: 20-80 (+7%% of bonus health) magic and heal 50%% of the grey health (100%% if you hit a champion). (17-15 s)",
 	"sampiyonlar.sampiyon.deli_hekim.yetenek.2.aciklama": "Passive: AD equal to 2-3.2%% of your max health. 10-70 health: your next attack deals +5-45 to +7-63 (+5-7%% of bonus health) physical based on your missing health; 40%% more against minions and monsters. (9-6 s)",
 	"sampiyonlar.sampiyon.deli_hekim.yetenek.3.aciklama": "For 10 s: gain max health equal to 15-25%% of your missing health, 15-35%% move speed, and regenerate 20-60%% of your max health. At rank 3, +5%% per nearby enemy champion. (120 s)",
-	"sampiyonlar.sampiyon.deli_hekim.pasif": "Bad Patient",
+	"sampiyonlar.sampiyon.deli_hekim.pasif": "Goes Where He Pleases",
 	"sampiyonlar.sampiyon.deli_hekim.pasif.aciklama": "You have no mana; abilities cost health. Every 60-15 s you shrug off the next stun/root/knock-up: you lose 4%% of current health and drop a potion canister. Picking it up heals 4%% of max health and cuts the cooldown by 15 s; an enemy champion stepping on it breaks it. Regenerate 0.4-2.3%% of max health per 5 s."
 }

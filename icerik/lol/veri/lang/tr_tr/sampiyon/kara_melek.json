@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.kara_melek": "Kara Melek",
+	"sampiyonlar.sampiyon.kara_melek": "Morgana",
 	"sampiyonlar.sampiyon.kara_melek.rol": "Destek · Büyücü",
-	"sampiyonlar.sampiyon.kara_melek.yetenek.0": "Gece Kelepçesi",
-	"sampiyonlar.sampiyon.kara_melek.yetenek.1": "Izdırap Bataklığı",
-	"sampiyonlar.sampiyon.kara_melek.yetenek.2": "Kuzgun Örtüsü",
-	"sampiyonlar.sampiyon.kara_melek.yetenek.3": "Eziyet Zincirleri",
+	"sampiyonlar.sampiyon.kara_melek.yetenek.0": "Karanlık Bağ",
+	"sampiyonlar.sampiyon.kara_melek.yetenek.1": "Işkence Gölgesi",
+	"sampiyonlar.sampiyon.kara_melek.yetenek.2": "Kara Kalkan",
+	"sampiyonlar.sampiyon.kara_melek.yetenek.3": "Ruh Prangaları",
 	"sampiyonlar.sampiyon.kara_melek.yetenek.0.aciklama": "Düz bir gölge küresi atarsın: ilk düşman 80-300 (+%%90 YG) büyü alır ve 2-3 sn köklenir. (10 sn)",
 	"sampiyonlar.sampiyon.kara_melek.yetenek.1.aciklama": "Yere 5 sn gölge havuzu: içindeki düşmanlar 0,5 sn'de bir 9-35 (+%%10 YG) büyü alır, eksik canlarına göre iki katına kadar. Canavarlara %%170. (12 sn)",
 	"sampiyonlar.sampiyon.kara_melek.yetenek.2.aciklama": "Dosta/kendine 5 sn büyü kalkanı: 100-320 (+%%70 YG) büyü hasarını emer ve kırılana kadar kitle kontrolden korur. (26-16 sn)",
 	"sampiyonlar.sampiyon.kara_melek.yetenek.3.aciklama": "Çevrendeki (575) düşman şampiyonları zincirlersin: 200-350 (+%%80 YG) büyü, %%20 yavaşlatma; sen %%20-60 hızlanırsın. 3 sn sonra 625 birimden uzaklaşamayanlar aynı hasarı alır ve 1,5-2 sn sersemler. (120-100 sn)",
-	"sampiyonlar.sampiyon.kara_melek.pasif": "Gölge Susuzluğu",
+	"sampiyonlar.sampiyon.kara_melek.pasif": "Ruh Emme",
 	"sampiyonlar.sampiyon.kara_melek.pasif.aciklama": "Şampiyonlara ve büyük canavarlara verdiğin yetenek hasarının %%18'i kadar iyileşirsin; her seferinde Işkence Gölgesi'nin kalan beklemesi toplamın %%5'i kadar azalır."
 }

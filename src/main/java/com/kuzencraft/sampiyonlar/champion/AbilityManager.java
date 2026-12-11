@@ -59,10 +59,14 @@ public final class AbilityManager {
 		HedefliAtis.init(); // Parti 15
 		Kamuflaj.init(); // Parti 16
 		Yutma.init(); // Parti 16
+		Bag.init(); // Parti 18
+		Donusum.init(); // Parti 21
+		KitOdunc.init(); // Parti 24
 		ServerTickEvents.END_SERVER_TICK.register(com.kuzencraft.sampiyonlar.stat.EsyaPasifleri::tick);
 		Zamanlayici.init(); // EsyaPasifleri'nin ardından: eşya pasiflerinin gecikmeli işleri eskisi gibi en sonda
 
 		OyuncuCikisi.dinle("yetenek durumu", oyuncu -> {
+			HataKalkani.calistir("çıkış: ödünç kit", () -> KitOdunc.bitir(oyuncu, KitOdunc.Neden.SIFIRLAMA)); // eşyalar / statlar sahibine dönsün
 			// Maçtaki oyuncunun durumu (seviye, TP, dereceler, mana, eşya bonusları, beklemeler) UUID ile saklanır:
 			// düşüp geri gelen kaldığı yerden devam eder (mac/YenidenBaglanma). Maç bitince Mac temizler.
 			if (!com.kuzencraft.sampiyonlar.mac.Mac.mactaMi(oyuncu)) DURUMLAR.remove(oyuncu.getUUID());
@@ -80,8 +84,8 @@ public final class AbilityManager {
 	 */
 	public static void olumBildir(LivingEntity olen, DamageSource kaynak) {
 		HataKalkani.calistir("katılım ölüm", () -> Katilim.oldu(olen, kaynak));
-		for (Champion c : ChampionRegistry.all()) {
-			HataKalkani.calistir(c.id() + ".oldu", () -> c.oldu(olen, kaynak));
+		for (ChampionRegistry.Dinleyici d : ChampionRegistry.olduDinleyicileri()) {
+			HataKalkani.calistir(d.etiket(), () -> d.sampiyon().oldu(olen, kaynak));
 		}
 		if (olen instanceof ServerPlayer p) oyuncuOldu(p);
 	}
@@ -96,6 +100,10 @@ public final class AbilityManager {
 		Hareket.durdur(oyuncu, Hareket.Kesilme.OLUM);
 		Zamanlayici.temizle(oyuncu);
 		HataKalkani.calistir("ölüm: eşya", () -> com.kuzencraft.sampiyonlar.stat.EsyaPasifleriTank.oldu(oyuncu)); // Şan yükü gider
+		HataKalkani.calistir("ölüm: fiziksel eşya", () -> com.kuzencraft.sampiyonlar.stat.EsyaPasifleriFiziksel.oldu(oyuncu));
+		HataKalkani.calistir("ölüm: üs koruması", () -> com.kuzencraft.sampiyonlar.mac.UsKorumasi.oldu(oyuncu));
+		// Ödünç kit (KitOdunc): sahibi ölünce biter (misafir şampiyonun olunce + birakildi'si orada)
+		HataKalkani.calistir("ölüm: ödünç kit", () -> KitOdunc.bitir(oyuncu, KitOdunc.Neden.OLUM));
 		PlayerState s = DURUMLAR.get(oyuncu.getUUID());
 		if (s != null) HataKalkani.oyuncu(oyuncu, s.sampiyon.id() + ".olunce", () -> s.sampiyon.olunce(oyuncu, s));
 	}
@@ -114,6 +122,7 @@ public final class AbilityManager {
 	 * {@link Champion#birakildi}) sıfırlanır; seviye, eşya ve mana ({@link PlayerState#statlar}) kalır.
 	 */
 	public static void yetenekDurumunuSifirla(ServerPlayer oyuncu) {
+		HataKalkani.calistir("sıfırlama: ödünç kit", () -> KitOdunc.bitir(oyuncu, KitOdunc.Neden.SIFIRLAMA));
 		PlayerState eski = DURUMLAR.get(oyuncu.getUUID());
 		if (eski == null) return;
 		HataKalkani.calistir(eski.sampiyon.id() + ".birakildi", () -> eski.sampiyon.birakildi(oyuncu));
@@ -129,8 +138,21 @@ public final class AbilityManager {
 		SON_GONDERILEN.remove(oyuncu);
 	}
 
-	/** Oyuncunun güncel durumunu döndürür; şampiyon değiştiyse durumu sıfırlar. */
+	/**
+	 * Oyuncunun güncel <b>etkin</b> durumunu döndürür; şampiyon değiştiyse durumu sıfırlar. Oyuncu başka bir şampiyonun kitini
+	 * tam kipte ödünç kullanıyorsa ({@link KitOdunc}; Viego'nun ele geçirmesi) bu <b>ödünç kitin durumudur</b>: şampiyonu,
+	 * verisi, beklemeleri ve statları (çatal) ödünç şampiyonundur. Oyuncunun kendi şampiyonu {@link #asilDurum}.
+	 */
 	public static PlayerState durum(ServerPlayer oyuncu) {
+		PlayerState s = asilDurum(oyuncu);
+		return s == null ? null : KitOdunc.etkin(oyuncu, s);
+	}
+
+	/**
+	 * Oyuncunun <b>kendi</b> şampiyonunun durumu (ödünç kit sürse de): kimlik soran kod (duyuru, minimap, ölüm özeti) ve
+	 * ödünç alan şampiyonun kendi kodu bunu kullanır. Ödünç yokken {@link #durum} ile aynıdır.
+	 */
+	public static PlayerState asilDurum(ServerPlayer oyuncu) {
 		Champion c = ChampionRegistry.get(oyuncu.getAttached(Sampiyonlar.SECILI_SAMPIYON));
 		if (c == null) {
 			DURUMLAR.remove(oyuncu.getUUID());
@@ -146,11 +168,19 @@ public final class AbilityManager {
 
 	/** Oyuncu çevrimiçiyse ve bu şampiyonsa durumunu verir; değilse null. */
 	public static PlayerState durumVarsa(ServerPlayer oyuncu, Champion c) {
+		KitOdunc.Kayit od = KitOdunc.kayit(oyuncu); // ödünç kit: misafir şampiyonun dinleyicileri (oldu, herhangiHasar) de bulsun
+		if (od != null && od.misafir.sampiyon == c) return od.misafir;
 		PlayerState s = DURUMLAR.get(oyuncu.getUUID());
 		return s != null && s.sampiyon == c ? s : null;
 	}
 
+	/** HUD durum paketi bir sonraki tick'te kesin gönderilsin (ödünç kit başladı / bitti). */
+	static void hudYenile(ServerPlayer oyuncu) {
+		SON_GONDERILEN.remove(oyuncu.getUUID());
+	}
+
 	public static void sampiyonSec(ServerPlayer oyuncu, Champion c) {
+		HataKalkani.calistir("şampiyon seçimi: ödünç kit", () -> KitOdunc.bitir(oyuncu, KitOdunc.Neden.SIFIRLAMA));
 		PlayerState eski = DURUMLAR.get(oyuncu.getUUID());
 		if (eski != null) {
 			HataKalkani.calistir(eski.sampiyon.id() + ".birakildi", () -> eski.sampiyon.birakildi(oyuncu));
@@ -175,6 +205,7 @@ public final class AbilityManager {
 	 * stat ayarları), sonra yeni {@link PlayerState} (veri, yükler, beklemeler, statlar). Maç başı/sonu ({@link MacTemizligi}).
 	 */
 	public static void durumuYenile(ServerPlayer oyuncu) {
+		HataKalkani.calistir("durum yenileme: ödünç kit", () -> KitOdunc.bitir(oyuncu, KitOdunc.Neden.SIFIRLAMA));
 		PlayerState eski = DURUMLAR.get(oyuncu.getUUID());
 		if (eski != null) {
 			HataKalkani.calistir(eski.sampiyon.id() + ".birakildi", () -> eski.sampiyon.birakildi(oyuncu));
@@ -191,27 +222,41 @@ public final class AbilityManager {
 		PlayerState s = durum(oyuncu);
 		if (s != null) {
 			Arrays.fill(s.sayaclar, 0);
+			Donusum.beklemeleriSifirla(s);
 		}
+		KitOdunc.asilaDa(oyuncu, a -> Arrays.fill(a.sayaclar, 0));
 	}
 
 	/** Basılı tutulabilen yeteneğin tuşu bırakıldı ({@link Champion#tutulabilir}). */
 	public static void tusBirakildi(ServerPlayer oyuncu, int slot) {
-		PlayerState s = durum(oyuncu);
-		if (s == null || slot < 0 || slot > 3 || !s.sampiyon.tutulabilir(slot) || com.kuzencraft.sampiyonlar.mac.Izleyiciler.izleyiciMi(oyuncu)) return;
+		if (slot < 0 || slot > 3) return;
+		PlayerState s = yuvaDurumu(oyuncu, slot);
+		if (s == null || !s.sampiyon.tutulabilir(slot) || com.kuzencraft.sampiyonlar.mac.Izleyiciler.izleyiciMi(oyuncu)) return;
 		Baglam.calistir(oyuncu, s.sampiyon.id() + ".tusBirakildi(" + slot + ")",
 				() -> AtilmaEngeli.kullanimda(oyuncu, () -> s.sampiyon.tusBirakildi(oyuncu, s, slot)));
+	}
+
+	/** Bu yuvanın tuşunun gittiği durum: ödünç kit sürerken yuvaya göre misafir ya da asıl ({@link KitOdunc.Kayit#yuvaDurumu}). */
+	public static PlayerState yuvaDurumu(ServerPlayer oyuncu, int slot) {
+		PlayerState etkin = durum(oyuncu);
+		KitOdunc.Kayit od = KitOdunc.kayit(oyuncu);
+		return etkin == null || od == null ? etkin : od.yuvaDurumu(slot);
 	}
 
 	public static void useAbility(ServerPlayer oyuncu, YetenekKullanPayload p) {
 		int slot = p.slot();
 		if (slot < 0 || slot > 3 || !oyuncu.isAlive() || oyuncu.isSpectator()) return;
 		if (com.kuzencraft.sampiyonlar.mac.Izleyiciler.izleyiciMi(oyuncu)) return; // maçın izleyicisi (hakem dahil) yetenek kullanamaz
-		PlayerState s = durum(oyuncu);
+		PlayerState s = yuvaDurumu(oyuncu, slot);
 		if (s == null) {
 			oyuncu.sendOverlayMessage(Component.translatable("sampiyonlar.yetenek.once_sec"));
 			return;
 		}
 		Champion c = s.sampiyon;
+		// Ödünç kit (KitOdunc): asıl şampiyonun serbest yuvası (Viego: Kederli Yürek) öğrenilmemiş de olsa açık, bedelsiz,
+		// kendi beklemesinden bağımsız; yalnız ödüncün başındaki kısa kilidi bekler
+		KitOdunc.Kayit od = KitOdunc.kayit(oyuncu);
+		boolean serbest = od != null && od.serbest(slot);
 		if (KitleKontrol.sersemMi(oyuncu)) {
 			oyuncu.sendOverlayMessage(Component.translatable("sampiyonlar.yetenek.sersem"));
 			return;
@@ -226,24 +271,26 @@ public final class AbilityManager {
 			return;
 		}
 		com.kuzencraft.sampiyonlar.stat.Statlar st = s.statlar;
-		if (st != null && st.derece[slot] == 0) {
+		if (!serbest && !s.ogrenildi(slot)) { // dönüşümlüde derecenin geldiği yuva (Parti 21)
 			oyuncu.sendOverlayMessage(Component.translatable("sampiyonlar.yetenek.ogrenilmedi", com.kuzencraft.sampiyonlar.Ceviri.yetenekAdi(c, slot)));
 			return;
 		}
-		double manaBedeli = st == null ? 0 : com.kuzencraft.sampiyonlar.stat.StatMotoru.manaBedeli(s, slot);
-		boolean tekrar = s.sayaclar[slot] > 0 && c.tekrarKullanilabilir(oyuncu, s, slot);
+		double manaBedeli = st == null || serbest ? 0 : com.kuzencraft.sampiyonlar.stat.StatMotoru.manaBedeli(s, slot);
+		int bekleyen = serbest ? KitOdunc.serbestKilit(oyuncu) : s.sayaclar[slot];
+		boolean tekrar = bekleyen > 0 && c.tekrarKullanilabilir(oyuncu, s, slot);
 		if (st != null && !tekrar && st.veri.kaynak.bedelli() && st.mana < manaBedeli) {
 			String ad = st.veri.kaynak == com.kuzencraft.sampiyonlar.stat.LolVeri.Kaynak.ENERJI ? "enerji" : "mana";
 			oyuncu.sendOverlayMessage(Component.translatable("sampiyonlar.yetenek.yetersiz_" + ad, (int) st.mana, (int) manaBedeli));
 			return;
 		}
-		if (!tekrar && !CanBedeli.yeterli(oyuncu, s, slot)) { // can bedeli (json "kaynak": "CAN")
+		if (!tekrar && !serbest && !CanBedeli.yeterli(oyuncu, s, slot)) { // can bedeli (json "kaynak": "CAN")
 			oyuncu.sendOverlayMessage(Component.translatable("sampiyonlar.yetenek.yetersiz_can", (int) oyuncu.getHealth(), (int) Math.ceil(CanBedeli.bedel(oyuncu, s, slot))));
 			return;
 		}
-		if (s.sayaclar[slot] > 0 && !c.tekrarKullanilabilir(oyuncu, s, slot)) {
+		if (bekleyen > 0 && !tekrar) {
 			oyuncu.sendOverlayMessage(Component.translatable("sampiyonlar.yetenek.hazir_degil",
-					com.kuzencraft.sampiyonlar.Ceviri.yetenekAdi(c, slot), String.format("%.1f", s.sayaclar[slot] / 20.0)));
+					com.kuzencraft.sampiyonlar.Ceviri.yetenekAdi(c, slot), String.format("%.1f", bekleyen / 20.0)));
+			com.kuzencraft.sampiyonlar.mac.Sesler.arayuz(oyuncu, com.kuzencraft.sampiyonlar.mac.ModSesleri.HAZIR_DEGIL, 0.5F, 1.0F);
 			return;
 		}
 		// LoL: köklü / yere bağlı birim hareket yeteneği (atılma, ışınlanma, sıçrama) kullanamaz; yetenek hiç çalışmaz,
@@ -265,12 +312,17 @@ public final class AbilityManager {
 		boolean[] kullanildi = {false};
 		// Bağlam: bu yetenekten gelen iyileştirme / kalkan (maç sonu) ve kalkan / kitle kontrol (rünler: Peri, Artçı Sarsıntı...) bu oyuncunun
 		com.kuzencraft.sampiyonlar.stat.EsyaPasifleriBuyucu.yetenekBasliyor(oyuncu, slot); // Ebedilik, Uzak Atış, Denetim
-		Baglam.calistir(oyuncu, c.id() + ".kullan(" + slot + ")",
-				() -> AtilmaEngeli.kullanimda(oyuncu, () -> kullanildi[0] = c.kullan(oyuncu, s, slot, yonF)));
+		Hedefleme.baslat(p.yalnizSampiyon(), p.kendine());
+		try {
+			Baglam.calistir(oyuncu, c.id() + ".kullan(" + slot + ")",
+					() -> AtilmaEngeli.kullanimda(oyuncu, () -> kullanildi[0] = c.kullan(oyuncu, s, slot, yonF)));
+		} finally {
+			Hedefleme.bitir();
+		}
 		if (kullanildi[0]) {
 			com.kuzencraft.sampiyonlar.mac.GeriCagir.iptal(oyuncu, "yetenek");
 			if (slot == 3) com.kuzencraft.sampiyonlar.mac.EjderRuhu.ultiKullanildi(oyuncu); // Bulut ruhu
-			if (!tekrar) { // tekrar basış (ikinci aşama) bedelsiz: yeterlilik de yukarıda yalnız ilk basışta sorulur
+			if (!tekrar && !serbest) { // tekrar basış (ikinci aşama) bedelsiz: yeterlilik de yukarıda yalnız ilk basışta sorulur
 				if (st != null) st.mana = Math.max(0, st.mana - manaBedeli);
 				CanBedeli.ode(oyuncu, s, slot);
 			}
@@ -278,9 +330,11 @@ public final class AbilityManager {
 			// Yetenek hızı (eşyalar): bekleme × 100 / (100 + yetenek hızı); ultiye ayrıca ulti yetenek hızı (Kin Kitabı)
 			double hiz = st == null ? 0 : st.bonus("yetenekHizi") + (slot == 3 ? st.bonus("ultiYetenekHizi") : st.bonus("temelYetenekHizi"));
 			hiz += com.kuzencraft.sampiyonlar.stat.EsyaPasifleriBuyucu.yetenekHiziEki(oyuncu, slot); // Denetim (Hükümdar Fermanı)
-			int b = (int) Math.round(c.bekleme(slot, s) * Ayarlar.get().bekleme(c.id()) * 100 / (100 + hiz));
-			s.sayaclar[slot] = b;
-			s.maksSayaclar[slot] = b;
+			if (!serbest) { // serbest yuva şampiyonun asıl beklemesini başlatmaz
+				int b = (int) Math.round(c.bekleme(slot, s) * Ayarlar.get().bekleme(c.id()) * 100 / (100 + hiz));
+				s.sayaclar[slot] = b;
+				s.maksSayaclar[slot] = b;
+			}
 			// Başkaları kol sallamasını görür; oyuncunun kendisi birinci şahıs büyü animasyonunu oynatır
 			oyuncu.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
 			if (ServerPlayNetworking.canSend(oyuncu, EfektPayload.TYPE)) {
@@ -296,18 +350,26 @@ public final class AbilityManager {
 			for (int i = 0; i < 4; i++) {
 				if (s.sayaclar[i] > 0) s.sayaclar[i]--;
 			}
+			// Ödünç kit: park edilmiş asıl şampiyonun beklemeleri de işler (LoL: Viego'nun kendi beklemeleri ele geçirmede sürer)
+			KitOdunc.asilaDa(oyuncu, a -> {
+				for (int i = 0; i < 4; i++) if (a.sayaclar[i] > 0) a.sayaclar[i]--;
+			});
+			Donusum.tick(oyuncu, s); // öbür formun beklemeleri de işler (Parti 21)
 			com.kuzencraft.sampiyonlar.stat.EsyaPasifleriBuyucu.beklemeIlerlet(oyuncu, s.sayaclar); // Somut Mana
 			if (oyuncu.isAlive() && !oyuncu.isSpectator()) { // maçta ölü = izleyici (isAlive doğru kalır)
 				Baglam.icinde(oyuncu, () -> { // kalkan: init'teki "şampiyon tick"
 					s.sampiyon.tick(oyuncu, s);
+					KitOdunc.asilaDa(oyuncu, a -> a.sampiyon.tick(oyuncu, a)); // asıl şampiyon da yaşar (kendi pasifi, süreleri)
 					Zamanlayici.calistir(oyuncu); // gecikmeli işler aynı bağlamda
 				});
 			} else {
 				Zamanlayici.temizle(oyuncu); // ölü: bekleyen işler dirilince patlamasın
 			}
-			com.kuzencraft.sampiyonlar.stat.StatMotoru.tick(oyuncu, s);
+			PlayerState guncel = durum(oyuncu); // asıl şampiyonun tick'i ödüncü bitirmiş / başlatmış olabilir
+			if (guncel != null) com.kuzencraft.sampiyonlar.stat.StatMotoru.tick(oyuncu, guncel);
 		}
-		senkronla(oyuncu, s);
+		KitOdunc.tick(oyuncu); // süre + HUD paketi
+		senkronla(oyuncu, durum(oyuncu));
 	}
 
 	private static void hasarSonrasi(LivingEntity hedef, DamageSource kaynak, float temelHasar, float alinanHasar, boolean engellendi) {
@@ -319,14 +381,15 @@ public final class AbilityManager {
 			com.kuzencraft.sampiyonlar.mac.GeriCagir.iptal(vurulan, "hasar");
 		}
 		if (!engellendi) {
-			for (Champion c : ChampionRegistry.all()) {
-				HataKalkani.calistir(c.id() + ".herhangiHasar", () -> c.herhangiHasar(hedef, kaynak, alinanHasar));
+			for (ChampionRegistry.Dinleyici d : ChampionRegistry.herhangiHasarDinleyicileri()) {
+				HataKalkani.calistir(d.etiket(), () -> d.sampiyon().herhangiHasar(hedef, kaynak, alinanHasar));
 			}
 		}
 		if (engellendi || !(kaynak.getEntity() instanceof ServerPlayer oyuncu) || hedef == oyuncu) return;
 		PlayerState s = durum(oyuncu);
 		if (s == null || com.kuzencraft.sampiyonlar.stat.Hasar.yetenekAktif()) return;
 		HataKalkani.oyuncu(oyuncu, s.sampiyon.id() + ".vurdu", () -> s.sampiyon.vurdu(oyuncu, s, hedef, kaynak, alinanHasar));
+		KitOdunc.asilaDa(oyuncu, a -> HataKalkani.oyuncu(oyuncu, a.sampiyon.id() + ".vurdu", () -> a.sampiyon.vurdu(oyuncu, a, hedef, kaynak, alinanHasar)));
 	}
 
 	/**
@@ -365,18 +428,36 @@ public final class AbilityManager {
 	}
 
 	private static void senkronla(ServerPlayer oyuncu, PlayerState s) {
+		if (!ServerPlayNetworking.canSend(oyuncu, DurumPayload.TYPE)) return;
 		DurumPayload p;
 		if (s == null) {
 			p = DurumPayload.BOS;
 		} else {
 			Champion c = s.sampiyon;
+			int[] akt = c.hudAktifSureler(s);
+			int[] sayac = s.sayaclar.clone(), maks = s.maksSayaclar.clone();
+			// Ödünç kit: misafire gitmeyen yuvaların beklemesi asıl şampiyondan (serbest yuvada yalnız baştaki kilit)
+			KitOdunc.Kayit od = KitOdunc.kayit(oyuncu);
+			if (od != null && od.misafir == s) {
+				int[] asilAkt = od.asil.sampiyon.hudAktifSureler(od.asil);
+				akt = akt.clone();
+				for (int i = 0; i < 4; i++) {
+					if (od.yuvaDurumu(i) == s) continue;
+					boolean serbest = od.serbest(i);
+					sayac[i] = serbest ? KitOdunc.serbestKilit(oyuncu) : od.asil.sayaclar[i];
+					maks[i] = serbest ? Math.max(1, od.ayar.serbestKilit()) : od.asil.maksSayaclar[i];
+					if (i < akt.length) akt[i] = i < asilAkt.length ? asilAkt[i] : 0;
+				}
+			}
+			List<Integer> aktListe = akt.length == 4
+					? List.of(akt[0], akt[1], akt[2], akt[3])
+					: Arrays.stream(akt).boxed().toList();
 			p = new DurumPayload(c.id(),
-					List.of(s.sayaclar[0], s.sayaclar[1], s.sayaclar[2], s.sayaclar[3]),
-					List.of(s.maksSayaclar[0], s.maksSayaclar[1], s.maksSayaclar[2], s.maksSayaclar[3]),
-					c.hudYuk(oyuncu, s), Arrays.stream(c.hudAktifSureler(s)).boxed().toList());
+					List.of(sayac[0], sayac[1], sayac[2], sayac[3]),
+					List.of(maks[0], maks[1], maks[2], maks[3]),
+					c.hudYuk(oyuncu, s), aktListe);
 		}
 		if (p.equals(SON_GONDERILEN.get(oyuncu.getUUID()))) return;
-		if (!ServerPlayNetworking.canSend(oyuncu, DurumPayload.TYPE)) return;
 		ServerPlayNetworking.send(oyuncu, p);
 		SON_GONDERILEN.put(oyuncu.getUUID(), p);
 	}

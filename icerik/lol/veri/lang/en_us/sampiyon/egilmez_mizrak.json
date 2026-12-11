@@ -1,0 +1,16 @@
+{
+	"sampiyonlar.sampiyon.egilmez_mizrak": "Pantheon",
+	"sampiyonlar.sampiyon.egilmez_mizrak.rol": "Fighter · Assassin",
+	"sampiyonlar.sampiyon.egilmez_mizrak.yetenek.0": "Comet Spear",
+	"sampiyonlar.sampiyon.egilmez_mizrak.yetenek.0.aciklama": "Tap the key to thrust your spear 10 blocks ahead; hold it (after 0.35 s) and release to hurl it 21 blocks: 70-190 (+115%% bonus AD) physical (hurl +50%% AP; targets after the first take 50%%). Against targets below 20%% health: 155-455 (+230%% bonus AD). The thrust refunds 60%% of the cooldown. Empowered: +20-240 (+115%% bonus AD). (11-8 s)",
+	"sampiyonlar.sampiyon.egilmez_mizrak.yetenek.1": "Shield Vault",
+	"sampiyonlar.sampiyon.egilmez_mizrak.yetenek.1.aciklama": "Leap at the enemy in your crosshair: on arrival deal 6-8%% of its max health as physical and stun it for 1 s. Empowered: your next basic attack within 4 s strikes 3 times (each 40-55%% AD). (13-9 s)",
+	"sampiyonlar.sampiyon.egilmez_mizrak.yetenek.2": "Aegis Assault",
+	"sampiyonlar.sampiyon.egilmez_mizrak.yetenek.2.aciklama": "Brace your shield toward where you look for 1.5 s: you are immune to non-tower damage from that direction and strike the cone in front every 0.25 s (100%% AD in total). At the end (or when recast) slam with your shield: 55-255 (+150%% bonus AD) physical. Empowered: 5-30 armor and magic resist for 4 s and 60%% move speed for 1.5 s. (22-18 s)",
+	"sampiyonlar.sampiyon.egilmez_mizrak.yetenek.3": "Grand Starfall",
+	"sampiyonlar.sampiyon.egilmez_mizrak.yetenek.3.aciklama": "Passive: 10-30%% armor penetration. Pick a point on the map (98 blocks): gather your strength for 2 s, then leap into the sky (untargetable): your spear falls first (Comet Spear damage, 50%% slow for 2 s), then you crash down like a meteor: 300-700 (+100%% AP) magic, halved at the edge. If the preparation is interrupted the cooldown is 30 s. (180-150 s)",
+	"sampiyonlar.sampiyon.egilmez_mizrak.pasif": "Mortal Will",
+	"sampiyonlar.sampiyon.egilmez_mizrak.pasif.aciklama": "Every basic attack and ability grants 1 stack. At 5 stacks your next Comet Spear, Shield Vault or Aegis Assault consumes them and is empowered. Full stacks on respawn, after a completed recall and on landing from Grand Starfall.",
+	"sampiyonlar.mesaj.egilmez_mizrak.hedef_yok": "Shield Vault: no enemy in range in your crosshair",
+	"sampiyonlar.yuk.egilmez_mizrak": "Mortal Will %s/%s"
+}

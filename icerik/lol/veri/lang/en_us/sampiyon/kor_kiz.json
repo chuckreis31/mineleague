@@ -1,17 +1,17 @@
 {
-	"sampiyonlar.sampiyon.kor_kiz": "Ember Girl",
+	"sampiyonlar.sampiyon.kor_kiz": "Annie",
 	"sampiyonlar.sampiyon.kor_kiz.rol": "Mage · Burst",
-	"sampiyonlar.sampiyon.kor_kiz.yetenek.0": "Ember Flick",
+	"sampiyonlar.sampiyon.kor_kiz.yetenek.0": "Disintegrate",
 	"sampiyonlar.sampiyon.kor_kiz.yetenek.0.aciklama": "Fireball at the enemy in your crosshair: 80-260 (+80%% AP) magic. On a kill the mana is refunded and the cooldown is halved. (4 s)",
-	"sampiyonlar.sampiyon.kor_kiz.yetenek.1": "Blazing Puff",
+	"sampiyonlar.sampiyon.kor_kiz.yetenek.1": "Incinerate",
 	"sampiyonlar.sampiyon.kor_kiz.yetenek.1.aciklama": "Breathe fire in a cone in front of you: 70-230 (+80%% AP) magic. (7 s)",
-	"sampiyonlar.sampiyon.kor_kiz.yetenek.2": "Cinder Cloak",
+	"sampiyonlar.sampiyon.kor_kiz.yetenek.2": "Molten Shield",
 	"sampiyonlar.sampiyon.kor_kiz.yetenek.2.aciklama": "Give an ally or yourself a 60-200 (+40%% AP) shield (3 s) and 20-50%% move speed that decays. While the shield lasts, each enemy that basic attacks it takes 25-65 (+40%% AP) magic damage once. (10 s)",
-	"sampiyonlar.sampiyon.kor_kiz.yetenek.3": "Teddy Inferno",
-	"sampiyonlar.sampiyon.kor_kiz.yetenek.3.aciklama": "Drop the fire bear at your aim point: 150-400 (+75%% AP) magic around it. The bear fights for 45 s (1150-4100 health) and burns those around it. Press again while it is out: it attacks the enemy in your crosshair. Passive: 10-20%% magic penetration. (130-100 s)",
-	"sampiyonlar.sampiyon.kor_kiz.pasif": "Spark Count",
+	"sampiyonlar.sampiyon.kor_kiz.yetenek.3": "Summon: Bear",
+	"sampiyonlar.sampiyon.kor_kiz.yetenek.3.aciklama": "Drop the fire bear at your aim point: 150-400 (+75%% AP) magic around it. The bear fights for 45 s (1275-4000 health) and burns those around it. Press again while it is out: it attacks the enemy in your crosshair. Passive: 10-20%% magic penetration. (130-100 s)",
+	"sampiyonlar.sampiyon.kor_kiz.pasif": "Pyromania",
 	"sampiyonlar.sampiyon.kor_kiz.pasif.aciklama": "Every 4th ability cast, your next damaging ability stuns the targets it hits for 1.25-1.75 s (sparks circling you show it is ready). The fire bear becomes enraged when it stuns.",
 	"sampiyonlar.mesaj.kor_kiz.ayi_saldiriyor": "The fire bear attacks!",
-	"sampiyonlar.yuk.kor_kiz.hazir": "🔥 Spark Count READY",
-	"sampiyonlar.yuk.kor_kiz": "🔥 Spark Count %s/4"
+	"sampiyonlar.yuk.kor_kiz.hazir": "🔥 Pyromania READY",
+	"sampiyonlar.yuk.kor_kiz": "🔥 Pyromania %s/4"
 }

@@ -136,7 +136,7 @@ public class BirimeAtilmaDuvarTest extends TestTabani {
 	}
 
 	/**
-	 * Roket Zıplayışı sürerken Sıçrama (LoL: "Minik Topçu can still use her abilities, summoner spells, and item actives during
+	 * Roket Zıplayışı sürerken Sıçrama (LoL: "Tristana can still use her abilities, summoner spells, and item actives during
 	 * Rocket Jump"; "Dashes are interrupted by ... blinks"): ışınlanma atılmayı bitirir, oyuncu eski hedefe geri çekilmez.
 	 */
 	private void atilirkenSicrama() {

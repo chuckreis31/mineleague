@@ -33,7 +33,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Buz Trolü (Buz Trolü esinli): mavi tüylü, iri dişli, buzdan bir sopa taşıyan dağ trolü; başında kırık buz tacı.
+ * Buz Trolü (Trundle esinli): mavi tüylü, iri dişli, buzdan bir sopa taşıyan dağ trolü; başında kırık buz tacı.
  * <ul>
  *   <li>Pasif – Trol Haracı: yakında ölen düşman birim, azami canının bir yüzdesi kadar seni iyileştirir.</li>
  *   <li>1 – Isırık: sonraki vuruşun ek fiziksel hasar verir, hedefi bir an yavaşlatır; saldırı gücünü çalarsın.</li>
@@ -60,7 +60,7 @@ public class BuzTrolu extends Champion {
 	private static final int ISIRIK = 0, DIYAR = 1, SUTUN = 2, BOYUNDURUK = 3;
 
 	public BuzTrolu() {
-		super("buz_trolu", "Buz Trolü");
+		super("buz_trolu", "Trundle");
 	}
 
 	/** Süren Boyunduruk. */
@@ -95,7 +95,7 @@ public class BuzTrolu extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Buzlu Kemirme", "Kırağı Zemini", "Ayaz Dikilitaşı", "Buzul Yağması"};
+		return new String[] {"Isırık", "Donmuş Diyar", "Buz Sütunu", "Boyunduruk"};
 	}
 
 	@Override
@@ -105,7 +105,7 @@ public class BuzTrolu extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Leş İştahı",
+		return new String[] {"Trol Haracı",
 				"Yakınında (1400 birim) ölen her düşman birim, azami canının %1,8-5,94'ü kadar seni iyileştirir."};
 	}
 

@@ -60,7 +60,7 @@ public class ZincirBekcisi extends Champion {
 	// Sayılar LoL verisinden (data/sampiyonlar/lol_degerleri.json)
 
 	public ZincirBekcisi() {
-		super("zincir_bekcisi", "Zincir Bekçisi");
+		super("zincir_bekcisi", "Thresh");
 	}
 
 	static final class Kafes {
@@ -97,7 +97,7 @@ public class ZincirBekcisi extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Pranga Kancası", "Sığınak Feneri", "Ters Zincir Savuruşu", "Hayalet Hücre"};
+		return new String[] {"Ölüm Hükmü", "Karanlık Geçit", "Savuruş", "Ruh Kafesi"};
 	}
 
 	@Override
@@ -118,7 +118,7 @@ public class ZincirBekcisi extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Ruh Defteri", "Yakınında ölen her düşmanın ruhunu toplarsın. Her ruh +1 zırh ve +1 yetenek gücü (sınırsız)."};
+		return new String[] {"Ruh Hasadı", "Yakınında ölen her düşmanın ruhunu toplarsın. Her ruh +1 zırh ve +1 yetenek gücü (sınırsız)."};
 	}
 
 	@Override
@@ -209,7 +209,7 @@ public class ZincirBekcisi extends Champion {
 					AbilityManager.ekHasar(oyuncu, h, hasar, com.kuzencraft.sampiyonlar.stat.Hasar.Tur.BUYU);
 					KitleKontrol.sersemlet(h, sersem);
 					// LoL: zincir bağlıyken (1,5 sn) Bekçi normal vuruş yapamaz ve 1 sn %20 yavaşlar
-					KitleKontrol.yavaslat(oyuncu, durum.tick(KANCA, "kendiYavasSure"), durum.d(KANCA, "kendiYavas"));
+					KitleKontrol.kendiYavaslat(oyuncu, durum.tick(KANCA, "kendiYavasSure"), durum.d(KANCA, "kendiYavas"));
 					// LoL: isabette kalan bekleme 2 sn kısalır
 					durum.sayaclar[KANCA] = Math.max(0, durum.sayaclar[KANCA] - iade);
 					// Kendine doğru çek (tamamen değil: aradaki mesafenin yarısı kadar); sersemken de çekilir.

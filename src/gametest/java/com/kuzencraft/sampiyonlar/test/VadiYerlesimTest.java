@@ -204,7 +204,7 @@ public class VadiYerlesimTest extends TestTabani {
 		kontrol("patlama: alandaki taş kalır, dışarıdaki kırılır", patlama, patlama.equals("true false"));
 
 		// Geçit camı: yerel kutu yerleşimle kayar; eski (yerel) yerindeki cam dünyada sıradan cam
-		Gecitler.Gecit g = Gecitler.GECITLER[0];
+		Gecitler.Gecit g = Gecitler.gecitler()[0];
 		BlockPos camYerel = new BlockPos(g.x0(), g.y0(), g.z0()), cam = YER.dunyaya(camYerel);
 		String gecit = s.computeOnServer(sv -> {
 			ServerLevel o = sv.overworld();
@@ -214,7 +214,7 @@ public class VadiYerlesimTest extends TestTabani {
 		kontrol("geçit: kaymış kutuda mavi, yerel yerinde değil", gecit, gecit.equals(g.takim() + " null true"));
 
 		// Nexus engeli: yapı dünyada kaymış yerde bulunur
-		NexusEngeli.Yapi yerelYapi = NexusEngeli.YAPILAR.get(0);
+		NexusEngeli.Yapi yerelYapi = NexusEngeli.yapilar().get(0);
 		String nexus = s.computeOnServer(sv -> {
 			NexusEngeli.Yapi y = NexusEngeli.yakin(sv.overworld(), yerelYapi.x() + 400, yerelYapi.z());
 			return y == null ? "yok" : y.x() + "," + y.z() + "," + y.zemin();

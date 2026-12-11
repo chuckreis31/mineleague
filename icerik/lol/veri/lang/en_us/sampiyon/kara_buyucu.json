@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.kara_buyucu": "Dark Sorcerer",
+	"sampiyonlar.sampiyon.kara_buyucu": "Veigar",
 	"sampiyonlar.sampiyon.kara_buyucu.rol": "Mage · Burst",
-	"sampiyonlar.sampiyon.kara_buyucu.yetenek.0": "Wicked Orb",
+	"sampiyonlar.sampiyon.kara_buyucu.yetenek.0": "Baleful Strike",
 	"sampiyonlar.sampiyon.kara_buyucu.yetenek.0.aciklama": "Dark orb that pierces the first two enemies: 80-240 (+50-70%% AP) magic damage. Each unit you kill gives +1 Power, large units +3. (6-4 s)",
-	"sampiyonlar.sampiyon.kara_buyucu.yetenek.1": "Black Meteor",
+	"sampiyonlar.sampiyon.kara_buyucu.yetenek.1": "Dark Matter",
 	"sampiyonlar.sampiyon.kara_buyucu.yetenek.1.aciklama": "Dark matter falls where you look after 1.2 s: 85-305 (+70-110%% AP). Every 50 Power shortens the cooldown by 10%%. (8 s)",
-	"sampiyonlar.sampiyon.kara_buyucu.yetenek.2": "Gravity Cage",
+	"sampiyonlar.sampiyon.kara_buyucu.yetenek.2": "Event Horizon",
 	"sampiyonlar.sampiyon.kara_buyucu.yetenek.2.aciklama": "A delayed cage that lasts 3 s. Anyone who crosses its wall is stunned for 1.5-2.5 s. (20-14 s)",
-	"sampiyonlar.sampiyon.kara_buyucu.yetenek.3": "Endless Spite",
+	"sampiyonlar.sampiyon.kara_buyucu.yetenek.3": "Primordial Burst",
 	"sampiyonlar.sampiyon.kara_buyucu.yetenek.3.aciklama": "A homing blast: 175-325 (+65-75%% AP); up to double based on the target's missing health. (120-60 s)",
-	"sampiyonlar.sampiyon.kara_buyucu.pasif": "Hoarded Malice",
+	"sampiyonlar.sampiyon.kara_buyucu.pasif": "Phenomenal Evil Power",
 	"sampiyonlar.sampiyon.kara_buyucu.pasif.aciklama": "Each enemy champion hit by your abilities gives +1 Power, killing a champion gives +5. Each Power is +1 ability power (AP) and is never lost.",
 	"sampiyonlar.yuk.kara_buyucu": "✦ %s Power"
 }

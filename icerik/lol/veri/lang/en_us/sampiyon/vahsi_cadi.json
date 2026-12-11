@@ -1,0 +1,22 @@
+{
+	"sampiyonlar.sampiyon.vahsi_cadi": "Nidalee",
+	"sampiyonlar.sampiyon.vahsi_cadi.pasif": "Prowl",
+	"sampiyonlar.sampiyon.vahsi_cadi.pasif.aciklama": "10%% movement speed in brush. Enemies hit by your spear or snare become Hunted for 4 s (revealed); 30%% movement speed while a Hunted enemy is nearby and visible. Marking a Hunted enemy in human form resets Cougar Form's cooldown.",
+	"sampiyonlar.sampiyon.vahsi_cadi.rol": "Jungle · Ranged Assassin",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.0": "Javelin Toss",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.0.aciklama": "Throw a spear: the first enemy hit takes 70-150 (+50%% AP) magic damage, increased by up to 225%% with distance. The enemy hit becomes Hunted. (6 s)",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.1": "Bushwhack",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.1.aciklama": "Set an invisible snare on the ground (arms in 1.5 s, lasts 2 min); the enemy who steps on it takes 40-200 (+20%% AP) magic damage over 4 s and becomes Hunted. (13-9 s)",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.2": "Primal Surge",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.2.aciklama": "Heal an ally or yourself for 50-150 (+35%% AP) (up to double based on missing health) and grant 20-60%% attack speed for 7 s. (12 s)",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.3": "Aspect of the Cougar",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.3.aciklama": "Transform into a cougar (melee, 125 range); cougar abilities scale with this ability's rank. Available at level 1. (3 s)",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.4": "Takedown",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.4.aciklama": "Cougar: your next basic attack (10 s) gains 75 range and deals 5-80 (+75%% AD) (+40%% AP) magic damage, increased by up to 175%% based on the target's missing health, 30%% more against Hunted. (6 s)",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.5": "Pounce",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.5.aciklama": "Cougar: leap forward (twice as far toward a Hunted enemy); deal 50-170 (+50%% bonus AD) (+30%% AP) magic damage where you land. Kills and leaps onto Hunted enemies reduce the cooldown to 3-1.5 s. (6 s)",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.6": "Swipe",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.6.aciklama": "Cougar: sweep your claws through a half circle in front of you: 70-250 (+70%% bonus AD) (+55%% AP) magic damage. (6 s)",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.7": "Human Form",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.7.aciklama": "Return to human form (ranged, 525 range). (3 s)"
+}

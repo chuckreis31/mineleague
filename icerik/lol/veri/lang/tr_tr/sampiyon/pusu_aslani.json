@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.pusu_aslani": "Rengar",
+	"sampiyonlar.sampiyon.pusu_aslani.pasif": "Görünmez Yırtıcı",
+	"sampiyonlar.sampiyon.pusu_aslani.pasif.aciklama": "Çalıdayken (çıkınca 0,35 sn daha) ya da kamuflajdayken vuruş menzilin 13 blok olur ve hedefe sıçrayarak vurursun. Temel yetenekler ve sıçrama 1 Vahşet verir (en çok 4; 10 sn savaş dışında söner). 4 Vahşette sonraki temel yeteneğin hepsini harcar, güçlenir, beklemedeyken de kullanılır ve 1,5 sn %%30-50 hareket hızı verir.",
+	"sampiyonlar.sampiyon.pusu_aslani.rol": "Suikastçı · Dövüşçü",
+	"sampiyonlar.sampiyon.pusu_aslani.yetenek.0": "Yabani",
+	"sampiyonlar.sampiyon.pusu_aslani.yetenek.0.aciklama": "Sonraki 2 vuruşun 3 sn içinde %%40 hızlanır; ilki 20-160 (+%%5 SG) ek fiziksel vurur, saldırı sırasını sıfırlar. Güçlü: 35-240 (+%%20 SG) ek fiziksel ve vuruştan sonra 5 sn %%50-101 saldırı hızı. (6-4 sn)",
+	"sampiyonlar.sampiyon.pusu_aslani.yetenek.1": "Savaş Kükremesi",
+	"sampiyonlar.sampiyon.pusu_aslani.yetenek.1.aciklama": "Kükrersin: çevrendeki (8 blok) düşmanlara 50-170 (+%%80 YG) büyü (canavara +65-130); son 1,5 sn'de aldığın hasarın %%50'si (canavardan %%100) kadar iyileşirsin. Güçlü: 50-220 (+%%80 YG) büyü ve kitle kontrolünden arınırsın. (16-10 sn)",
+	"sampiyonlar.sampiyon.pusu_aslani.yetenek.2": "Bola Atışı",
+	"sampiyonlar.sampiyon.pusu_aslani.yetenek.2.aciklama": "Bakış yönüne bola atarsın (18 blok): ilk düşmana 55-235 (+%%80 bonus SG) fiziksel, 1,75 sn %%30-90 yavaşlatma, 2 sn açığa çıkarma. Güçlü: 50-305 (+%%80 bonus SG) ve yavaşlatma yerine 1,75 sn kök. (10 sn)",
+	"sampiyonlar.sampiyon.pusu_aslani.yetenek.3": "Av Heyecanı",
+	"sampiyonlar.sampiyon.pusu_aslani.yetenek.3.aciklama": "12-20 sn %%40-60 hareket hızı; 2 sn sonra kamuflaja girersin (sıçrayabilirsin). 45-62 bloktaki en yakın rakip şampiyonu tespit edip süre boyunca açığa çıkarırsın. Sonraki vuruşun +%%100 SG fiziksel ve 4 sn 15-25 zırh azaltma. Vuruş ya da Yabani dışındaki yetenek etkiyi bitirir. (100-80 sn)",
+	"sampiyonlar.yuk.pusu_aslani": "🐾 Vahşet %s"
+}

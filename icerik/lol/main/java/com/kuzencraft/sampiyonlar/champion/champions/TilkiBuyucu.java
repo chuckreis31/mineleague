@@ -56,7 +56,7 @@ public class TilkiBuyucu extends Champion {
 	}
 
 	public TilkiBuyucu() {
-		super("tilki_buyucu", "Tilki Büyücü");
+		super("tilki_buyucu", "Ahri");
 	}
 
 	static final class Veri {
@@ -73,7 +73,7 @@ public class TilkiBuyucu extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Gezgin İnci", "Tilki Işıkları", "Büyüleyici Öpücük", "Tilki Sıçrayışları"};
+		return new String[] {"Aldatma Küresi", "Tilki Ateşi", "Büyüleme", "Ruh Hücumu"};
 	}
 
 	@Override
@@ -93,7 +93,7 @@ public class TilkiBuyucu extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Ay Işığında Onarım", "Yeteneklerinin her 9 isabetinde 35-95 (seviyeye göre) +%20 YG iyileşirsin."};
+		return new String[] {"Ruh Avı", "Yeteneklerinin her 9 isabetinde 35-95 (seviyeye göre) +%20 YG iyileşirsin."};
 	}
 
 	@Override

@@ -47,7 +47,7 @@ import net.minecraft.world.phys.Vec3;
 public final class VadiBitkileri {
 	private VadiBitkileri() {}
 
-	public enum Tur { PATLANGAC, BAL }
+	public enum Tur { PATLANGAC, BAL, KESIF }
 
 	/** Bir bitki yeri. {@code buyume}: doğacağı oyun tick'i (-1 = olgun, sahada). Bal meyvesi yerleri ayrıca nehir yarısına bağlı. */
 	public static final class Bitki {
@@ -85,6 +85,7 @@ public final class VadiBitkileri {
 	private static ServerLevel level;
 	private static final DustParticleOptions BAL = new DustParticleOptions(0xFFB040, 1.3F);
 	private static final DustParticleOptions MOR = new DustParticleOptions(0xB070FF, 1.2F);
+	private static final DustParticleOptions MAVI = new DustParticleOptions(0x50D0FF, 1.2F);
 
 	public static JsonObject veri() {
 		return LolVeri.orman().getAsJsonObject("bitkiler");
@@ -116,11 +117,11 @@ public final class VadiBitkileri {
 			level = null;
 			return;
 		}
-		JsonObject v = veri(), pt = v.getAsJsonObject("patlangac"), bal = v.getAsJsonObject("balMeyvesi");
+		JsonObject v = veri(), pt = v.getAsJsonObject("patlangac"), bal = v.getAsJsonObject("balMeyvesi"), kesif = v.getAsJsonObject("kesifCicegi");
 		if (n.vadiMi() && HaritaTanimi.hazir().bitkiler() != null) {
-			vadiYerleri(pt, n.yerlesim(), HaritaTanimi.hazir().bitkiler());
+			vadiYerleri(pt, kesif, n.yerlesim(), HaritaTanimi.hazir().bitkiler());
 		} else {
-			hesaplaYerleri(ejder, baron, pt);
+			hesaplaYerleri(ejder, baron, pt, kesif);
 		}
 		// Bal meyvesi sırası: nehir yarısında çukura yakından uzağa
 		int balIlk = rastgele(bal.getAsJsonArray("ilk"));
@@ -144,7 +145,7 @@ public final class VadiBitkileri {
 	 * İç/dış: çeyrekteki iki patlangaçtan nehre uzak olan iç (ilk 1:15), yakın olan dış (ilk 9:00) (TAHMİN; Riot verisi
 	 * ayırmıyor). Noktalar yerel; {@code y} ile dünyaya çevrilir.
 	 */
-	private static void vadiYerleri(JsonObject pt, com.kuzencraft.sampiyonlar.mac.yerlesim.VadiYerlesimi y, HaritaTanimi.Bitkiler b) {
+	private static void vadiYerleri(JsonObject pt, JsonObject kesif, com.kuzencraft.sampiyonlar.mac.yerlesim.VadiYerlesimi y, HaritaTanimi.Bitkiler b) {
 		// Patlangaçlar: x, ayak y, z; her çeyrekte iç sonra dış (json "ic")
 		for (HaritaTanimi.Patlangac p : b.patlangac) {
 			ekle(Tur.PATLANGAC, y.dunyaya(p.x + 0.5, p.y, p.z + 0.5), p.y + y.ky(), p.ic, null,
@@ -156,22 +157,32 @@ public final class VadiBitkileri {
 				ekle(Tur.BAL, y.dunyaya(m[0], b.balY, m[1]), b.balY + y.ky(), false, yari, Integer.MAX_VALUE);
 			}
 		}
+		// Standart Vadi Keşif Çiçekleri (8 nokta)
+		if (b.kesifCicegi != null) {
+			for (HaritaTanimi.KesifNoktasi k : b.kesifCicegi) {
+				ekle(Tur.KESIF, y.dunyaya(k.x + 0.5, k.y, k.z + 0.5), k.y + y.ky(), false, null,
+						rastgele(kesif.getAsJsonArray("ilk")));
+			}
+		}
 	}
 
 	/** Bilinmeyen harita (özgün Vadi): yerler kamplara ve çukurlara göre (TAHMİN). */
-	private static void hesaplaYerleri(VadiNoktalari.Us ejder, VadiNoktalari.Us baron, JsonObject pt) {
+	private static void hesaplaYerleri(VadiNoktalari.Us ejder, VadiNoktalari.Us baron, JsonObject pt, JsonObject kesif) {
 		Vec3 orta = new Vec3((ejder.x + baron.x) / 2, (ejder.y + baron.y) / 2, (ejder.z + baron.z) / 2);
 		// İç patlangaçlar: her takımın kurt ve yırtıcı kampının nehre bakan yanı (dörtte bir orman başına bir)
 		for (Orman.Kamp k : Orman.kamplar()) {
 			if (!"kurtlar".equals(k.tur) && !"yirticilar".equals(k.tur)) continue;
 			Vec3 nehre = EjderBolgesi.yatay(orta.subtract(k.merkez));
+			Vec3 yan = new Vec3(-nehre.z, 0, nehre.x);
 			ekle(Tur.PATLANGAC, k.merkez.add(nehre.scale(6)), k.merkez.y, true, null, rastgele(pt.getAsJsonObject("ic").getAsJsonArray("ilk")));
+			ekle(Tur.KESIF, k.merkez.add(nehre.scale(9)).add(yan.scale(5)), k.merkez.y, false, null, rastgele(kesif.getAsJsonArray("ilk")));
 		}
-		// Dış patlangaçlar: iki çukurun iki takım ormanına bakan yanı
+		// Dış patlangaçlar ve çukur girişi keşif çiçekleri: iki çukurun iki takım ormanına bakan yanı
 		for (VadiNoktalari.Us cukur : new VadiNoktalari.Us[] {ejder, baron}) {
 			Vec3 c = new Vec3(cukur.x, cukur.y, cukur.z), nehir = EjderBolgesi.yatay(orta.subtract(c)), yan = new Vec3(-nehir.z, 0, nehir.x);
 			for (int s : new int[] {1, -1}) {
 				ekle(Tur.PATLANGAC, c.add(yan.scale(9 * s)).add(nehir.scale(3)), cukur.y + 2, false, null, rastgele(pt.getAsJsonObject("dis").getAsJsonArray("ilk")));
+				ekle(Tur.KESIF, c.add(yan.scale(13 * s)).add(nehir.scale(6)), cukur.y, false, null, rastgele(kesif.getAsJsonArray("ilk")));
 			}
 		}
 		// Bal meyvesi: çukur ile orta arasında nehrin iki kıyısı (nehrin yarısı başına iki yer)
@@ -234,7 +245,8 @@ public final class VadiBitkileri {
 
 	private static void dik(Bitki b) {
 		b.buyume = -1;
-		koy(b.yer, (b.tur == Tur.BAL ? Blocks.TORCHFLOWER : Blocks.ALLIUM).defaultBlockState());
+		Block cicek = b.tur == Tur.BAL ? Blocks.TORCHFLOWER : b.tur == Tur.KESIF ? Blocks.CORNFLOWER : Blocks.ALLIUM;
+		koy(b.yer, cicek.defaultBlockState());
 		Vec3 m = Vec3.atBottomCenterOf(b.yer);
 		level.sendParticles(ParticleTypes.HAPPY_VILLAGER, m.x, m.y + 0.5, m.z, 6, 0.3, 0.3, 0.3, 0);
 	}
@@ -294,6 +306,12 @@ public final class VadiBitkileri {
 			b.buyume = Integer.MAX_VALUE; // yerin bir sonraki meyvesini nehir saati doğurur
 			int sure = (int) Math.round(LolVeri.epik().getAsJsonObject("bolge").getAsJsonObject("kimya").getAsJsonObject("meyve").get("sure").getAsDouble() * 20);
 			for (Vec3 y : KimyaBitkileri.meyveDagit(level, p, m)) MEYVELER.add(new KimyaBitkileri.Meyve(y, simdi + sure));
+			return;
+		}
+		if (b.tur == Tur.KESIF) {
+			JsonObject k = v.getAsJsonObject("kesifCicegi");
+			b.buyume = simdi + rastgele(k.getAsJsonArray("yeniden"));
+			KimyaBitkileri.cicekEfekti(level, p, m, k, simdi, kimya());
 			return;
 		}
 		JsonObject pt = v.getAsJsonObject("patlangac");
@@ -369,10 +387,10 @@ public final class VadiBitkileri {
 			en.setValue(simdi + rastgele(bal.getAsJsonArray("yeniden")));
 		}
 		for (Bitki b : BITKILER) {
-			if (b.tur == Tur.PATLANGAC && !b.olgun() && simdi >= b.buyume) dik(b);
+			if ((b.tur == Tur.PATLANGAC || b.tur == Tur.KESIF) && !b.olgun() && simdi >= b.buyume) dik(b);
 			if (b.olgun() && simdi % 20 == 0) {
 				Vec3 m = Vec3.atBottomCenterOf(b.yer);
-				level.sendParticles(b.tur == Tur.BAL ? BAL : MOR, m.x, m.y + 0.6, m.z, 2, 0.2, 0.2, 0.2, 0);
+				level.sendParticles(b.tur == Tur.BAL ? BAL : b.tur == Tur.KESIF ? MAVI : MOR, m.x, m.y + 0.6, m.z, 2, 0.2, 0.2, 0.2, 0);
 			}
 		}
 		// Yerdeki meyveler

@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.ruzgar_perisi": "Janna",
+	"sampiyonlar.sampiyon.ruzgar_perisi.pasif": "Tailwind",
+	"sampiyonlar.sampiyon.ruzgar_perisi.pasif.aciklama": "Nearby allied champions facing you gain 6%% movement speed. Your basic attacks deal bonus magic damage equal to 30%% of your bonus movement speed.",
+	"sampiyonlar.sampiyon.ruzgar_perisi.rol": "Support · Enchanter",
+	"sampiyonlar.sampiyon.ruzgar_perisi.yetenek.0": "Howling Gale",
+	"sampiyonlar.sampiyon.ruzgar_perisi.yetenek.0.aciklama": "Form a twister in front of you; it charges for 3 s. Press again (or when fully charged) to send it in the direction you face: enemies it passes take 55-195 (+50%% AP) magic (+10-30 (+10%% AP) per second charged) and are knocked up for 0.5-1.25 s. Charging also increases its range and speed. (14 s)",
+	"sampiyonlar.sampiyon.ruzgar_perisi.yetenek.1": "Zephyr",
+	"sampiyonlar.sampiyon.ruzgar_perisi.yetenek.1.aciklama": "Passive: +6-10%% (+2%% per 100 AP) movement speed. Active: a wind bolt at the target: 55-175 (+50%% AP) (+30%% of bonus movement speed) magic and a 20-36%% (+6%% per 100 AP) slow for 2 s. (8-6 s)",
+	"sampiyonlar.sampiyon.ruzgar_perisi.yetenek.2": "Eye of the Storm",
+	"sampiyonlar.sampiyon.ruzgar_perisi.yetenek.2.aciklama": "Shield an ally or yourself for 80-240 (+55%% AP) for 4 s; while the shield holds they gain +10-30 (+10%% AP) attack damage. When your abilities slow or knock up an enemy champion, 20%% of this cooldown is refunded. (16-12 s)",
+	"sampiyonlar.sampiyon.ruzgar_perisi.yetenek.3": "Monsoon",
+	"sampiyonlar.sampiyon.ruzgar_perisi.yetenek.3.aciklama": "Push nearby enemies away (closer ones further), then channel for 3 s: every 0.25 s nearby allies (you included) heal for 25-50 (+12.5%% AP). Stuns and silences interrupt the channel. (130-100 s)"
+}

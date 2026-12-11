@@ -28,7 +28,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Hilal Mızrak (Hilal Mızrak esinli): hilal ağızlı mızrağıyla krallığını koruyan yaşlı muhafız komutanı.
+ * Hilal Mızrak (Xin Zhao esinli): hilal ağızlı mızrağıyla krallığını koruyan yaşlı muhafız komutanı.
  * <ul>
  *   <li>Pasif – Kararlılık: her 3. vuruş ek fiziksel hasar verir ve iyileştirir. Normal vuruşla ya da hücumla vurduğu son
  *       şampiyona 3 sn Meydan Okur.</li>
@@ -57,7 +57,7 @@ public class HilalMizrak extends Champion {
 	public static final int ANIM_UCUNCU = 0;
 
 	public HilalMizrak() {
-		super("hilal_mizrak", "Hilal Mızrak");
+		super("hilal_mizrak", "Xin Zhao");
 	}
 
 	static final class Veri {
@@ -83,7 +83,7 @@ public class HilalMizrak extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Ay Doğuşu Serisi", "Dört Kesik Hamlesi", "Sancak Sıçrayışı", "Ay Halkası"};
+		return new String[] {"Üç Pençe Darbesi", "Rüzgâr Şimşek Olur", "Cüretkâr Hücum", "Hilal Muhafız"};
 	}
 
 	@Override
@@ -93,7 +93,7 @@ public class HilalMizrak extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Mızrak Ritmi",
+		return new String[] {"Kararlılık",
 				"Her 3. vuruşun %15-60 SG (+%5-20 YG) ek fiziksel hasar verir ve seni azami canının %2-5'i (+%40-70 YG) kadar iyileştirir. "
 						+ "Normal vuruşla ya da Sancak Sıçrayışı'yla vurduğun son şampiyon 3 sn Düelloya Çağrılı olur."};
 	}

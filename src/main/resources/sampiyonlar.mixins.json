@@ -29,6 +29,7 @@
 		"KomutDiliMixin",
 		"KomutDiliYenileMixin",
 		"LivingEntityHasarMixin",
+		"IyilesmeSayisiMixin",
 		"OluKameraMixin",
 		"OlumOzetiMixin",
 		"RangedAttributeErisim",

@@ -28,7 +28,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Minik Topçu (Minik Topçu esinli): koca topuyla roket gibi zıplayan ufak boylu topçu.
+ * Minik Topçu (Tristana esinli): koca topuyla roket gibi zıplayan ufak boylu topçu.
  * <ul>
  *   <li>Pasif – Nişan Al: seviyeyle saldırı menzili +0-168 (Patlayıcı Yük ve Patlatıcı Atış menzili de saldırı menzili).</li>
  *   <li>1 – Hızlı Ateş: 7 sn +%40-120 saldırı hızı.</li>
@@ -54,7 +54,7 @@ public class MinikTopcu extends Champion {
 	private static final int HIZLI = 0, ZIPLAYIS = 1, YUK = 2, GULLE = 3;
 
 	public MinikTopcu() {
-		super("minik_topcu", "Minik Topçu");
+		super("minik_topcu", "Tristana");
 	}
 
 	/** Hedefe yapışık bomba. */
@@ -81,7 +81,7 @@ public class MinikTopcu extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Kızgın Namlu", "Patlamalı Sıçrayış", "Fitilli Bomba Çantası", "Geri Savuran Gülle"};
+		return new String[] {"Hızlı Ateş", "Roket Zıplayışı", "Patlayıcı Yük", "Patlatıcı Atış"};
 	}
 
 	@Override
@@ -91,7 +91,7 @@ public class MinikTopcu extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Namlu Menzili",
+		return new String[] {"Nişan Al",
 				"Seviye arttıkça saldırı menzilin uzar: +0-168 (550 → 718). Fitilli Bomba Çantası ve Geri Savuran Gülle da bu menzilden atılır."};
 	}
 
@@ -180,11 +180,11 @@ public class MinikTopcu extends Champion {
 	// --- 2: Roket Zıplayışı -------------------------------------------------------------------------------------------------
 
 	/**
-	 * Roket Zıplayışı: LoL'de konum hedefli atılma ("Minik Topçu jumps to the target location", menzil dışı nişan menzile
+	 * Roket Zıplayışı: LoL'de konum hedefli atılma ("Tristana jumps to the target location", menzil dışı nişan menzile
 	 * kısılır); araziyi aşar (wiki Dash: çoğu atılma araziden geçer, Roket Zıplayışı "geçemeyenler" listesinde yok). Yay
 	 * çizerek sıçrar ({@link Hareket#atilYay}; tepe json {@code mc*}); duvara bakınca duvarın ardına nişan alınır
 	 * ({@link Hedefleme#yereNisanDuvarAsan}). Sıçrarken bütün yetenekler, büyüler ve eşya etkinleri kullanılabilir (wiki:
-	 * "Minik Topçu can still use her abilities, summoner spells, and item actives during Rocket Jump"); ışınlanma (Sıçrama)
+	 * "Tristana can still use her abilities, summoner spells, and item actives during Rocket Jump"); ışınlanma (Sıçrama)
 	 * zıplayışı keser ({@link Hareket#isinlan}).
 	 */
 	private boolean ziplayis(ServerPlayer oyuncu, PlayerState durum, Veri v) {

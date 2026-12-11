@@ -35,7 +35,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Doymaz Canavar (Doymaz Canavar esinli): arduvaz derili, kemik dikenli, dört kehribar gözlü, ağzı göğsüne kadar açılan bir mağara canavarı.
+ * Doymaz Canavar (Cho'Gath esinli): arduvaz derili, kemik dikenli, dört kehribar gözlü, ağzı göğsüne kadar açılan bir mağara canavarı.
  * <ul>
  *   <li>Pasif – Etobur: bir düşmanı öldürünce can ve mana kazanır.</li>
  *   <li>1 – Yarılma: baktığı yerde gecikmeyle yer yarılır; içindekiler havaya kalkar, sonra yavaşlar.</li>
@@ -64,7 +64,7 @@ public class DoymazCanavar extends Champion {
 	private static final Identifier BOY = Sampiyonlar.id("doymaz_canavar_boy");
 
 	public DoymazCanavar() {
-		super("doymaz_canavar", "Doymaz Canavar");
+		super("doymaz_canavar", "Cho'Gath");
 	}
 
 	record Yarik(Vec3 merkez, double r, int[] kalan) {}
@@ -85,7 +85,7 @@ public class DoymazCanavar extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Çatlayan Toprak", "Açlık Uluması", "Diken Yaylımı", "Tek Lokma"};
+		return new String[] {"Yarılma", "Vahşi Çığlık", "Keskin Dikenler", "Ziyafet"};
 	}
 
 	@Override
@@ -95,7 +95,7 @@ public class DoymazCanavar extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Dipsiz Mide", "Bir düşmanı öldürünce 18-52 can ve 4,7-9,5 mana kazanırsın (seviyeyle artar)."};
+		return new String[] {"Etobur", "Bir düşmanı öldürünce 18-52 can ve 4,7-9,5 mana kazanırsın (seviyeyle artar)."};
 	}
 
 	@Override

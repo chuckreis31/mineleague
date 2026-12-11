@@ -23,6 +23,13 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  * Setin hazır haritası yoksa (ör. {@code ozgun}, Iron Vale gelene kadar) {@link #var()} false döner ve bütün listeler boştur:
  * {@code /vadi kur onay} "hazır harita yok" der, haritaya bağlı kurallar (onarım, geçitler, nexus bariyeri...) işlemez.
  * Dosya jar'a derlemede girer.
+ * <p>
+ * <b>Çok harita (Ar-Ge 26 §2):</b> {@code harita.json} setin <b>varsayılan</b> haritasıdır ({@link #varsayilan()}, SR). Ek haritalar
+ * aynı klasörde {@code harita_<kimlik>.json} (kendi paket/maske/minimap adlarıyla; {@link #al}); listede görünmeleri için
+ * {@code haritalar.json → ekler}. Sunucu bir anda tek haritayı <b>seçili</b> tutar ({@link HaritaSecimi}); {@link #hazir()} seçili
+ * haritanın tanımıdır, maç kuralları ve kurulum hep onu okur. Gerçek dünyaya yerleşim (Ar-Ge 13) yalnız varsayılan haritayla çalışır.
+ * Ek haritaların yerel koordinatları varsayılanınkiyle çakışmaz (aynı Vadi boyutuna, ayrı yere kurulur; kurulum paket alanının
+ * çevresinde {@code VadiHaritasi.TEMIZLIK_PAYI} parça temizler).
  */
 public final class HaritaTanimi {
 	public static final String KLASOR = "/data/sampiyonlar/vadi_haritasi/";
@@ -81,11 +88,17 @@ public final class HaritaTanimi {
 		public boolean ic;
 	}
 
+	public static final class KesifNoktasi {
+		public int x, y, z;
+	}
+
 	public static final class Bitkiler {
 		public List<Patlangac> patlangac;
 		/** Bal meyvesi öbeklerinin yüksekliği (nehir tabanı) ve nehir yarısı ("ust"/"alt") → [x, z] öbek merkezleri. */
 		public int balY;
 		public Map<String, List<double[]>> bal;
+		/** Standart Vadi keşif çiçekleri (8 nokta). */
+		public List<KesifNoktasi> kesifCicegi;
 	}
 
 	/**
@@ -120,23 +133,90 @@ public final class HaritaTanimi {
 	private transient boolean var;
 	private transient BoundingBox cerceveKutusu;
 
-	private static HaritaTanimi hazir;
+	private static volatile HaritaTanimi varsayilan;
+	/** Ek haritaların tanımları (kimlik → tanım; dosyası olmayan kimlik boş tanımla). Jar değişmez: önbellek sıfırlanmaz. */
+	private static final Map<String, HaritaTanimi> EKLER = new java.util.concurrent.ConcurrentHashMap<>();
+	/** Seçili ek haritanın kimliği; null = varsayılan ({@link HaritaSecimi} yazar). */
+	private static volatile String secili;
 
 	private HaritaTanimi() {}
 
-	/** Setin hazır haritasının tanımı (yoksa boş tanım, {@link #var()} false). İlk çağrıda jar'dan okunur. */
+	/**
+	 * Seçili haritanın tanımı ({@link HaritaSecimi}; seçim yoksa ya da seçilen haritanın tanımı jar'da yoksa varsayılan).
+	 * Maç kuralları, kurulum, onarım, minimap bunu okur.
+	 */
 	public static HaritaTanimi hazir() {
-		if (hazir == null) hazir = oku();
-		return hazir;
+		String k = secili;
+		if (k != null) {
+			HaritaTanimi t = al(k);
+			if (t.var) return t;
+		}
+		return varsayilan();
 	}
 
-	/** Setin hazır haritası var mı (tanım dosyası jar'da)? Paket dosyası ayrıca {@code VadiHaritasi.var()}. */
+	/** Setin varsayılan haritası ({@code harita.json}; SR). Yoksa boş tanım, {@link #var()} false. İlk çağrıda jar'dan okunur. */
+	public static HaritaTanimi varsayilan() {
+		HaritaTanimi t = varsayilan;
+		if (t == null) varsayilan = t = oku(DOSYA);
+		return t;
+	}
+
+	/**
+	 * Kimlikle tanım: varsayılanın kimliği (ya da null) varsayılanı, başka kimlik {@code harita_<kimlik>.json}'u döndürür.
+	 * Dosyası olmayan kimlik boş tanım ({@link #var()} false).
+	 */
+	public static HaritaTanimi al(String kimlik) {
+		HaritaTanimi v = varsayilan();
+		if (kimlik == null || kimlik.equals(v.kimlik)) return v;
+		if (!kimlik.matches("[a-z0-9_]{1,32}")) return bos();
+		return EKLER.computeIfAbsent(kimlik, k -> {
+			HaritaTanimi t = oku(KLASOR + "harita_" + k + ".json");
+			if (t.var && !k.equals(t.kimlik)) {
+				Sampiyonlar.LOGGER.error("harita_{}.json kimliği '{}': dosya adıyla aynı olmalı; yok sayılıyor", k, t.kimlik);
+				return bos();
+			}
+			return t;
+		});
+	}
+
+	/** Bilinen haritaların kimlikleri: varsayılan (varsa) + {@code haritalar.json → ekler}'deki tanımı olanlar. */
+	public static List<String> kimlikler() {
+		List<String> l = new ArrayList<>();
+		if (varsayilan().var) l.add(varsayilan().kimlik);
+		try (InputStream in = HaritaTanimi.class.getResourceAsStream(KLASOR + "haritalar.json")) {
+			if (in != null) {
+				var j = com.google.gson.JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+				if (j.has("ekler")) for (var e : j.getAsJsonArray("ekler")) if (al(e.getAsString()).var && !l.contains(e.getAsString())) l.add(e.getAsString());
+			}
+		} catch (IOException | RuntimeException e) {
+			Sampiyonlar.LOGGER.error("haritalar.json okunamadı", e);
+		}
+		return l;
+	}
+
+	/** Seçili haritanın kimliği (yalnız {@link HaritaSecimi}); null ya da varsayılanın kimliği = varsayılan. */
+	static void secimAyarla(String kimlik) {
+		secili = kimlik == null || kimlik.equals(varsayilan().kimlik) ? null : kimlik;
+	}
+
+	/** Seçili harita varsayılan mı (gerçek dünyaya yerleşim yalnız onunla)? */
+	public static boolean varsayilanSecili() {
+		return hazir() == varsayilan();
+	}
+
+	/** Seçili haritanın tanımı var mı (tanım dosyası jar'da)? Paket dosyası ayrıca {@code VadiHaritasi.var()}. */
 	public static boolean tanimli() {
 		return hazir().var;
 	}
 
-	private static HaritaTanimi oku() {
-		try (InputStream in = HaritaTanimi.class.getResourceAsStream(DOSYA)) {
+	private static HaritaTanimi bos() {
+		HaritaTanimi b = new HaritaTanimi();
+		b.tamamla();
+		return b;
+	}
+
+	private static HaritaTanimi oku(String dosya) {
+		try (InputStream in = HaritaTanimi.class.getResourceAsStream(dosya)) {
 			if (in != null) {
 				HaritaTanimi t = new Gson().fromJson(new InputStreamReader(in, StandardCharsets.UTF_8), HaritaTanimi.class);
 				if (t != null && t.kimlik != null) {
@@ -146,11 +226,9 @@ public final class HaritaTanimi {
 				}
 			}
 		} catch (IOException | RuntimeException e) {
-			Sampiyonlar.LOGGER.error("{} okunamadı; hazır harita yok sayılıyor", DOSYA, e);
+			Sampiyonlar.LOGGER.error("{} okunamadı; harita yok sayılıyor", dosya, e);
 		}
-		HaritaTanimi bos = new HaritaTanimi();
-		bos.tamamla();
-		return bos;
+		return bos();
 	}
 
 	/** Eksik isteğe bağlı alanları boş yapar, çerçeve kutusunu kurar. */

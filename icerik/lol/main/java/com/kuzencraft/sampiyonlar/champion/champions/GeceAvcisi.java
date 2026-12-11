@@ -62,7 +62,7 @@ public class GeceAvcisi extends Champion {
 	/** Kınama itme hızı (blok/tick). LoL'de yayımlanmış bir değer yok; mesafe json'daki "itme" (475 birim). */
 
 	public GeceAvcisi() {
-		super("gece_avcisi", "Gece Avcısı");
+		super("gece_avcisi", "Vayne");
 	}
 
 	static final class Veri {
@@ -84,7 +84,7 @@ public class GeceAvcisi extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Gece Yarısı Taklası", "Üçüncü Yara", "Taşa Çakılı", "Aysız Nöbet"};
+		return new String[] {"Takla", "Gümüş Oklar", "Kınama", "Son Saat"};
 	}
 
 	@Override
@@ -105,7 +105,7 @@ public class GeceAvcisi extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Av Sezgisi", "Yakındaki görünür bir düşman şampiyona doğru giderken +30 hareket hızı (Aysız Nöbet'te 3 katı). "
+		return new String[] {"Gece Avcısı", "Yakındaki görünür bir düşman şampiyona doğru giderken +30 hareket hızı (Aysız Nöbet'te 3 katı). "
 				+ "Onu gözden kaybedince 2 sn sürer."};
 	}
 

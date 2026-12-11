@@ -34,8 +34,9 @@ final class VadiSemasi {
 	}
 
 	private VadiSemasi() {
-		if (!com.kuzencraft.sampiyonlar.mac.HaritaTanimi.tanimli()) return; // hazır harita yok: boş şema (kalıp zaten açılmaz)
-		VadiNoktalari n = VadiNoktalari.vadiHaritasi();
+		// Kalıp = gerçek dünyaya yerleşim: yalnız varsayılan harita (Ar-Ge 26 §2)
+		if (!com.kuzencraft.sampiyonlar.mac.HaritaTanimi.varsayilan().var()) return; // hazır harita yok: boş şema (kalıp zaten açılmaz)
+		VadiNoktalari n = VadiNoktalari.vadiHaritasi(com.kuzencraft.sampiyonlar.mac.HaritaTanimi.varsayilan());
 		for (String ad : VadiNoktalari.KORIDOR_ADLARI) koridorlar.add(n.koridorYerel(ad));
 		isaretler.add(new Isaret(n.mavi.x, n.mavi.z, Takimlar.MAVI, Tur.US));
 		isaretler.add(new Isaret(n.kirmizi.x, n.kirmizi.z, Takimlar.KIRMIZI, Tur.US));

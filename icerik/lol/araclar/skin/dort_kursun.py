@@ -1,8 +1,8 @@
 """Dört Kurşun skini (64x64; araclar/skinler.py → textures/skin/dort_kursun.png). Parti 17.
 
 Yüzün alt yarısını örten krem sahne maskesi (bir yanı gülen, öbürü düz), koyu kızıl saç, altın kenarlı bordo ceket, krem yaka
-ve kırmızı çiçekli yaka iğnesi, altın düğmeler, koyu eldiven, siyah pantolon ve çizme. Dış katmanlar: maskenin altın kenarı
-(şapka katmanı) ve ceket etekleri.
+ve kırmızı çiçekli yaka iğnesi, altın düğmeler, koyu eldiven, siyah pantolon ve çizme. Dış katmanlar boş: 3B maske, yaka,
+ceket eteği / kuyruğu araclar/model/dort_kursun.py'de.
 """
 from _insan import insan_yuzu
 from skinler import PARCALAR, Skin, hex_, temel
@@ -72,14 +72,7 @@ def skin():
                 for i in range(w):
                     s.nokta(x + i, y + j, hex_("2a2228") if j < 8 else SIYAH, 3)
         s.yuz(bacak, "alt", SIYAH)
-    # Dış katmanlar: ceket etekleri (gövde dış katmanının alt 3 satırı) ve maskenin altın kenarı
-    s.parca("ceket", None)
-    for yz in ("on", "arka", "sag", "sol"):
-        x, y, w, h = PARCALAR["ceket"][yz]
-        for j in range(h - 3, h):
-            for i in range(w):
-                s.nokta(x + i, y + j, BORDO if (yz != "on" or i in (0, 1, 6, 7)) else None, 3)
-    s.parca("sapka", None)
-    for yz in ("sag_kol_dis", "sol_kol_dis", "sag_bacak_dis", "sol_bacak_dis"):
+    # Dış katmanlar boş: ceket etekleri, maske ve yaka 3B modelde (araclar/model/dort_kursun.py)
+    for yz in ("ceket", "sapka", "sag_kol_dis", "sol_kol_dis", "sag_bacak_dis", "sol_bacak_dis"):
         s.parca(yz, None)
     return s.im

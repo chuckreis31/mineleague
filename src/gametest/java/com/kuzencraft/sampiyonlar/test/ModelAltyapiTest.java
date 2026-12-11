@@ -76,7 +76,10 @@ public class ModelAltyapiTest extends TestTabani {
 			java.util.List<String> out = new java.util.ArrayList<>();
 			java.util.List<String> idler = new java.util.ArrayList<>(Modeller.kimlikler());
 			java.util.Collections.sort(idler);
-			for (String id : idler) out.addAll(com.kuzencraft.sampiyonlar.client.model.DokuDenetimi.denetle(Modeller.get(id)));
+			for (String id : idler) {
+				out.addAll(com.kuzencraft.sampiyonlar.client.model.DokuDenetimi.denetle(Modeller.get(id)));
+				for (var b : Modeller.get(id).bicimler()) out.addAll(com.kuzencraft.sampiyonlar.client.model.DokuDenetimi.denetle(b)); // ikinci formlar
+			}
 			return out;
 		});
 		for (String sorun : sorunlar) satir("  doku: " + sorun);

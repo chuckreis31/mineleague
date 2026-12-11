@@ -40,7 +40,7 @@ public class MacSonuEkrani extends Screen {
 	private static final int MAVI = 0xFF4A8AFF, KIRMIZI = 0xFFFF4A4A, GRI = 0xFFA0A0A0, BEYAZ = 0xFFFFFFFF, ALTIN = 0xFFFFD060,
 			YESIL = 0xFF5AD06A, ZAFER = 0xFFFFC94A, BOZGUN = 0xFFD04040;
 	// Özet sütunları (sanal x; ortası)
-	private static final int X_AD = 22, X_KDA = 120, X_CS = 155, X_ALTIN = 184, X_ESYA = 202, X_HASAR = 304, X_ALINAN = 337,
+	private static final int X_AD = 22, X_KDA = 120, X_CS = 155, X_ALTIN = 184, X_ESYA = 201, X_HASAR = 304, X_ALINAN = 337,
 			X_IYI = 370, X_TOTEM = 404;
 
 	public MacSonuEkrani() {
@@ -332,12 +332,14 @@ public class MacSonuEkrani extends Screen {
 		ortala(g, f, String.valueOf(s.minyon()), X_CS, y + 6, BEYAZ);
 		ortala(g, f, sayi(s.altin()), X_ALTIN, y + 6, ALTIN);
 
-		// Eşyalar: 6 + totem
-		for (int i = 0; i < 7; i++) {
-			int ex = X_ESYA + i * (YUVA + 1) + (i == 6 ? 3 : 0), ey = y + 5;
-			g.fill(ex, ey, ex + YUVA, ey + YUVA, 0xFF14141C);
-			g.outline(ex, ey, YUVA, YUVA, i == 6 ? 0xFF8A7A40 : 0xFF3A3A48);
+		// Eşyalar: 6 + görev yuvası (Alt rol görevinin çizmesi; yalnız doluyken) + totem
+		for (int i = 0; i < com.kuzencraft.sampiyonlar.network.TabloPayload.ESYA_YUVASI; i++) {
+			boolean totem = i == com.kuzencraft.sampiyonlar.network.TabloPayload.ESYA_YUVASI - 1, gorev = i == com.kuzencraft.sampiyonlar.network.TabloPayload.GOREV_YUVASI;
 			String id = i < s.esyalar().size() ? s.esyalar().get(i) : "";
+			if (gorev && id.isEmpty()) continue;
+			int ex = X_ESYA + i * (YUVA + 1), ey = y + 5;
+			g.fill(ex, ey, ex + YUVA, ey + YUVA, 0xFF14141C);
+			g.outline(ex, ey, YUVA, YUVA, totem ? 0xFF8A7A40 : gorev ? 0xFF4A7AB0 : 0xFF3A3A48);
 			EsyaIkonu.ciz(g, id, ex, ey, YUVA);
 		}
 

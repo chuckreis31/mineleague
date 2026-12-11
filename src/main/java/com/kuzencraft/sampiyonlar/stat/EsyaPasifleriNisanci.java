@@ -87,6 +87,8 @@ public final class EsyaPasifleriNisanci {
 	private static final Map<UUID, Durum> DURUMLAR = new HashMap<>();
 	/** Kalkan Kıran zehri: hedef varlık kimliği → {bitiş tick'i, kalkan azaltma oranı}. */
 	private static final Map<Integer, double[]> ZEHIR = new HashMap<>();
+	/** Zehri uygulayan eşya (etki çubuğunun ikonu ve adı için; hedef varlık kimliği → eşya kimliği). */
+	private static final Map<Integer, String> ZEHIR_ESYA = new HashMap<>();
 	/** Karartma'nın kapattığı rakip totemler: totem kimliği → kapalılığın bittiği tick. */
 	private static final Map<Integer, Long> KARARTILAN = new HashMap<>();
 	/** Zincirleme isabette (Kıvılcım Zinciri, Rüzgâr Öfkesi okları): ikincil hedefte Enerji/ok/yük yeniden tetiklenmesin. */
@@ -103,9 +105,13 @@ public final class EsyaPasifleriNisanci {
 	public static void sifirla() {
 		DURUMLAR.clear();
 		ZEHIR.clear();
+		ZEHIR_ESYA.clear();
 		KARARTILAN.clear();
 		zincirde = false;
 	}
+
+	/** Şampiyon değişti / bırakıldı: tutarlı yaşam döngüsü (nişancı eşyalarının eşyaya bağlı durumu kalır). */
+	static void oyuncuTemizle(UUID oyuncu) {}
 
 	private static Pasif pasif(LivingEntity e, String tip) {
 		return EsyaPasifleri.pasif(e, tip);
@@ -420,6 +426,7 @@ public final class EsyaPasifleriNisanci {
 					double oran = yakinUzak(x, st, "yakin", "uzak");
 					com.kuzencraft.sampiyonlar.champion.Destek.kalkanlariAzalt(hedef, oran);
 					ZEHIR.put(hedef.getId(), new double[] {simdi + x.tick("sure"), oran});
+					ZEHIR_ESYA.put(hedef.getId(), x.esya());
 				}
 				case "galvaniz" -> {
 					Pasif enerji = pasif(kaynak, "enerji");
@@ -455,6 +462,18 @@ public final class EsyaPasifleriNisanci {
 		if (ZEHIR.isEmpty()) return 1;
 		double[] z = ZEHIR.get(e.getId());
 		return z == null || e.level().getGameTime() > z[0] ? 1 : 1 - z[1];
+	}
+
+	/** Okuma ({@code stat/EtkiListesi}): hedefteki Kalkan Kıran zehri; yoksa null. {@code kalan} tick, {@code oran} kalkan azaltması. */
+	public record ZehirGorunumu(String esya, int kalan, double oran) {}
+
+	public static ZehirGorunumu zehir(LivingEntity e) {
+		if (ZEHIR.isEmpty()) return null;
+		double[] z = ZEHIR.get(e.getId());
+		long simdi = e.level().getGameTime();
+		String esya = ZEHIR_ESYA.get(e.getId());
+		if (z == null || esya == null || simdi > z[0]) return null;
+		return new ZehirGorunumu(esya, (int) Math.max(1, z[0] - simdi), z[1]);
 	}
 
 	// --- Yetenek, katılım, dükkân -------------------------------------------------------------------------------
@@ -610,7 +629,7 @@ public final class EsyaPasifleriNisanci {
 					case "keskinNisanci" -> {
 						Pasif e = pasif(p, "enerji");
 						if (e != null && d.enerji >= e.d("enFazla")) {
-							st.geciciEkle("menzil", "keskinNisanci", Math.min(x.d("enFazlaMenzil"), x.d("menzilOrani") * st.veri.sayi("menzil")), 5, simdi);
+							st.geciciEkle("menzil", "keskinNisanci", Math.min(x.d("enFazlaMenzil"), x.d("menzilOrani") * st.menzil()), 5, simdi);
 						} else st.geciciKaldir("keskinNisanci");
 					}
 					case "musallat" -> {
@@ -644,6 +663,7 @@ public final class EsyaPasifleriNisanci {
 		}
 		if (server.getTickCount() % 20 == 0) {
 			ZEHIR.values().removeIf(z -> z[0] < server.overworld().getGameTime() - 20);
+			ZEHIR_ESYA.keySet().retainAll(ZEHIR.keySet());
 			KARARTILAN.values().removeIf(t -> t < server.overworld().getGameTime() - 20);
 		}
 	}

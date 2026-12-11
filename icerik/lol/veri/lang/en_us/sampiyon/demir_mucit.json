@@ -1,0 +1,22 @@
+{
+	"sampiyonlar.evrim.demir_mucit.0": "Turbocharge",
+	"sampiyonlar.evrim.demir_mucit.0.aciklama": "Spark Jolt's shield is 60%% larger; on hit gain 30%% move speed for 2.5 s.",
+	"sampiyonlar.evrim.demir_mucit.1": "Implosion",
+	"sampiyonlar.evrim.demir_mucit.1.aciklama": "Your other abilities (except the storm's repeated strikes) slow enemies hit by 20%% for 1 s.",
+	"sampiyonlar.evrim.demir_mucit.2": "Aftershock",
+	"sampiyonlar.evrim.demir_mucit.2.aciklama": "Cutting Ray's path explodes 1 s later for 20-140 (+80%% AP) magic damage.",
+	"sampiyonlar.evrim.demir_mucit.3": "Perfect Storm",
+	"sampiyonlar.evrim.demir_mucit.3.aciklama": "The storm moves 25%% faster; on a takedown of a champion it damaged it grows by 40%% and lasts 3 s longer. Only after the other three abilities have evolved.",
+	"sampiyonlar.sampiyon.demir_mucit": "Viktor",
+	"sampiyonlar.sampiyon.demir_mucit.pasif": "Glorious Evolution",
+	"sampiyonlar.sampiyon.demir_mucit.pasif.aciklama": "Minions and monsters you kill give 1 fragment, large minions and epic monsters 10, champion takedowns 20. Every 100 fragments you may evolve an ability (Y); the ultimate comes after the three basic abilities.",
+	"sampiyonlar.sampiyon.demir_mucit.rol": "Mid · Battle Mage",
+	"sampiyonlar.sampiyon.demir_mucit.yetenek.0": "Siphon Power",
+	"sampiyonlar.sampiyon.demir_mucit.yetenek.0.aciklama": "Fire energy at a target: 60-120 (+40%% AP) magic damage; gain a 30-130 (+20%% AP) shield for 2 s and your next attack within 4 s deals +20-120 (+50%% AP) magic damage. Evolution: shield 60%% larger, 30%% move speed for 2.5 s. (9-5 s)",
+	"sampiyonlar.sampiyon.demir_mucit.yetenek.1": "Gravity Field",
+	"sampiyonlar.sampiyon.demir_mucit.yetenek.1.aciklama": "After 0.75 s a warp field opens for 4.5 s: enemies inside are slowed by 33-45%% and stunned for 1.5 s at 5 stacks. Evolution: your other abilities slow enemies hit by 20%% for 1 s. (17-13 s)",
+	"sampiyonlar.sampiyon.demir_mucit.yetenek.2": "Hextech Ray",
+	"sampiyonlar.sampiyon.demir_mucit.yetenek.2.aciklama": "A ray that travels from the aimed point in the direction you look: 70-230 (+50%% AP) magic damage. Evolution: 1 s later the ray's path explodes for 20-140 (+80%% AP) magic damage. (12-8 s)",
+	"sampiyonlar.sampiyon.demir_mucit.yetenek.3": "Arcane Storm",
+	"sampiyonlar.sampiyon.demir_mucit.yetenek.3.aciklama": "Deal 100-250 (+60%% AP) magic damage in an area and interrupt channels, then a storm strikes every second for 6.5 s for 65-145 (+35%% AP). Press again to move the storm to your aim. Evolution: the storm moves faster and grows and lasts longer on takedowns. (120-80 s)"
+}

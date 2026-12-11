@@ -34,6 +34,8 @@ import net.minecraft.world.entity.player.Player;
 @Katman(Katman.HIZLI)
 public class TanimaTest extends TestTabani {
 	private static final int KISI = 10;
+	/** Kıpırdamadan durunca pasifiyle görünmez olan şampiyonlar (tanıma sahnesinde hep durgun). */
+	private static final java.util.Set<String> DURUNCA_GIZLENEN = java.util.Set.of("zehirli_izci");
 	private final List<Integer> kimlikler = new ArrayList<>();
 	private final List<String> sampiyonlar = new ArrayList<>();
 	/** Gerçek oyuncunun adı: "@p" sunucudan çalışınca en yakın sahte oyuncuyu seçebiliyor. */
@@ -124,8 +126,13 @@ public class TanimaTest extends TestTabani {
 	/** 10 sahte oyuncu (Bot gibi: oyuncu listesinde, takımda, şampiyonlu), 10 farklı şampiyon, farklı can. */
 	private void doldur() {
 		List<Champion> hepsi = new ArrayList<>(ChampionRegistry.all());
-		// Kayıttan aralıklı seç: hep ilk 10 değil, kadronun her yerinden
-		for (int i = 0; i < KISI; i++) sampiyonlar.add(hepsi.get(i * hepsi.size() / KISI).id());
+		// Kayıttan aralıklı seç: hep ilk 10 değil, kadronun her yerinden. Durunca kendiliğinden görünmez olan
+		// şampiyon (Teemo pasifi) atlanır: etiketi/seviyesi bilerek çizilmez, sayım bozulur (73 şampiyonda seçime girdi).
+		for (int i = 0; i < KISI; i++) {
+			int j = i * hepsi.size() / KISI;
+			while (DURUNCA_GIZLENEN.contains(hepsi.get(j).id()) || sampiyonlar.contains(hepsi.get(j).id())) j = (j + 1) % hepsi.size();
+			sampiyonlar.add(hepsi.get(j).id());
+		}
 		System.out.println("[TANIMA] sampiyonlar: " + sampiyonlar);
 		s.runOnServer(sv -> {
 			ServerLevel l = sv.overworld();

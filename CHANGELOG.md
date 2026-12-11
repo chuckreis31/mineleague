@@ -5,12 +5,114 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) benzeri; sürü
 Yayın sürümleri `-alpha` ekiyle yüklenir (ör. `0.35.0-alpha`).
 
 ## [Yayımlanmamış]
-### Eklendi (yalnız LoL kopyası, `lol` seti; Ironvale'e girmez)
-- **Üç yeni şampiyon (Parti 17):** Dört Kurşun (4 kurşunluk şarjör, kanallı koni ulti), Saçma Haydut (saçma konisi atan
-  ormancı), Kart Falcısı (üç renkli kart, seçilen yere ışınlanma).
+
+## [0.70.0] — 2026-12-11
+### Eklendi
+- **Yeni şampiyon Viego (Parti 24, 3B modelli, kaynaksız):** katılım aldığı rakip şampiyonun hortlağını sarıp bedenine giren Kralın Hükmü
+  (10 sn boyunca hedefin Q/W/E'si, normal vuruşu ve eşyaları; kendi Kederli Yürek'i bedelsiz, kullanınca bedenden çıkar), saplayıp
+  işaretleyen ve işaretli hedefe iki kez vuran Mahvolmuş Kralın Kılıcı, basılı tutup atılan sersemletici Hortlağın Dişleri, duvarın
+  çevresine yayılan siste kamuflaj + hız veren Ecel Yolu, ışınlanıp en yaralı rakibe eksik canına göre vuran Kederli Yürek.
+- **Ortak ödünç kit yapısı (`champion/KitOdunc`, `Kalinti`):** bir şampiyon başka şampiyonun kitini süreli kullanabilir; bitince ya da
+  ölünce ödünç kitin bütün durumu (yük, form, çağrılan birim, kanal) temizlenir. Bütün şampiyonlarla taranır (Parti24ViegoTest).
+- **Viego LoL ile birebir:** Ecel Yolu'nun sisi çarptığı duvarı sarar (çarpma noktasından iki yöne duvar boyunca yayılır, köşeyi
+  döner, arazi parçasının arkasında buluşur; duvarın içinden geçmez); Q'nun sarma süresi saldırı hızıyla kısalır; Q pasifinin can
+  yüzdesi vuruştan önceki candan; ikinci vuruş kritik vurabilir ve ele geçirmede isabet etkisi tetiklemeyen ek hasara döner;
+  ele geçirme bitince ödünç şampiyonun yeteneklerinden gelen süreli bonuslar hemen düşer (kalkan kalır); ölüm özetinde ele
+  geçirmedeki hasar Viego'nun adına, satırlar kullanılan yeteneğin kendi adıyla yazılır.
+- Ortak `champion/HucreAlani`: duvarı izleyen, zamanla yayılan hücre kümesi alanı (sis, duvar boyu etkiler).
+- Antrenman kuklası artık varsayılan olarak hortlak bırakmaz (LoL); deneme için `config/sampiyonlar.json` → `kuklaOlumPasifleri`.
+
+## [0.69.1] — 2026-12-11
+### Eklendi
+- **Sesli spiker (Ar-Ge 25 P1):** maç duyuruları (öldürme, idam, ilk kan, çoklu öldürme, seriler, seri kesme, katliam, kule,
+  inhibitör, ejder, Kadim Ejderha, Baron) artık spiker tarafından okunur; oyun Türkçeyse Türkçe, değilse İngilizce. Yeni sesli
+  anonslar: Sihirdar Vadisi'ne hoş geldin, minyonlara 30 saniye, minyonlar harekete geçti, ilk kule, inhibitör yeniden doğdu ve
+  maç sonunda **Zafer! / Bozgun.** Seçenekler → Müzik ve Sesler → Arayüz ile kısılır. Sesler yapay zekâ ile üretildi (ElevenLabs).
+
+## [0.69.0] — 2026-12-11
+### Eklendi
+- **Yeni şampiyon Ekko (Parti 23, 3B modelli):** üçüncü vuruşta patlayıp Ekko'yu hızlandıran Z-Kapsülü Rezonansı, gidip yavaşlatan
+  alana açılan ve geri dönen Kurmalı Kapan, 3 sn sonra açılan, içine girince sersemletip kalkan veren Paralel Yakınsama
+  (pasifi: canı azalan hedefe kayıp cana göre ek hasar), atılıp sonraki vuruşta hedefin yanına ışınlanan Zaman Sıçraması ve 4 sn
+  önceki yerine dönüp çevresine hasar veren, kaybedilen cana göre iyileştiren Kronokırılma (geçmiş yerini yalnız Ekko görür).
+- Ortak `ZamanKaydi`: birimin son birkaç saniyelik konum/can kaydı (geri sarma yetenekleri için).
+
+- **Yeni şampiyon Akali (Parti 23, 3B modelli, enerji):** Suikastçının Damgası (yetenek isabetinde halka; dışına çıkınca güçlü kama vuruşu), ucu yavaşlatan Beş Nokta Saldırısı, içinde görünmez olunan ve enerji veren Alacakaranlık Perdesi (saldırı ve alınan hasar kısa süre açığa çıkarır, rakip kulesi görür), geri taklalı işaretleyen Çevik Silah + işarete ikinci atılma, iki aşamalı Kusursuz İnfaz (ikincisi eksik cana göre artar).
+- Görünmez rakip artık rakip kulesinin menzilinde nişanla seçilebilir ve otomatik saldırıya açıktır (kule gerçek görüşü yalnız sisi değil hedef seçimini de bozar).
+
+- **Yeni şampiyon Rengar (Parti 23, 3B modelli):** çalıdan ya da Av Heyecanı kamuflajından hedefe sıçrayan Görünmez Yırtıcı ve
+  her yetenekte biriken Vahşet (4 yükte Q/W/E güçlenir), ilk vuruşu ek hasarlı Yabani, gri canı iyileştiren Savaş Kükremesi,
+  yavaşlatan (güçlüsü kökleyen) Bola Atışı, kamuflaj verip en yakın rakibi açığa çıkaran Av Heyecanı.
+- Ortak `SicramaVurusu`: normal vuruş yerine hedefe sıçrayıp değince vuran saldırı.
+
+## [0.68.0] — 2026-12-11
+### Eklendi
+- **Yeni şampiyon Pantheon (Parti 22, 3B modelli):** Fani Dirayeti (5 yükte güçlenen sonraki yetenek), dokununca saplanan / tutunca fırlatılan Meteor Mızrağı (infaz), hedefe atılıp sersemleten Kalkan Hücumu, baktığı yönden gelen hasarı engelleyen Siperli Saldırı, haritadan seçilen yere inen Gökkubbenin Çöküşü.
+- **Özgün arayüz sesleri (Ar-Ge 25 P2):** dükkân al / sat / geri al, eşya dönüşümü, son vuruş altını, öldürme ödülü, seviye
+  atlama, yetenek yükseltme, "hazır değil", 4 ping ailesi, kule seni hedef aldı ve menzil dışı artık modun kendi seslerini
+  çalar (bilgisayarla sıfırdan sentezlendi, dış kaynak yok). Hepsi Seçenekler → Müzik ve Sesler → **Arayüz** kaydırıcısıyla
+  kısılır; seviye atlama sesini artık yalnız atlayan duyar.
+
+### Düzeltildi
+- **Tibbers (Annie R) LoL'e çekildi:** öfkeli 5 vuruşun saldırı hızı artık sırayla söner (hepsi en hızlıyla atılıyordu), intikam öfkesinde ayı 4 kat hızla koşmuyor, minyonu sersemletmek ayıyı öfkelendirmiyor; ayı her çağrılışta öfkelenir ve Annie ölünce kaybolmaz. Can 1275-4000 (+%150 bonus can), pençe 30/50/70, aura saniyede 10/15/20 (LoL 16.24).
+- **Çağrılan birimlerin can çubuğu:** Tibbers, Elise'in örümcekleri, Malzahar'ın Hiçlik yaratıkları, Heimerdinger taretleri ve
+  Zyra bitkileri artık başlarında takım renginde (dost mavi, rakip kırmızı) can çubuğuyla görünür; sisteki rakip yoldaş gizlenir.
+- **Çağrılan birim sesleri:** Elise'in örümcekleri artık ayı sesi çıkarmaz; ses birime göre (örümcek, ayı, Hiçlik yaratığı,
+  taret metal sesi, bitki yaprak sesi).
+
+## [0.67.0] — 2026-12-06
+### Eklendi
+- **Yeni şampiyon Sett (Parti 22, 3B modelli):** sol / sağ yumruk sırası ve eksik cana bağlı yenilenme, iki güçlü vuruş, İnat
+  biriktirip kalkan + orta çizgisi gerçek hasarlı dev yumruk, iki yandakileri çarpıştıran çekiş (sersem / yavaş), şampiyonu
+  kavrayıp taşıyarak yere çarpan ulti.
+- **Yeni şampiyon Vi (Parti 22, ormancı, 3B modelli):** basılı tutup yüklenen Duvar Delen atılması, üçüncü vuruşta azami
+  canın yüzdesini vuran Ezici Darbeler, iki yüklü Yılmaz Güç konisi, hedefe kilitlenip havaya kaldıran Son Uyarı; isabette
+  Patlama Kalkanı.
+- **Yeni şampiyon Malzahar (Parti 22, 3B modelli):** Hiçlik'in Çağrısı (iki geçit arası susturan dalga), Hiçlik Sürüsü (yetenek atışlarıyla biriken yüklere göre 1-3 Hiçlik Haşeresi), Lanetli Kehanet (ölünce sıçrayan süreli hasar), Ölümün Pençesi (bastırma + negatif enerji alanı), Hiçlik Geçişi pasifi (%90 hasar azaltma + KK bağışıklığı); 3B model ve asa.
+- **Etki çubuğu:** Orta görevi (+%8 bonus SG/YG), Orman görevi hızı ve antrenman modu artık güçlendirme olarak görünür.
+### Kaldırıldı
+- Kullanılmayan "Güçlendirilmiş Geri Çağırma" etkisi ve eski seçim süresi ayarları (`macSecimSuresi`, `mcBotSecimSuresi`).
+### Düzeltildi
+- Eşya aramasında eksik LoL adları (ör. World Atlas) eklendi.
+
+## [0.66.0] — 2026-11-30
+### Değişti
+- **Adlar LoL'deki gibi:** şampiyon, yetenek, pasif, eşya ve rün adları iki dilde resmî LoL adları (iç kimlikler, dünyalar ve kayıtlar aynı).
+### Düzeltildi
+- Gerçek hasar artık zırh/büyü direnci ya da hasar azaltmalarıyla azalmıyor.
+- Büyü kalkanı kontrolü yan etkisiz; kendini yavaşlatan beş şampiyon (ör. dönerken yavaşlayanlar) bu yavaşlamadan dolayı kalkanını harcamıyor.
+- Ölü (izleyici) oyuncuda süren eşya, rün ve ejderha ruhu etkileri duruyor; yanma ve bastırma ölünce siliniyor.
+- Öldürücü darbede ölüm özetindeki hasar 0 görünmüyor.
 ### İç yapı
-- Ortak parçalar: normal vuruş şarjörü (`Cephane`), uzak yere ışınlanma (`UzakIsinlanma`), şampiyonun kendi vuruş mermileri
-  ve zorunlu kritik kancaları. Özgün setteki şampiyonların davranışı değişmedi.
+- Kitle kontrol öznitelikleri yalnız değer değişince yeniden yazılır (daha az ağ trafiği); sis ışını duvar ve çalıyı tek geçişte tarar.
+
+## [0.65.1] — 2026-11-30
+### Eklendi
+- **Dükkânda tanıdık adla arama (yalnız kendi sunucumuzun jar'ında):** eşyalar alışılmış adı ve kısaltmasıyla da bulunur; ekranda
+  özgün ad görünür. Seçim ekranında 15 yeni şampiyonun bu araması eksikti, eklendi. Herkese açık sürümde arama özgün adlarla çalışır.
+
+## [0.65.0] — 2026-11-30
+### Eklendi (yalnız LoL kopyası, `lol` seti; Ironvale'e girmez)
+- **On beş yeni şampiyon (Parti 17-21), hepsi 3B modelli:**
+  - Parti 17: Dört Kurşun (4 kurşunluk şarjör, kanallı koni ulti), Saçma Haydut (saçma konisi atan ormancı),
+    Kart Falcısı (üç renkli kart, seçilen yere ışınlanma).
+  - Parti 18: Rüzgar Perisi (dolan hortum, kalkan, iyileştiren kasırga), Mantra Bilgesi (ultisiyle güçlenen küre / bağ /
+    kalkan), Yeminli Mızrak (vuruş sonrası atılma, saplanan mızrakları sökme, yeminli dostu fırlatma).
+  - Parti 19: Diken Bahçıvan (tohumları savaşan bitkilere çeviren bahçıvan), Dişli Profesör (taret kuran, roket ve şimşek
+    bombası atan mucit), Fener Ustası (normal vuruşlardan kaçınan fenerli usta).
+  - Parti 20: Boşluk Avcısı (yalnız hedefe ağır pençe, görünmezlik; 6/11/16'da seçilen evrimler), Boşluk Gezgini (plazma
+    yükü, füze yağmuru; bonus stat eşiğiyle kendiliğinden evrim), Demir Mucit (parçayla evrilen savaş büyücüsü,
+    yönlendirilebilir fırtına). Evrim seçim ekranı: Y. Boşluk Avcısı / Gezgini evrimleri görünüşü değiştirir.
+  - Parti 21 (dönüşüm): Vahşi Cadı (mızrak, kapan ve iyileştirme ↔ puma), Örümcek Kraliçe (zehir, koza ve patlayan yavru ↔
+    yavrularıyla örümcek), Çekiç Mucit (çekiç ↔ top). R formu değiştirir; HUD öbür formun beklemelerini de gösterir.
+- Botlar yeni şampiyonları kendi kurallarıyla oynar (Dört Kurşun ultiyi yalnız rakip görünce açar, Kart Falcısı kartı
+  duruma göre seçer ve ışınlanır, dönüşümlüler formu duruma göre değiştirir).
+### İç yapı
+- Yeni ortak parçalar: normal vuruş şarjörü (`Cephane`), uzak yere ışınlanma (`UzakIsinlanma`), iki birim arası ip (`Bag`),
+  yerleşik birim (`YerlesikBirim`: hareketsiz, süreli, sayılı taret / bitki), kalıcı yetenek güçlenmesi (`YetenekEvrimi`),
+  iki form (`Donusum`), şampiyona özel bot kuralı kancası (`BotKurali`), `Hedefleme.yalnizMi`; ultisi 1. seviyede başlayan
+  şampiyon için json `ultiSeviyeleri`.
+- MineLeague artık ayrı depoda (Ironvale'den ayrıldı); bu sürüm yalnız LoL setinden derlenir.
 
 ## [0.64.0] — 2026-11-26
 ### Değişti (Ironvale terimleri ve adları)
@@ -105,7 +207,7 @@ Yayın sürümleri `-alpha` ekiyle yüklenir (ör. `0.35.0-alpha`).
 
 ## [0.58.0] — 2026-11-22
 ### Düzeltildi (şampiyonlar)
-- **Kara Büyücü'nün ultisi yalnız şampiyonlara atılır** (LoL Kara Büyücü R): minyona, canavara atılmıyor; ışın önündeki minyonun
+- **Kara Büyücü'nün ultisi yalnız şampiyonlara atılır** (LoL Veigar R): minyona, canavara atılmıyor; ışın önündeki minyonun
   içinden geçip arkasındaki şampiyonu buluyor, nişangahta şampiyon yoksa harcanmıyor.
 ### Düzeltildi (epik canavarlar, 21 Kasım maçı)
 - **Ejderha artık uçmuyor:** yükselip duvarların üstünden geçiyordu. Yerde yürüyor (yakın dövüşçü vurabilir), çukurundan

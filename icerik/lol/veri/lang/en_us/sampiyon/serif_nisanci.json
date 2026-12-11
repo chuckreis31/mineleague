@@ -1,17 +1,17 @@
 {
-	"sampiyonlar.sampiyon.serif_nisanci": "Sheriff Sharpshooter",
+	"sampiyonlar.sampiyon.serif_nisanci": "Caitlyn",
 	"sampiyonlar.sampiyon.serif_nisanci.rol": "Marksman · Siege",
-	"sampiyonlar.sampiyon.serif_nisanci.yetenek.0": "Long Arm of the Law",
+	"sampiyonlar.sampiyon.serif_nisanci.yetenek.0": "Peacemaker",
 	"sampiyonlar.sampiyon.serif_nisanci.yetenek.0.aciklama": "Aim for 0.6 s and fire a piercing bullet: 50-230 (+125-205%% AD) physical. After the first hit it widens and deals 60%% to the rest. (10-6 s)",
-	"sampiyonlar.sampiyon.serif_nisanci.yetenek.1": "Iron Jaw Snare",
+	"sampiyonlar.sampiyon.serif_nisanci.yetenek.1": "Snap Trap",
 	"sampiyonlar.sampiyon.serif_nisanci.yetenek.1.aciklama": "Set a trap at your aim point (arms in 1 s, lasts 30-50 s). An enemy champion that steps on it is rooted for 1.5 s; your Trigger Discipline on it deals 35-215 (+30%% bonus AD) more. Charges every 26-10 s (up to 3-5). (0.5 s)",
-	"sampiyonlar.sampiyon.serif_nisanci.yetenek.2": "Recoil Net",
+	"sampiyonlar.sampiyon.serif_nisanci.yetenek.2": "90 Caliber Net",
 	"sampiyonlar.sampiyon.serif_nisanci.yetenek.2.aciklama": "Fire a net forward and hop back 390 units. First enemy: 80-280 (+80%% AP) magic, 50%% slow (1 s), and one Trigger Discipline from double range. (16-8 s)",
-	"sampiyonlar.sampiyon.serif_nisanci.yetenek.3": "Final Warrant",
+	"sampiyonlar.sampiyon.serif_nisanci.yetenek.3": "Ace in the Hole",
 	"sampiyonlar.sampiyon.serif_nisanci.yetenek.3.aciklama": "Channel for 1 s on the enemy champion in your crosshair (you stay in place), then a bullet: 300-650 (+100%% bonus AD, up to +30%% with crit) physical. An enemy champion stepping in the way takes the bullet. If interrupted, the cooldown is 5 s. (90 s)",
-	"sampiyonlar.sampiyon.serif_nisanci.pasif": "Trigger Discipline",
+	"sampiyonlar.sampiyon.serif_nisanci.pasif": "Headshot",
 	"sampiyonlar.sampiyon.serif_nisanci.pasif.aciklama": "Your basic attacks build charges (double in brush). At 5 charges (4 in brush) your next attack deals 60-80%% AD (+0-80%% by crit chance) bonus physical damage; 110%% against non-champions. On a target caught by a trap or net, within 1.8 s you fire another Trigger Discipline from double range (1300) without spending charges.",
 	"sampiyonlar.mesaj.serif_nisanci.kapan_yok": "No trap charge (%s s)",
 	"sampiyonlar.mesaj.serif_nisanci.koz_yok": "No enemy champion in range in your crosshair.",
-	"sampiyonlar.yuk.serif_nisanci": "◎ %s Trigger Discipline"
+	"sampiyonlar.yuk.serif_nisanci": "◎ %s Headshot"
 }

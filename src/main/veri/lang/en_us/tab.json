@@ -12,5 +12,10 @@
 	"sampiyonlar.tab.oyuncu_yok": "(no players)",
 	"sampiyonlar.tab.rakip": "ENEMY TEAM",
 	"sampiyonlar.tab.seciliyor": "picking...",
+	"sampiyonlar.tab.sira.altin": "Gold",
+	"sampiyonlar.tab.sira.kda": "KDA",
+	"sampiyonlar.tab.sira.rol": "Role",
+	"sampiyonlar.tab.sustur": "Mute",
+	"sampiyonlar.tab.susturuldu": "Muted",
 	"sampiyonlar.tab.takimin": "YOUR TEAM"
 }

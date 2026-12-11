@@ -304,6 +304,7 @@ public final class Gozcu {
 		gozTakim = takim;
 		Takimlar.duyurGoreli(server, takim, dost -> Component.translatable(dost ? "sampiyonlar.gozcu.kesti.dost" : "sampiyonlar.gozcu.kesti.rakip")
 				.withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD));
+		HedefOdulu.odulVer(server, takim, "gozcu");
 	}
 
 	private static JsonObject esya() {

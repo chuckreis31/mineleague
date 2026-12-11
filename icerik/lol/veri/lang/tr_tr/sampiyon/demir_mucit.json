@@ -1,0 +1,22 @@
+{
+	"sampiyonlar.evrim.demir_mucit.0": "Turbo Yük",
+	"sampiyonlar.evrim.demir_mucit.0.aciklama": "Kıvılcım Şoku'nun kalkanı %%60 büyür; isabette 2,5 sn %%30 hareket hızı kazanırsın.",
+	"sampiyonlar.evrim.demir_mucit.1": "İçe Patlama",
+	"sampiyonlar.evrim.demir_mucit.1.aciklama": "Öbür yeteneklerin (fırtınanın sürekli vuruşları hariç) isabet ettiği düşmanı 1 sn %%20 yavaşlatır.",
+	"sampiyonlar.evrim.demir_mucit.2": "Artçı Şok",
+	"sampiyonlar.evrim.demir_mucit.2.aciklama": "Kesici Işın'ın yolu 1 sn sonra patlar: 20-140 (+%%80 YG) büyü.",
+	"sampiyonlar.evrim.demir_mucit.3": "Kusursuz Fırtına",
+	"sampiyonlar.evrim.demir_mucit.3.aciklama": "Fırtına %%25 hızlı yürür; hasarını yemiş şampiyonun katılımında %%40 büyür ve 3 sn uzar. Ancak öbür üç yetenek evrildikten sonra.",
+	"sampiyonlar.sampiyon.demir_mucit": "Viktor",
+	"sampiyonlar.sampiyon.demir_mucit.pasif": "Evrimin İhtişamı",
+	"sampiyonlar.sampiyon.demir_mucit.pasif.aciklama": "Öldürdüğün minyon ve canavar 1, büyük minyon ve epik canavar 10, şampiyon katılımı 20 parça verir. 100 parçada bir yeteneğini evrimleştirirsin (Y); ulti üç temel yetenekten sonra.",
+	"sampiyonlar.sampiyon.demir_mucit.rol": "Orta · Savaş Büyücüsü",
+	"sampiyonlar.sampiyon.demir_mucit.yetenek.0": "Güç Aktarımı",
+	"sampiyonlar.sampiyon.demir_mucit.yetenek.0.aciklama": "Hedefe enerji atar: 60-120 (+%%40 YG) büyü; 2 sn 30-130 (+%%20 YG) kalkan, 4 sn içindeki sonraki vuruşun +20-120 (+%%50 YG) büyü. Evrim: kalkan %%60 büyük, 2,5 sn %%30 hareket hızı. (9-5 sn)",
+	"sampiyonlar.sampiyon.demir_mucit.yetenek.1": "Çekim Alanı",
+	"sampiyonlar.sampiyon.demir_mucit.yetenek.1.aciklama": "0,75 sn sonra açılan 4,5 sn'lik bükülme alanı: içindeki düşmanlar %%33-45 yavaşlar, 5 yükte 1,5 sn sersemler. Evrim: öbür yeteneklerin isabet ettiği düşmanı 1 sn %%20 yavaşlatır. (17-13 sn)",
+	"sampiyonlar.sampiyon.demir_mucit.yetenek.2": "Hextech Işını",
+	"sampiyonlar.sampiyon.demir_mucit.yetenek.2.aciklama": "Nişan aldığın noktadan bakış yönüne ilerleyen ışın: 70-230 (+%%50 YG) büyü. Evrim: 1 sn sonra ışının yolu 20-140 (+%%80 YG) büyüyle patlar. (12-8 sn)",
+	"sampiyonlar.sampiyon.demir_mucit.yetenek.3": "Sihir Fırtınası",
+	"sampiyonlar.sampiyon.demir_mucit.yetenek.3.aciklama": "Alana 100-250 (+%%60 YG) büyü, kanalları keser; ardından 6,5 sn saniyede 65-145 (+%%35 YG) vuran fırtına. Tekrar basınca fırtına nişana yürür. Evrim: fırtına hızlanır, katılımda büyür ve uzar. (120-80 sn)"
+}

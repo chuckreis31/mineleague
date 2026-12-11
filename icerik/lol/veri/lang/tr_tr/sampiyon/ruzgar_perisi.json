@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.ruzgar_perisi": "Janna",
+	"sampiyonlar.sampiyon.ruzgar_perisi.rol": "Destek · Büyülü Destek",
+	"sampiyonlar.sampiyon.ruzgar_perisi.yetenek.0": "Uğultulu Kasırga",
+	"sampiyonlar.sampiyon.ruzgar_perisi.yetenek.1": "Meltem",
+	"sampiyonlar.sampiyon.ruzgar_perisi.yetenek.2": "Fırtınanın Gözü",
+	"sampiyonlar.sampiyon.ruzgar_perisi.yetenek.3": "Muson",
+	"sampiyonlar.sampiyon.ruzgar_perisi.yetenek.0.aciklama": "Önünde bir hortum kurarsın; 3 sn boyunca dolar. Tekrar basınca (ya da dolunca) baktığın yöne gider: içinden geçtiği düşmanlara 55-195 (+%%50 YG) büyü (dolduğu her saniye +10-30 (+%%10 YG)) ve 0,5-1,25 sn havaya kaldırma. Dolum menzili ve hızı da artırır. (14 sn)",
+	"sampiyonlar.sampiyon.ruzgar_perisi.yetenek.1.aciklama": "Pasif: +%%6-10 (+%%2/100 YG) hareket hızı. Etkin: hedefe rüzgâr oku: 55-175 (+%%50 YG) (+bonus hareket hızının %%30'u) büyü ve 2 sn %%20-36 (+%%6/100 YG) yavaşlatma. (8-6 sn)",
+	"sampiyonlar.sampiyon.ruzgar_perisi.yetenek.2.aciklama": "Dosta ya da kendine 4 sn 80-240 (+%%55 YG) kalkan; kalkan sürerken +10-30 (+%%10 YG) saldırı gücü. Yeteneklerin bir rakip şampiyonu yavaşlatınca ya da havaya kaldırınca bu beklemenin %%20'si iner. (16-12 sn)",
+	"sampiyonlar.sampiyon.ruzgar_perisi.yetenek.3.aciklama": "Çevrendeki düşmanları uzağa itersin (yakındakiler daha uzağa), sonra 3 sn kanal yaparsın: 0,25 sn'de bir çevrendeki dostlara (sen dahil) 25-50 (+%%12,5 YG) can. Sersemletme ve susturma kanalı keser. (130-100 sn)",
+	"sampiyonlar.sampiyon.ruzgar_perisi.pasif": "Pupa Yeli",
+	"sampiyonlar.sampiyon.ruzgar_perisi.pasif.aciklama": "Sana bakan yakındaki dost şampiyonlar %%6 hareket hızı kazanır. Normal vuruşların bonus hareket hızının %%30'u kadar ek büyü hasarı verir."
+}

@@ -1,0 +1,16 @@
+{
+	"sampiyonlar.sampiyon.demir_yumruk": "Vi",
+	"sampiyonlar.sampiyon.demir_yumruk.rol": "Fighter · Jungler",
+	"sampiyonlar.sampiyon.demir_yumruk.yetenek.0": "Vault Breaker",
+	"sampiyonlar.sampiyon.demir_yumruk.yetenek.0.aciklama": "Hold the key to charge (full at 1.25 s, up to 4 s; 15%% slower while charging), release to dash 4.5-13 blocks: 40-120 (+60%% bonus AD) to 100-300 (+150%% bonus AD) physical to enemies in your path. Minions and monsters are dragged along; you stop at the first champion and knock it back. If the hold runs out the spell fizzles (50%% mana refund). (12-6 s)",
+	"sampiyonlar.sampiyon.demir_yumruk.yetenek.1": "Denting Blows",
+	"sampiyonlar.sampiyon.demir_yumruk.yetenek.1.aciklama": "Passive: basic attacks and Vault Breaker stack on the same target. The 3rd stack deals 4-8%% (+3.5%% per 100 bonus AD) of its max health as physical (up to 300 against non-champions), reduces its armor by 20%% for 4 s and grants you 30-50%% attack speed for 4 s.",
+	"sampiyonlar.sampiyon.demir_yumruk.yetenek.2": "Relentless Force",
+	"sampiyonlar.sampiyon.demir_yumruk.yetenek.2.aciklama": "2 charges. Your next basic attack within 6 s gains 50 range and blasts through the target into a cone: 10-110 (+110%% AD) (+100%% AP) physical. Resets your attack timer. (charge 12-8 s)",
+	"sampiyonlar.sampiyon.demir_yumruk.yetenek.3": "Cease and Desist",
+	"sampiyonlar.sampiyon.demir_yumruk.yetenek.3.aciklama": "Charge unstoppably at the enemy champion in your crosshair: enemies in the way take the same damage, are knocked aside and stunned for 0.75 s. Knock the target up for 1.3 s and deal 150-350 (+90%% bonus AD) physical. (140-90 s)",
+	"sampiyonlar.sampiyon.demir_yumruk.pasif": "Blast Shield",
+	"sampiyonlar.sampiyon.demir_yumruk.pasif.aciklama": "Periodically, your next ability hit grants a shield of 10%% of your max health for 3 s. Cooldown 16-12 s (by level); reduced by 4 s whenever Denting Blows triggers.",
+	"sampiyonlar.mesaj.demir_yumruk.hedef_yok": "Cease and Desist: no enemy champion in range in your crosshair",
+	"sampiyonlar.yuk.demir_yumruk": "Relentless Force %s/%s"
+}

@@ -19,7 +19,32 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Nişan alma yardımcıları: nişangahtaki düşman ve bakılan zemin noktası. */
 public final class Hedefleme {
+	private static final ThreadLocal<Boolean> YALNIZ_SAMPIYON = ThreadLocal.withInitial(() -> false);
+	private static final ThreadLocal<Boolean> KENDINE_ATIS = ThreadLocal.withInitial(() -> false);
+
 	private Hedefleme() {}
+
+	/** Yetenek kullanımı süresince hedefleme bayraklarını ayarlar ({@link AbilityManager}). */
+	public static void baslat(boolean yalnizSampiyon, boolean kendine) {
+		YALNIZ_SAMPIYON.set(yalnizSampiyon);
+		KENDINE_ATIS.set(kendine);
+	}
+
+	/** Yetenek kullanımı sonunda hedefleme bayraklarını temizler. */
+	public static void bitir() {
+		YALNIZ_SAMPIYON.remove();
+		KENDINE_ATIS.remove();
+	}
+
+	/** "Yalnız şampiyonları hedefle" bayrağı etkin mi? */
+	public static boolean yalnizSampiyon() {
+		return YALNIZ_SAMPIYON.get();
+	}
+
+	/** "Kendine atış" (Alt+yetenek) bayrağı etkin mi? */
+	public static boolean kendineAtis() {
+		return KENDINE_ATIS.get();
+	}
 
 	/** Bakışın yatay (y = 0) birim yönü; dümdüz yukarı/aşağı bakarken +z. */
 	public static Vec3 duzBakis(LivingEntity oyuncu) {
@@ -45,19 +70,20 @@ public final class Hedefleme {
 
 	/** Oyuncunun nişangahındaki düşman; arada duvar varsa ya da takımı onu görmüyorsa ({@link #secilebilir}) sayılmaz. */
 	public static LivingEntity nisanAlinan(ServerPlayer oyuncu, double menzil) {
-		return nisangahtaki(oyuncu, menzil, le -> KitleKontrol.dusmanMi(oyuncu, le));
+		return nisangahtaki(oyuncu, menzil, le -> KitleKontrol.dusmanMi(oyuncu, le) && (!yalnizSampiyon() || Katilim.sampiyonMu(le)));
 	}
 
 	/**
 	 * Nişangahtaki düşman <b>şampiyon</b> ({@link Katilim#sampiyonMu}: oyuncu, bot, kukla; minyon, canavar, yapı değil). LoL'de
-	 * yalnız şampiyona atılan hedefli yetenekler için (Kara Büyücü R gibi): ışın minyonun içinden geçer, arkasındaki şampiyonu bulur.
+	 * yalnız şampiyona atılan hedefli yetenekler için (Veigar R gibi): ışın minyonun içinden geçer, arkasındaki şampiyonu bulur.
 	 */
 	public static LivingEntity nisanAlinanSampiyon(ServerPlayer oyuncu, double menzil) {
 		return nisangahtaki(oyuncu, menzil, le -> KitleKontrol.dusmanMi(oyuncu, le) && Katilim.sampiyonMu(le));
 	}
 
-	/** Nişangahtaki takım arkadaşı (kendin hariç); destek yetenekleri için. */
+	/** Nişangahtaki takım arkadaşı (kendin hariç); destek yetenekleri için. Kendine atışta null döner. */
 	public static LivingEntity nisanAlinanDost(ServerPlayer oyuncu, double menzil) {
+		if (kendineAtis()) return null;
 		return nisangahtaki(oyuncu, menzil, le -> le != oyuncu && KitleKontrol.dostMu(oyuncu, le));
 	}
 
@@ -69,7 +95,7 @@ public final class Hedefleme {
 	 * Maçta Vadi'deki yabancı yaratık da seçilmez ({@code VadiAlaniSunucu.hedefDisi}): nişan içinden geçer.
 	 */
 	public static boolean secilebilir(ServerPlayer bakan, LivingEntity e) {
-		return !e.isInvisibleTo(bakan) && !com.kuzencraft.sampiyonlar.mac.yerlesim.VadiAlaniSunucu.hedefDisi(e)
+		return !Gorunmezlik.gizliMi(bakan, e) && !com.kuzencraft.sampiyonlar.mac.yerlesim.VadiAlaniSunucu.hedefDisi(e)
 				&& !com.kuzencraft.sampiyonlar.mac.Sis.istemcidenGizle(bakan, e);
 	}
 
@@ -89,6 +115,7 @@ public final class Hedefleme {
 		AABB alan = oyuncu.getBoundingBox().expandTowards(bitis.subtract(goz)).inflate(1.0);
 		EntityHitResult sonuc = ProjectileUtil.getEntityHitResult(oyuncu, goz, bitis, alan,
 				e -> e instanceof LivingEntity le && e.isPickable() && secilebilir(oyuncu, le) && uygun.test(le)
+						&& (!yalnizSampiyon() || !KitleKontrol.dusmanMi(oyuncu, le) || Katilim.sampiyonMu(le))
 						&& !com.kuzencraft.sampiyonlar.mac.Izleyiciler.karisamaz(oyuncu, le), menzil * menzil);
 		if (sonuc == null) return null;
 		Entity e = sonuc.getEntity();
@@ -297,5 +324,29 @@ public final class Hedefleme {
 	public static boolean gorunur(ServerPlayer bakan, LivingEntity e) {
 		String takim = Takimlar.takimi(bakan);
 		return takim == null || !com.kuzencraft.sampiyonlar.mac.Sis.gizliMi(takim, e);
+	}
+
+	/**
+	 * LoL "yalnız" (Isolated, Parti 20: Boşluk Avcısı): {@code hedef}'in {@code yaricap} (blok, yatay) içinde <b>kendi
+	 * tarafından</b> hiçbir birimi yok mu? Sayılanlar: şampiyonlar (kukla dahil), minyonlar, canavarlar, kuleler; sayılmayanlar:
+	 * totem (ward), tuzak, kule dışı yapılar, zırh askısı, ölü / izleyici. Takımlı hedefin dostu aynı takımdakilerdir
+	 * ({@code Pingler.takimi}); takımsız hedefte (orman canavarı, vanilya yaratığı) takımsız oyuncu-dışı birimler birbirinin
+	 * dostudur (LoL: canavarlar canavarların dostu), takımsız oyuncunun takımsız oyuncular.
+	 */
+	public static boolean yalnizMi(LivingEntity hedef, double yaricap) {
+		String takim = com.kuzencraft.sampiyonlar.mac.Pingler.takimi(hedef);
+		boolean oyuncu = hedef instanceof net.minecraft.world.entity.player.Player;
+		AABB kutu = hedef.getBoundingBox().inflate(yaricap, 4, yaricap);
+		for (LivingEntity e : hedef.level().getEntitiesOfClass(LivingEntity.class, kutu, x -> x != hedef && x.isAlive() && !x.isSpectator())) {
+			if (e instanceof net.minecraft.world.entity.decoration.ArmorStand || e instanceof com.kuzencraft.sampiyonlar.mac.Totem) continue;
+			if (e instanceof Yapi && !(e instanceof com.kuzencraft.sampiyonlar.mac.Kule)) continue;
+			double dx = e.getX() - hedef.getX(), dz = e.getZ() - hedef.getZ();
+			if (dx * dx + dz * dz > yaricap * yaricap) continue;
+			String t = com.kuzencraft.sampiyonlar.mac.Pingler.takimi(e);
+			boolean dost = takim != null ? takim.equals(t)
+					: t == null && (e instanceof net.minecraft.world.entity.player.Player) == oyuncu;
+			if (dost) return false;
+		}
+		return true;
 	}
 }

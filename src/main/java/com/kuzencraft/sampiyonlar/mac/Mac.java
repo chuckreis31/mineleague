@@ -76,6 +76,8 @@ public final class Mac {
 		/** Eşya yuvalarındaki adet (iksir yığını). */
 		public final int[] adetler = new int[TabloPayload.ESYA_YUVASI];
 		public final List<String> esyalar = new ArrayList<>(Collections.nCopies(TabloPayload.ESYA_YUVASI, ""));
+		/** Görev yuvası açık mı (Alt rol görevi tamamlandı: çizme {@link TabloPayload#GOREV_YUVASI} dizininde durur; {@link Dukkan#gorevYuvasiAc}). */
+		public boolean gorevYuvasi;
 		/** Şampiyon seçimi: karta tıklanan (takım görür) ve "Kilitle"ye basıldı mı. */
 		public String onSecim = "";
 		public boolean kilitli;
@@ -128,10 +130,19 @@ public final class Mac {
 	private static boolean yasakAsamasi;
 	private static final Set<String> YASAKLI = new java.util.LinkedHashSet<>();
 	/**
-	 * Seçim süresi doldu, insanlar kilitlendi; botların ek seçim süresi ({@code mcBotSecimSuresi}) sürüyor. Botlar takımındaki
-	 * insanların hepsi kilitlemeden seçmez ({@link #botSecebilir}); insan süreyi bitirirse botlara bu ek süre kalır.
+	 * Sıralı seçim (Ar-Ge 23 A12, LoL Draft Pick 1-2-2-2-2-1): seçim turları; her tur aynı anda seçen kadro üyeleri
+	 * ({@code mac.json → secimSirasi}, mavi önce; takım içinde insanlar önce, sonra botlar). {@link #tur} şimdiki turun sırası.
 	 */
-	private static boolean botSuresi;
+	private static final List<List<UUID>> TURLAR = new ArrayList<>();
+	private static int tur = -1;
+	/** Seçim turları bitti, LoL "Finalization" (son hazırlık): rün/büyü düzeni ve takım içi takas. */
+	private static boolean sonlandirma;
+	/** Testler ({@link #secimSayaci}): süre dolunca kalan bütün turlar hemen kilitlenir, son hazırlık atlanır. */
+	private static boolean hizliBitir;
+	/** Kilitlenme sırası (kadro UUID'leri; testler turların sırasını bununla doğrular). */
+	private static final List<UUID> KILIT_SIRASI = new ArrayList<>();
+	/** Testler: true iken botlar sırası gelse de kendiliğinden seçmez (süre dolunca yine otomatik kilitlenir). */
+	public static boolean testBotlarBekler;
 
 	private Mac() {}
 
@@ -152,6 +163,7 @@ public final class Mac {
 		Izleyiciler.init(); // maç sürerken kadro dışı oyuncu yalnız izler
 		Minyonlar.init(); // maç bölgesi bileti (kayıt defteri donmadan) + eski sürümden kalan zorlanmış parçalar
 		Dukkan.init();
+		SecimTakasi.init(); // A14: seçimin son hazırlığında takım içi şampiyon takası
 		// Sıfırlama defteri (H13): maç başı/sonu ve sunucu duruşunda bütün kayıtlı statik durumlar (MacDurumu)
 		MacDurumu.init();
 		MacDurumu.kaydet("Mac", MacDurumu.DUNYA, null, null, b -> {
@@ -159,6 +171,7 @@ public final class Mac {
 			konumCubugunuGeriYaz(b.server()); // maç sürerken kapanan sunucu: kural dünyaya "kapalı" yazılmasın
 		});
 		MacDurumu.kaydet("Mac.objektif", OBJEKTIF_GIDEN::temizle);
+		MacDurumu.kanca("Mac.testBotlarBekler", () -> testBotlarBekler = false);
 		com.kuzencraft.sampiyonlar.champion.MacTemizligi.kaydet(); // şampiyon izleri (oyuncu durumları, yoldaşlar)
 	}
 
@@ -317,8 +330,170 @@ public final class Mac {
 					return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.secim_mesaj.secildi", com.kuzencraft.sampiyonlar.Ceviri.sampiyon(c), d.getScoreboardName());
 				}
 			}
+			// A13: LoL Draft Pick'te bir şampiyon maçta bir kez (rakibin kilitlediği de alınamaz)
+			if (rakipKilitledi(p, c.id())) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.secim.rakip_secti", com.kuzencraft.sampiyonlar.Ceviri.sampiyon(c));
+			// A12: kilitleme yalnız sırası gelene (ön seçim her zaman serbest)
+			if (ISTAT.containsKey(p.getUUID()) && !siradaMi(p)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.secim.sira_degil");
 		}
 		return null;
+	}
+
+	// --- Sıralı seçim (Ar-Ge 23 A12-A13) ----------------------------------------------------------------
+
+	/** Sırası gelmiş mi (seçim turlarında ve şimdiki turun üyesi)? */
+	public static boolean siradaMi(ServerPlayer p) {
+		return asama == Asama.SECIM && !yasakAsamasi && !sonlandirma && tur >= 0 && tur < TURLAR.size() && TURLAR.get(tur).contains(p.getUUID());
+	}
+
+	/** Seçim turları bitti, son hazırlıkta mı (LoL Finalization)? */
+	public static boolean sonlandirmada() {
+		return asama == Asama.SECIM && sonlandirma;
+	}
+
+	/** Bu şampiyonu rakip takımdan biri kilitledi mi? */
+	public static boolean rakipKilitledi(ServerPlayer p, String id) {
+		String takim = Takimlar.takimi(p);
+		for (Map.Entry<UUID, Istatistik> en : ISTAT.entrySet()) {
+			Istatistik s = en.getValue();
+			if (en.getKey().equals(p.getUUID()) || !s.kilitli || Objects.equals(takim, s.takim)) continue;
+			if (id.equals(s.onSecim)) return true;
+		}
+		return false;
+	}
+
+	/** Maçta kimsenin alamayacağı şampiyonlar: yasaklılar + kilitlenmiş bütün şampiyonlar (iki takım; {@code haric} hariç). */
+	public static Set<String> kapaliSampiyonlar(ServerPlayer haric) {
+		Set<String> l = new HashSet<>(YASAKLI);
+		for (Map.Entry<UUID, Istatistik> en : ISTAT.entrySet()) {
+			if (haric != null && en.getKey().equals(haric.getUUID())) continue;
+			if (en.getValue().kilitli && !en.getValue().onSecim.isEmpty()) l.add(en.getValue().onSecim);
+		}
+		return l;
+	}
+
+	/**
+	 * Botun seçemeyeceği şampiyonlar: {@link #kapaliSampiyonlar} + insanların (iki takım) ön seçimleri. Bot, insanın oynamak
+	 * istediğini kapmasın (F32 ve 21 Kasım geri bildirimi 14; LoL'de bot yok, insan rakip ön seçimi görmez: bu yalnız bot nezaketi).
+	 */
+	public static Set<String> botKapali(ServerPlayer bot) {
+		Set<String> l = kapaliSampiyonlar(bot);
+		for (Map.Entry<UUID, Istatistik> en : ISTAT.entrySet()) {
+			ServerPlayer p = bot.level().getServer().getPlayerList().getPlayer(en.getKey());
+			if (p != null && !(p instanceof Bot) && !en.getValue().onSecim.isEmpty()) l.add(en.getValue().onSecim);
+		}
+		return l;
+	}
+
+	/** Seçim turları: her tur, aynı anda seçenlerin takımı ve kadro sırası (testler; boş = tur yok). */
+	public static List<List<UUID>> turlar() {
+		List<List<UUID>> l = new ArrayList<>();
+		for (List<UUID> t : TURLAR) l.add(List.copyOf(t));
+		return l;
+	}
+
+	/** Şimdiki turun sırası (0'dan; tur yoksa -1). */
+	public static int tur() {
+		return tur;
+	}
+
+	/** Kilitlenme sırası (testler). */
+	public static List<UUID> kilitSirasi() {
+		return List.copyOf(KILIT_SIRASI);
+	}
+
+	/** Oyuncunun seçim sırası (1..10, iki takım birlikte; LoL'deki seçim numarası); turlarda yoksa 0. */
+	private static int secimNumarasi(UUID u) {
+		int n = 0;
+		for (List<UUID> t : TURLAR) {
+			for (UUID v : t) {
+				n++;
+				if (v.equals(u)) return n;
+			}
+		}
+		return 0;
+	}
+
+	/**
+	 * Turları kurar: {@code secimSirasi} (LoL 1-2-2-2-2-1) mavi takımdan başlayıp takımlar arasında gidip gelir; takım içinde
+	 * kadro sırası, insanlar önce (botlar insanın istediğini kapmasın: 21 Kasım geri bildirimi 14). Eksik takımda boş kalan
+	 * tur atlanır; düzen yetmezse artanlar sonda birer tur.
+	 */
+	private static void turlariKur(MinecraftServer server) {
+		TURLAR.clear();
+		KILIT_SIRASI.clear();
+		tur = -1;
+		Map<String, List<UUID>> takim = new HashMap<>();
+		for (String t : new String[] {Takimlar.MAVI, Takimlar.KIRMIZI}) {
+			List<UUID> insan = new ArrayList<>(), bot = new ArrayList<>();
+			for (Map.Entry<UUID, Istatistik> en : ISTAT.entrySet()) {
+				if (!t.equals(en.getValue().takim)) continue;
+				(server.getPlayerList().getPlayer(en.getKey()) instanceof Bot ? bot : insan).add(en.getKey());
+			}
+			insan.addAll(bot);
+			takim.put(t, insan);
+		}
+		int[] sira = {0, 0};
+		int taraf = 0; // 0 = mavi (LoL: mavi takım ilk seçer)
+		String[] adlar = {Takimlar.MAVI, Takimlar.KIRMIZI};
+		for (com.google.gson.JsonElement e : LolVeri.mac().getAsJsonArray("secimSirasi")) {
+			List<UUID> l = takim.get(adlar[taraf]);
+			List<UUID> t = new ArrayList<>();
+			for (int k = 0; k < e.getAsInt() && sira[taraf] < l.size(); k++) t.add(l.get(sira[taraf]++));
+			if (!t.isEmpty()) TURLAR.add(t);
+			taraf = 1 - taraf;
+		}
+		for (int i = 0; i < 2; i++) {
+			List<UUID> l = takim.get(adlar[i]);
+			while (sira[i] < l.size()) TURLAR.add(new ArrayList<>(List.of(l.get(sira[i]++))));
+		}
+	}
+
+	/** Bir sonraki tura geçer (kimsesi kalmayan / herkesi kilitli turları atlar); turlar bittiyse son hazırlık başlar. */
+	private static void turaGec(MinecraftServer server) {
+		while (++tur < TURLAR.size() && turTamam(server, tur)) {}
+		if (tur >= TURLAR.size()) {
+			sonlandirmaBaslat(server);
+			return;
+		}
+		sayac = Math.max(1, (int) Math.round(LolVeri.mac("secimTuruSuresi") * 20));
+		secimDurumGonder(server);
+	}
+
+	/** Turdaki çevrimiçi herkes kilitledi mi (çevrimdışı olan beklenmez: girişte {@link #gecKatil} şampiyon verir)? */
+	private static boolean turTamam(MinecraftServer server, int i) {
+		for (UUID u : TURLAR.get(i)) {
+			ServerPlayer p = server.getPlayerList().getPlayer(u);
+			Istatistik s = ISTAT.get(u);
+			if (p != null && s != null && (!s.kilitli || p.getAttached(Sampiyonlar.SECILI_SAMPIYON) == null)) return false;
+		}
+		return true;
+	}
+
+	/**
+	 * Son hazırlık (LoL Finalization, {@code sonlandirmaSuresi}): takas yalnız burada. Takas edebilecek kimse yoksa (hiçbir
+	 * takımda insan + en az iki kişi yok) yalnız {@code mcSonBekleme} sn (son seçimi görsünler).
+	 */
+	private static void sonlandirmaBaslat(MinecraftServer server) {
+		sonlandirma = true;
+		if (hizliBitir) { // testler (secimSayaci): son hazırlık atlanır
+			sayac = 1;
+			return;
+		}
+		boolean takasOlur = false;
+		for (String t : new String[] {Takimlar.MAVI, Takimlar.KIRMIZI}) {
+			int kisi = 0;
+			boolean insan = false;
+			for (ServerPlayer p : katilimcilar(server)) {
+				if (!t.equals(Takimlar.takimi(p))) continue;
+				kisi++;
+				insan |= !(p instanceof Bot);
+			}
+			takasOlur |= insan && kisi >= 2;
+		}
+		double sn = takasOlur ? LolVeri.mac("sonlandirmaSuresi") : LolVeri.mac("mcSonBekleme");
+		sayac = Math.max(1, (int) Math.round(sn * 20));
+		if (takasOlur) duyur(server, Component.translatable("sampiyonlar.secim.sonlandirma_basladi", (int) Math.round(sn)).withStyle(ChatFormatting.GOLD));
+		secimDurumGonder(server);
 	}
 
 	/** Seçim aşamasının yasaklama bölümünde mi? */
@@ -361,24 +536,11 @@ public final class Mac {
 	}
 
 	/**
-	 * Bot şampiyonunu seçebilir mi: insan önce (21 Kasım geri bildirimi 14). Takımındaki kadro insanlarının (çevrimiçi) hepsi
-	 * kilitlediyse ya da seçim süresi dolup botların ek süresi başladıysa.
+	 * Bot şampiyonunu seçebilir mi: yalnız sırası gelince (A12, LoL sıralı seçim). İnsan önce kuralı (21 Kasım geri
+	 * bildirimi 14) turların kuruluşunda: takım içinde insanlar önce seçer ({@link #turlariKur}).
 	 */
 	public static boolean botSecebilir(ServerPlayer bot) {
-		if (asama != Asama.SECIM || yasakAsamasi) return false;
-		if (botSuresi) return true;
-		String takim = Takimlar.takimi(bot);
-		for (ServerPlayer d : katilimcilar(bot.level().getServer())) {
-			if (d instanceof Bot || !Objects.equals(takim, Takimlar.takimi(d))) continue;
-			Istatistik s = ISTAT.get(d.getUUID());
-			if (s == null || !s.kilitli) return false;
-		}
-		return true;
-	}
-
-	/** Seçim süresi doldu, botların ek seçim süresi mi sürüyor? */
-	public static boolean botSuresinde() {
-		return asama == Asama.SECIM && botSuresi;
+		return !testBotlarBekler && siradaMi(bot);
 	}
 
 	/** Maçın şampiyon seçimindeki bir katılımcı mı? (Seçim ekranında ön seçim / kilitleme ayrımı burada geçerli.) */
@@ -394,6 +556,7 @@ public final class Mac {
 		if (yasakAsamasi) return yasakla(p, id, false);
 		Champion c = id.isEmpty() ? null : ChampionRegistry.get(id);
 		if (c != null && YASAKLI.contains(c.id())) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.secim_mesaj.yasakli", com.kuzencraft.sampiyonlar.Ceviri.sampiyon(c));
+		if (c != null && rakipKilitledi(p, c.id())) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.secim.rakip_secti", com.kuzencraft.sampiyonlar.Ceviri.sampiyon(c));
 		String kilitleyen = c == null ? null : kilitleyen(p, c.id());
 		if (kilitleyen != null) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.secim_mesaj.kilitlendi", com.kuzencraft.sampiyonlar.Ceviri.sampiyon(c), kilitleyen);
 		s.onSecim = c == null ? "" : c.id();
@@ -405,6 +568,7 @@ public final class Mac {
 	public static void kilitlendi(ServerPlayer p, String id) {
 		Istatistik s = ISTAT.get(p.getUUID());
 		if (asama != Asama.SECIM || s == null) return;
+		if (!s.kilitli) KILIT_SIRASI.add(p.getUUID());
 		s.kilitli = true;
 		s.onSecim = id;
 		secimDurumGonder(p.level().getServer());
@@ -420,26 +584,73 @@ public final class Mac {
 		return null;
 	}
 
-	/** Seçimdeki herkese kendi takımının seçimlerini ve kalan süreyi yollar. */
+	/** Seçim aşamasında şimdiki bölümün (tur / son hazırlık / yasak) kalan süresi (tick; seçimde değilse 0). */
+	public static int secimKalanTick() {
+		return asama == Asama.SECIM ? sayac : 0;
+	}
+
+	/** Seçim durumunu hemen yollar ({@link SecimTakasi}: takas olunca). */
+	public static void secimDurumuGonder(MinecraftServer server) {
+		if (asama == Asama.SECIM) secimDurumGonder(server);
+	}
+
+	/** Seçimdeki herkese iki takımın seçim durumunu (rakibinkini süzerek) ve kalan süreyi yollar. */
 	private static void secimDurumGonder(MinecraftServer server) {
-		List<ServerPlayer> oyuncular = katilimcilar(server);
-		int kalan = asama == Asama.SECIM ? (sayac + 19) / 20 : 0;
-		for (ServerPlayer p : oyuncular) {
-			if (!ServerPlayNetworking.canSend(p, SecimDurumPayload.TYPE)) continue;
-			List<SecimDurumPayload.Satir> satirlar = new ArrayList<>();
-			for (ServerPlayer d : oyuncular) {
-				Istatistik s = ISTAT.get(d.getUUID());
-				if (s == null || !Takimlar.takimi(d).equals(Takimlar.takimi(p))) continue;
-				String secili = d.getAttached(Sampiyonlar.SECILI_SAMPIYON);
-				if (yasakAsamasi) satirlar.add(new SecimDurumPayload.Satir(d.getScoreboardName(), s.yasak, s.yasakKilitli));
-				else satirlar.add(new SecimDurumPayload.Satir(d.getScoreboardName(), s.kilitli && secili != null ? secili : s.onSecim, s.kilitli));
-			}
-			ServerPlayNetworking.send(p, new SecimDurumPayload(kalan, satirlar, yasakAsamasi, List.copyOf(YASAKLI)));
+		for (ServerPlayer p : katilimcilar(server)) {
+			if (ServerPlayNetworking.canSend(p, SecimDurumPayload.TYPE)) ServerPlayNetworking.send(p, secimDurumu(p));
 		}
 	}
 
-	/** Testler için: seçimin bitmesine kalan süreyi ayarlar (tick). */
+	/**
+	 * Bir katılımcının göreceği seçim durumu. Kendi takımı: ön seçim / kilitli şampiyon ve yasaklar. Rakip (A13): yalnız
+	 * kilitlediği şampiyon ve LoL'deki gibi sırası gelmişken üzerinde durduğu şampiyon (wiki Team drafting: "During a player's
+	 * turn to pick, their selections are visible to the enemy team as well."); sırası gelmemişken ön seçimi ve yasak aşamasında
+	 * yasakları gitmez. Satırlar seçim sırasıyla.
+	 */
+	public static SecimDurumPayload secimDurumu(ServerPlayer p) {
+		MinecraftServer server = p.level().getServer();
+		List<ServerPlayer> oyuncular = new ArrayList<>(katilimcilar(server));
+		oyuncular.sort(java.util.Comparator.comparingInt(d -> {
+			int n = secimNumarasi(d.getUUID());
+			return n == 0 ? Integer.MAX_VALUE : n;
+		}));
+		int kalan = asama == Asama.SECIM ? (sayac + 19) / 20 : 0;
+		String benim = Takimlar.takimi(p);
+		List<SecimDurumPayload.Satir> satirlar = new ArrayList<>(), rakipler = new ArrayList<>();
+		for (ServerPlayer d : oyuncular) {
+			Istatistik s = ISTAT.get(d.getUUID());
+			if (s == null) continue;
+			boolean dost = Objects.equals(Takimlar.takimi(d), benim);
+			String secili = d.getAttached(Sampiyonlar.SECILI_SAMPIYON);
+			int no = secimNumarasi(d.getUUID());
+			boolean sirada = siradaMi(d);
+			if (yasakAsamasi) {
+				if (dost) satirlar.add(new SecimDurumPayload.Satir(d.getScoreboardName(), s.yasak, s.yasakKilitli, no, false));
+				else rakipler.add(new SecimDurumPayload.Satir(d.getScoreboardName(), "", false, no, false));
+				continue;
+			}
+			String sampiyon = s.kilitli && secili != null ? secili : s.onSecim;
+			if (dost) satirlar.add(new SecimDurumPayload.Satir(d.getScoreboardName(), sampiyon, s.kilitli, no, sirada));
+			else rakipler.add(new SecimDurumPayload.Satir(d.getScoreboardName(), s.kilitli || sirada ? sampiyon : "", s.kilitli, no, sirada));
+		}
+		// A14: yalnız kendi takas istekleri (rakip ve takım arkadaşları görmez)
+		Object[] gelen = SecimTakasi.gelen(p), giden = SecimTakasi.giden(p);
+		int takasKalan = !((String) gelen[0]).isEmpty() ? (int) gelen[1] : (int) giden[1];
+		return new SecimDurumPayload(kalan, satirlar, yasakAsamasi, List.copyOf(YASAKLI), rakipler, sonlandirma, (String) gelen[0], (String) giden[0], takasKalan);
+	}
+
+	/**
+	 * Testler için: seçimin bitmesine kalan süreyi ayarlar (tick). Seçim turlarındaysa süre dolunca kalan bütün turlar
+	 * hemen kilitlenir (ön seçim ya da rastgele) ve son hazırlık atlanır; yasakta ve son hazırlıkta yalnız o bölümü bitirir.
+	 */
 	public static void secimSayaci(int tick) {
+		if (asama != Asama.SECIM) return;
+		if (!yasakAsamasi && !sonlandirma) hizliBitir = true;
+		sayac = tick;
+	}
+
+	/** Testler için: yalnız şimdiki seçim turunun (ya da son hazırlığın) kalan süresini ayarlar (tick). */
+	public static void turSayaci(int tick) {
 		if (asama == Asama.SECIM) sayac = tick;
 	}
 
@@ -476,7 +687,7 @@ public final class Mac {
 		asama = Asama.SECIM;
 		HaritaOnarim.macBasi(server); // seçim süresince harita paketteki hâline döner
 		yasakAsamasi = Ayarlar.get().macYasakSuresi > 0 && oyuncular.size() >= Math.max(1, Ayarlar.get().macYasakEnAzOyuncu);
-		sayac = (yasakAsamasi ? Ayarlar.get().macYasakSuresi : Ayarlar.get().macSecimSuresi) * 20;
+		sayac = Ayarlar.get().macYasakSuresi * 20;
 		for (ServerPlayer p : oyuncular) {
 			Istatistik s = new Istatistik();
 			s.takim = Takimlar.takimi(p);
@@ -488,10 +699,12 @@ public final class Mac {
 			ModNetworking.ekranAc(p);
 		}
 		com.kuzencraft.sampiyonlar.mac.kalkan.Kalkan.kadroyaGir(oyuncular); // kadro kilitlendi: eşyalar kasaya, yabancı stat/etki kalkar
+		turlariKur(server);
 		if (yasakAsamasi) {
 			duyur(server, Component.translatable("sampiyonlar.mac.yasak_basladi", Ayarlar.get().macYasakSuresi).withStyle(ChatFormatting.RED));
 		} else {
-			duyur(server, Component.translatable("sampiyonlar.mac.secim_basladi_vadi", Ayarlar.get().macSecimSuresi).withStyle(ChatFormatting.GOLD));
+			duyur(server, Component.translatable("sampiyonlar.secim.sirali_basladi_vadi", (int) Math.round(LolVeri.mac("secimTuruSuresi"))).withStyle(ChatFormatting.GOLD));
+			turaGec(server);
 		}
 		hudGonder(server); // HUD hemen güncellensin
 		tabloGonder(server);
@@ -523,8 +736,8 @@ public final class Mac {
 			boolean kazandi = kazananTakim.equals(Takimlar.takimi(p));
 			baslik(p, Component.translatable(kazandi ? "sampiyonlar.mac.zafer" : "sampiyonlar.mac.bozgun").withStyle(kazandi ? ChatFormatting.GOLD : ChatFormatting.DARK_RED,
 					ChatFormatting.BOLD), Component.literal(maviSkor + " - " + kirmiziSkor));
-			Sesler.kisisel(p, kazandi ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.WITHER_DEATH, SoundSource.PLAYERS, 0.8F, 1.0F);
 		}
+		Duyurular.spiker(server, kazananTakim, "mac_sonu"); // spiker: kazanana "Zafer!", öbür takıma "Bozgun." 
 		MacSonu.bitti(server); // maç sonu ekranı (istatistik tablosu) herkese
 	}
 
@@ -604,7 +817,11 @@ public final class Mac {
 		nexusIleBitti = false;
 		maviUyari = kirmiziUyari = -1000; // "Nexus saldırı altında" uyarısı yeni maçta ilk vuruşta gelsin
 		yasakAsamasi = false;
-		botSuresi = false;
+		TURLAR.clear();
+		KILIT_SIRASI.clear();
+		tur = -1;
+		sonlandirma = false;
+		hizliBitir = false;
 		YASAKLI.clear();
 		ISTAT.clear();
 		HASAR.clear();
@@ -648,15 +865,14 @@ public final class Mac {
 			if (s != null && !s.yasak.isEmpty() && ChampionRegistry.get(s.yasak) != null) YASAKLI.add(s.yasak);
 		}
 		yasakAsamasi = false;
-		sayac = Ayarlar.get().macSecimSuresi * 20;
 		MutableComponent adlar = Component.empty();
 		for (String id : YASAKLI) {
 			if (!adlar.getSiblings().isEmpty()) adlar.append(", ");
 			adlar.append(com.kuzencraft.sampiyonlar.Ceviri.sampiyonAdi(id));
 		}
 		duyur(server, Component.translatable("sampiyonlar.mac.yasaklananlar", YASAKLI.isEmpty() ? Component.translatable("sampiyonlar.mac.yok") : adlar).withStyle(ChatFormatting.RED));
-		duyur(server, Component.translatable("sampiyonlar.mac.secim_basladi", Ayarlar.get().macSecimSuresi).withStyle(ChatFormatting.GOLD));
-		secimDurumGonder(server);
+		duyur(server, Component.translatable("sampiyonlar.secim.sirali_basladi", (int) Math.round(LolVeri.mac("secimTuruSuresi"))).withStyle(ChatFormatting.GOLD));
+		turaGec(server);
 	}
 
 	private static void secimTick(MinecraftServer server) {
@@ -665,53 +881,66 @@ public final class Mac {
 			return;
 		}
 		List<ServerPlayer> oyuncular = katilimcilar(server);
-		boolean herkesSecti = !oyuncular.isEmpty();
-		for (ServerPlayer p : oyuncular) {
-			Istatistik s = ISTAT.get(p.getUUID());
-			if (s == null || !s.kilitli || p.getAttached(Sampiyonlar.SECILI_SAMPIYON) == null) herkesSecti = false;
+		if (sonlandirma) {
+			SecimTakasi.tick(server);
+			if (sayac % 10 == 0) secimDurumGonder(server);
+			if (--sayac > 0) return;
+			for (ServerPlayer p : oyuncular) sureDoldu(p, ISTAT.get(p.getUUID()), oyuncular); // güvence: kilitsiz kalan olmasın
+			oyunuBaslat(server, oyuncular);
+			return;
 		}
-		// Herkes kilitlediyse 3 sn sonra başla (son seçimi görsünler)
-		if (herkesSecti && sayac > 60) sayac = 60;
+		// A12: turdaki herkes kilitleyince sıra hemen sonraki tura geçer (LoL)
+		if (tur >= 0 && tur < TURLAR.size() && turTamam(server, tur)) {
+			turaGec(server);
+			return;
+		}
 		if (sayac % 10 == 0) secimDurumGonder(server);
 		if (--sayac > 0) return;
-		if (!botSuresi) {
-			// LoL: süre dolunca insanın ön seçimi (yoksa rastgele) kilitlenir. Kilitlemeyen bot varsa (insanları bekledi) önce
-			// insanlar kilitlenir, botlara ek süre kalır: insanın şampiyonunu kapamazlar, seçmeye de vakitleri olur.
-			boolean botBekliyor = false;
-			for (ServerPlayer p : oyuncular) {
-				Istatistik s = ISTAT.get(p.getUUID());
-				if (p instanceof Bot) botBekliyor |= s == null || !s.kilitli || p.getAttached(Sampiyonlar.SECILI_SAMPIYON) == null;
-				else sureDoldu(p, s, oyuncular);
-			}
-			if (botBekliyor) {
-				botSuresi = true;
-				sayac = Math.max(1, (int) Math.round(LolVeri.mac("mcBotSecimSuresi") * 20));
-				duyur(server, Component.translatable("sampiyonlar.mac.botlar_seciyor").withStyle(ChatFormatting.GOLD));
-				secimDurumGonder(server);
-				return;
-			}
+		if (hizliBitir) {
+			// Testler: kalan turlar sırayla hemen kilitlenir, son hazırlık yok
+			for (int i = Math.max(0, tur); i < TURLAR.size(); i++) turuKilitle(server, i, oyuncular);
+			for (ServerPlayer p : oyuncular) sureDoldu(p, ISTAT.get(p.getUUID()), oyuncular);
+			oyunuBaslat(server, oyuncular);
+			return;
 		}
-		for (ServerPlayer p : oyuncular) sureDoldu(p, ISTAT.get(p.getUUID()), oyuncular);
-		oyunuBaslat(server, oyuncular);
+		// LoL'de süresi dolan seçim maçı dağıtır; burada (Minecraft uyarlaması) ön seçim, yoksa rastgele şampiyon kilitlenir
+		if (tur >= 0 && tur < TURLAR.size()) turuKilitle(server, tur, oyuncular);
+		turaGec(server);
+	}
+
+	/** Turun kilitlemeyen çevrimiçi üyelerine ön seçimi (yoksa rastgele) verip kilitler. */
+	private static void turuKilitle(MinecraftServer server, int i, List<ServerPlayer> oyuncular) {
+		for (UUID u : TURLAR.get(i)) {
+			ServerPlayer p = server.getPlayerList().getPlayer(u);
+			if (p != null && ISTAT.containsKey(u)) sureDoldu(p, ISTAT.get(u), oyuncular);
+		}
 	}
 
 	/** Seçim süresi doldu: kilitlemediyse ön seçimi ya da rastgele bir şampiyon verilir ve kilitlenir. */
 	private static void sureDoldu(ServerPlayer p, Istatistik s, List<ServerPlayer> oyuncular) {
 		String secili = p.getAttached(Sampiyonlar.SECILI_SAMPIYON);
 		if (s != null && s.kilitli && secili != null && !YASAKLI.contains(secili) && kilitleyen(p, secili) == null) return;
-		// LoL: süre dolunca ön seçim (karta tıklanan; takım arkadaşı kilitlemediyse) kilitlenir, yoksa rastgele
+		// LoL: süre dolunca ön seçim (karta tıklanan; takım arkadaşı ya da rakip kilitlemediyse) kilitlenir, yoksa rastgele
 		Champion on = s == null || s.onSecim.isEmpty() ? null : ChampionRegistry.get(s.onSecim);
-		if (on != null && kilitleyen(p, on.id()) == null && !YASAKLI.contains(on.id())) {
+		Set<String> kapali = kapaliSampiyonlar(p);
+		if (on != null && kilitleyen(p, on.id()) == null && !kapali.contains(on.id())) {
 			AbilityManager.sampiyonSec(p, on);
 			p.sendSystemMessage(Component.translatable("sampiyonlar.mac.sure_doldu_on", com.kuzencraft.sampiyonlar.Ceviri.sampiyonAdi(on)).withStyle(ChatFormatting.YELLOW));
 		} else if (p instanceof Bot b) {
 			// Bot süreyi kaçırdıysa (test ya da çok kısa süre) yine rol havuzundan
 			String takim = Takimlar.takimi(b);
-			AbilityManager.sampiyonSec(b, Botlar.rastgeleSampiyon(takim, Botlar.takimdakiler(b.level().getServer(), takim), b.zeka.rol, YASAKLI));
+			Champion t = b.zeka.tercih == null ? null : ChampionRegistry.get(b.zeka.tercih);
+			if (t == null || kapali.contains(t.id()) || kilitleyen(b, t.id()) != null) t = Botlar.rastgeleSampiyon(takim, Botlar.takimdakiler(b.level().getServer(), takim), b.zeka.rol, botKapali(b));
+			AbilityManager.sampiyonSec(b, t);
 		} else {
 			rastgeleSec(p, oyuncular);
 		}
-		if (s != null) s.kilitli = true;
+		if (s != null) {
+			if (!s.kilitli) KILIT_SIRASI.add(p.getUUID());
+			s.kilitli = true;
+			String verilen = p.getAttached(Sampiyonlar.SECILI_SAMPIYON);
+			if (verilen != null) s.onSecim = verilen;
+		}
 	}
 
 	private static void rastgeleSec(ServerPlayer p, List<ServerPlayer> oyuncular) {
@@ -722,6 +951,7 @@ public final class Mac {
 				if (id != null) alinan.add(id);
 			}
 		}
+		alinan.addAll(kapaliSampiyonlar(p)); // A13: rakibin kilitledikleri de
 		List<Champion> uygun = new ArrayList<>();
 		for (Champion c : ChampionRegistry.all()) {
 			if (!alinan.contains(c.id()) && !YASAKLI.contains(c.id())) uygun.add(c);
@@ -743,6 +973,7 @@ public final class Mac {
 		kirmiziNexus = nexusKoy(server, noktalar, Takimlar.KIRMIZI);
 		Minyonlar.bolgeyiYukle(server);
 		Yapilar.kur(server);
+		if (HaritaTanimi.hazir() == HaritaTanimi.varsayilan()) Duyurular.spiker(server, null, "hos_geldin"); // yalnız Sihirdar Vadisi
 		Orman.kur(server);
 		Epikler.kur(server);
 		Yengecler.kur(server);
@@ -762,6 +993,7 @@ public final class Mac {
 			VadiBoyutu.girisKaydet(p, VadiNoktalari.seviye(server)); // maç bitince buraya (ve bu oyun moduna) döner
 			hazirla(p);
 			usseIsinla(p);
+			UsKorumasi.baslat(p);
 			baslik(p, Component.translatable("sampiyonlar.mac.basladi_baslik").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
 					Component.translatable("sampiyonlar.mac.basladi_alt"));
 		}
@@ -796,6 +1028,7 @@ public final class Mac {
 		VadiBoyutu.girisKaydet(p, VadiNoktalari.seviye(server));
 		hazirla(p);
 		usseIsinla(p);
+		UsKorumasi.baslat(p);
 		Dukkan.gonder(p);
 		com.kuzencraft.sampiyonlar.champion.SihirdarBuyuleri.gonder(p);
 		baslik(p, Component.translatable("sampiyonlar.mac.basladi_baslik").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
@@ -815,6 +1048,9 @@ public final class Mac {
 		Yengecler.tick(server, oyunSuresi);
 		Gozetleme.tick(server, oyunSuresi);
 		HizYolu.tick(server, oyunSuresi);
+		UsKorumasi.tick(server, oyunSuresi);
+		RolGorevi.tick(server, oyunSuresi);
+		HedefOdulu.tick(server, oyunSuresi);
 		VadiBitkileri.tick(server, oyunSuresi);
 		GeriCagir.tick(server);
 		Teslim.tick(server, oyunSuresi);
@@ -1018,7 +1254,7 @@ public final class Mac {
 			else kirmiziSkor++;
 			mesaj = isim(o).append(Component.literal(" ⚔ ").withStyle(ChatFormatting.WHITE)).append(isim(s));
 			if (!asistler.isEmpty()) mesaj.append(Component.translatable("sampiyonlar.mac.asist", String.join(", ", asistler)).withStyle(ChatFormatting.GRAY));
-			Sesler.kisisel(olduren, SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.6F); // öldürme: yalnız öldüren duyar
+			Sesler.arayuz(olduren, ModSesleri.OLDURME_ODULU, 0.7F, 1.0F); // öldürme: yalnız öldüren duyar
 		} else {
 			mesaj = isim(s).append(Component.translatable("sampiyonlar.mac.oldu").withStyle(ChatFormatting.GRAY));
 		}
@@ -1027,13 +1263,11 @@ public final class Mac {
 		// İzleyici olarak bekle
 		p.setHealth(p.getMaxHealth());
 		p.removeAllEffects();
-		KitleKontrol.arindir(p);
+		KitleKontrol.olumTemizle(p);
 		p.setGameMode(GameType.SPECTATOR);
 		p.setCamera(p); // izleyicide başka varlığı izlemesin (OluKameraMixin)
 		s.oluSure = dogmaSuresi(p);
 		Duyurular.olum(server, p, olduren != null && ISTAT.get(olduren.getUUID()) != null ? olduren : null); // LoL duyurucusu: başlık + Ace
-		baslik(p, Component.translatable("sampiyonlar.mac.oldun").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD),
-				Component.translatable("sampiyonlar.mac.oldun_alt", s.oluSure / 20));
 
 		int hedef = Ayarlar.get().macHedefOldurme;
 		if (hedef > 0 && maviSkor >= hedef) bitir(server, Takimlar.MAVI);
@@ -1099,6 +1333,7 @@ public final class Mac {
 	private static void dogur(ServerPlayer p) {
 		hazirla(p);
 		usseIsinla(p);
+		UsKorumasi.baslat(p);
 		p.sendOverlayMessage(Component.translatable("sampiyonlar.mac.yeniden_dogdun").withStyle(ChatFormatting.GREEN));
 	}
 
@@ -1109,7 +1344,7 @@ public final class Mac {
 		p.setHealth(p.getMaxHealth());
 		p.getFoodData().eat(20, 1.0F);
 		p.removeAllEffects();
-		KitleKontrol.arindir(p);
+		KitleKontrol.olumTemizle(p);
 		AbilityManager.sayaclariSifirla(p);
 	}
 
@@ -1262,6 +1497,12 @@ public final class Mac {
 		s.rol = rol;
 		ISTAT.put(u, s);
 		return s;
+	}
+
+	/** Gerçekten hayatta ve sahada mı? (Maçta ölünce izleyici olan oyuncuda isAlive() hâlâ true'dur.) */
+	public static boolean canliMi(LivingEntity e) {
+		return e != null && e.isAlive() && !e.isRemoved()
+				&& !(e instanceof ServerPlayer p && (p.isSpectator() || oluMu(p)));
 	}
 
 	/** Takımın nexusu (yoksa null). */

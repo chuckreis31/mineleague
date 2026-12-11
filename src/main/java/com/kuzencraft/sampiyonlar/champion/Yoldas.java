@@ -32,31 +32,45 @@ import net.minecraft.world.phys.Vec3;
  *   <li>{@link #ofkelen}: süreli saldırı hızı ve hareket hızı artışı (LoL "frenzy").</li>
  * </ul>
  * Görünüş istemcide ({@code YoldasRenderer}); yeni bir yoldaş türü = yeni {@link #tur} değeri + istemcide çizimi.
+ * Hareketsiz, sayılı çağrılmış birimler (taret, bitki) bundan türeyen {@link YerlesikBirim}'dir.
  */
 public class Yoldas extends PathfinderMob implements LolBirimi {
-	/** Görünüş türü (istemci çizimi). 0 = ateş ayısı. */
+	/** Görünüş türü (istemci çizimi, {@link #GORUNUS} ile eşitlenir). 0 = ateş ayısı, {@link #TUR_ORUMCEK} = örümcek yavrusu. */
 	public int tur;
-	private ServerPlayer sahip;
-	private double zirh, buyuDirenci, saldiriHasari, saldiriHizi = 0.625, menzilBlok = 2.7, tasmaBlok = 14;
-	private int omur;
-	private LivingEntity emir, sahipHedefi;
-	private int sahipHedefiKalan;
-	private long sonrakiSaldiri;
-	private int ofkeKalan;
-	private double ofkeSaldiriHizi, ofkeHareket;
-	private int ofkeSaldiriKalan;
+	/** Görünüş türü: örümcek yavrusu (Parti 21, Örümcek Kraliçe; istemcide vanilya örümcek modeli). */
+	public static final int TUR_ORUMCEK = 1;
+	/** Görünüş türü: Hiçlik yaratığı (Parti 22, Hiçlik Kâhini; istemcide vanilya endermit modeli, mor). */
+	public static final int TUR_HICLIK = 2;
+	protected ServerPlayer sahip;
+	protected double zirh, buyuDirenci, saldiriHasari, saldiriHizi = 0.625, menzilBlok = 2.7, tasmaBlok = 14;
+	protected int omur;
+	protected LivingEntity emir, sahipHedefi;
+	protected int sahipHedefiKalan;
+	protected long sonrakiSaldiri;
+	private int ofkeKalan, ofkeToplam;
+	private double ofkeHareket;
+	/** Öfkeli vuruşların saldırı hızları sırayla (LoL Tibbers: 1,736 → 0,739 söner); son değer tekrar eder. */
+	private double[] ofkeSaldiriHizlari = new double[0];
+	private int ofkeSaldiriKalan, ofkeSaldiriSirasi;
+	/** Sahibi ölünce de kalır (LoL Tibbers: Annie ölünce intikam öfkesi); varsayılan: sahibiyle kaybolur. */
+	private boolean sahipOlunceKalir;
 	private double lolHareket = 350;
 	private BiConsumer<Yoldas, Integer> aura;
+	/** Vuruş hasarı hedefe göre çarpan (minyona fazla, epik canavara az...); null = 1. */
+	private java.util.function.ToDoubleFunction<LivingEntity> hedefCarpani;
 	private int yolTazele;
 
 	/** İstemci çizimi için: saldırı animasyonu (kalan tick) ve öfke. */
-	private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> SALDIRI =
+	protected static final net.minecraft.network.syncher.EntityDataAccessor<Integer> SALDIRI =
 			net.minecraft.network.syncher.SynchedEntityData.defineId(Yoldas.class, net.minecraft.network.syncher.EntityDataSerializers.INT);
-	private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> OFKE =
+	protected static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> OFKE =
 			net.minecraft.network.syncher.SynchedEntityData.defineId(Yoldas.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
-	private int saldiriAnimasyonu;
+	/** Görünüş türü ({@link #tur}) istemciye. */
+	protected static final net.minecraft.network.syncher.EntityDataAccessor<Integer> GORUNUS =
+			net.minecraft.network.syncher.SynchedEntityData.defineId(Yoldas.class, net.minecraft.network.syncher.EntityDataSerializers.INT);
+	protected int saldiriAnimasyonu;
 
-	public Yoldas(EntityType<? extends PathfinderMob> type, Level level) {
+	public Yoldas(EntityType<? extends Yoldas> type, Level level) {
 		super(type, level);
 	}
 
@@ -65,6 +79,7 @@ public class Yoldas extends PathfinderMob implements LolBirimi {
 		super.defineSynchedData(b);
 		b.define(SALDIRI, 0);
 		b.define(OFKE, false);
+		b.define(GORUNUS, 0);
 	}
 
 	/** İstemci: saldırı animasyonunun oranı (1 = tam ayağa kalkmış, 0 = dört ayak). */
@@ -74,6 +89,11 @@ public class Yoldas extends PathfinderMob implements LolBirimi {
 
 	public boolean ofkeliGorunur() {
 		return entityData.get(OFKE);
+	}
+
+	/** İstemci: görünüş türü ({@link #tur}). */
+	public int gorunus() {
+		return entityData.get(GORUNUS);
 	}
 
 	public static AttributeSupplier.Builder ozellikler() {
@@ -94,6 +114,7 @@ public class Yoldas extends PathfinderMob implements LolBirimi {
 		Yoldas y = Sampiyonlar.YOLDAS.create(level, EntitySpawnReason.MOB_SUMMONED);
 		if (y == null) return null;
 		y.tur = tur;
+		y.entityData.set(GORUNUS, tur);
 		y.sahip = sahip;
 		y.zirh = zirh;
 		y.buyuDirenci = buyuDirenci;
@@ -126,6 +147,12 @@ public class Yoldas extends PathfinderMob implements LolBirimi {
 		return this;
 	}
 
+	/** Vuruş hasarı hedefe göre çarpılır (Hiçlik yaratıkları: minyona ×3, epik canavara ×0,5). */
+	public Yoldas hedefCarpani(java.util.function.ToDoubleFunction<LivingEntity> carpan) {
+		this.hedefCarpani = carpan;
+		return this;
+	}
+
 	public int omur() {
 		return omur;
 	}
@@ -144,11 +171,29 @@ public class Yoldas extends PathfinderMob implements LolBirimi {
 
 	/** Öfke: {@code tick} boyunca hareket hızı +{@code hareket} (sönerek) ve sonraki {@code saldiri} vuruş {@code saldiriHizi}. */
 	public void ofkelen(int tick, double hareket, double saldiriHizi, int saldiri) {
+		ofkelen(tick, hareket, new double[] {saldiriHizi}, saldiri);
+	}
+
+	/** Öfke, vuruş vuruş sönen saldırı hızıyla: {@code saldiriHizlari[i]} = i. öfkeli vuruşun hızı (son değer tekrar eder). */
+	public void ofkelen(int tick, double hareket, double[] saldiriHizlari, int saldiri) {
 		ofkeKalan = tick;
+		ofkeToplam = Math.max(1, tick);
 		ofkeHareket = hareket;
-		ofkeSaldiriHizi = saldiriHizi;
-		ofkeSaldiriKalan = saldiri;
+		ofkeSaldiriHizlari = saldiriHizlari;
+		ofkeSaldiriKalan = saldiriHizlari.length == 0 ? 0 : saldiri;
+		ofkeSaldiriSirasi = 0;
 		hizGuncelle();
+	}
+
+	/** Sahibi ölünce kaybolmaz (süresi dolana ya da sahibi yeniden doğana dek). */
+	public Yoldas sahipOlunceKalir() {
+		this.sahipOlunceKalir = true;
+		return this;
+	}
+
+	/** Testler için: anlık LoL hareket hızı (öfke dahil). */
+	public double lolHareketHizi() {
+		return lolHareket * (1 + (ofkeKalan > 0 ? ofkeHareket * ofkeKalan / (double) ofkeToplam : 0));
 	}
 
 	public boolean ofkeli() {
@@ -156,7 +201,7 @@ public class Yoldas extends PathfinderMob implements LolBirimi {
 	}
 
 	private void hizGuncelle() {
-		double hh = lolHareket * (1 + (ofkeKalan > 0 ? ofkeHareket * ofkeKalan / 60.0 : 0));
+		double hh = lolHareketHizi();
 		var a = getAttribute(Attributes.MOVEMENT_SPEED);
 		if (a != null) a.setBaseValue(Minyonlar.hizOzniteligi(hh));
 	}
@@ -167,7 +212,7 @@ public class Yoldas extends PathfinderMob implements LolBirimi {
 		discard();
 	}
 
-	private boolean gecerli(LivingEntity h) {
+	protected boolean gecerli(LivingEntity h) {
 		return h != null && h.isAlive() && h.level() == level() && sahip != null && KitleKontrol.dusmanMi(sahip, h)
 				&& !(h instanceof Yapi y && y.korunuyor()) && h.distanceTo(this) < tasmaBlok * 1.5;
 	}
@@ -180,7 +225,7 @@ public class Yoldas extends PathfinderMob implements LolBirimi {
 	@Override
 	protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
-		if (sahip == null || sahip.isRemoved() || !sahip.isAlive() && omur > 200 || --omur <= 0) {
+		if (sahip == null || sahip.isRemoved() || !sahip.isAlive() && omur > 200 && !sahipOlunceKalir || --omur <= 0) {
 			bitir();
 			return;
 		}
@@ -233,13 +278,51 @@ public class Yoldas extends PathfinderMob implements LolBirimi {
 	private void saldir(ServerLevel level, LivingEntity hedef) {
 		double hiz = saldiriHizi;
 		if (ofkeSaldiriKalan > 0) {
-			hiz = ofkeSaldiriHizi;
+			hiz = ofkeSaldiriHizlari[Math.min(ofkeSaldiriSirasi++, ofkeSaldiriHizlari.length - 1)];
 			ofkeSaldiriKalan--;
 		}
 		sonrakiSaldiri = level.getGameTime() + Math.max(4, Math.round(20 / hiz));
 		saldiriAnimasyonu = 10;
-		Hasar.procHasar(sahip, hedef, saldiriHasari, Hasar.Tur.BUYU);
-		level.playSound(null, getX(), getY(), getZ(), SoundEvents.POLAR_BEAR_WARNING, SoundSource.HOSTILE, 0.6F, 1.2F);
+		Hasar.procHasar(sahip, hedef, saldiriHasari * (hedefCarpani == null ? 1 : hedefCarpani.applyAsDouble(hedef)), Hasar.Tur.BUYU);
+		if (ses().saldiri != null) level.playSound(null, getX(), getY(), getZ(), ses().saldiri, SoundSource.HOSTILE, 0.6F, 1.2F);
+	}
+
+	/**
+	 * Birimin sesleri: saldırı (Yoldas'ın kendi vuruşu), yaralanma, ölüm; null = o an sessiz. Yürüyen yoldaşta görünüş
+	 * türünden ({@link #tur}), yerleşik birimde {@code Tanim.ses}'ten. Eskiden hepsi ayı sesiydi (örümcek yavrusu da;
+	 * kullanıcı, 10 Aralık 2026).
+	 */
+	public enum Ses {
+		AYI(SoundEvents.POLAR_BEAR_WARNING, SoundEvents.POLAR_BEAR_HURT, SoundEvents.POLAR_BEAR_DEATH),
+		ORUMCEK(SoundEvents.SPIDER_AMBIENT, SoundEvents.SPIDER_HURT, SoundEvents.SPIDER_DEATH),
+		HICLIK(SoundEvents.ENDERMITE_AMBIENT, SoundEvents.ENDERMITE_HURT, SoundEvents.ENDERMITE_DEATH),
+		/** Taret: metal çınlaması, gıcırtı yok. */
+		MEKANIK(null, SoundEvents.IRON_GOLEM_DAMAGE, SoundEvents.IRON_GOLEM_DEATH),
+		BITKI(null, SoundEvents.BIG_DRIPLEAF_HIT, SoundEvents.AZALEA_LEAVES_BREAK),
+		SESSIZ(null, null, null);
+
+		public final net.minecraft.sounds.SoundEvent saldiri, yara, olum;
+
+		Ses(net.minecraft.sounds.SoundEvent saldiri, net.minecraft.sounds.SoundEvent yara, net.minecraft.sounds.SoundEvent olum) {
+			this.saldiri = saldiri;
+			this.yara = yara;
+			this.olum = olum;
+		}
+	}
+
+	/** Bu birimin sesleri (sunucuda; yerleşik birim ezer). */
+	public Ses ses() {
+		return tur == TUR_ORUMCEK ? Ses.ORUMCEK : tur == TUR_HICLIK ? Ses.HICLIK : Ses.AYI;
+	}
+
+	@Override
+	protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource kaynak) {
+		return ses().yara;
+	}
+
+	@Override
+	protected net.minecraft.sounds.SoundEvent getDeathSound() {
+		return ses().olum;
 	}
 
 	/** Sahibinin vurduğu ve sahibine yönelik hasar dışında çevreden (düşme, ateş, boğulma) hasar almaz. */

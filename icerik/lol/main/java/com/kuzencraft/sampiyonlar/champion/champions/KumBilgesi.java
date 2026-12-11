@@ -33,7 +33,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Kum Bilgesi (Kum Bilgesi esinli): kum rengi cüppeli, uzun beyaz sakallı yaşlı bir çöl bilgesi; ucunda mor ruh taşı olan bir asa taşır.
+ * Kum Bilgesi (Nasus esinli): kum rengi cüppeli, uzun beyaz sakallı yaşlı bir çöl bilgesi; ucunda mor ruh taşı olan bir asa taşır.
  * <ul>
  *   <li>Pasif – Ruh Yiyen: normal vuruşlarına %10-20 can çalma.</li>
  *   <li>1 – Emici Darbe: sonraki vuruşun ek hasar verir; bu vuruşla öldürdüğün her birim hasarını kalıcı olarak artırır
@@ -64,7 +64,7 @@ public class KumBilgesi extends Champion {
 	private static final Identifier BOY = Sampiyonlar.id("kum_bilgesi_r_boy");
 
 	public KumBilgesi() {
-		super("kum_bilgesi", "Kum Bilgesi");
+		super("kum_bilgesi", "Nasus");
 	}
 
 	/** Solan hedef. */
@@ -101,7 +101,7 @@ public class KumBilgesi extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Kum Saati Darbesi", "Kavuran Bakış", "Mezar Alevi", "Çöl Devi"};
+		return new String[] {"Emici Darbe", "Soldurma", "Ruh Ateşi", "Kumların Öfkesi"};
 	}
 
 	@Override
@@ -111,7 +111,7 @@ public class KumBilgesi extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Kumul Susuzluğu", "Normal vuruşların %10-20 can çalar (seviyeyle artar)."};
+		return new String[] {"Ruh Yiyen", "Normal vuruşların %10-20 can çalar (seviyeyle artar)."};
 	}
 
 	@Override

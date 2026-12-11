@@ -1,0 +1,202 @@
+{
+  "roller": [
+    "orman"
+  ],
+  "kaynak": "YOK",
+  "mcKlipSuresi": {
+    "mizrak_atilis": 0.61,
+    "sis_toplama": 1.0,
+    "sis_firlatma": 0.5,
+    "el_savurma": 0.4,
+    "sicrayip_saplama": 0.85,
+    "kollari_acma": 1.0
+  },
+  "can": [
+    630,
+    109
+  ],
+  "canYenileme": [
+    7,
+    0.7
+  ],
+  "mana": [
+    0,
+    0
+  ],
+  "manaYenileme": [
+    0,
+    0
+  ],
+  "zirh": [
+    34,
+    4.6
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    57,
+    4
+  ],
+  "saldiriHizi": 0.658,
+  "saldiriHiziOrani": 0.658,
+  "saldiriHiziArtisi": 2.75,
+  "menzil": 200,
+  "hareketHizi": 345,
+  "pasif": {
+    "pencere": 3,
+    "hortlakSure": 8,
+    "sarma": 1,
+    "sure": 10,
+    "ultiKilit": 1.5,
+    "iyilesmeYuzde": 2,
+    "iyilesmeBonusAd": 0.025,
+    "iyilesmeAp": 0.02,
+    "iyilesmeBonusSH": 5,
+    "iyilesmeBonusCan": 0.004,
+    "hiz": 0.1,
+    "hizMenzil": 2500,
+    "mcEsyalarHedefin": 1,
+    "mcBotMenzil": 700
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "bekleme": [
+        5,
+        4.5,
+        4,
+        3.5,
+        3
+      ],
+      "gecikme": 0.35,
+      "gecikmeSaldiriHizi": 0.23,
+      "menzil": 600,
+      "genislik": 125,
+      "hasar": [
+        25,
+        40,
+        55,
+        70,
+        85
+      ],
+      "adOrani": 0.7,
+      "kritikOrani": 0.6,
+      "isabetYuzde": [
+        0.02,
+        0.03,
+        0.04,
+        0.05,
+        0.06
+      ],
+      "isabetEnAz": [
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "canavarSinir": 80,
+      "isabetKritikOrani": 0.7,
+      "isaretSure": 4,
+      "ikinciAdOrani": 0.2,
+      "ikinciApOrani": 0.15,
+      "iyilesmeMinyon": 1.0,
+      "iyilesmeCanavar": 1.25,
+      "iyilesmeSampiyon": 1.5
+    },
+    {
+      "ad": "W",
+      "bekleme": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "hasar": [
+        80,
+        135,
+        190,
+        245,
+        300
+      ],
+      "apOrani": 1.0,
+      "sarjSure": 1,
+      "tutmaSure": 3,
+      "kendiYavas": 0.1,
+      "atilma": 300,
+      "atilmaHiz": 1000,
+      "menzilEnAz": 500,
+      "menzil": 900,
+      "genislik": 120,
+      "hiz": 1300,
+      "sersemEnAz": 0.25,
+      "sersem": 1.25,
+      "kesilmeBekleme": 3
+    },
+    {
+      "ad": "E",
+      "bekleme": [
+        14,
+        12,
+        10,
+        8,
+        6
+      ],
+      "menzil": 775,
+      "hiz": 1600,
+      "genislik": 500,
+      "sure": 8,
+      "saldiriHizi": [
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5
+      ],
+      "hareket": [
+        0.25,
+        0.275,
+        0.3,
+        0.325,
+        0.35
+      ],
+      "hareketApOrani": 0.0004,
+      "acigaMenzil": 450,
+      "yeniden": 0.6,
+      "yenidenCanavar": 1.5,
+      "duvarGenislik": 500,
+      "duvarHiz": 1200,
+      "duvarUzunluk": 6000,
+      "duvarUzunlukTers": 8000,
+      "mcBasamak": 1.0,
+      "mcDikeyPay": 3,
+      "mcGorselKaro": 4
+    },
+    {
+      "ad": "R",
+      "bekleme": [
+        120,
+        100,
+        80
+      ],
+      "gecikme": 0.5,
+      "menzil": 500,
+      "yaricap": 300,
+      "eksikCan": [
+        0.12,
+        0.16,
+        0.2
+      ],
+      "eksikCanBonusAd": 0.0005,
+      "yavas": 0.99,
+      "yavasSure": 0.25,
+      "adOrani": 1.2,
+      "kritikOrani": 0.7,
+      "itmeMenzil": 400,
+      "itmeHiz": 1000
+    }
+  ]
+}

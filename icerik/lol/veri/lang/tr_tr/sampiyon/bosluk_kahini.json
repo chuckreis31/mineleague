@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.bosluk_kahini": "Malzahar",
+	"sampiyonlar.sampiyon.bosluk_kahini.rol": "Büyücü · Kontrolcü",
+	"sampiyonlar.sampiyon.bosluk_kahini.yetenek.0": "Hiçlik'in Çağrısı",
+	"sampiyonlar.sampiyon.bosluk_kahini.yetenek.1": "Hiçlik Sürüsü",
+	"sampiyonlar.sampiyon.bosluk_kahini.yetenek.2": "Lanetli Kehanet",
+	"sampiyonlar.sampiyon.bosluk_kahini.yetenek.3": "Ölümün Pençesi",
+	"sampiyonlar.sampiyon.bosluk_kahini.yetenek.0.aciklama": "Nişan noktasında bakışına dik iki geçit açarsın; 0,4 sn sonra aralarındaki düşmanlar 70-210 (+%%55 YG) büyü hasarı alır ve 1-2 sn susar. (6 sn)",
+	"sampiyonlar.sampiyon.bosluk_kahini.yetenek.1.aciklama": "Her yetenek atışın bir yük verir (en çok 2). 1 + yük kadar Hiçlik Haşeresi çağırırsın (0,5 sn arayla, 8-10 sn): vuruşları 5-64,5 + 12-20 (+%%40 bonus SG) (+%%20 YG) büyü; minyonlara 3 kat. Kehanetli ve pençedeki hedefe önce saldırırlar. (8 sn)",
+	"sampiyonlar.sampiyon.bosluk_kahini.yetenek.2.aciklama": "Hedef düşmana 4 sn boyunca 80-220 (+%%80 YG) büyü hasarı. Hedef ölürse en yakın düşmana sıçrar, azami mananın %%2'si geri gelir; minyonları 10-30 canın altında infaz eder. Hiçlik'in Çağrısı ve Ölümün Pençesi süresini yeniler. (11-7 sn)",
+	"sampiyonlar.sampiyon.bosluk_kahini.yetenek.3.aciklama": "Düşman şampiyonu 2,5 sn bastırıp kanal yaparsın: 125-275 (+%%80 YG) büyü. Bulunduğu yerde 5 sn negatif enerji alanı: saniyede azami canın %%2-4'ü (+100 YG başına %%0,5) büyü. (140-80 sn)",
+	"sampiyonlar.sampiyon.bosluk_kahini.pasif": "Hiçlik Geçişi",
+	"sampiyonlar.sampiyon.bosluk_kahini.pasif.aciklama": "Hazırken minyon olmayan kaynaklardan %%90 az hasar alırsın ve kitle kontrolden etkilenmezsin; ilk vuruştan ya da engellenen kitle kontrolden 0,25 sn sonra söner. 30-12 sn (seviyeye göre) minyon olmayan hasar almazsan yenilenir.",
+	"sampiyonlar.yuk.bosluk_kahini": "Sürü yükü: %s"
+}

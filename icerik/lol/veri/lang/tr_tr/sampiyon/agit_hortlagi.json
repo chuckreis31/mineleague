@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.agit_hortlagi": "Ağıt Hortlağı",
+	"sampiyonlar.sampiyon.agit_hortlagi": "Karthus",
 	"sampiyonlar.sampiyon.agit_hortlagi.rol": "Büyücü · Ozan",
-	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.0": "Yas Patlaması",
-	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.1": "Ağlayan Perde",
-	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.2": "Mezar Uğultusu",
-	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.3": "Cenaze Korosu",
+	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.0": "Çorak Toprak",
+	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.1": "Acı Duvarı",
+	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.2": "Kirletme",
+	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.3": "Ağıt",
 	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.0.aciklama": "Nişan noktası kısa bir gecikmeyle patlar: 40-116 (+%%35 YG) büyü. Yalnız bir birim vurursa iki kat: 80-232 (+%%70 YG). (1 sn)",
 	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.1.aciklama": "Nişan noktasında bakışına dik bir ruh duvarı (14-21 blok, 5 sn): değen düşman 5 sn %%40-80 yavaşlar (azalarak) ve büyü direnci %%25 düşer. (15 sn)",
 	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.2.aciklama": "Aç/kapa: çevrendeki (10 blok) düşmanlar saniyede 30-110 (+%%20 YG) büyü alır; saniyede 30-78 mana yakar. Bir birim öldürünce 10-50 mana kazanırsın. (0,5 sn)",
 	"sampiyonlar.sampiyon.agit_hortlagi.yetenek.3.aciklama": "3 sn şarkı söylersin (kanal, yerinde): bitince haritadaki bütün rakip şampiyonlar, görmediklerin dahil, 200-500 (+%%70 YG) büyü hasarı alır. Sersemletme ve susturma keser. (200-160 sn)",
-	"sampiyonlar.sampiyon.agit_hortlagi.pasif": "Yarım Kalan Dize",
+	"sampiyonlar.sampiyon.agit_hortlagi.pasif": "Ölüme Meydan Okuma",
 	"sampiyonlar.sampiyon.agit_hortlagi.pasif.aciklama": "Ölünce 7 sn hortlak olarak kalırsın: hedef alınamaz, hasar almaz ve kitle kontrolden etkilenmezsin; yürüyemez ve saldıramazsın ama yeteneklerin bedelsizdir (Cenaze Korosu yalnız ilk 4 sn'de, Mezar Uğultusu kapanmaz). Sonra ölürsün."
 }

@@ -66,6 +66,47 @@ public final class KitleKontrol {
 
 	private static final Map<LivingEntity, Etki> ETKILER = new HashMap<>();
 
+	/**
+	 * Okuma (Ar-Ge 23 A1, {@code stat/EtkiListesi}): birimdeki her etkin kitle kontrolün kalan süresi (tick), türüne göre
+	 * (sersem, kok, yavas, sustur, havada, buyu, korku, bastir, donusum, azalan, yanma). Yoksa boş. Davranışa dokunmaz.
+	 */
+	public static Map<String, Integer> kalanlar(LivingEntity e) {
+		Etki k = ETKILER.get(e);
+		if (k == null) return Map.of();
+		Map<String, Integer> m = new java.util.LinkedHashMap<>();
+		int[] d = {k.bastir, k.sersem, k.havada, k.korku, k.buyu, k.donusum, k.sustur, k.kok, k.yavas, k.azalan, k.yanma};
+		String[] a = {"bastir", "sersem", "havada", "korku", "buyu", "donusum", "sustur", "kok", "yavas", "azalan", "yanma"};
+		for (int i = 0; i < d.length; i++) if (d[i] > 0) m.put(a[i], d[i]);
+		return m;
+	}
+
+	/** Gösterilen KK türleri (Ar-Ge 23 A5: baş üstü KK çubuğu; etki listesi), öncelik sırasıyla (önce gelen gösterilir). */
+	public enum KkTuru { YOK, BASTIRMA, HAVADA, SERSEM, KORKU, BUYU, ALAY, DONUSUM, KOK, SUSTURMA }
+
+	/** @param kalan kalan tick (YOK'ta 0) */
+	public record KkDurumu(KkTuru tur, int kalan) {
+		public static final KkDurumu YOK = new KkDurumu(KkTuru.YOK, 0);
+	}
+
+	/** Salt okuma (Ar-Ge 23 A5): birimdeki en öncelikli kitle kontrol ve kalan süresi; yavaşlatma ve yanma sayılmaz. */
+	public static KkDurumu kkDurumu(LivingEntity e) {
+		Etki k = ETKILER.get(e);
+		if (k != null) {
+			if (k.bastir > 0) return new KkDurumu(KkTuru.BASTIRMA, k.bastir);
+			if (k.havada > 0) return new KkDurumu(KkTuru.HAVADA, k.havada);
+			if (k.sersem > 0) return new KkDurumu(KkTuru.SERSEM, k.sersem);
+			if (k.korku > 0) return new KkDurumu(KkTuru.KORKU, k.korku);
+			if (k.buyu > 0) return new KkDurumu(KkTuru.BUYU, k.buyu);
+		}
+		if (Alay.aktif(e)) return new KkDurumu(KkTuru.ALAY, Alay.kalan(e));
+		if (k != null) {
+			if (k.donusum > 0) return new KkDurumu(KkTuru.DONUSUM, k.donusum);
+			if (k.kok > 0) return new KkDurumu(KkTuru.KOK, k.kok);
+			if (k.sustur > 0) return new KkDurumu(KkTuru.SUSTURMA, k.sustur);
+		}
+		return KkDurumu.YOK;
+	}
+
 	private KitleKontrol() {}
 
 	public static void init() {
@@ -99,8 +140,13 @@ public final class KitleKontrol {
 	 */
 	public static boolean bagisikMi(LivingEntity e) {
 		return BuyuKalkani.kkEngeller(e) || Durdurulamaz.aktif(e) || OlumErtele.aktif(e)
-				|| com.kuzencraft.sampiyonlar.mac.Izleyiciler.baglamEngeller(e) // maçta kadro dışı oyuncunun yeteneği maçın birimine işlemez // OlumErtele: Parti 14 (Ağıt Hortlağı pasifi)
-				|| com.kuzencraft.sampiyonlar.stat.EsyaPasifleriFiziksel.bozmaKk(e); // Gece Kılıcı'nın Bozma'sı en sonda: yalnız gerçekten işleyecek kitle kontrolü harcar
+				|| com.kuzencraft.sampiyonlar.mac.Izleyiciler.baglamEngeller(e); // maçta kadro dışı oyuncunun yeteneği maçın birimine işlemez // OlumErtele: Parti 14 (Ağıt Hortlağı pasifi)
+	}
+
+	/** Hedef bu kitle kontrolü engeller mi? Bağışıklık (salt okunur) veya Gece Kılıcı'nın Bozma kalkanını harcar. */
+	public static boolean kkEngellendi(LivingEntity e) {
+		return bagisikMi(e) || KaymaKalkani.kkEngeller(e) // Kayma kalkanı (Parti 22): engelleyince harcanır
+				|| com.kuzencraft.sampiyonlar.stat.EsyaPasifleriFiziksel.bozmaKk(e);
 	}
 
 	/** Uygulanan kitle kontrolü bildirir: rünler (Artçı Sarsıntı, Buzul, Yaşam Pınarı...) ve eşyalar (Şenlik Borusu). */
@@ -109,10 +155,13 @@ public final class KitleKontrol {
 		com.kuzencraft.sampiyonlar.stat.EsyaPasifleriTank.kitleKontrol(e, kaynak, tick);
 		com.kuzencraft.sampiyonlar.stat.EsyaPasifleriBuyucu.kitleKontrol(e, kaynak, tick, hareketsiz); // Buyruk, Denetim
 		com.kuzencraft.sampiyonlar.stat.EsyaPasifleriDovuscu.kitleKontrol(e, kaynak, tick, hareketsiz); // Sarsılmaz, Ebedî Kış
+		// Gündönümü Kızağı: kaynak çoğu çağrıda null gelir (yavaslat/sersemlet...), öbür eşyalar gibi yetenek bağlamından bulunur
+		ServerPlayer kp = kaynak instanceof ServerPlayer sp ? sp : com.kuzencraft.sampiyonlar.stat.Runler.baglamdaki();
+		if (kp != null) com.kuzencraft.sampiyonlar.stat.EsyaPasifleriDestek.kitleKontrol(e, kp);
 	}
 
 	public static void sersemlet(LivingEntity e, int tick) {
-		if (!e.isAlive() || bagisikMi(e) || KkSavma.savustur(e, null)) return;
+		if (!e.isAlive() || kkEngellendi(e) || KkSavma.savustur(e, null)) return;
 		tick = sebatli(e, tick);
 		Etki k = etki(e);
 		k.sersem = Math.max(k.sersem, tick);
@@ -132,7 +181,7 @@ public final class KitleKontrol {
 	}
 
 	public static void kokle(LivingEntity e, int tick) {
-		if (!e.isAlive() || bagisikMi(e) || KkSavma.savustur(e, null)) return;
+		if (!e.isAlive() || kkEngellendi(e) || KkSavma.savustur(e, null)) return;
 		tick = sebatli(e, tick);
 		Etki k = etki(e);
 		k.kok = Math.max(k.kok, tick);
@@ -142,7 +191,7 @@ public final class KitleKontrol {
 
 	/** @param oran 0..1, ör. 0.8 = %80 yavaşlatma */
 	public static void yavaslat(LivingEntity e, int tick, double oran) {
-		if (!e.isAlive() || bagisikMi(e)) return;
+		if (!e.isAlive() || kkEngellendi(e)) return;
 		tick = sebatli(e, tick);
 		var st = com.kuzencraft.sampiyonlar.stat.Hasar.statlar(e);
 		if (st != null) oran *= 1 - Math.min(0.9, st.bonus("yavaslamaDirenci")); // Rüzgâr Çizmeleri
@@ -153,12 +202,21 @@ public final class KitleKontrol {
 		kkBildir(e, null, tick, false); // rünler (Artçı Sarsıntı, Buzul, Yaşam Pınarı...)
 	}
 
+	/** Şampiyonun kendi yeteneğinden kaynaklanan yavaşlatma: büyü kalkanı/Bozma harcamaz, sebat/kkBildir tetiklemez. */
+	public static void kendiYavaslat(LivingEntity e, int tick, double oran) {
+		if (!com.kuzencraft.sampiyonlar.mac.Mac.canliMi(e) || tick <= 0 || oran <= 0) return;
+		Etki k = etki(e);
+		k.yavas = Math.max(k.yavas, tick);
+		k.yavasOran = Math.max(k.yavasOran, Math.min(1, oran));
+		uygula(e, k);
+	}
+
 	/**
 	 * Azalan yavaşlatma (LoL "X% yavaşlatma, N sn içinde azalır"): {@code oran}'dan başlar, süre sonunda 0'a iner.
 	 * Normal yavaşlatmalarla birlikteyse güçlü olan geçerlidir.
 	 */
 	public static void yavaslatAzalan(LivingEntity e, int tick, double oran) {
-		if (!e.isAlive() || bagisikMi(e)) return;
+		if (!e.isAlive() || kkEngellendi(e)) return;
 		tick = sebatli(e, tick);
 		var st = com.kuzencraft.sampiyonlar.stat.Hasar.statlar(e);
 		if (st != null) oran *= 1 - Math.min(0.9, st.bonus("yavaslamaDirenci"));
@@ -189,7 +247,7 @@ public final class KitleKontrol {
 	 * {@code hizAzaltmaLol} (LoL birimi, ör. 60) kadar düşer. Sebat kısaltır, arınma kaldırır.
 	 */
 	public static void donustur(LivingEntity e, int tick, double hizAzaltmaLol) {
-		if (!e.isAlive() || bagisikMi(e)) return;
+		if (!e.isAlive() || kkEngellendi(e)) return;
 		tick = sebatli(e, tick);
 		Etki k = etki(e);
 		k.donusum = Math.max(k.donusum, tick);
@@ -214,7 +272,7 @@ public final class KitleKontrol {
 	}
 
 	public static void sustur(LivingEntity e, int tick) {
-		if (!e.isAlive() || bagisikMi(e)) return;
+		if (!e.isAlive() || kkEngellendi(e)) return;
 		tick = sebatli(e, tick);
 		Etki k = etki(e);
 		k.sustur = Math.max(k.sustur, tick);
@@ -229,7 +287,7 @@ public final class KitleKontrol {
 	 * @param yukseklik yaklaşık blok (1.0 ≈ 1,2 blok, 1.5 ≈ 2,5 blok)
 	 */
 	public static void havayaKaldir(LivingEntity e, int tick, double yukseklik) {
-		if (!e.isAlive() || bagisikMi(e) || KkSavma.savustur(e, null)) return;
+		if (!e.isAlive() || kkEngellendi(e) || KkSavma.savustur(e, null)) return;
 		Etki k = etki(e);
 		k.havada = Math.max(k.havada, tick);
 		Hareket.hizVer(e, new Vec3(0, 0.42 * yukseklik + 0.2, 0));
@@ -241,7 +299,7 @@ public final class KitleKontrol {
 
 	/** Büyüler: hedef {@code kaynak}'a doğru yürür, saldıramaz ve yetenek kullanamaz. */
 	public static void buyule(LivingEntity e, Entity kaynak, int tick) {
-		if (!e.isAlive() || bagisikMi(e)) return;
+		if (!e.isAlive() || kkEngellendi(e)) return;
 		tick = sebatli(e, tick);
 		Etki k = etki(e);
 		k.buyu = Math.max(k.buyu, tick);
@@ -254,7 +312,7 @@ public final class KitleKontrol {
 
 	/** Korkutur: hedef {@code kaynak}'tan uzağa kaçar, saldıramaz ve yetenek kullanamaz (LoL korku). */
 	public static void korkut(LivingEntity e, Entity kaynak, int tick) {
-		if (!e.isAlive() || bagisikMi(e)) return;
+		if (!e.isAlive() || kkEngellendi(e)) return;
 		tick = sebatli(e, tick);
 		Etki k = etki(e);
 		k.korku = Math.max(k.korku, tick);
@@ -270,7 +328,7 @@ public final class KitleKontrol {
 	 * Kanal yeteneği bitince/kesilince bastıran {@link #bastirmaKaldir} çağırır.
 	 */
 	public static void bastir(LivingEntity e, int tick) {
-		if (!e.isAlive() || bagisikMi(e)) return;
+		if (!e.isAlive() || kkEngellendi(e)) return;
 		Etki k = etki(e);
 		k.bastir = Math.max(k.bastir, tick);
 		uygula(e, k);
@@ -358,7 +416,7 @@ public final class KitleKontrol {
 			Map.Entry<LivingEntity, Etki> en = it.next();
 			LivingEntity e = en.getKey();
 			Etki k = en.getValue();
-			if (!e.isAlive() || e.isRemoved()) {
+			if (!com.kuzencraft.sampiyonlar.mac.Mac.canliMi(e)) {
 				temizle(e);
 				it.remove();
 				continue;
@@ -461,10 +519,14 @@ public final class KitleKontrol {
 	private static void ayarla(LivingEntity e, Holder<Attribute> attr, Identifier id, double miktar) {
 		AttributeInstance inst = e.getAttribute(attr);
 		if (inst == null) return;
-		inst.removeModifier(id);
-		if (miktar != 0) {
-			inst.addTransientModifier(new AttributeModifier(id, miktar, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+		AttributeModifier eski = inst.getModifier(id);
+		if (miktar == 0) {
+			if (eski != null) inst.removeModifier(id);
+			return;
 		}
+		if (eski != null && Math.abs(eski.amount() - miktar) < 1.0E-4) return;
+		if (eski != null) inst.removeModifier(id);
+		inst.addTransientModifier(new AttributeModifier(id, miktar, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 	}
 
 	/** Sadece yavaşlatmaları kaldırır (Dağlı gibi). */
@@ -489,6 +551,13 @@ public final class KitleKontrol {
 		Alay.kaldir(e);
 		temizle(e);
 		if (k.bastir > 0) uygula(e, k);
+	}
+
+	/** Ölüm / izleyici geçişi: yanma ve bastırma dahil bütün kitle kontrol etkilerini temizler. */
+	public static void olumTemizle(LivingEntity e) {
+		ETKILER.remove(e);
+		Alay.kaldir(e);
+		temizle(e);
 	}
 
 	private static void temizle(LivingEntity e) {

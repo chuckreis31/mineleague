@@ -1,0 +1,212 @@
+{
+  "roller": [
+    "orman",
+    "ust"
+  ],
+  "kaynak": "YOK",
+  "mcKlipSuresi": {
+    "kukreme": 0.6
+  },
+  "can": [
+    590,
+    104
+  ],
+  "canYenileme": [
+    6,
+    0.5
+  ],
+  "mana": [
+    0,
+    0
+  ],
+  "manaYenileme": [
+    0,
+    0
+  ],
+  "zirh": [
+    34,
+    4.2
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    68,
+    3
+  ],
+  "saldiriHizi": 0.667,
+  "saldiriHiziOrani": 0.667,
+  "saldiriHiziArtisi": 3,
+  "menzil": 125,
+  "hareketHizi": 345,
+  "pasif": {
+    "enCok": 4,
+    "savasSure": 10,
+    "caliKalma": 0.35,
+    "sicramaMenzil": 620,
+    "sicramaHiz": 1450,
+    "guclenmeHiz": [
+      [
+        1,
+        0.3
+      ],
+      [
+        7,
+        0.4
+      ],
+      [
+        13,
+        0.5
+      ]
+    ],
+    "guclenmeHizSure": 1.5
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "bekleme": [
+        6,
+        5.5,
+        5,
+        4.5,
+        4
+      ],
+      "hasar": [
+        20,
+        55,
+        90,
+        125,
+        160
+      ],
+      "adOrani": 0.05,
+      "sure": 3,
+      "vurus": 2,
+      "saldiriHizi": 0.4,
+      "ekMenzil": 25,
+      "yapiCarpani": 0.6,
+      "gucluHasar1": 35,
+      "gucluArtislari": [
+        [
+          2,
+          15
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "gucluAdOrani": 0.2,
+      "gucluSH1": 0.5,
+      "gucluSHArtislari": [
+        [
+          2,
+          0.03
+        ]
+      ],
+      "gucluSHSure": 5
+    },
+    {
+      "ad": "W",
+      "bekleme": [
+        16,
+        14.5,
+        13,
+        11.5,
+        10
+      ],
+      "yaricap": 450,
+      "hasar": [
+        50,
+        80,
+        110,
+        140,
+        170
+      ],
+      "apOrani": 0.8,
+      "canavarHasar1": 65,
+      "canavarHasar18": 130,
+      "griOran": 0.5,
+      "griCanavarOran": 1.0,
+      "griSure": 1.5,
+      "gucluHasar1": 50,
+      "gucluArtislari": [
+        [
+          2,
+          10
+        ]
+      ]
+    },
+    {
+      "ad": "E",
+      "bekleme": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "gecikme": 0.25,
+      "menzil": 1000,
+      "genislik": 140,
+      "hiz": 1500,
+      "hasar": [
+        55,
+        100,
+        145,
+        190,
+        235
+      ],
+      "bonusAdOrani": 0.8,
+      "yavas": [
+        0.3,
+        0.45,
+        0.6,
+        0.75,
+        0.9
+      ],
+      "yavasSure": 1.75,
+      "acigaSure": 2,
+      "gucluHasar1": 50,
+      "gucluArtislari": [
+        [
+          2,
+          15
+        ]
+      ],
+      "kokSure": 1.75
+    },
+    {
+      "ad": "R",
+      "bekleme": [
+        100,
+        90,
+        80
+      ],
+      "sure": [
+        12,
+        16,
+        20
+      ],
+      "hiz": [
+        0.4,
+        0.5,
+        0.6
+      ],
+      "gizlenme": 2,
+      "tespitMenzil": [
+        2500,
+        3000,
+        3500
+      ],
+      "acigaMenzil": 750,
+      "adOrani": 1.0,
+      "zirhAzaltma": [
+        15,
+        20,
+        25
+      ],
+      "zirhSure": 4
+    }
+  ]
+}

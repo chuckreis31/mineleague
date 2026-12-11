@@ -67,7 +67,8 @@ public class MacTest extends TestTabani {
 			c.runOnClient(mc -> mc.gui.setScreen(new com.kuzencraft.sampiyonlar.client.SecimEkrani()));
 			c.waitTicks(15);
 			int kalanSn = c.computeOnClient(mc -> com.kuzencraft.sampiyonlar.client.SecimEkrani.takim.kalanSn());
-			kontrol("secim suresi 60 sn", kalanSn, kalanSn >= 55 && kalanSn <= 60);
+			int turSn = (int) Math.round(com.kuzencraft.sampiyonlar.stat.LolVeri.mac("secimTuruSuresi")); // sıralı seçim (A12): tur süresi
+			kontrol("secim turu suresi (json secimTuruSuresi)", kalanSn, kalanSn >= turSn - 5 && kalanSn <= turSn);
 			int[] kart = c.computeOnClient(mc -> com.kuzencraft.sampiyonlar.client.SecimEkrani.kartKonumu(mc, "tas_dev"));
 			c.getInput().setCursorPos(kart[0], kart[1]);
 			c.waitTicks(2);
@@ -161,7 +162,7 @@ public class MacTest extends TestTabani {
 				ist.esyalar.set(0, "minecraft:diamond_sword");
 				ist.esyalar.set(1, "minecraft:iron_chestplate");
 				ist.esyalar.set(2, "minecraft:golden_apple");
-				ist.esyalar.set(6, "minecraft:ender_eye");
+				ist.esyalar.set(com.kuzencraft.sampiyonlar.mac.Totemler.YUVA, "minecraft:ender_eye");
 				ist.seviye = 6;
 				ist.altin = 1250;
 				ist.minyon = 42;
@@ -469,7 +470,7 @@ public class MacTest extends TestTabani {
 					int takim = i < 5 ? benimTakim : 1 - benimTakim;
 					String ad = i == 0 ? ben : (i < 5 ? "Dost" : "Rakip") + "Oyuncu" + i;
 					var esya = java.util.List.of("minecraft:diamond_sword", "minecraft:iron_chestplate", i % 2 == 0 ? "minecraft:golden_apple" : "",
-							i % 3 == 0 ? "minecraft:bow" : "", "", "", "minecraft:ender_eye");
+							i % 3 == 0 ? "minecraft:bow" : "", "", "", i == 3 ? "minecraft:leather_boots" : "", "minecraft:ender_eye"); // 6 eşya + görev yuvası + totem
 					satirlar.add(new com.kuzencraft.sampiyonlar.network.TabloPayload.Satir(ad, takim, ids.get((i * 3) % ids.size()), 6 + i % 7,
 							i % 4, i % 3, (i * 2) % 7, 20 + i * 13, 1500 + i * 420, i == 7 ? 23 : 0, i < 5 ? (i % 2 == 0 ? 0 : 35) : -1,
 							esya, roller[i % 5], i == 2 ? 300 : 0, BUYULER[i % BUYULER.length], BUYULER[(i + 3) % BUYULER.length]));

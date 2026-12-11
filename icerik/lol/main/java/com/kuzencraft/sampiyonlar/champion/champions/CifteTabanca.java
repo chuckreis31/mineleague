@@ -35,7 +35,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Çifte Tabanca (Çifte Tabanca esinli): iki ışık tabancasıyla karanlık yaratıkları avlayan, durmadan koşan tetikçi.
+ * Çifte Tabanca (Lucian esinli): iki ışık tabancasıyla karanlık yaratıkları avlayan, durmadan koşan tetikçi.
  * <ul>
  *   <li>Pasif – Işık Tetikçisi: yetenekten sonra 3,5 sn içindeki normal vuruşun 0,25 sn sonra ikinci atış yapar (%50-60 SG,
  *       minyonlara %100; ayrı kritik, isabet etkileri). Her bu atış isabeti Amansız Takip'i 1 sn (şampiyonda 2 sn) kısaltır.
@@ -65,7 +65,7 @@ public class CifteTabanca extends Champion {
 	private static final int ISIK = 0, ALEV = 1, TAKIP = 2, KIYIM = 3;
 
 	public CifteTabanca() {
-		super("cifte_tabanca", "Çifte Tabanca");
+		super("cifte_tabanca", "Lucian");
 	}
 
 	/** Ateşli Alev işareti: işaretleyen ve bitiş zamanı. */
@@ -94,7 +94,7 @@ public class CifteTabanca extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Yakıcı Hat", "Yıldız Fişeği", "Çevik Yan Adım", "Kurşun Yağmuru"};
+		return new String[] {"Delici Işık", "Ateşli Alev", "Amansız Takip", "Kıyım"};
 	}
 
 	@Override
@@ -104,7 +104,7 @@ public class CifteTabanca extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Yankılı Tetik",
+		return new String[] {"Işık Tetikçisi",
 				"Yetenek kullandıktan sonra 3,5 sn içindeki normal vuruşun 0,25 sn sonra ikinci bir atış yapar: %50-60 SG (seviyeye göre; "
 						+ "minyonlara %100), ayrıca kritik vurabilir. Bu atışların her isabeti Çevik Yan Adım'ı 1 sn (şampiyonda 2 sn) kısaltır. "
 						+ "Nöbet: yakındaki bir düşman şampiyon hareketsiz kalınca sonraki 2 atışın +5 (+%15 SG) büyü hasarı verir."};

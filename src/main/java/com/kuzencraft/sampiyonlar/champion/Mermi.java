@@ -80,7 +80,7 @@ public final class Mermi {
 		if (!n.vadiMi() || level != com.kuzencraft.sampiyonlar.mac.VadiNoktalari.seviye(level.getServer())) return menzil;
 		var y = n.yerlesim();
 		Vec3 d = yon.normalize();
-		return com.kuzencraft.sampiyonlar.mac.yerlesim.VadiMaskesi.yolBoyu(bas.x - y.kx(), bas.z - y.kz(), d.x, d.z, menzil);
+		return com.kuzencraft.sampiyonlar.mac.yerlesim.VadiMaskesi.yolBoyu(com.kuzencraft.sampiyonlar.mac.HaritaTanimi.hazir(), bas.x - y.kx(), bas.z - y.kz(), d.x, d.z, menzil);
 	}
 
 	public static void firlat(Mermi m) {

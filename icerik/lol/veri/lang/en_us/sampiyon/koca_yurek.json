@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.koca_yurek": "Big Heart",
+	"sampiyonlar.sampiyon.koca_yurek": "Braum",
 	"sampiyonlar.sampiyon.koca_yurek.rol": "Support · Tank",
-	"sampiyonlar.sampiyon.koca_yurek.yetenek.0": "Frost Pitch",
-	"sampiyonlar.sampiyon.koca_yurek.yetenek.1": "Shoulder to Shoulder",
-	"sampiyonlar.sampiyon.koca_yurek.yetenek.2": "Iron Door",
-	"sampiyonlar.sampiyon.koca_yurek.yetenek.3": "Shattered Tundra",
+	"sampiyonlar.sampiyon.koca_yurek.yetenek.0": "Winter's Bite",
+	"sampiyonlar.sampiyon.koca_yurek.yetenek.1": "Stand Behind Me",
+	"sampiyonlar.sampiyon.koca_yurek.yetenek.2": "Unbreakable",
+	"sampiyonlar.sampiyon.koca_yurek.yetenek.3": "Glacial Fissure",
 	"sampiyonlar.sampiyon.koca_yurek.yetenek.0.aciklama": "Hurl ice ahead: the first enemy hit takes 75-255 (+2.5%% of your max health) magic, is slowed by 70%% (decaying over 2 s) and gains a Thumping Fists stack. (8-6 s)",
 	"sampiyonlar.sampiyon.koca_yurek.yetenek.1.aciklama": "Leap to the ally under your crosshair, landing between them and the nearest enemy champion. For 3 s the ally gains 20-40 (+12%% of your bonus armor/magic resist) and you gain 20-40 (+36%%) armor and magic resist. (12-8 s)",
 	"sampiyonlar.sampiyon.koca_yurek.yetenek.2.aciklama": "Raise your shield toward where you look for 3-4 s: enemy projectiles from the front stop on it, the first champion damage from the front is negated and later hits are reduced by 35-55%%. 10%% move speed. (16-8 s)",
 	"sampiyonlar.sampiyon.koca_yurek.yetenek.3.aciklama": "After half a second, split the ground ahead: enemies in the path take 150-350 (+60%% AP) magic and are knocked up (the first champion for 0.6-2 s depending on distance, others 0.6 s). The fissure leaves an ice field slowing by 40-60%% for 4 s. (130-100 s)",
-	"sampiyonlar.sampiyon.koca_yurek.pasif": "Thumping Fists",
+	"sampiyonlar.sampiyon.koca_yurek.pasif": "Concussive Blows",
 	"sampiyonlar.sampiyon.koca_yurek.pasif.aciklama": "Your basic attacks and Frost Pitch stack on the target (4 s); allies' basic attacks add stacks too. At 4 stacks the target takes 26-196 magic and is stunned for 1.25-1.75 s, then is immune for 8-4 s, during which your attacks deal 40%% of that as bonus magic damage."
 }

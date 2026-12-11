@@ -27,7 +27,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Buhar Golemi (Buhar Golemi esinli): kazan göğüslü, pistonlu kolları olan eski bir buhar makinesi; çöplükte uyanıp kendine
+ * Buhar Golemi (Blitzcrank esinli): kazan göğüslü, pistonlu kolları olan eski bir buhar makinesi; çöplükte uyanıp kendine
  * kalp edinmiş.
  * <ul>
  *   <li>Pasif – Mana Bariyeri: bir hasar canını %30'un altına indirecekse azami mananın %35'i kadar kalkan (90 sn).</li>
@@ -63,7 +63,7 @@ public class BuharGolemi extends Champion {
 	private static final int ANIM_YUKARI_YUMRUK = 0;
 
 	public BuharGolemi() {
-		super("buhar_golemi", "Buhar Golemi");
+		super("buhar_golemi", "Blitzcrank");
 		CanEsigi.KANCALAR.add(this::bariyer);
 	}
 
@@ -89,7 +89,7 @@ public class BuharGolemi extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Piston Pençesi", "Buhar Hücumu", "Çekiç Yumruk", "Galvanik Patlama"};
+		return new String[] {"Roket Kancası", "Aşırı Yük", "Güç Yumruğu", "Statik Alan"};
 	}
 
 	@Override
@@ -99,7 +99,7 @@ public class BuharGolemi extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Acil Durum Valfi",
+		return new String[] {"Mana Bariyeri",
 				"Bir hasar canını %30'un altına indirecekse önce azami mananın %35'i kadar kalkan kazanırsın (10 sn). 90 sn'de bir."};
 	}
 
@@ -326,7 +326,7 @@ public class BuharGolemi extends Champion {
 			} else {
 				durum.statlar.geciciKaldir("bg_w_hiz");
 				// LoL: bitince 1,5 sn %30 yavaşlarsın (sebat ve yavaşlama direnci kısaltır)
-				KitleKontrol.yavaslat(oyuncu, durum.tick(YUK, "yavasSure"), durum.d(YUK, "yavas"));
+				KitleKontrol.kendiYavaslat(oyuncu, durum.tick(YUK, "yavasSure"), durum.d(YUK, "yavas"));
 			}
 		}
 		isaretTick(oyuncu, durum, v);
@@ -373,5 +373,12 @@ public class BuharGolemi extends Champion {
 	/** Testler: bariyer beklemesini sıfırla. */
 	public static void bariyerSifirla(PlayerState durum) {
 		if (durum.veri instanceof Veri v) v.bariyerHazir = 0;
+	}
+
+	/** Pasif yuvasının beklemesi (Ar-Ge 23 A17): {kalan, toplam} tick. */
+	@Override
+	public int[] pasifBeklemesi(ServerPlayer oyuncu, PlayerState durum) {
+		if (durum.statlar == null || !(durum.veri instanceof Veri v)) return PASIF_BEKLEMESIZ;
+		return kalanBekleme(v.bariyerHazir, oyuncu.level().getGameTime(), Math.round(durum.statlar.veri.pasif.d("bekleme") * 20));
 	}
 }

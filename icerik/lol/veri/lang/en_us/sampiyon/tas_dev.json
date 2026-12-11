@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.tas_dev": "Stone Giant",
+	"sampiyonlar.sampiyon.tas_dev": "Malphite",
 	"sampiyonlar.sampiyon.tas_dev.rol": "Tank · Vanguard",
-	"sampiyonlar.sampiyon.tas_dev.yetenek.0": "Boulder Lob",
+	"sampiyonlar.sampiyon.tas_dev.yetenek.0": "Seismic Shard",
 	"sampiyonlar.sampiyon.tas_dev.yetenek.0.aciklama": "Throw a rock: 70-270 (+60%% AP) magic damage, 20-40%% slow for 3 s; you gain that much speed. (8 s)",
-	"sampiyonlar.sampiyon.tas_dev.yetenek.1": "Marble Knuckles",
+	"sampiyonlar.sampiyon.tas_dev.yetenek.1": "Thunderclap",
 	"sampiyonlar.sampiyon.tas_dev.yetenek.1.aciklama": "Passive: your armor increases by 10-30%% (3 times while Bedrock Skin is up). Active: next hit gains +50 range and deals +30-70 (+20%% AP +15%% armor); for 5 s your hits splash 15-55 in a cone in front of you. 180%% damage to monsters. (10-8 s)",
-	"sampiyonlar.sampiyon.tas_dev.yetenek.2": "Crushing Stomp",
+	"sampiyonlar.sampiyon.tas_dev.yetenek.2": "Ground Slam",
 	"sampiyonlar.sampiyon.tas_dev.yetenek.2.aciklama": "Ground slam: 60-200 (+60%% AP +40%% armor) magic damage and 30-50%% attack speed reduction for 3 s. (7 s)",
-	"sampiyonlar.sampiyon.tas_dev.yetenek.3": "Landslide Rush",
+	"sampiyonlar.sampiyon.tas_dev.yetenek.3": "Unstoppable Force",
 	"sampiyonlar.sampiyon.tas_dev.yetenek.3.aciklama": "An unstoppable charge: 200-400 (+90%% AP) magic damage and a 1.5 s knock-up. (130-100 s)",
-	"sampiyonlar.sampiyon.tas_dev.pasif": "Bedrock Skin",
+	"sampiyonlar.sampiyon.tas_dev.pasif": "Granite Shield",
 	"sampiyonlar.sampiyon.tas_dev.pasif.aciklama": "If you take no damage for 8/7/6 s, you gain a stone shield equal to 10%% of your max health.",
-	"sampiyonlar.mesaj.tas_dev.sismik_nisan": "Boulder Lob: aim at an enemy"
+	"sampiyonlar.mesaj.tas_dev.sismik_nisan": "Seismic Shard: aim at an enemy"
 }

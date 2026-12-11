@@ -1,16 +1,16 @@
 {
-	"sampiyonlar.sampiyon.buz_okcusu": "Buz Okçusu",
+	"sampiyonlar.sampiyon.buz_okcusu": "Ashe",
 	"sampiyonlar.sampiyon.buz_okcusu.rol": "Nişancı · Destek Okçu",
-	"sampiyonlar.sampiyon.buz_okcusu.yetenek.0": "Ok Seli",
-	"sampiyonlar.sampiyon.buz_okcusu.yetenek.1": "Buz Yelpazesi",
-	"sampiyonlar.sampiyon.buz_okcusu.yetenek.2": "Gök Gözcüsü",
-	"sampiyonlar.sampiyon.buz_okcusu.yetenek.3": "Buzul Kuyrukluyıldızı",
+	"sampiyonlar.sampiyon.buz_okcusu.yetenek.0": "Korucu Odağı",
+	"sampiyonlar.sampiyon.buz_okcusu.yetenek.1": "Ok Yağmuru",
+	"sampiyonlar.sampiyon.buz_okcusu.yetenek.2": "Şahin Atışı",
+	"sampiyonlar.sampiyon.buz_okcusu.yetenek.3": "Büyülü Kristal Ok",
 	"sampiyonlar.sampiyon.buz_okcusu.yetenek.0.aciklama": "Normal vuruşların Odak toplar (en çok 4, 4 sn sonra saniyede bir azalır). 4 Odakla bas: 6 sn %%20-60 saldırı hızı ve her vuruşun 5 oklu sağanak olur: %%110-130 SG (ilk sağanak %%132-156). (bekleme yok, 4 Odak)",
 	"sampiyonlar.sampiyon.buz_okcusu.yetenek.1.aciklama": "Önündeki koniye 7-11 buz oku atarsın: 60-200 (+%%100 bonus SG) fiziksel. Her düşmana bir ok vurur; şampiyonlar kritik Buz'la yavaşlar. (18-4 sn)",
 	"sampiyonlar.sampiyon.buz_okcusu.yetenek.2.aciklama": "Nişan noktasına bir şahin gönderirsin (120 bloğa kadar, duvarların üstünden). Yol boyunca ve vardığı yerde 5 sn geniş görüş açar. 2 yük, yük 90-50 sn'de dolar. (5 sn)",
 	"sampiyonlar.sampiyon.buz_okcusu.yetenek.3.aciklama": "Haritayı geçen bir kristal ok atarsın; ilk düşman şampiyonda patlar: 200-600 (+%%120 YG) büyü, uçuş mesafesine göre 1-3,5 sn sersemletme. Çevresindeki düşmanlar aynı hasarı alır ve Buz'la yavaşlar. (100-60 sn)",
-	"sampiyonlar.sampiyon.buz_okcusu.pasif": "Dondurucu Ayaz",
+	"sampiyonlar.sampiyon.buz_okcusu.pasif": "Buz Atışı",
 	"sampiyonlar.sampiyon.buz_okcusu.pasif.aciklama": "Normal vuruşların ve yeteneklerin 2 sn %%20-30 yavaşlatır; kritik vuruşta yavaşlatma iki katına çıkar ve 1 sn'de normale iner. Kritik vuruşların ek hasar vermez; onun yerine her vuruş kritik şansın kadar (%%0-100 SG) ek fiziksel hasar verir.",
-	"sampiyonlar.mesaj.buz_okcusu.odak_eksik": "Ok Seli: %s/%s Odak",
+	"sampiyonlar.mesaj.buz_okcusu.odak_eksik": "Korucu Odağı: %s/%s Odak",
 	"sampiyonlar.yuk.buz_okcusu": "❄ Odak %s/4"
 }

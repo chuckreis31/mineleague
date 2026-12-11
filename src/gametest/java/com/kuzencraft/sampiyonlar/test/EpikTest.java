@@ -436,8 +436,9 @@ public class EpikTest extends TestTabani {
 				for (Minyon m : ml) if (!BaronEliMinyon.guclu(m)) hepsi = 0;
 				double[] sonuc = {hepsi, minyonSg, (buyucu.menzilBlok() - menzil0[0]) / LolVeri.blok(1), (kusatma.menzilBlok() - menzil0[1]) / LolVeri.blok(1),
 						yakin.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.SCALE),
-						Hasar.sonMiktar(p, buyucu, 100, Hasar.Tur.GERCEK), Hasar.sonMiktar(p, kusatma, 100, Hasar.Tur.GERCEK),
-						sup.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.SCALE), azBek};
+						Hasar.sonMiktar(p, buyucu, 100, Hasar.Tur.FIZIKSEL), Hasar.sonMiktar(p, kusatma, 100, Hasar.Tur.FIZIKSEL),
+						sup.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.SCALE), azBek,
+						Hasar.sonMiktar(p, buyucu, 100, Hasar.Tur.GERCEK)};
 				r.discard();
 				return sonuc;
 			});
@@ -445,11 +446,12 @@ public class EpikTest extends TestTabani {
 			kontrol("baron eli: buyucu minyon +20 SG", mg[1], Math.abs(mg[1] - 20) < 0.01);
 			kontrol("baron eli: buyucu +100, kusatma +750 menzil", mg[3], Math.abs(mg[2] - 100) < 0.5 && Math.abs(mg[3] - 750) < 0.5);
 			kontrol("baron eli: yakin minyon %30, super %15 buyuk", mg[4], Math.abs(mg[4] - 0.55 * 1.3) < 0.01 && Math.abs(mg[7] - 0.95 * 1.15) < 0.01);
-			kontrol("baron eli: 20. dk buyucu sampiyondan %50 az, kusatma azaltmasiz", mg[5], Math.abs(mg[5] - mg[8]) < 0.01 && mg[8] > 49 && Math.abs(mg[6] - 100) < 0.01);
+			kontrol("baron eli: 20. dk buyucu sampiyondan %50 az, kusatma azaltmasiz, gercek 100", mg[5],
+					Math.abs(mg[5] - mg[8]) < 0.01 && mg[8] > 49 && Math.abs(mg[6] - 100) < 0.01 && Math.abs(mg[9] - 100) < 0.01);
 			double dk30 = s.computeOnServer(sv -> {
 				int once = Mac.oyunSuresi();
 				Mac.oyunSuresiAyarla(30 * 1200);
-				double v = Hasar.sonMiktar(oyuncu(sv), ml.get(1), 100, Hasar.Tur.GERCEK);
+				double v = Hasar.sonMiktar(oyuncu(sv), ml.get(1), 100, Hasar.Tur.FIZIKSEL);
 				Mac.oyunSuresiAyarla(once);
 				return v;
 			});

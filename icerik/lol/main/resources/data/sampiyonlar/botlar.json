@@ -392,6 +392,26 @@
     "isinlanmaMesafe": 45,
     "isinlanmaRakip": 14
   },
+  "ozel": {
+    "ultiMenzil": 0.8,
+    "ultiGuvenli": 6,
+    "kanalBos": 60,
+    "tuzakMenzil": 14,
+    "tuzakEnAz": 3,
+    "tuzakOran": 0.45,
+    "kartManaAz": 0.3,
+    "kartYakalamaCan": 0.5,
+    "kartYakin": 2,
+    "isinlanmaDostCan": 0.45,
+    "isinlanmaDostMesafe": 40,
+    "isinlanmaRakipYaricap": 12,
+    "isinlanmaBekle": 3,
+    "_p19": "Parti 19. Diken Bahçıvan: tohumMenzil = Filiz Atışı menzilinin bu oranı içindeki rakip şampiyonun ayağına tohum. Dişli Profesör: taretSavas = bu kadar blok içinde görünen düşman varken taret kurar, taretOn = taret botun önüne bu kadar blok (Taret Kur menziliyle sınırlı). Fener Ustası: karsiYakin = Karşı Duruş bu kadar blokta rakip şampiyon ya da iki düşman varken.",
+    "tohumMenzil": 0.9,
+    "taretSavas": 12,
+    "taretOn": 4,
+    "karsiYakin": 3.5
+  },
   "geriDonus": {
     "can": 0.6,
     "mana": 0.25,

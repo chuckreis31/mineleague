@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.firtina_ayisi": "Storm Bear",
+	"sampiyonlar.sampiyon.firtina_ayisi": "Volibear",
 	"sampiyonlar.sampiyon.firtina_ayisi.rol": "Jungle · Fighter · Tank",
-	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.0": "Storm Pounce",
-	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.1": "Ripping Paws",
-	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.2": "Called Lightning",
-	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.3": "Tempest Crash",
+	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.0": "Thundering Smash",
+	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.1": "Frenzied Maul",
+	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.2": "Sky Splitter",
+	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.3": "Stormbringer",
 	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.0.aciklama": "Gain 12-26%% move speed for 4 s (doubled while running at an enemy champion). Your next attack deals +10-50 (+160%% bonus AD) physical damage and stuns the target for 1 s. (12-10 s)",
 	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.1.aciklama": "Maul the enemy under your crosshair: 5-105 (+110%% AD) (+6%% bonus health) physical, and the target is Wounded for 8 s. Against a Wounded target deal 50%% more damage and heal 20-80 (+8-20%% of your missing health). (5 s)",
 	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.2.aciklama": "After 2 s lightning strikes the spot under your crosshair: 80-200 (+70%% AP) + 11-15%% of max health magic damage and a 40%% slow for 2 s. If you are inside, gain a shield of 14%% of your max health (+75%% AP) for 3 s. (16 s)",
 	"sampiyonlar.sampiyon.firtina_ayisi.yetenek.3.aciklama": "Leap to the spot under your crosshair in 1 s: 300-700 (+250%% bonus AD) (+125%% AP) physical and a slow; nearby enemy turrets are disabled for 2-4 s and take the same damage. You grow for 12 s: +175-525 health, +50 range. (160-110 s)",
-	"sampiyonlar.sampiyon.firtina_ayisi.pasif": "Charged Pelt",
+	"sampiyonlar.sampiyon.firtina_ayisi.pasif": "The Relentless Storm",
 	"sampiyonlar.sampiyon.firtina_ayisi.pasif.aciklama": "Dealing damage grants a stack for 6 s (up to 5): 5%% (+4%% per 100 AP) attack speed each. At 5 stacks your attacks call lightning for 11-68 (+20%% bonus AD) (+45%% AP) magic damage, chaining to 4 more nearby enemies."
 }

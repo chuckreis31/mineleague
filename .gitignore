@@ -52,6 +52,9 @@ araclar/minyon_onizleme.png
 # Hazır harita paketi (sr.bin: üçüncü kişinin eseri, depoya girmez); tanım, maske ve yama commit'li (Ar-Ge 21)
 icerik/*/main/resources/data/sampiyonlar/vadi_haritasi/*.bin
 !icerik/*/main/resources/data/sampiyonlar/vadi_haritasi/maske.bin
+# Ek haritalar (Ar-Ge 26) bizim eserimiz: paket ve maskesi commit'li (ARAM gri kutusu)
+!icerik/*/main/resources/data/sampiyonlar/vadi_haritasi/aram.bin
+!icerik/*/main/resources/data/sampiyonlar/vadi_haritasi/maske_aram.bin
 src/main/resources/data/sampiyonlar/vadi_haritasi/
 araclar/vadi_maskesi_onizleme.png
 *-test.log

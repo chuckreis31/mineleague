@@ -1,0 +1,18 @@
+{
+	"sampiyonlar.birim.diken_bahcivan.sarmasik": "Sarmaşık Kamçı",
+	"sampiyonlar.birim.diken_bahcivan.tukuren": "Diken Tüküren",
+	"sampiyonlar.mesaj.diken_bahcivan.tohum_yok": "Tohum yok (%s sn)",
+	"sampiyonlar.sampiyon.diken_bahcivan": "Zyra",
+	"sampiyonlar.sampiyon.diken_bahcivan.pasif": "Diken Bahçesi",
+	"sampiyonlar.sampiyon.diken_bahcivan.pasif.aciklama": "13,6-8,51 sn'de bir (seviyeye göre) yakınına 30 sn süren bir tohum düşer (en çok 8). Yeteneklerin değdiği tohum 8 sn savaşan bir bitki olur: 15-82 (+%%20 YG) büyü vurur, aynı hedefe ikinci bitki yarı hasar verir. Bitkinin canı vuruşla ölçülür (yakın vuruş tek, uzak vuruş iki, yetenek üç vuruşta). 1 sn sonra üstüne basan rakip şampiyon tohumu ezer.",
+	"sampiyonlar.sampiyon.diken_bahcivan.rol": "Büyücü · Alan Kontrolü",
+	"sampiyonlar.sampiyon.diken_bahcivan.yetenek.0": "Ölümcül Sarmaşık",
+	"sampiyonlar.sampiyon.diken_bahcivan.yetenek.0.aciklama": "Nişan noktasında bakışına dik bir şeritte 0,625 sn sonra dikenler fırlar: 60-220 (+%%65 YG) büyü. Değdiği tohum Diken Tükürücü olur (575 menzil). (7-5 sn)",
+	"sampiyonlar.sampiyon.diken_bahcivan.yetenek.1": "Aşırı Büyüme",
+	"sampiyonlar.sampiyon.diken_bahcivan.yetenek.1.aciklama": "Nişan noktasına 60 sn süren bir tohum atarsın (2 şarj, 16-10 sn'de bir dolar). 1,5 sn sonra üstüne basan rakip tohumu ezer ve 2 sn açığa çıkar. (şarjlı)",
+	"sampiyonlar.sampiyon.diken_bahcivan.yetenek.2": "Kapan Kökler",
+	"sampiyonlar.sampiyon.diken_bahcivan.yetenek.2.aciklama": "Önüne delip geçen sarmaşık salarsın: 60-200 (+%%60 YG) büyü ve 1-2 sn kök. Değdiği tohum Kırbaç Sarmaşığı olur (400 menzil, vuruşu 2 sn %%30 yavaşlatır). (11 sn)",
+	"sampiyonlar.sampiyon.diken_bahcivan.yetenek.3": "Boğardikenler",
+	"sampiyonlar.sampiyon.diken_bahcivan.yetenek.3.aciklama": "Nişan noktasında dikenli çalılık büyür: 200-400 (+%%70 YG) büyü, 2 sn sonra içindekiler 1 sn havaya kalkar. Alandaki bitkiler öfkelenir: can +%%50, süreleri tazelenir, her saldırıda iki atış (%%75). (110-90 sn)",
+	"sampiyonlar.yuk.diken_bahcivan": "🌱 %s/2"
+}

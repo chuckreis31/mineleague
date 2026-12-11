@@ -149,6 +149,7 @@ public final class EsyaPasifleri {
 		EsyaPasifleriTank.guncelle(p, st); // Şan, Hiçlik Direnci, Şövalye Andı bağı
 		EsyaPasifleriBuyucu.guncelle(p, st); // Zamansız, Denetim, Ruh Emme
 		EsyaPasifleriDovuscu.guncelle(p, st); // Dev Kalbi, Katliam, Zorbalık...
+		EsyaPasifleriDestek.guncelle(p, st); // Destek son eşyaları + 3. kademe çizmeler
 	}
 
 	public static void sifirla() {
@@ -159,7 +160,11 @@ public final class EsyaPasifleri {
 		BOLGELER.clear();
 		ISIKLAR.clear();
 		EsyaPasifleriTank.sifirla();
+		EsyaPasifleriFiziksel.sifirla();
 		EsyaPasifleriBuyucu.sifirla();
+		EsyaPasifleriDovuscu.sifirla();
+		EsyaPasifleriNisanci.sifirla();
+		EsyaPasifleriDestek.sifirla();
 	}
 
 	/** Maç sonu/başı: pasiflerden gelen kalıcı bonusları kaldır. */
@@ -174,6 +179,7 @@ public final class EsyaPasifleri {
 		EsyaPasifleriBuyucu.statlariTemizle(st);
 		EsyaPasifleriDovuscu.statlariTemizle(st);
 		EsyaPasifleriNisanci.statlariTemizle(st);
+		EsyaPasifleriDestek.statlariTemizle(st);
 	}
 
 	public static List<Pasif> pasifler(LivingEntity e) {
@@ -196,7 +202,7 @@ public final class EsyaPasifleri {
 	}
 
 	/** Şampiyon mu: istatistikli oyuncu ya da antrenman kuklası ({@link com.kuzencraft.sampiyonlar.champion.Kukla} şampiyon sayılır). */
-	static boolean sampiyon(LivingEntity e) {
+	public static boolean sampiyon(LivingEntity e) {
 		return e instanceof ServerPlayer && Hasar.statlar(e) != null || e instanceof com.kuzencraft.sampiyonlar.champion.Kukla;
 	}
 
@@ -205,7 +211,7 @@ public final class EsyaPasifleri {
 	}
 
 	static boolean yakin(Statlar st) {
-		return st.veri.yakin();
+		return st.yakin();
 	}
 
 	/** Seviyeye göre: taban + artış × (seviye − başlangıç + 1), başlangıçtan önce taban. */
@@ -261,7 +267,7 @@ public final class EsyaPasifleri {
 				default -> {}
 			}
 		}
-		return c;
+		return c * EsyaPasifleriDestek.cikisCarpani(kaynak, hedef);
 	}
 
 	/** Sağlam Kaya (Bekçi Zırhı): gelen normal vuruş hasarı sabit azalır (en fazla %20). */
@@ -320,6 +326,8 @@ public final class EsyaPasifleri {
 	public static void hasarVerildi(ServerPlayer kaynak, LivingEntity hedef, float kayip, Hasar.Tur tur, boolean otomatik, boolean proc) {
 		EsyaPasifleriTank.hasarVerildi(kaynak, hedef, kayip, tur, otomatik, proc); // Fedakârlık iyileşmesi, Fırtına Akını
 		EsyaPasifleriDovuscu.hasarVerildi(kaynak, hedef, kayip, tur, otomatik, proc); // Odak, Ay Yükselişi, Sarsılmaz
+		EsyaPasifleriDestek.hasarVerildi(kaynak, hedef, kayip, otomatik, proc); // Zaz'Zak, Hayalperest Mor, Kızıl İonia
+		if (kayip > 0) com.kuzencraft.sampiyonlar.mac.DestekGorevi.hasarVerildi(kaynak, hedef, otomatik, proc); // Destek görevi dürtme altını
 		Karisimlar.hasarVerildi(kaynak, hedef, kayip, tur, proc); // Büyücülük / Hiddet Karışımı
 		if (kayip <= 0 || Hasar.statlar(kaynak) == null) return;
 		Durum d = durum(kaynak);
@@ -539,6 +547,7 @@ public final class EsyaPasifleri {
 		Runler.isabet(p, hedef, vurus); // rünler (Seri Saldırı, Ölümcül Tempo, Kavrayış, Yıkım...)
 		EsyaPasifleriBuyucu.isabet(p, hedef, vurus); // Kadim Isırık, Kutsama (eşyasız dost da taşır)
 		EsyaPasifleriDovuscu.isabet(p, hedef, vurus); // Kaptan (yapılara da), Dev Yutumu
+		EsyaPasifleriDestek.isabet(p, hedef, vurus, buyuKiliciTetikler); // Kan Şarkısı Büyü Kılıcı + Zayıflık
 		Statlar st = Hasar.statlar(p);
 		List<Pasif> l = pasifler(p);
 		if (st == null || l.isEmpty() || hedef instanceof Yapi || !hedef.isAlive()) return;
@@ -631,6 +640,8 @@ public final class EsyaPasifleri {
 		EsyaPasifleriBuyucu.yetenekKullanildi(p, slot); // Ebedilik
 		EsyaPasifleriDovuscu.yetenekKullanildi(p, slot); // Aşırı Yük
 		EsyaPasifleriNisanci.yetenekKullanildi(p, slot); // İblis Okları
+		EsyaPasifleriDestek.yetenekKullanildi(p); // Kan Şarkısı
+		com.kuzencraft.sampiyonlar.mac.DestekGorevi.yetenekKullanildi(p); // dürtme: yetenek başına bir yük
 		Durum d = durum(p);
 		long simdi = p.level().getGameTime();
 		d.sonSlot = slot;
@@ -660,6 +671,7 @@ public final class EsyaPasifleri {
 		HataKalkani.calistir("eşya: büyücü", () -> EsyaPasifleriBuyucu.tick(server));
 		HataKalkani.calistir("eşya: dövüşçü", () -> EsyaPasifleriDovuscu.tick(server));
 		HataKalkani.calistir("eşya: nişancı", () -> EsyaPasifleriNisanci.tick(server));
+		HataKalkani.calistir("eşya: destek", () -> EsyaPasifleriDestek.tick(server));
 	}
 
 	/** Süreli kayıt döngüsü: hata verirse loglanır ve liste boşaltılır (bozuk kayıt her tick yeniden patlamasın). */
@@ -690,7 +702,12 @@ public final class EsyaPasifleri {
 		YANMALAR.removeIf(y -> y.kaynak.equals(oyuncu));
 		BOLGELER.removeIf(b -> b.kaynak.equals(oyuncu));
 		ISIKLAR.removeIf(i -> i.kaynak.equals(oyuncu));
+		EsyaPasifleriTank.oyuncuTemizle(oyuncu);
+		EsyaPasifleriFiziksel.oyuncuTemizle(oyuncu);
 		EsyaPasifleriBuyucu.oyuncuTemizle(oyuncu);
+		EsyaPasifleriDovuscu.oyuncuTemizle(oyuncu);
+		EsyaPasifleriNisanci.oyuncuTemizle(oyuncu);
+		EsyaPasifleriDestek.oyuncuTemizle(oyuncu);
 	}
 
 
@@ -779,6 +796,7 @@ public final class EsyaPasifleri {
 		EsyaPasifleriFiziksel.statGuncelle(p, st); // Kıtlık
 		EsyaPasifleriBuyucu.statGuncelle(p, st); // Boşluk Aşısı, Zamansız, İlk Işık, Ahenk
 		EsyaPasifleriNisanci.statGuncelle(p, st); // Pratik
+		EsyaPasifleriDestek.statGuncelle(p, st); // Tezyürüyüş Çizmeleri, Ebedi Yol
 	}
 
 	private static void yanmaTick(MinecraftServer server) {
@@ -788,7 +806,7 @@ public final class EsyaPasifleri {
 			Yanma y = it.next();
 			ServerPlayer p = server.getPlayerList().getPlayer(y.kaynak);
 			long simdi = y.hedef.level().getGameTime();
-			if (p == null || !y.hedef.isAlive() || simdi > y.bitis) {
+			if (p == null || !com.kuzencraft.sampiyonlar.mac.Mac.canliMi(y.hedef) || simdi > y.bitis) {
 				it.remove();
 				continue;
 			}
@@ -971,6 +989,16 @@ public final class EsyaPasifleri {
 		if (d == null) return 0;
 		Long hazir = d.aktifHazir.get(e.getAsJsonObject("aktif").get("ad").getAsString());
 		return hazir == null ? 0 : (int) Math.max(0, hazir - p.level().getGameTime());
+	}
+
+	/** Antrenman aracı: oyuncunun bütün etkin eşya beklemelerini sıfırlar. */
+	public static void aktifBeklemeSifirla(ServerPlayer p) {
+		Durum d = DURUMLAR.get(p.getUUID());
+		if (d != null) {
+			d.aktifHazir.clear();
+			d.aktifToplam.clear();
+		}
+		com.kuzencraft.sampiyonlar.mac.Dukkan.gonder(p);
 	}
 
 	static { com.kuzencraft.sampiyonlar.mac.MacDurumu.kanca("EsyaPasifleri.kritikZar", () -> { kritikZar = Math::random; sonKritik = false; sonKritikCarpani = 1; }); } // sıfırlama defteri: durum: Dukkan.sifirla (maç sonu, sunucu duruşu)

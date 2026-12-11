@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.kor_kesis": "Kör Keşiş",
+	"sampiyonlar.sampiyon.kor_kesis": "Lee Sin",
 	"sampiyonlar.sampiyon.kor_kesis.rol": "Orman · Dövüşçü",
-	"sampiyonlar.sampiyon.kor_kesis.yetenek.0": "Yankı Avcısı",
-	"sampiyonlar.sampiyon.kor_kesis.yetenek.1": "Koruyucu Adım",
-	"sampiyonlar.sampiyon.kor_kesis.yetenek.2": "Zemin Kıran Avuç",
-	"sampiyonlar.sampiyon.kor_kesis.yetenek.3": "Fırlatan Tekme",
+	"sampiyonlar.sampiyon.kor_kesis.yetenek.0": "Ses Dalgası",
+	"sampiyonlar.sampiyon.kor_kesis.yetenek.1": "Koruma",
+	"sampiyonlar.sampiyon.kor_kesis.yetenek.2": "Fırtına",
+	"sampiyonlar.sampiyon.kor_kesis.yetenek.3": "Ejder Öfkesi",
 	"sampiyonlar.sampiyon.kor_kesis.yetenek.0.aciklama": "Ses dalgası: ilk düşmana 60-180 (+%%90 bonus SG) fiziksel, 3 sn işaretler. Tekrar bas: Yankı Atılımı — işaretliye atılırsın, 60-180 (+%%90 bonus SG), eksik canına göre iki katına kadar. (10-6 sn, 50 + 25 enerji)",
 	"sampiyonlar.sampiyon.kor_kesis.yetenek.1.aciklama": "Nişangahtaki dosta (şampiyon, minyon, kendi totemin) atılırsın; ikinize 60-240 (+%%80 YG) kalkan (2 sn). Kimse yoksa kendine. Tekrar bas: Çelik Azim — 4 sn %%10-26 her hasardan can çalma. (8 sn, 50 + 25 enerji)",
 	"sampiyonlar.sampiyon.kor_kesis.yetenek.2.aciklama": "Yere vurursun: çevrene 35-135 (+%%90 SG) büyü. Tekrar bas: Sakatlama — vurduğun düşmanlar 4 sn'de azalan %%35-75 yavaşlar. (8 sn, 50 + 25 enerji)",
 	"sampiyonlar.sampiyon.kor_kesis.yetenek.3.aciklama": "Nişangahtaki yakın düşmanı tekmelersin: 150-550 (+%%200 bonus SG) fiziksel, 800 birim geriye savrulur. Çarptığı düşmanlar 1 sn havaya kalkar ve aynı hasarı + tekmelenenin bonus canının %%12-18'ini alır. (110-60 sn)",
-	"sampiyonlar.sampiyon.kor_kesis.pasif": "Dalgalanan Dinçlik",
+	"sampiyonlar.sampiyon.kor_kesis.pasif": "Hız Akışı",
 	"sampiyonlar.sampiyon.kor_kesis.pasif.aciklama": "Her yetenekten sonra 3 sn %%40 saldırı hızı kazanırsın; sonraki 2 normal vuruşun 20-40 enerji geri verir (ikincisi yarısı).",
-	"sampiyonlar.yuk.kor_kesis": "✊ Dalgalanan Dinçlik ×%s"
+	"sampiyonlar.yuk.kor_kesis": "✊ Hız Akışı ×%s"
 }

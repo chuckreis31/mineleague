@@ -12,6 +12,7 @@ import com.kuzencraft.sampiyonlar.champion.Hedefleme;
 import com.kuzencraft.sampiyonlar.champion.KitleKontrol;
 import com.kuzencraft.sampiyonlar.champion.Mermi;
 import com.kuzencraft.sampiyonlar.champion.Takimlar;
+import com.kuzencraft.sampiyonlar.champion.YetenekEvrimi;
 import com.kuzencraft.sampiyonlar.champion.champions.GolgeUstasi;
 import com.kuzencraft.sampiyonlar.network.ModNetworking;
 import com.kuzencraft.sampiyonlar.network.YetenekKullanPayload;
@@ -43,6 +44,8 @@ public class KutuphaneTest extends TestTabani {
 		try (TestSingleplayerContext dunya = context.worldBuilder().create()) {
 			dunya.getConnection().waitForChunksRender();
 			TestServerContext s = dunya.getServer();
+			this.s = s; // Parti 20 yardımcıları (yetenekEvrimi, yalnizlik) TestTabani alanlarını kullanır
+			this.c = context;
 			s.runCommand("gamemode survival @a");
 			s.runCommand("time set midnight"); // zombiler güneşte yanmasın
 			s.runCommand("gamerule advance_time false");
@@ -729,11 +732,308 @@ public class KutuphaneTest extends TestTabani {
 			kontrol("kamuflaj: rakipsiz gizli, kaldirinca gorunur", p16[4] * 10 + p16[5], p16[4] == 1 && p16[5] == 1);
 			kontrol("yutma: yutulan hasar almaz, hedef alinamaz, tasinir; cikinca normale doner", p16[6] * 10 + p16[7], p16[6] == 1 && p16[7] == 1);
 
+			// Parti 18 ortak parçası: Bag (iki birim arası ip)
+			int[] bagDomuz = new int[3];
+			int[] bagOlay = new int[3]; // bitince, kopunca (sıkı), gevşek bağın kopması
+			com.kuzencraft.sampiyonlar.champion.Bag[] baglar = new com.kuzencraft.sampiyonlar.champion.Bag[3];
+			s.runOnServer(sv -> {
+				ServerPlayer p = oyuncu(sv);
+				Pig a = domuz(p, 0, 4), b = domuz(p, 2, 4), g = domuz(p, -2, 4);
+				bagDomuz[0] = a.getId();
+				bagDomuz[1] = b.getId();
+				bagDomuz[2] = g.getId();
+				a.setNoAi(true);
+				b.setNoAi(true);
+				g.setNoAi(true);
+				// 1) Süreli bağ (20 tick, 6 blokta kopar): süre dolunca bitince çalışır
+				baglar[0] = com.kuzencraft.sampiyonlar.champion.Bag.kur(p, a, 6, 20, com.kuzencraft.sampiyonlar.champion.GorselEfekt.STIL_BAG, 0.1)
+						.bitince(x -> bagOlay[0]++).kopunca(x -> bagOlay[0] += 100);
+				// 2) Aynı süreli bağ, uç menzilden çıkınca kopar (bitince çalışmaz)
+				baglar[1] = com.kuzencraft.sampiyonlar.champion.Bag.kur(p, b, 6, 20, com.kuzencraft.sampiyonlar.champion.GorselEfekt.STIL_BAG, 0.1)
+						.bitince(x -> bagOlay[1] += 100).kopunca(x -> bagOlay[1]++);
+				// 3) Süresiz gevşek bağ: menzilden çıkınca gevşer, dönünce gerilir; uç ölünce kopar
+				baglar[2] = com.kuzencraft.sampiyonlar.champion.Bag.kur(p, g, 6, 0, com.kuzencraft.sampiyonlar.champion.GorselEfekt.STIL_BAG, 0.1)
+						.gevsek().kopunca(x -> bagOlay[2]++);
+			});
+			context.waitTicks(5);
+			s.runOnServer(sv -> {
+				oyuncu(sv).level().getEntity(bagDomuz[1]).teleportTo(0.5, -60, 12);
+				oyuncu(sv).level().getEntity(bagDomuz[2]).teleportTo(-1.5, -60, 12);
+			});
+			context.waitTicks(3);
+			boolean gevsedi = s.computeOnServer(sv -> baglar[2].aktif() && !baglar[2].gergin());
+			s.runOnServer(sv -> oyuncu(sv).level().getEntity(bagDomuz[2]).teleportTo(-1.5, -60, 4));
+			context.waitTicks(3);
+			boolean gerildi = s.computeOnServer(sv -> baglar[2].gergin());
+			context.waitTicks(20);
+			context.takeScreenshot("kutuphane-bag");
+			s.runOnServer(sv -> oyuncu(sv).level().getEntity(bagDomuz[2]).discard());
+			context.waitTicks(2);
+			int bagSayisi = s.computeOnServer(sv -> com.kuzencraft.sampiyonlar.champion.Bag.aktifSayisi());
+			kontrol("bag: suresi dolunca bitince (kopmadan)", bagOlay[0], bagOlay[0] == 1 && !baglar[0].aktif());
+			kontrol("bag: menzil disina cikinca kopar (bitince calismaz)", bagOlay[1], bagOlay[1] == 1);
+			kontrol("bag: gevsek bag menzil disinda gevser, donunce gerilir", (gevsedi ? 10 : 0) + (gerildi ? 1 : 0), gevsedi && gerildi);
+			kontrol("bag: uc olunce gevsek bag de kopar; aktif bag kalmaz", bagOlay[2] * 10 + bagSayisi, bagOlay[2] == 1 && bagSayisi == 0);
+			s.runOnServer(sv -> {
+				for (int i = 0; i < 2; i++) {
+					var e = oyuncu(sv).level().getEntity(bagDomuz[i]);
+					if (e != null) e.discard();
+				}
+			});
+			yerlesikBirim(s, context); // Parti 19
+			donusum(s, context); // Parti 21
+
+			// Parti 20 ortak parçaları: YetenekEvrimi (seçimle / parçayla / eşikle evrim, sıra kuralı, evrilme süresi) ve Hedefleme.yalnizMi
+			yetenekEvrimi(context);
+			yalnizlik(context);
+
 			context.takeScreenshot("kutuphane-sonu");
 		}
 		if (!hatalar.isEmpty()) {
 			throw new AssertionError("Kütüphane testleri başarısız: " + hatalar);
 		}
+	}
+
+	/** YetenekEvrimi ölçümü (Parti 20): üç kural türü üç şampiyon üzerinden. Hata kodları {@code Ceviri.kod} ("#anahtar"). */
+	private void yetenekEvrimi(ClientGameTestContext context) {
+		// 1) Seçimle (Boşluk Avcısı): kum havuzunda ulti 3 derece = 3 puan; evrilme 2 sn; süren evrim varken ikinci seçim yok
+		s.runOnServer(sv -> ModNetworking.sec(oyuncu(sv), "bosluk_avcisi"));
+		context.waitTicks(3);
+		String[] h = new String[8];
+		int[] n = new int[12];
+		s.runOnServer(sv -> {
+			ServerPlayer p = oyuncu(sv);
+			var d = AbilityManager.durum(p);
+			n[0] = YetenekEvrimi.puan(p, d);
+			h[0] = YetenekEvrimi.sec(p, 0);
+			h[1] = YetenekEvrimi.sec(p, 2);
+			n[1] = YetenekEvrimi.bekleyen(d);
+			n[2] = YetenekEvrimi.evrildi(d, 0) ? 1 : 0;
+		});
+		context.waitTicks(42);
+		s.runOnServer(sv -> {
+			ServerPlayer p = oyuncu(sv);
+			var d = AbilityManager.durum(p);
+			n[3] = YetenekEvrimi.evrildi(d, 0) ? 1 : 0;
+			n[4] = YetenekEvrimi.puan(p, d);
+			h[2] = YetenekEvrimi.sec(p, 0);
+			YetenekEvrimi.sec(p, 2);
+			YetenekEvrimi.hemenBitir(p, d);
+			YetenekEvrimi.sec(p, 3);
+			YetenekEvrimi.hemenBitir(p, d);
+			n[5] = YetenekEvrimi.puan(p, d);
+			h[3] = YetenekEvrimi.sec(p, 1);
+			n[6] = com.kuzencraft.sampiyonlar.champion.ModelBayraklari.deger(p);
+		});
+		kontrol("evrim (secim): kum havuzunda 3 puan, secim baslar", n[0], n[0] == 3 && h[0] == null);
+		kontrol("evrim (secim): suren evrim varken ikinci secim reddedilir, 2 sn dolmadan evrilmez", h[1] + " " + n[1] + n[2],
+				h[1] != null && h[1].contains("suruyor") && n[1] == 0 && n[2] == 0);
+		kontrol("evrim (secim): 2 sn sonra evrildi, puan 2; ayni yuva ikinci kez evrilmez", n[3] * 10 + n[4],
+				n[3] == 1 && n[4] == 2 && h[2] != null && h[2].contains("zaten"));
+		kontrol("evrim (secim): puan bitince secim yok; gorunus bayraklari Q+E+R (0b1101)", n[5] + " " + h[3] + " " + n[6],
+				n[5] == 0 && h[3] != null && h[3].contains("puan") && n[6] == 0b1101);
+
+		// 2) Parçayla (Demir Mucit): 100 parça = 1 puan; ulti ancak Q, W, E'den sonra; evrilme anlık
+		s.runOnServer(sv -> ModNetworking.sec(oyuncu(sv), "demir_mucit"));
+		context.waitTicks(3);
+		s.runOnServer(sv -> {
+			ServerPlayer p = oyuncu(sv);
+			var d = AbilityManager.durum(p);
+			n[7] = YetenekEvrimi.puan(p, d);
+			YetenekEvrimi.parcaEkle(d, 399);
+			n[8] = YetenekEvrimi.puan(p, d);
+			h[4] = YetenekEvrimi.sec(p, 3);
+			for (int i = 0; i < 3; i++) YetenekEvrimi.sec(p, i);
+			YetenekEvrimi.parcaEkle(d, 1);
+			h[5] = YetenekEvrimi.sec(p, 3);
+			n[9] = YetenekEvrimi.evrilenler(d);
+		});
+		kontrol("evrim (parca): 0 parca 0 puan, 399 parca 3 puan", n[7] * 10 + n[8], n[7] == 0 && n[8] == 3);
+		kontrol("evrim (parca): ulti ilk sirada reddedilir (sira)", h[4], h[4] != null && h[4].contains("sira"));
+		kontrol("evrim (parca): Q+W+E sonra 400. parcayla ulti; hepsi anlik", n[9], h[5] == null && n[9] == 0b1111);
+
+		// 3) Eşikle (Boşluk Gezgini): seçim reddedilir; 100 SG eşiği (eşya + seviye artışı) tutunca 2 sn sonra kendiliğinden
+		s.runOnServer(sv -> ModNetworking.sec(oyuncu(sv), "bosluk_gezgini"));
+		context.waitTicks(3);
+		s.runOnServer(sv -> {
+			ServerPlayer p = oyuncu(sv);
+			var d = AbilityManager.durum(p);
+			h[6] = YetenekEvrimi.sec(p, 0);
+			d.statlar.kaliciAyarla("ad", "evrim_testi", 60); // seviye 18 artışı 44,2 + 60 = 104,2 ≥ 100
+		});
+		context.waitTicks(15);
+		int bekleyen = s.computeOnServer(sv -> YetenekEvrimi.bekleyen(AbilityManager.durum(oyuncu(sv))));
+		context.waitTicks(45);
+		s.runOnServer(sv -> {
+			var d = AbilityManager.durum(oyuncu(sv));
+			n[10] = YetenekEvrimi.evrilenler(d);
+			d.statlar.kaliciAyarla("ad", "evrim_testi", 0);
+		});
+		context.waitTicks(10);
+		int kalici = s.computeOnServer(sv -> YetenekEvrimi.evrilenler(AbilityManager.durum(oyuncu(sv))));
+		kontrol("evrim (esik): secim reddedilir (kendiliginden)", h[6], h[6] != null && h[6].contains("kendiliginden"));
+		kontrol("evrim (esik): esik tutunca Q evriliyor, 2 sn sonra yalniz Q evrildi", bekleyen + " " + n[10], bekleyen == 0 && n[10] == 1);
+		kontrol("evrim (esik): esik bozulunca evrim kalir (kalici)", kalici, kalici == 1);
+		s.runOnServer(sv -> AbilityManager.sampiyonSec(oyuncu(sv), null));
+		context.waitTicks(2);
+	}
+
+	/** Hedefleme.yalnizMi (Parti 20): yarıçapta kendi tarafından birim yoksa yalnız; rakip tarafın birimi yalnızlığı bozmaz. */
+	private void yalnizlik(ClientGameTestContext context) {
+		s.runCommand("tp @p 0.5 -60 0.5 0 0");
+		context.waitTicks(2);
+		int a = kukla(0, 6);
+		boolean[] y = new boolean[4];
+		y[0] = s.computeOnServer(sv -> Hedefleme.yalnizMi(kuklaVarlik(sv, a), 7.6));
+		int dost = dostKukla(2, 6); // kuklanın rakibi (mavi): yalnızlığı bozmaz
+		y[1] = s.computeOnServer(sv -> Hedefleme.yalnizMi(kuklaVarlik(sv, a), 7.6));
+		int b = kukla(4, 6); // aynı takım (kırmızı), 4 blok: bozar
+		y[2] = s.computeOnServer(sv -> Hedefleme.yalnizMi(kuklaVarlik(sv, a), 7.6));
+		y[3] = s.computeOnServer(sv -> Hedefleme.yalnizMi(kuklaVarlik(sv, a), 3.5)); // yarıçap dışında: yine yalnız
+		kontrol("yalnizMi: tek kukla yalniz, rakip yanindayken de yalniz", (y[0] ? 10 : 0) + (y[1] ? 1 : 0), y[0] && y[1]);
+		kontrol("yalnizMi: 4 blokta takim arkadasi yalnizligi bozar, 3,5 blok yaricapta bozmaz", (y[2] ? 10 : 0) + (y[3] ? 1 : 0), !y[2] && y[3]);
+		temizle();
+		if (dost < 0 || b < 0) hatalar.add("yalnizMi: kukla konamadi");
+	}
+
+	/**
+	 * Parti 19: {@link com.kuzencraft.sampiyonlar.champion.YerlesikBirim} — sahibine göre sayılı (sınır aşınca en eski kalkar),
+	 * hareketsiz (itme kurulduğu yerden ayırmaz), menzildeki düşmanı kendisi seçip vurur (menzil dışındakini vurmaz), vuruş canında
+	 * kaynak sayılır (yetenek 3, ek etki 0), ömrü dolunca kalkar.
+	 */
+	private void yerlesikBirim(TestServerContext s, ClientGameTestContext c) {
+		int[] vurus = {0};
+		int[] kukla = new int[2];
+		Object[] r = s.computeOnServer(sv -> {
+			ServerPlayer p = oyuncu(sv);
+			ModNetworking.sec(p, "kara_buyucu");
+			Takimlar.katil(p, Takimlar.MAVI);
+			com.kuzencraft.sampiyonlar.champion.Kukla.temizle(sv);
+			kukla[0] = com.kuzencraft.sampiyonlar.champion.Kukla.koy(sv.overworld(), p.position().add(0, 0, 8), 180, Takimlar.KIRMIZI, false).getId();
+			kukla[1] = com.kuzencraft.sampiyonlar.champion.Kukla.koy(sv.overworld(), p.position().add(0, 0, 25), 180, Takimlar.KIRMIZI, false).getId();
+			int silinen0 = com.kuzencraft.sampiyonlar.champion.YerlesikBirim.sinirdanSilinen;
+			var t = new com.kuzencraft.sampiyonlar.champion.YerlesikBirim.Tanim("test_birim").sinir(2).omur(60).menzil(400).saldiriHizi(2)
+					.saldiri((b, h) -> { vurus[0]++; if (h.getId() == kukla[1]) vurus[0] += 100; }); // uzak kukla (17 blok) menzil dışı: vurulursa sayı taşar
+			var b1 = com.kuzencraft.sampiyonlar.champion.YerlesikBirim.kur(p, p.position().add(1, 0, 4), t);
+			var b2 = com.kuzencraft.sampiyonlar.champion.YerlesikBirim.kur(p, p.position().add(-1, 0, 4), t);
+			var b3 = com.kuzencraft.sampiyonlar.champion.YerlesikBirim.kur(p, p.position().add(0, 0, 5), t);
+			boolean sinir = b1.isRemoved() && !b2.isRemoved() && !b3.isRemoved()
+					&& com.kuzencraft.sampiyonlar.champion.YerlesikBirim.sahibin(p, "test_birim").size() == 2
+					&& com.kuzencraft.sampiyonlar.champion.YerlesikBirim.sinirdanSilinen - silinen0 == 1;
+			Hareket.it(b2, b2.position().add(0, 0, -1), 2);
+			// vuruş canı: yetenek 3, ek etki 0
+			var tc = new com.kuzencraft.sampiyonlar.champion.YerlesikBirim.Tanim("test_bitki").omur(60).menzil(1)
+					.vurusCani(8, com.kuzencraft.sampiyonlar.champion.YerlesikBirim.VurusPuani.oku(null));
+			var bc = com.kuzencraft.sampiyonlar.champion.YerlesikBirim.kur(p, p.position().add(3, 0, -3), tc);
+			net.fabricmc.fabric.api.entity.FakePlayer rakip = net.fabricmc.fabric.api.entity.FakePlayer.get(sv.overworld());
+			float c0 = bc.getHealth();
+			com.kuzencraft.sampiyonlar.stat.Hasar.yetenek(rakip, bc, 400, com.kuzencraft.sampiyonlar.stat.Hasar.Tur.BUYU);
+			float c1 = bc.getHealth();
+			return new Object[] {sinir, b2.getId(), b2.position(), c0, c1};
+		});
+		c.waitTicks(20);
+		Object[] r2 = s.computeOnServer(sv -> {
+			var b2 = (com.kuzencraft.sampiyonlar.champion.YerlesikBirim) sv.overworld().getEntity((Integer) r[1]);
+			float uzak = com.kuzencraft.sampiyonlar.champion.Kukla.class.cast(sv.overworld().getEntity(kukla[1])).getHealth();
+			return new Object[] {b2 == null ? null : b2.position(), b2 == null ? null : b2.hedef(), uzak, vurus[0]};
+		});
+		c.waitTicks(45);
+		boolean bitti = s.computeOnServer(sv -> com.kuzencraft.sampiyonlar.champion.YerlesikBirim.sahibin(oyuncu(sv), "test_birim").isEmpty());
+		kontrol("yerlesik birim: sinir 2, ucuncusu en eskisini kaldirir", r[0], (Boolean) r[0]);
+		kontrol("yerlesik birim: itme yerinden oynatmaz", r2[0], r2[0] != null && ((Vec3) r2[0]).distanceTo((Vec3) r[2]) < 0.01);
+		int v20 = (Integer) r2[3];
+		kontrol("yerlesik birim: menzildeki dusmani vurur, uzaktakini vurmaz (iki birim, " + v20 + " vurus, 20 tick, 2 SH)", v20, v20 >= 3 && v20 <= 7);
+		kontrol("yerlesik birim: vurus caninda yetenek 1 puan (oku(null) = hepsi 1)", r[3] + ">" + r[4], (Float) r[3] == 8 && (Float) r[4] == 7);
+		kontrol("yerlesik birim: omru dolunca kalkar", bitti ? 1 : 0, bitti);
+		s.runOnServer(sv -> {
+			com.kuzencraft.sampiyonlar.champion.YerlesikBirim.hepsiniTemizle();
+			com.kuzencraft.sampiyonlar.champion.Kukla.temizle(sv);
+			Takimlar.katil(oyuncu(sv), null);
+		});
+	}
+
+	/**
+	 * Parti 21: {@link com.kuzencraft.sampiyonlar.champion.Donusum} (Çekiç Mucit üzerinden, kum havuzu seviye 18). R formu
+	 * değiştirir; Q W E beklemeleri form başına ayrı ve öbür formdayken de işler; yetenek sayıları / bekleme / mana şu anki formun
+	 * kaydından; normal vuruş menzili ve yakın-uzak kuralı formdan; görünüş bayrağı ikinci formda açık; forma bağlı stat
+	 * (çekiçte zırh) form değişince gelir / gider; istemci formu ve öbür formun beklemesini alır (HUD). Ayrıca puansız ulti ve 6
+	 * dereceli temel yetenek ({@code Statlar}).
+	 */
+	private void donusum(TestServerContext s, ClientGameTestContext c) {
+		Object[] r0 = s.computeOnServer(sv -> {
+			ServerPlayer p = oyuncu(sv);
+			ModNetworking.sec(p, "cekic_mucit");
+			AbilityManager.sayaclariSifirla(p);
+			var d = AbilityManager.durum(p);
+			d.statlar.mana = d.statlar.maxMana();
+			return new Object[] {d.statlar.menzil(), d.statlar.yakin(), d.d(0, "menzil"), d.sampiyon.bekleme(0, d), d.statlar.enFazlaDerece(0),
+					d.statlar.derece[3], d.statlar.artirilabilir(3), com.kuzencraft.sampiyonlar.stat.StatMotoru.manaBedeli(d, 0)};
+		});
+		c.waitTicks(3);
+		double zirh0 = s.computeOnServer(sv -> AbilityManager.durum(oyuncu(sv)).statlar.kalici("zirh", "cm_cekic"));
+		kontrol("donusum: ilk form cekic, menzil 125 yakin", r0[0] + " " + r0[1], (Double) r0[0] == 125 && (Boolean) r0[1]);
+		kontrol("donusum: cekic Q verisi (600 menzil, 6. derece 6 sn = 120 tick)", r0[2] + " " + r0[3], (Double) r0[2] == 600 && (Integer) r0[3] == 120);
+		kontrol("donusum: temel yetenek 6 derece, ulti puansiz (18. seviyede 4, puanla artmaz)", r0[4] + " " + r0[5] + " " + r0[6],
+				(Integer) r0[4] == 6 && (Integer) r0[5] == 4 && !(Boolean) r0[6]);
+		kontrol("donusum: cekic Q mana 40", r0[7], Math.abs((Double) r0[7] - 40) < 0.01);
+		kontrol("donusum: cekicte zirh 26 (18. seviye, bonus SG 0)", zirh0, Math.abs(zirh0 - 26) < 0.01);
+		// Çekiç Q beklemede (100 tick) → R: topa geç
+		Object[] r1 = s.computeOnServer(sv -> {
+			ServerPlayer p = oyuncu(sv);
+			var d = AbilityManager.durum(p);
+			d.sayaclar[0] = 100;
+			d.maksSayaclar[0] = 120;
+			AbilityManager.useAbility(p, new YetenekKullanPayload(3, 0, 0));
+			var dn = com.kuzencraft.sampiyonlar.champion.Donusum.of(d);
+			return new Object[] {dn.form(), d.sayaclar[0], dn.digerSayac(0), d.statlar.menzil(), d.statlar.yakin(), d.d(0, "menzil"),
+					com.kuzencraft.sampiyonlar.stat.StatMotoru.manaBedeli(d, 0), d.sampiyon.bekleme(0, d), d.sayaclar[3],
+					com.kuzencraft.sampiyonlar.champion.ModelBayraklari.acik(p, com.kuzencraft.sampiyonlar.champion.champions.CekicMucit.BAYRAK_TOP)};
+		});
+		kontrol("donusum: R ile topa gecti, top Q beklemesiz, cekic Q beklemesi saklandi", r1[0] + " " + r1[1] + " " + r1[2],
+				(Integer) r1[0] == 1 && (Integer) r1[1] == 0 && (Integer) r1[2] == 100);
+		kontrol("donusum: topta menzil 500 uzak", r1[3] + " " + r1[4], (Double) r1[3] == 500 && !(Boolean) r1[4]);
+		kontrol("donusum: top Q verisi (1050 menzil, mana 80, bekleme 160 tick)", r1[5] + " " + r1[6] + " " + r1[7],
+				(Double) r1[5] == 1050 && Math.abs((Double) r1[6] - 80) < 0.01 && (Integer) r1[7] == 160);
+		kontrol("donusum: R'nin kendi beklemesi (6 sn) basladi", r1[8], (Integer) r1[8] == 120);
+		kontrol("donusum: ikinci formda gorunus bayragi acik", r1[9], (Boolean) r1[9]);
+		c.waitTicks(20);
+		Object[] r2 = s.computeOnServer(sv -> {
+			var d = AbilityManager.durum(oyuncu(sv));
+			return new Object[] {com.kuzencraft.sampiyonlar.champion.Donusum.of(d).digerSayac(0), d.statlar.kalici("zirh", "cm_cekic")};
+		});
+		int istemciForm = c.computeOnClient(mc -> com.kuzencraft.sampiyonlar.champion.Donusum.istemciFormu(
+				com.kuzencraft.sampiyonlar.champion.ChampionRegistry.get("cekic_mucit")));
+		int istemciSayac = c.computeOnClient(mc -> com.kuzencraft.sampiyonlar.champion.Donusum.istemciDurumu().sayaclar().get(0));
+		kontrol("donusum: oburu formun beklemesi isler (100 - 20)", r2[0], Math.abs((Integer) r2[0] - 80) <= 2);
+		kontrol("donusum: topta cekic zirhi gitti", r2[1], (Double) r2[1] == 0);
+		kontrol("donusum: istemci formu 1, oburu formun beklemesi HUD'a gidiyor", istemciForm + " " + istemciSayac,
+				istemciForm == 1 && Math.abs(istemciSayac - 80) <= 4);
+		// Geri: çekice dön (R beklemesini sıfırla)
+		Object[] r3 = s.computeOnServer(sv -> {
+			ServerPlayer p = oyuncu(sv);
+			var d = AbilityManager.durum(p);
+			d.sayaclar[3] = 0;
+			AbilityManager.useAbility(p, new YetenekKullanPayload(3, 0, 0));
+			return new Object[] {com.kuzencraft.sampiyonlar.champion.Donusum.of(d).form(), d.sayaclar[0], d.statlar.menzil(),
+					com.kuzencraft.sampiyonlar.champion.ModelBayraklari.acik(p, com.kuzencraft.sampiyonlar.champion.champions.CekicMucit.BAYRAK_TOP)};
+		});
+		kontrol("donusum: cekice dondu, cekic Q beklemesi kaldigi yerden (~79)", r3[0] + " " + r3[1],
+				(Integer) r3[0] == 0 && Math.abs((Integer) r3[1] - 79) <= 3);
+		kontrol("donusum: cekicte menzil 125, bayrak kapali", r3[2] + " " + r3[3], (Double) r3[2] == 125 && !(Boolean) r3[3]);
+		// Şampiyon bırakılınca form, menzil ve bayrak sıfır
+		boolean sifir = s.computeOnServer(sv -> {
+			ServerPlayer p = oyuncu(sv);
+			var d = AbilityManager.durum(p);
+			d.sayaclar[3] = 0;
+			AbilityManager.useAbility(p, new YetenekKullanPayload(3, 0, 0));
+			ModNetworking.sec(p, "kara_buyucu");
+			ModNetworking.sec(p, "cekic_mucit");
+			var d2 = AbilityManager.durum(p);
+			return com.kuzencraft.sampiyonlar.champion.Donusum.of(d2).form() == 0
+					&& !com.kuzencraft.sampiyonlar.champion.ModelBayraklari.acik(p, com.kuzencraft.sampiyonlar.champion.champions.CekicMucit.BAYRAK_TOP);
+		});
+		kontrol("donusum: sampiyon yeniden secilince ilk form", sifir ? 1 : 0, sifir);
+		s.runOnServer(sv -> ModNetworking.sec(oyuncu(sv), ""));
 	}
 
 	/** Oyuncuyu {@code ayak}'a koyup gözünü {@code hedef}'e çevirir; yere nişan noktası. */

@@ -83,7 +83,7 @@ public class BitkiHaritaTest extends TestTabani {
 				System.out.println("[BITKI-HARITA] " + r);
 				if (r.contains("dikili=false") || r.contains("zemin=false") || r.contains("ustuAcik=false")) hatalar.add(r);
 			}
-			if (satirlar.size() != 20) hatalar.add("bitki sayısı " + satirlar.size() + " (20 bekleniyordu: 8 patlangaç + 12 bal meyvesi yeri)");
+			if (satirlar.size() != 28) hatalar.add("bitki sayısı " + satirlar.size() + " (28 bekleniyordu: 8 patlangaç + 12 bal meyvesi + 8 keşif çiçeği)");
 			savurmaOlc(c, s, hatalar);
 			s.runCommand("gamemode spectator @p");
 			for (int i = 0; i < satirlar.size(); i++) {

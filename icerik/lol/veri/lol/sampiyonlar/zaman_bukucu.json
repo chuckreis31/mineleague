@@ -1,0 +1,237 @@
+{
+  "roller": [
+    "orman",
+    "orta"
+  ],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model (client/model/sampiyon/ZamanBukucuModeli) kitaplık klipleriyle; özel klip yok.",
+  "can": [
+    655,
+    99
+  ],
+  "canYenileme": [
+    8,
+    0.9
+  ],
+  "mana": [
+    280,
+    60
+  ],
+  "manaYenileme": [
+    7,
+    0.8
+  ],
+  "zirh": [
+    32,
+    4.2
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    58,
+    3
+  ],
+  "saldiriHizi": 0.688,
+  "saldiriHiziOrani": 0.625,
+  "saldiriHiziArtisi": 3.3,
+  "menzil": 125,
+  "hareketHizi": 340,
+  "pasif": {
+    "yukSayisi": 3,
+    "yukSure": 4,
+    "kilit": 4,
+    "hasar1": 30,
+    "hasarArtislari": [
+      [
+        2,
+        10
+      ],
+      [
+        7,
+        5
+      ]
+    ],
+    "apOrani": 0.8,
+    "canavarCarpani": 2.7,
+    "hiz": [
+      [
+        1,
+        0.5
+      ],
+      [
+        6,
+        0.6
+      ],
+      [
+        11,
+        0.7
+      ],
+      [
+        16,
+        0.8
+      ]
+    ],
+    "hizSure": [
+      [
+        1,
+        2
+      ],
+      [
+        6,
+        2.5
+      ],
+      [
+        11,
+        3
+      ]
+    ]
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        40,
+        50,
+        60,
+        70,
+        80
+      ],
+      "bekleme": [
+        9,
+        8.5,
+        8,
+        7.5,
+        7
+      ],
+      "hasar": [
+        80,
+        95,
+        110,
+        125,
+        140
+      ],
+      "apOrani": 0.3,
+      "donusHasar": [
+        40,
+        65,
+        90,
+        115,
+        140
+      ],
+      "donusApOrani": 0.7,
+      "menzil": 1075,
+      "genislik": 120,
+      "hiz": 1650,
+      "donusHiz": 2300,
+      "donusGenislik": 200,
+      "alanYaricap": 165,
+      "alanSure": 1.75,
+      "yavas": [
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6
+      ]
+    },
+    {
+      "ad": "W",
+      "mana": [
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "bekleme": [
+        22,
+        20,
+        18,
+        16,
+        14
+      ],
+      "menzil": 1600,
+      "yaricap": 375,
+      "gecikme": 3,
+      "alanSure": 1.5,
+      "yavas": 0.4,
+      "sersem": 2.25,
+      "kalkan": [
+        100,
+        120,
+        140,
+        160,
+        180
+      ],
+      "kalkanApOrani": 1.5,
+      "kalkanSure": 2,
+      "kayipCanOrani": 0.03,
+      "kayipCanApOrani": 0.0003,
+      "canEsigi": 0.3,
+      "birimEnAz": 15,
+      "birimEnCok": 150
+    },
+    {
+      "ad": "E",
+      "mana": [
+        40,
+        45,
+        50,
+        55,
+        60
+      ],
+      "bekleme": [
+        9,
+        8.5,
+        8,
+        7.5,
+        7
+      ],
+      "atilma": 350,
+      "atilmaHiz": 1250,
+      "sure": 3,
+      "ekMenzil": 300,
+      "yanina": 125,
+      "hasar": [
+        50,
+        75,
+        100,
+        125,
+        150
+      ],
+      "apOrani": 0.4
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        110,
+        80,
+        50
+      ],
+      "geriSure": 4,
+      "donusSure": 0.5,
+      "yaricap": 375,
+      "hasar": [
+        200,
+        350,
+        500
+      ],
+      "apOrani": 1.75,
+      "iyilesme": [
+        100,
+        150,
+        200
+      ],
+      "iyilesmeApOrani": 0.6,
+      "kayipYuzdeBasinaArtis": 0.03,
+      "azamiArtis": 3
+    }
+  ]
+}

@@ -147,11 +147,33 @@ public class EsyaHud implements HudElement {
 		AltPanel.sikke(g, ax, ay);
 		g.text(f, altin, ax + 9, ay, AltPanel.ALTIN, true);
 		hedefCiz(g, f, d, AltPanel.ESYA_X + 4, ay - 1);
+		gorevYuvasiCiz(g, d, AltPanel.ESYA_SAG - 4 - HEDEF, ay - 1);
 		if (d.dukkanda()) {
 			String ip = net.minecraft.client.resources.language.I18n.get("sampiyonlar.hud.dukkan");
 			g.text(f, ip, (AltPanel.ESYA_X + AltPanel.ESYA_SAG) / 2 - f.width(ip) / 2, -11, 0xFF9AE0A0, true);
 		}
 		g.pose().popMatrix();
+	}
+
+	/** Görev yuvası açık mı (Alt rol görevi tamamlandı: sunucu eşya listesini bir uzatır; son eleman o yuvadır)? */
+	public static boolean gorevYuvasiAcik(EnvanterPayload d) {
+		return d.esyalar().size() > com.kuzencraft.sampiyonlar.network.TabloPayload.GOREV_YUVASI;
+	}
+
+	/** Görev yuvasındaki eşya (çizme) ya da "". */
+	public static String gorevEsyasi(EnvanterPayload d) {
+		return gorevYuvasiAcik(d) ? d.esyalar().get(com.kuzencraft.sampiyonlar.network.TabloPayload.GOREV_YUVASI) : "";
+	}
+
+	/**
+	 * Görev yuvası (A16; LoL "Role Quest slot": Alt rol görevinin çizmesi): altın şeridinin sağında küçük simge, yalnız yuva
+	 * açıkken (boşken mavi boş çerçeve). Tuşu yok: çizmenin etkini olmaz.
+	 */
+	static void gorevYuvasiCiz(GuiGraphicsExtractor g, EnvanterPayload d, int x, int y) {
+		if (!gorevYuvasiAcik(d)) return;
+		g.fill(x - 1, y - 1, x + HEDEF + 1, y + HEDEF + 1, 0xFF4A7AB0);
+		g.fill(x, y, x + HEDEF, y + HEDEF, 0xFF0C1218);
+		EsyaIkonu.ciz(g, gorevEsyasi(d), x, y, HEDEF);
 	}
 
 	/** Hedef eşya simgesinin boyu (altın şeridinin solunda). */

@@ -42,7 +42,7 @@ import net.minecraft.world.phys.Vec3;
  *   <li><b>Hasar</b>: yapı sayılır ({@link Yapi}: yetenekler etkilemez); yalnız onu görebilen rakip şampiyonun normal vuruşu
  *       can götürür (yakın / uzak vuruş başına ayrı miktar).</li>
  *   <li><b>Tetik</b> ({@link #tetikler}): kurulduktan sonra {@code tetikYaricap} içine giren rakip maç birimi: şampiyon
- *       (bot dahil), minyon, kukla, orman/epik canavar. LoL (wiki Zehirli İzci, Noxious Trap): "will explode upon enemy contact";
+ *       (bot dahil), minyon, kukla, orman/epik canavar. LoL (wiki Teemo, Noxious Trap): "will explode upon enemy contact";
  *       Nehir Yengeci yalnız saldırı altındayken (kaçarken) tetikler ("Rift Scuttler will not trigger Noxious Trap's
  *       explosion if it is not being attacked"). Vanilya yaratıklar (gerçek dünyaya kurulmuş Vadi) tetiklemez.
  *       Geri çağrı patlamayı yapar, tuzak yok olur.</li>
@@ -225,7 +225,7 @@ public class GizliTuzak extends Mob implements Yapi {
 			return false;
 		}
 		PlayerState s = AbilityManager.durum(p);
-		boolean yakin = s != null && s.statlar != null && s.statlar.veri.yakin();
+		boolean yakin = s != null && s.statlar != null && s.statlar.yakin();
 		setHealth(getHealth() - (yakin ? yakinHasar : uzakHasar));
 		level.playSound(null, getX(), getY(), getZ(), SoundEvents.SLIME_SQUISH_SMALL, SoundSource.NEUTRAL, 1.0F, 1.2F);
 		if (getHealth() <= 0.01F) kaldir();

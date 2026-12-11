@@ -1,0 +1,23 @@
+{
+	"sampiyonlar.sampiyon.orumcek_kralice": "Elise",
+	"sampiyonlar.sampiyon.orumcek_kralice.pasif": "Örümcek Kraliçe",
+	"sampiyonlar.sampiyon.orumcek_kralice.pasif.aciklama": "İnsanken isabet eden her yetenek bir yavru saklar (en çok 2-5). Örümceğe geçince yavruların çağrılır, insana dönünce saklanır. Örümcekken normal vuruşların +14-44 (+%%15 YG) büyü hasarı verir ve seni 6-12 (+%%8 YG) iyileştirir.",
+	"sampiyonlar.sampiyon.orumcek_kralice.rol": "Orman · Büyücü Suikastçı",
+	"sampiyonlar.sampiyon.orumcek_kralice.yetenek.0": "Nörotoksin",
+	"sampiyonlar.sampiyon.orumcek_kralice.yetenek.0.aciklama": "Rakibe zehir fırlatırsın: 40-160 büyü + şimdiki canının %%4'ü (+%%3 / 100 YG). (6 sn)",
+	"sampiyonlar.sampiyon.orumcek_kralice.yetenek.1": "İntihar Örümceği",
+	"sampiyonlar.sampiyon.orumcek_kralice.yetenek.1.aciklama": "Yürüyüp patlayan bir yavru salarsın: yakındaki rakibe yönelir, değince 60-220 (+%%75 YG) büyü hasarıyla patlar. (12 sn)",
+	"sampiyonlar.sampiyon.orumcek_kralice.yetenek.2": "Koza",
+	"sampiyonlar.sampiyon.orumcek_kralice.yetenek.2.aciklama": "Bir koza ağı fırlatırsın: ilk rakip 1,6-2,4 sn sersemler ve açığa çıkar. (12-10 sn)",
+	"sampiyonlar.sampiyon.orumcek_kralice.yetenek.3": "Örümcek Hali",
+	"sampiyonlar.sampiyon.orumcek_kralice.yetenek.3.aciklama": "Örümceğe dönüşürsün (yakın, 125 menzil, +25 hareket hızı); saklanan yavruların çağrılır. 1. seviyede açıktır. (3 sn)",
+	"sampiyonlar.sampiyon.orumcek_kralice.yetenek.4": "Zehirli Isırık",
+	"sampiyonlar.sampiyon.orumcek_kralice.yetenek.4.aciklama": "Örümcek: rakibe atılıp ısırırsın: 50-170 büyü + eksik canının %%8'i (+%%3 / 100 YG); yavruların da ona saldırır. (6 sn)",
+	"sampiyonlar.sampiyon.orumcek_kralice.yetenek.5": "Eklembacaklı İstilası",
+	"sampiyonlar.sampiyon.orumcek_kralice.yetenek.5.aciklama": "Örümcek: 3 sn kendine ve yavrularına %%70-130 saldırı hızı. Pasif: yavruların %%5-25 saldırı hızı kazanır. (6 sn)",
+	"sampiyonlar.sampiyon.orumcek_kralice.yetenek.6": "Örümcek İnişi",
+	"sampiyonlar.sampiyon.orumcek_kralice.yetenek.6.aciklama": "Örümcek: ipe tırmanıp kaybolursun (hedef alınamazsın). Tekrar bas: nişandaki rakibin yanına ya da bulunduğun yere inersin; 5 sn vuruşların %%40-100 güçlenir. (22-18 sn)",
+	"sampiyonlar.sampiyon.orumcek_kralice.yetenek.7": "İnsan Hali",
+	"sampiyonlar.sampiyon.orumcek_kralice.yetenek.7.aciklama": "İnsana dönersin (uzak, 550 menzil); yaşayan yavruların saklanır. (3 sn)",
+	"sampiyonlar.yuk.orumcek_kralice": "✦ %s Yavru"
+}

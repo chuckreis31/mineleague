@@ -33,6 +33,9 @@ public final class EfektMotoru {
 
 	public static void init() {
 		Stiller.init();
+		Gorunum.init(); // Ar-Ge 23: birimlerin görünen durumu (halkalar, KK çubuğu, can çubuğu ekleri, sabır)
+		GorulduSimgesi.kaydet(); // Ar-Ge 23 A11
+		SavasYazilari.init(); // Ar-Ge 23 A4: uçan savaş sayıları
 		ClientPlayNetworking.registerGlobalReceiver(GorselPayload.TYPE, (p, ctx) -> ekle(p));
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			if (mc.isPaused()) return;
@@ -48,7 +51,7 @@ public final class EfektMotoru {
 		});
 		LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> {
 			boolean mac = com.kuzencraft.sampiyonlar.client.Gorus.macEkrani();
-			if (AKTIF.isEmpty() && Gosterge.aktif == null && !mac) return;
+			if (AKTIF.isEmpty() && Gosterge.aktif == null && !mac && Gorunum.bos()) return;
 			Minecraft mc = Minecraft.getInstance();
 			var kam = ctx.levelState().cameraRenderState;
 			CIZ.toplayici = ctx.submitNodeCollector();
@@ -61,6 +64,7 @@ public final class EfektMotoru {
 				e.ciz(CIZ);
 			}
 			Gosterge.ciz(CIZ);
+			Halkalar.ciz(CIZ); // Ar-Ge 23 A3 + A9 çekme sınırı (veri yoksa hiçbir şey)
 			if (mac) {
 				NexusGorseli.ciz(CIZ);
 				MinyonGorseli.ciz(CIZ);
@@ -70,6 +74,11 @@ public final class EfektMotoru {
 				MenzilHalkasi.ciz(CIZ);
 			}
 		});
+	}
+
+	/** Dışarıdan efekt ekler (savaş sayıları gibi istemcide doğan efektler). */
+	static void ekle(Efekt e) {
+		AKTIF.add(e);
 	}
 
 	public static int aktifSayisi() {

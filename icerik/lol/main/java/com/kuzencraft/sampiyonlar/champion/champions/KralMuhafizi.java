@@ -58,7 +58,7 @@ public class KralMuhafizi extends Champion {
 	/** Azim yenilenmesinin uygulanma aralığı (tick): LoL 0,5 sn'de bir verir (periyodun 1/10'u). */
 
 	public KralMuhafizi() {
-		super("kral_muhafizi", "Kral Muhafızı");
+		super("kral_muhafizi", "Garen");
 	}
 
 	static final class Veri {
@@ -80,7 +80,7 @@ public class KralMuhafizi extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Susturan Darbe", "Siper İradesi", "Çelik Girdap", "Son Ferman"};
+		return new String[] {"Kesin Zafer", "Cesaret", "Yargı", "Kralın Adaleti"};
 	}
 
 	@Override
@@ -102,7 +102,7 @@ public class KralMuhafizi extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Sakin Toparlanma", "8 saniye şampiyon, epik canavar ya da kule hasarı almazsan her 5 saniyede en yüksek canının %1,5-10,1'i (seviyeye göre) yenilenir."};
+		return new String[] {"Azim", "8 saniye şampiyon, epik canavar ya da kule hasarı almazsan her 5 saniyede en yüksek canının %1,5-10,1'i (seviyeye göre) yenilenir."};
 	}
 
 	@Override

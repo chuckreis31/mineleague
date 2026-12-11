@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.pusu_aslani": "Rengar",
+	"sampiyonlar.sampiyon.pusu_aslani.pasif": "Unseen Predator",
+	"sampiyonlar.sampiyon.pusu_aslani.pasif.aciklama": "While in brush (and 0.35 s after leaving it) or camouflaged, your attack range becomes 13 blocks and you leap to the target to strike it. Basic abilities and leaps grant 1 Ferocity (max 4; lost after 10 s out of combat). At 4 Ferocity your next basic ability consumes it all, is empowered, can be cast even while on cooldown and grants 30-50%% move speed for 1.5 s.",
+	"sampiyonlar.sampiyon.pusu_aslani.rol": "Assassin · Fighter",
+	"sampiyonlar.sampiyon.pusu_aslani.yetenek.0": "Savagery",
+	"sampiyonlar.sampiyon.pusu_aslani.yetenek.0.aciklama": "Your next 2 attacks within 3 s gain 40%% attack speed; the first deals 20-160 (+5%% AD) bonus physical damage and resets your attack timer. Empowered: 35-240 (+20%% AD) bonus physical and 50-101%% attack speed for 5 s after the hit. (6-4 s)",
+	"sampiyonlar.sampiyon.pusu_aslani.yetenek.1": "Battle Roar",
+	"sampiyonlar.sampiyon.pusu_aslani.yetenek.1.aciklama": "You roar: nearby enemies (8 blocks) take 50-170 (+80%% AP) magic damage (monsters +65-130); you heal for 50%% of the damage taken in the last 1.5 s (100%% from monsters). Empowered: 50-220 (+80%% AP) magic and you cleanse all crowd control. (16-10 s)",
+	"sampiyonlar.sampiyon.pusu_aslani.yetenek.2": "Bola Strike",
+	"sampiyonlar.sampiyon.pusu_aslani.yetenek.2.aciklama": "Throw a bola where you look (18 blocks): the first enemy hit takes 55-235 (+80%% bonus AD) physical damage, is slowed by 30-90%% for 1.75 s and revealed for 2 s. Empowered: 50-305 (+80%% bonus AD) and a 1.75 s root instead of the slow. (10 s)",
+	"sampiyonlar.sampiyon.pusu_aslani.yetenek.3": "Thrill of the Hunt",
+	"sampiyonlar.sampiyon.pusu_aslani.yetenek.3.aciklama": "Gain 40-60%% move speed for 12-20 s; after 2 s you become camouflaged (and can leap). The nearest enemy champion within 45-62 blocks is detected and revealed for the full duration. Your next attack deals +100%% AD physical and reduces armor by 15-25 for 4 s. Attacking or casting anything but Savagery ends the effect. (100-80 s)",
+	"sampiyonlar.yuk.pusu_aslani": "🐾 Ferocity %s"
+}

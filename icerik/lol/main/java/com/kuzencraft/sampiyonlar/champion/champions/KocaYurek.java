@@ -32,7 +32,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Koca Yürek (Koca Yürek esinli): kocaman bıyıklı, güler yüzlü dağ adamı; sırtında bir kasa kapısından dövülmüş dev kalkan.
+ * Koca Yürek (Braum esinli): kocaman bıyıklı, güler yüzlü dağ adamı; sırtında bir kasa kapısından dövülmüş dev kalkan.
  * <ul>
  *   <li>Pasif – Sarsıcı Darbeler: vuruşların ve Kış Isırığı yığın koyar (dostların vuruşları da ekler); 4. yığında hedef
  *       büyü hasarı alır ve sersemler, sonra bir süre bağışıktır (bu sürede vuruşların ek hasar verir).</li>
@@ -61,7 +61,7 @@ public class KocaYurek extends Champion {
 	private static final int ISIRIK = 0, ARKAMDA = 1, KIRILMAZ = 2, YARIK = 3;
 
 	public KocaYurek() {
-		super("koca_yurek", "Koca Yürek");
+		super("koca_yurek", "Braum");
 	}
 
 	static final class Yigin {
@@ -109,7 +109,7 @@ public class KocaYurek extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Buz Fırlatışı", "Omuz Omuza", "Demir Kapı", "Parçalanan Tundra"};
+		return new String[] {"Kış Isırığı", "Arkamda Dur", "Kırılmaz", "Buzul Yarığı"};
 	}
 
 	@Override
@@ -119,7 +119,7 @@ public class KocaYurek extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Gümleyen Yumruklar",
+		return new String[] {"Sarsıcı Darbeler",
 				"Vuruşların ve Buz Fırlatışı hedefe yığın koyar (4 sn); dostların vuruşları da yığın ekler. 4. yığında hedef 26-196 büyü "
 						+ "alır ve 1,25-1,75 sn sersemler; sonra 8-4 sn bağışıktır, bu sürede vuruşların %40'ı kadar ek büyü verir."};
 	}

@@ -28,7 +28,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Kor Kız (Kor Kız esinli): oyuncak ayısını dev bir ateş ayısına çeviren küçük ateş büyücüsü.
+ * Kor Kız (Annie esinli): oyuncak ayısını dev bir ateş ayısına çeviren küçük ateş büyücüsü.
  * <ul>
  *   <li>Pasif – Piromani: her 4 yetenekte bir, sonraki hasar yeteneği vurduklarını 1,25-1,75 sn sersemletir.</li>
  *   <li>1 – Parçala: hedefe ateş topu; öldürürse mana iade, bekleme yarıya iner.</li>
@@ -43,7 +43,7 @@ import net.minecraft.world.phys.Vec3;
 @StilAraligi(2200)
 public class KorKiz extends Champion {
 	// Görsel stiller (2200-2299; çizimleri istemcide client/efekt/stil/KorKizEfektleri)
-	// Kor Kız (Kor Kız esinli; kor turuncusu, kıvılcım sarısı)
+	// Kor Kız (Annie esinli; kor turuncusu, kıvılcım sarısı)
 	public static final int STIL_KZ_ATES = 2201;        // Parçala: dönen ateş topu (mermi)
 	public static final int STIL_KZ_KONI = 2202;        // Yak: koni hâlinde yayılan alev (ışın: a = ağız, b = koni sonu, genişlik = uç genişliği)
 	public static final int STIL_KZ_KALKAN = 2203;      // Erimiş Kalkan: gövdede dönen alev halkaları (varlık)
@@ -58,7 +58,7 @@ public class KorKiz extends Champion {
 	public static final int BAYRAK_AYI = 0;
 
 	public KorKiz() {
-		super("kor_kiz", "Kor Kız");
+		super("kor_kiz", "Annie");
 	}
 
 	static final class Veri {
@@ -82,7 +82,7 @@ public class KorKiz extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Kor Fiskesi", "Alevli Üfürük", "Kor Pelerini", "Alevli Oyuncak Ayı"};
+		return new String[] {"Parçala", "Yak", "Erimiş Kalkan", "Ayıcık Çağır"};
 	}
 
 	@Override
@@ -92,7 +92,7 @@ public class KorKiz extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Kıvılcım Sayacı",
+		return new String[] {"Piromani",
 				"Her 4 yetenek kullanımında bir, sonraki hasar veren yeteneğin vurduklarını 1,25-1,75 sn sersemletir "
 						+ "(çevrende dönen kıvılcımlar hazır olduğunu gösterir). Ateş Ayısı sersemletince öfkelenir."};
 	}
@@ -104,7 +104,7 @@ public class KorKiz extends Champion {
 				"Önündeki koniye alev püskürtürsün: 70-230 (+%80 YG) büyü. (7 sn)",
 				"Dosta/kendine 60-200 (+%40 YG) kalkan (3 sn) ve sönen %20-50 hareket hızı. Kalkan sürerken ona normal vuruş "
 						+ "yapan her düşman bir kez 25-65 (+%40 YG) büyü hasarı alır. (10 sn)",
-				"Nişan noktasına ateş ayısını indirirsin: çevreye 150-400 (+%75 YG) büyü. Ayı 45 sn savaşır (1150-4100 can), "
+				"Nişan noktasına ateş ayısını indirirsin: çevreye 150-400 (+%75 YG) büyü. Ayı 45 sn savaşır (1275-4000 can), "
 						+ "çevresini yakar. Ayı varken tekrar bas: nişangahtaki düşmana saldırır. Pasif: %10-20 büyü delme. (130-100 sn)",
 		};
 	}
@@ -186,7 +186,8 @@ public class KorKiz extends Champion {
 		Hasar.yetenek(oyuncu, e, hasar, Hasar.Tur.BUYU);
 		if (sersem && e.isAlive()) {
 			KitleKontrol.sersemlet(e, sersemSure(durum));
-			if (ayiVar(v) && durum.statlar != null) ofke(durum, v, false);
+			// LoL: ayı yalnız Piromani bir ŞAMPİYONU sersemletince öfkelenir (minyon/canavar değil)
+			if (ayiVar(v) && durum.statlar != null && com.kuzencraft.sampiyonlar.champion.Katilim.sampiyonMu(e)) ofke(durum, v, false);
 		}
 		if (ayiVar(v)) v.ayi.sahipVurdu(e);
 	}
@@ -194,7 +195,11 @@ public class KorKiz extends Champion {
 	private void ofke(PlayerState durum, Veri v, boolean intikam) {
 		var r = durum.statlar.veri.yetenek(AYI);
 		int sure = (int) Math.round((intikam ? r.d("intikamSure") : r.d("ofkeSure")) * 20);
-		v.ayi.ofkelen(sure, r.d("ofkeHareket"), r.d("ofkeSaldiriHizi", 1), (int) r.d("ofkeSaldiriSayisi"));
+		// Öfkeli vuruşların saldırı hızı vuruş vuruş söner (json dizisi derece değil vuruş sırası)
+		var dizi = r.dizi("ofkeSaldiriHizi");
+		double[] hizlar = new double[dizi.size()];
+		for (int i = 0; i < hizlar.length; i++) hizlar[i] = dizi.get(i).getAsDouble();
+		v.ayi.ofkelen(sure, r.d("ofkeHareket"), hizlar, (int) r.d("ofkeSaldiriSayisi"));
 		GorselEfekt.varlik((ServerLevel) v.ayi.level(), STIL_KZ_OFKE, v.ayi, 1, sure);
 	}
 
@@ -323,13 +328,15 @@ public class KorKiz extends Champion {
 		if (ayiVar(v)) v.ayi.bitir();
 		var veri = durum.statlar.veri.yetenek(AYI);
 		int seviye = durum.statlar.seviye;
-		double can = LolVeri.seviyeArasi(veri.d("tibbersCan", 1), veri.d("tibbersCan", 2), seviye) + durum.ap() * veri.d("tibbersCanApOrani");
+		double can = LolVeri.seviyeArasi(veri.d("tibbersCan", 1), veri.d("tibbersCan", 2), seviye) + durum.ap() * veri.d("tibbersCanApOrani")
+				+ durum.statlar.bonusCan() * veri.d("tibbersCanBonusCanOrani");
 		double zirh = LolVeri.seviyeArasi(veri.d("tibbersZirh", 1), veri.d("tibbersZirh", 2), seviye);
 		double bd = LolVeri.seviyeArasi(veri.d("tibbersBuyuDirenci", 1), veri.d("tibbersBuyuDirenci", 2), seviye);
 		double sg = durum.d(AYI, "tibbersHasar") + durum.ap() * durum.d(AYI, "tibbersHasarApOrani");
 		int omur = durum.tick(AYI, "sure");
 		v.ayi = Yoldas.cagir(oyuncu, yer, 0, can, zirh, bd, sg, durum.d(AYI, "tibbersSaldiriHizi"), durum.d(AYI, "tibbersMenzil"),
 				durum.d(AYI, "tibbersHareketHizi"), omur);
+		if (v.ayi != null) v.ayi.sahipOlunceKalir(); // LoL: Annie ölünce ayı kalır ve intikam için öfkelenir (oldu)
 		for (LivingEntity e : KitleKontrol.alandakiDusmanlar(oyuncu, yer, r, 3)) {
 			if (e == v.ayi) continue;
 			vur(oyuncu, durum, v, e, hasar, v.rSersem);
@@ -345,7 +352,7 @@ public class KorKiz extends Champion {
 				}
 			});
 			v.ayiGorsel = GorselEfekt.varlik(level, STIL_KZ_AURA, v.ayi, auraR, omur);
-			if (v.rSersem) ofke(durum, v, false);
+			ofke(durum, v, false); // LoL: ayı her çağrılışta 3 sn öfkelenir (sersemletmeye bağlı değil)
 		}
 		GorselEfekt.patlama(level, STIL_KZ_INIS, yer.add(0, 0.5, 0), r, 16);
 		level.playSound(null, yer.x, yer.y, yer.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.2F, 0.7F);

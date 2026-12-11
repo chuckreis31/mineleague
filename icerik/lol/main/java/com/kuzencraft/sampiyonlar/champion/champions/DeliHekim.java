@@ -30,7 +30,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Deli Hekim (Deli Hekim esinli): solgun zeytin tenli, dev cüsseli, tek camı büyük gözlüklü, kendi ilaçlarını kendine deneyen kaçık bir sokak hekimi; elinde
+ * Deli Hekim (Dr. Mundo esinli): solgun zeytin tenli, dev cüsseli, tek camı büyük gözlüklü, kendi ilaçlarını kendine deneyen kaçık bir sokak hekimi; elinde
  * paslı bir kemik testeresi, sırtında yeşil iksir tüpleri. Manası yoktur: yetenekleri candan ödenir (ortak
  * {@link CanBedeli}, json {@code "kaynak": "CAN"}).
  * <ul>
@@ -64,7 +64,7 @@ public class DeliHekim extends Champion {
 	private static final int TESTERE = 0, SOK = 1, DARBE = 2, DOZ = 3;
 
 	public DeliHekim() {
-		super("deli_hekim", "Deli Hekim");
+		super("deli_hekim", "Dr. Mundo");
 		KkSavma.ekle(this::savustur);
 	}
 
@@ -87,7 +87,7 @@ public class DeliHekim extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Paslı Satır", "Çatırdayan Nabız", "Atel Darbesi", "Mucize Tonik"};
+		return new String[] {"Mikroplu Testere", "Kalp Şoku", "Künt Darbe", "Azami Doz"};
 	}
 
 	@Override
@@ -97,7 +97,7 @@ public class DeliHekim extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Huysuz Hasta",
+		return new String[] {"Bildiğini Okur",
 				"Manan yok, yeteneklerin candan ödenir. 60-15 sn'de bir sonraki sersemletme/kökleme/havaya kaldırmaya aldırmazsın: "
 						+ "mevcut canının %4'ünü kaybedersin, yere iksir kabı düşer. Kabı alırsan azami canının %4'ü iyileşir, bekleme "
 						+ "15 sn kısalır; rakip şampiyon basarsa kırılır. 5 sn'de azami canının %0,4-2,3'ünü yenilersin."};
@@ -442,6 +442,12 @@ public class DeliHekim extends Champion {
 				: com.kuzencraft.sampiyonlar.Ceviri.istemcide("sampiyonlar.yuk.deli_hekim", yuk);
 	}
 
+	/** Yük = kalan bekleme saniyesi: pasif yuvası onu zaten saat gölgesi + geri sayımla gösterir ({@link #pasifBeklemesi}); sağ alta ikinci kez yazılmaz. */
+	@Override
+	public int pasifYuku(int yuk) {
+		return 0;
+	}
+
 	@Override
 	public int[] hudAktifSureler(PlayerState durum) {
 		Veri v = durum.veri();
@@ -452,6 +458,11 @@ public class DeliHekim extends Champion {
 
 	public static int pasifBeklemesi(PlayerState durum) {
 		return durum.<Veri>veri().kapBekleme;
+	}
+
+	@Override
+	public int[] pasifBeklemesi(ServerPlayer oyuncu, PlayerState durum) {
+		return durum.statlar == null ? PASIF_BEKLEMESIZ : new int[] {pasifBeklemesi(durum), pasifBekleme(durum.statlar)};
 	}
 
 	public static Vec3 kap(PlayerState durum) {

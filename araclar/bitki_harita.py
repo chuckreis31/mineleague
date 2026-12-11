@@ -35,7 +35,7 @@ def main():
         cx, cz = (x - X0 + 0.5) * K, (z - Z0 + 0.5) * K
         if lol:
             cx, cz = (z - Z0 + 0.5) * K, (H - 1 - (x - X0) + 0.5) * K
-        renk = (255, 40, 40) if tur == "PATLANGAC" else (255, 220, 0)
+        renk = (255, 40, 40) if tur == "PATLANGAC" else (40, 160, 255) if tur == "KESIF" else (255, 220, 0)
         d.ellipse([cx - 7, cz - 7, cx + 7, cz + 7], outline=(0, 0, 0), fill=renk, width=2)
         d.text((cx + 9, cz - 6), str(i), fill=(255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0))
     im.save(cikti)

@@ -68,7 +68,7 @@ public class Kasif extends Champion {
 	}
 
 	public Kasif() {
-		super("kasif", "Kaşif");
+		super("kasif", "Ezreal");
 	}
 
 	static final class Veri {
@@ -88,7 +88,7 @@ public class Kasif extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Pusula Oku", "İz Mührü", "Harita Atlayışı", "Sefer Dalgası"};
+		return new String[] {"Gizemli Atış", "Büyü Akışı", "Gizemli Göç", "Gizemli Ok"};
 	}
 
 	@Override
@@ -108,7 +108,7 @@ public class Kasif extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Macera Kıvılcımı",
+		return new String[] {"Yükselen Büyü",
 				"Her yetenek isabeti saldırı hızını %10 artırır (en fazla 5 kez, 6 sn). Barın solunda görünür."};
 	}
 

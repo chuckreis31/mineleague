@@ -1,3 +1,16 @@
 {
+	"sampiyonlar.istatistik.ek.buyuDelme": "Magic Penetration (flat)",
+	"sampiyonlar.istatistik.ek.canCalma": "Life Steal",
+	"sampiyonlar.istatistik.ek.canYenilemeDuz": "Health Regen (per 5 s)",
+	"sampiyonlar.istatistik.ek.iyilestirmeGucu": "Heal and Shield Power",
+	"sampiyonlar.istatistik.ek.kritikHasari": "Critical Strike Damage",
+	"sampiyonlar.istatistik.ek.manaYenilemeYuzde": "Resource Regen (per 5 s)",
+	"sampiyonlar.istatistik.ek.menzil": "Attack Range",
+	"sampiyonlar.istatistik.ek.olumculluk": "Lethality",
+	"sampiyonlar.istatistik.ek.sebat": "Tenacity",
+	"sampiyonlar.istatistik.ek.tumCanCalma": "Omnivamp",
+	"sampiyonlar.istatistik.ek.yuzdeBuyuDelme": "Magic Penetration",
+	"sampiyonlar.istatistik.ek.yuzdeZirhDelme": "Armor Penetration",
+	"sampiyonlar.istatistik.genis": "Stats",
 	"sampiyonlar.istatistik.yuzde": "%s%%"
 }

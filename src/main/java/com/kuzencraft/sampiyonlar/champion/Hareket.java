@@ -251,14 +251,14 @@ public final class Hareket {
 	 * @return sürüklendi mi
 	 */
 	public static boolean surukle(LivingEntity kim, Vec3 nokta, double hiz, int maksTick, Consumer<LivingEntity> varinca, Consumer<Vec3> iz) {
-		if (KitleKontrol.bagisikMi(kim)) return false;
+		if (KitleKontrol.kkEngellendi(kim)) return false;
 		noktayaAtil(kim, nokta, hiz, maksTick, varinca, iz);
 		return true;
 	}
 
 	/** Zorla anlık hız (savurma/itme); kitle kontrole bağışık hedefe işlemez. @return uygulandı mı */
 	public static boolean zorlaHiz(LivingEntity e, Vec3 hiz) {
-		if (KitleKontrol.bagisikMi(e)) return false;
+		if (KitleKontrol.kkEngellendi(e)) return false;
 		hizVer(e, hiz);
 		return true;
 	}
@@ -631,7 +631,7 @@ public final class Hareket {
 
 	/** Hedefi bir noktaya doğru çeker (kanca, rüzgar); kitle kontrole bağışık hedefe işlemez. @param guc 1.0 ≈ ~6 blok */
 	public static void cek(LivingEntity hedef, Vec3 nokta, double guc) {
-		if (KitleKontrol.bagisikMi(hedef)) return;
+		if (KitleKontrol.kkEngellendi(hedef)) return;
 		Vec3 fark = nokta.subtract(hedef.position());
 		double mesafe = fark.length();
 		if (mesafe < 0.5) return;
@@ -642,7 +642,7 @@ public final class Hareket {
 
 	/** Hedefi bir noktadan uzağa iter; kitle kontrole bağışık hedefe işlemez. @param guc 1.0 ≈ ~6 blok */
 	public static void it(LivingEntity hedef, Vec3 kaynak, double guc) {
-		if (KitleKontrol.bagisikMi(hedef)) return;
+		if (KitleKontrol.kkEngellendi(hedef)) return;
 		Vec3 yon = hedef.position().subtract(kaynak);
 		yon = new Vec3(yon.x, 0, yon.z);
 		if (yon.lengthSqr() < 1.0E-4) yon = new Vec3(1, 0, 0);

@@ -48,8 +48,15 @@ public final class ModNetworking {
 		PayloadTypeRegistry.clientboundPlay().register(VurusPayload.TYPE, VurusPayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(OlumsuzPayload.TYPE, OlumsuzPayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(CubukPayload.TYPE, CubukPayload.CODEC); // can çubuğu: seviye + kaynak
+		PayloadTypeRegistry.clientboundPlay().register(GorunumPayload.TYPE, GorunumPayload.CODEC); // Ar-Ge 23: halkalar, KK çubuğu, can çubuğu, sabır
+		PayloadTypeRegistry.clientboundPlay().register(SavasSayisiPayload.TYPE, SavasSayisiPayload.CODEC); // Ar-Ge 23 A4: uçan savaş sayıları
 		PayloadTypeRegistry.clientboundPlay().register(IstatistikPayload.TYPE, IstatistikPayload.CODEC); // istatistik kutusu
 		PayloadTypeRegistry.serverboundPlay().register(IncelePayload.TYPE, IncelePayload.CODEC); // incelenen birim
+		PayloadTypeRegistry.clientboundPlay().register(EtkiPayload.TYPE, EtkiPayload.CODEC); // etki çubuğu (Ar-Ge 23 A1)
+		PayloadTypeRegistry.clientboundPlay().register(TabEkPayload.TYPE, TabEkPayload.CODEC); // Tab: rünler, kule/larva (Ar-Ge 23 A10)
+		PayloadTypeRegistry.clientboundPlay().register(IzleyiciPayload.TYPE, IzleyiciPayload.CODEC); // izleyici yayını: 5v5 şerit (Ar-Ge 23 A15)
+		PayloadTypeRegistry.serverboundPlay().register(IzleyiciIstekPayload.TYPE, IzleyiciIstekPayload.CODEC); // izleyici: görüş / kamera
+		PaketSiniri.al(IzleyiciIstekPayload.TYPE, com.kuzencraft.sampiyonlar.mac.IzleyiciYayini::istek);
 		PayloadTypeRegistry.serverboundPlay().register(DereceArtirPayload.TYPE, DereceArtirPayload.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(GeriCagirPayload.TYPE, GeriCagirPayload.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(DukkanPayload.TYPE, DukkanPayload.CODEC);
@@ -123,6 +130,13 @@ public final class ModNetworking {
 					new net.minecraft.world.phys.Vec3(payload.x(), payload.y(), payload.z()), payload.hedef());
 			if (hata != null) p.sendOverlayMessage(com.kuzencraft.sampiyonlar.Ceviri.coz(hata).withStyle(net.minecraft.ChatFormatting.RED));
 		});
+		PayloadTypeRegistry.serverboundPlay().register(DurumPingPayload.TYPE, DurumPingPayload.CODEC);
+		PaketSiniri.al(DurumPingPayload.TYPE, (payload, p) -> {
+			String hata = com.kuzencraft.sampiyonlar.mac.Pingler.durumPingi(p, payload.kategori(), payload.indeks(), payload.ekId());
+			if (hata != null) p.sendOverlayMessage(com.kuzencraft.sampiyonlar.Ceviri.coz(hata).withStyle(net.minecraft.ChatFormatting.RED));
+		});
+		PayloadTypeRegistry.serverboundPlay().register(SusturPayload.TYPE, SusturPayload.CODEC);
+		PaketSiniri.al(SusturPayload.TYPE, (payload, p) -> com.kuzencraft.sampiyonlar.mac.Pingler.sustur(p, payload.hedefAd(), payload.sustur()));
 		PayloadTypeRegistry.clientboundPlay().register(GeriCagirDurumPayload.TYPE, GeriCagirDurumPayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(TeslimPayload.TYPE, TeslimPayload.CODEC);
 		PaketSiniri.al(GeriCagirPayload.TYPE, (payload, p) -> com.kuzencraft.sampiyonlar.mac.GeriCagir.baslat(p));
@@ -133,6 +147,10 @@ public final class ModNetworking {
 			if (hata != null) p.sendOverlayMessage(com.kuzencraft.sampiyonlar.Ceviri.coz(hata));
 		});
 
+		com.kuzencraft.sampiyonlar.champion.YetenekEvrimi.init(); // Parti 20: evrim seçimi (C2S) + evrim HUD durumu (S2C)
+		PayloadTypeRegistry.serverboundPlay().register(AntrenmanPayload.TYPE, AntrenmanPayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(AntrenmanDurumPayload.TYPE, AntrenmanDurumPayload.CODEC);
+		PaketSiniri.al(AntrenmanPayload.TYPE, (payload, p) -> com.kuzencraft.sampiyonlar.mac.Antrenman.paketAl(p, payload));
 		PaketSiniri.al(YetenekKullanPayload.TYPE, (payload, p) -> AbilityManager.useAbility(p, payload));
 		PaketSiniri.al(YetenekBirakPayload.TYPE, (payload, p) -> AbilityManager.tusBirakildi(p, payload.slot()));
 

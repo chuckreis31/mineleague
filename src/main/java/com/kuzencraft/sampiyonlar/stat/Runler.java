@@ -99,6 +99,11 @@ public final class Runler {
 		// Fatih
 		public int fatih;
 		long fatihBitis, fatihYetenek = -100;
+
+		/** Okuma (Ar-Ge 23 A1, {@code stat/EtkiListesi}): Fatih yüklerinin bittiği oyun zamanı. */
+		public long fatihBitisi() {
+			return fatihBitis;
+		}
 		// Elektrikleme
 		final Map<Integer, List<long[]>> elektrik = new HashMap<>();
 		// Karanlık Hasat
@@ -621,7 +626,7 @@ public final class Runler {
 		Durum d = durum(p);
 		savasaGir(p, s, d, simdi);
 		int sv = st.seviye;
-		boolean yakin = st.veri.yakin();
+		boolean yakin = st.yakin();
 		double lolKayip = Hasar.lolCan(hedef, kayip);
 		// Seri Saldırı açıklığı savaş sürdükçe yenilenir
 		if (s.var("seri_saldiri") && d.aciklik.containsKey(hedef.getId()) && simdi <= d.aciklik.get(hedef.getId())) {
@@ -780,7 +785,7 @@ public final class Runler {
 		Durum d = durum(p);
 		long simdi = p.level().getGameTime();
 		int sv = st.seviye;
-		boolean yakin = st.veri.yakin();
+		boolean yakin = st.yakin();
 		if (hedef instanceof Yapi y) {
 			if (y.kuleMi() && s.var("yikim")) yikim(p, st, d, hedef, simdi);
 			return;
@@ -897,7 +902,7 @@ public final class Runler {
 		if (++d.kuleSayac < d("yikim", "vurus") || !hazirMi(d, "yikim", simdi)) return;
 		d.kuleSayac = 0;
 		beklet(d, "yikim", simdi, d("yikim", "bekleme"));
-		boolean yakin = st.veri.yakin();
+		boolean yakin = st.yakin();
 		double h = yakin ? d("yikim", "yakinTaban") + d("yikim", "yakinCanOrani") * p.getMaxHealth()
 				: d("yikim", "uzakTaban") + d("yikim", "uzakCanOrani") * p.getMaxHealth();
 		Hasar.ver(p, kule, h, Hasar.Tur.FIZIKSEL, true);
@@ -998,7 +1003,7 @@ public final class Runler {
 		d.kendiKk.put(e.getId(), simdi + sure);
 		if (s.var("yasam_pinari") && hazirMi(d, "yasam_pinari", simdi)) {
 			beklet(d, "yasam_pinari", simdi, d("yasam_pinari", "bekleme"));
-			double iy = sv("yasam_pinari", "iyilesme", sv) * (st.veri.yakin() ? 1 : d("yasam_pinari", "uzakCarpani"));
+			double iy = sv("yasam_pinari", "iyilesme", sv) * (st.yakin() ? 1 : d("yasam_pinari", "uzakCarpani"));
 			Destek.iyilestir(p, (float) iy);
 			LivingEntity en = null;
 			for (LivingEntity a : KitleKontrol.alandakiDostlar(p, p.position(), LolVeri.blok(d("yasam_pinari", "menzil")), 6)) {
@@ -1296,7 +1301,7 @@ public final class Runler {
 			return null;
 		}
 		if (iksir(id, "puan") > 0) {
-			if (st.seviye < 18) st.puan += (int) iksir(id, "puan"); // seviyeyi artırmaz, 18 puanı aşmaz
+			for (int i = 0; i < (int) iksir(id, "puan"); i++) st.puanVer(); // seviyeyi artırmaz, toplam derece sayısını aşmaz
 			return null;
 		}
 		return Ceviri.kod("sampiyonlar.dukkan.alinmaz");
@@ -1526,7 +1531,7 @@ public final class Runler {
 		if (d == null || kayip <= 0 || p.level().getGameTime() > d.ilkDarbeBitis || !dusmanSampiyon(p, hedef) || !var(p, "ilk_darbe")) return;
 		Statlar st = Hasar.statlar(p);
 		double ek = Hasar.lolCan(hedef, kayip) * d("ilk_darbe", "carpan") / (1 + d("ilk_darbe", "carpan"));
-		d.ilkDarbeAltin += ek * (st.veri.yakin() ? d("ilk_darbe", "altinYakin") : d("ilk_darbe", "altinUzak"));
+		d.ilkDarbeAltin += ek * (st.yakin() ? d("ilk_darbe", "altinYakin") : d("ilk_darbe", "altinUzak"));
 	}
 
 	private static int seviye(LivingEntity e) {
@@ -1565,11 +1570,11 @@ public final class Runler {
 			ServerLevel level = p.level();
 			switch (b.tur) {
 				case PERI_HASAR -> {
-					if (b.hedef.isAlive()) Hasar.procHasar(p, b.hedef, b.miktar, uyarlanir(p));
+					if (com.kuzencraft.sampiyonlar.mac.Mac.canliMi(b.hedef)) Hasar.procHasar(p, b.hedef, b.miktar, uyarlanir(p));
 					level.sendParticles(new DustParticleOptions(0xFFA0E0, 1.2F), b.hedef.getX(), b.hedef.getY(0.7), b.hedef.getZ(), 10, 0.3, 0.3, 0.3, 0);
 				}
 				case PERI_KALKAN -> {
-					if (b.hedef.isAlive()) sessizce(() -> Destek.kalkan(b.hedef, (float) b.miktar, tick("peri", "kalkanSure"), "run_peri"));
+					if (com.kuzencraft.sampiyonlar.mac.Mac.canliMi(b.hedef)) sessizce(() -> Destek.kalkan(b.hedef, (float) b.miktar, tick("peri", "kalkanSure"), "run_peri"));
 				}
 				case KUYRUKLU -> {
 					double r = LolVeri.blok(d("kuyruklu_yildiz", "yaricap")) + 0.4;
@@ -1580,7 +1585,7 @@ public final class Runler {
 					level.playSound(null, b.konum.x, b.konum.y, b.konum.z, SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.PLAYERS, 1.0F, 0.8F);
 				}
 				case KAVURMA -> {
-					if (b.hedef.isAlive()) Hasar.procHasar(p, b.hedef, b.miktar, Hasar.Tur.BUYU);
+					if (com.kuzencraft.sampiyonlar.mac.Mac.canliMi(b.hedef)) Hasar.procHasar(p, b.hedef, b.miktar, Hasar.Tur.BUYU);
 					level.sendParticles(ParticleTypes.FLAME, b.hedef.getX(), b.hedef.getY(0.6), b.hedef.getZ(), 12, 0.3, 0.4, 0.3, 0.03);
 				}
 				case ARTCI -> {
@@ -1634,7 +1639,7 @@ public final class Runler {
 			Yanma y = it.next();
 			ServerPlayer p = server.getPlayerList().getPlayer(y.kaynak);
 			long simdi = y.hedef.level().getGameTime();
-			if (p == null || !y.hedef.isAlive() || simdi > y.bitis) {
+			if (p == null || !com.kuzencraft.sampiyonlar.mac.Mac.canliMi(y.hedef) || simdi > y.bitis) {
 				it.remove();
 				continue;
 			}

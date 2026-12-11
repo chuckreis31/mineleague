@@ -1,6 +1,7 @@
 {
 	"sampiyonlar.totem.ad.gizli": "Hidden Eye Ward %s/%s%s",
 	"sampiyonlar.totem.ad.kontrol": "Beacon Ward %s/%s%s",
+	"sampiyonlar.totem.ad.uzak": "Farsight Ward %s/%s%s",
 	"sampiyonlar.totem.dikilemez": "A ward can't be placed here.",
 	"sampiyonlar.totem.sarj_yok": "No ward charge (%s s).",
 	"sampiyonlar.totem.sure": " %s s"

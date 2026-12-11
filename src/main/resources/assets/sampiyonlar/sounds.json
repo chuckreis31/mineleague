@@ -1,0 +1,487 @@
+{
+  "arayuz.dukkan_al": {
+    "sounds": [
+      "sampiyonlar:arayuz/dukkan_al"
+    ]
+  },
+  "arayuz.dukkan_sat": {
+    "sounds": [
+      "sampiyonlar:arayuz/dukkan_sat"
+    ]
+  },
+  "arayuz.dukkan_geri_al": {
+    "sounds": [
+      "sampiyonlar:arayuz/dukkan_geri_al"
+    ]
+  },
+  "arayuz.esya_donustu": {
+    "sounds": [
+      "sampiyonlar:arayuz/esya_donustu"
+    ]
+  },
+  "arayuz.altin": {
+    "sounds": [
+      "sampiyonlar:arayuz/altin"
+    ]
+  },
+  "arayuz.oldurme_odulu": {
+    "sounds": [
+      "sampiyonlar:arayuz/oldurme_odulu"
+    ]
+  },
+  "arayuz.seviye_atla": {
+    "sounds": [
+      "sampiyonlar:arayuz/seviye_atla"
+    ]
+  },
+  "arayuz.yetenek_yukselt": {
+    "sounds": [
+      "sampiyonlar:arayuz/yetenek_yukselt"
+    ]
+  },
+  "arayuz.hazir_degil": {
+    "sounds": [
+      "sampiyonlar:arayuz/hazir_degil"
+    ]
+  },
+  "arayuz.ping_genel": {
+    "sounds": [
+      "sampiyonlar:arayuz/ping_genel"
+    ]
+  },
+  "arayuz.ping_tehlike": {
+    "sounds": [
+      "sampiyonlar:arayuz/ping_tehlike"
+    ]
+  },
+  "arayuz.ping_saldir": {
+    "sounds": [
+      "sampiyonlar:arayuz/ping_saldir"
+    ]
+  },
+  "arayuz.ping_kayip": {
+    "sounds": [
+      "sampiyonlar:arayuz/ping_kayip"
+    ]
+  },
+  "arayuz.kule_hedef": {
+    "sounds": [
+      "sampiyonlar:arayuz/kule_hedef"
+    ]
+  },
+  "arayuz.menzil_disi": {
+    "sounds": [
+      "sampiyonlar:arayuz/menzil_disi"
+    ]
+  },
+  "spiker.tr.ilk_kan": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/ilk_kan"
+    ]
+  },
+  "spiker.tr.oldurme_ben": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/oldurme_ben"
+    ]
+  },
+  "spiker.tr.oldurme_bana": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/oldurme_bana"
+    ]
+  },
+  "spiker.tr.oldurme_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/oldurme_dost"
+    ]
+  },
+  "spiker.tr.oldurme_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/oldurme_rakip"
+    ]
+  },
+  "spiker.tr.idam_ben": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/idam_ben"
+    ]
+  },
+  "spiker.tr.idam_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/idam_dost"
+    ]
+  },
+  "spiker.tr.idam_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/idam_rakip"
+    ]
+  },
+  "spiker.tr.coklu_2": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/coklu_2"
+    ]
+  },
+  "spiker.tr.coklu_3": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/coklu_3"
+    ]
+  },
+  "spiker.tr.coklu_4": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/coklu_4"
+    ]
+  },
+  "spiker.tr.coklu_5": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/coklu_5"
+    ]
+  },
+  "spiker.tr.seri_3": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/seri_3"
+    ]
+  },
+  "spiker.tr.seri_4": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/seri_4"
+    ]
+  },
+  "spiker.tr.seri_5": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/seri_5"
+    ]
+  },
+  "spiker.tr.seri_6": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/seri_6"
+    ]
+  },
+  "spiker.tr.seri_7": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/seri_7"
+    ]
+  },
+  "spiker.tr.seri_8": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/seri_8"
+    ]
+  },
+  "spiker.tr.kapatma": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/kapatma"
+    ]
+  },
+  "spiker.tr.ace": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/ace"
+    ]
+  },
+  "spiker.tr.ace_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/ace_dost"
+    ]
+  },
+  "spiker.tr.ace_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/ace_rakip"
+    ]
+  },
+  "spiker.tr.kule_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/kule_dost"
+    ]
+  },
+  "spiker.tr.kule_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/kule_rakip"
+    ]
+  },
+  "spiker.tr.ilk_kule_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/ilk_kule_dost"
+    ]
+  },
+  "spiker.tr.ilk_kule_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/ilk_kule_rakip"
+    ]
+  },
+  "spiker.tr.inhib_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/inhib_dost"
+    ]
+  },
+  "spiker.tr.inhib_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/inhib_rakip"
+    ]
+  },
+  "spiker.tr.inhib_dogdu_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/inhib_dogdu_dost"
+    ]
+  },
+  "spiker.tr.inhib_dogdu_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/inhib_dogdu_rakip"
+    ]
+  },
+  "spiker.tr.ejder_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/ejder_dost"
+    ]
+  },
+  "spiker.tr.ejder_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/ejder_rakip"
+    ]
+  },
+  "spiker.tr.kadim_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/kadim_dost"
+    ]
+  },
+  "spiker.tr.kadim_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/kadim_rakip"
+    ]
+  },
+  "spiker.tr.baron_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/baron_dost"
+    ]
+  },
+  "spiker.tr.baron_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/baron_rakip"
+    ]
+  },
+  "spiker.tr.hos_geldin": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/hos_geldin"
+    ]
+  },
+  "spiker.tr.minyon_30": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/minyon_30"
+    ]
+  },
+  "spiker.tr.minyon_hareket": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/minyon_hareket"
+    ]
+  },
+  "spiker.tr.zafer": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/zafer"
+    ]
+  },
+  "spiker.tr.bozgun": {
+    "sounds": [
+      "sampiyonlar:spiker/tr/bozgun"
+    ]
+  },
+  "spiker.en.ilk_kan": {
+    "sounds": [
+      "sampiyonlar:spiker/en/ilk_kan"
+    ]
+  },
+  "spiker.en.oldurme_ben": {
+    "sounds": [
+      "sampiyonlar:spiker/en/oldurme_ben"
+    ]
+  },
+  "spiker.en.oldurme_bana": {
+    "sounds": [
+      "sampiyonlar:spiker/en/oldurme_bana"
+    ]
+  },
+  "spiker.en.oldurme_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/en/oldurme_dost"
+    ]
+  },
+  "spiker.en.oldurme_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/en/oldurme_rakip"
+    ]
+  },
+  "spiker.en.idam_ben": {
+    "sounds": [
+      "sampiyonlar:spiker/en/idam_ben"
+    ]
+  },
+  "spiker.en.idam_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/en/idam_dost"
+    ]
+  },
+  "spiker.en.idam_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/en/idam_rakip"
+    ]
+  },
+  "spiker.en.coklu_2": {
+    "sounds": [
+      "sampiyonlar:spiker/en/coklu_2"
+    ]
+  },
+  "spiker.en.coklu_3": {
+    "sounds": [
+      "sampiyonlar:spiker/en/coklu_3"
+    ]
+  },
+  "spiker.en.coklu_4": {
+    "sounds": [
+      "sampiyonlar:spiker/en/coklu_4"
+    ]
+  },
+  "spiker.en.coklu_5": {
+    "sounds": [
+      "sampiyonlar:spiker/en/coklu_5"
+    ]
+  },
+  "spiker.en.seri_3": {
+    "sounds": [
+      "sampiyonlar:spiker/en/seri_3"
+    ]
+  },
+  "spiker.en.seri_4": {
+    "sounds": [
+      "sampiyonlar:spiker/en/seri_4"
+    ]
+  },
+  "spiker.en.seri_5": {
+    "sounds": [
+      "sampiyonlar:spiker/en/seri_5"
+    ]
+  },
+  "spiker.en.seri_6": {
+    "sounds": [
+      "sampiyonlar:spiker/en/seri_6"
+    ]
+  },
+  "spiker.en.seri_7": {
+    "sounds": [
+      "sampiyonlar:spiker/en/seri_7"
+    ]
+  },
+  "spiker.en.seri_8": {
+    "sounds": [
+      "sampiyonlar:spiker/en/seri_8"
+    ]
+  },
+  "spiker.en.kapatma": {
+    "sounds": [
+      "sampiyonlar:spiker/en/kapatma"
+    ]
+  },
+  "spiker.en.ace": {
+    "sounds": [
+      "sampiyonlar:spiker/en/ace"
+    ]
+  },
+  "spiker.en.ace_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/en/ace_dost"
+    ]
+  },
+  "spiker.en.ace_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/en/ace_rakip"
+    ]
+  },
+  "spiker.en.kule_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/en/kule_dost"
+    ]
+  },
+  "spiker.en.kule_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/en/kule_rakip"
+    ]
+  },
+  "spiker.en.ilk_kule_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/en/ilk_kule_dost"
+    ]
+  },
+  "spiker.en.ilk_kule_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/en/ilk_kule_rakip"
+    ]
+  },
+  "spiker.en.inhib_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/en/inhib_dost"
+    ]
+  },
+  "spiker.en.inhib_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/en/inhib_rakip"
+    ]
+  },
+  "spiker.en.inhib_dogdu_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/en/inhib_dogdu_dost"
+    ]
+  },
+  "spiker.en.inhib_dogdu_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/en/inhib_dogdu_rakip"
+    ]
+  },
+  "spiker.en.ejder_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/en/ejder_dost"
+    ]
+  },
+  "spiker.en.ejder_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/en/ejder_rakip"
+    ]
+  },
+  "spiker.en.kadim_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/en/kadim_dost"
+    ]
+  },
+  "spiker.en.kadim_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/en/kadim_rakip"
+    ]
+  },
+  "spiker.en.baron_dost": {
+    "sounds": [
+      "sampiyonlar:spiker/en/baron_dost"
+    ]
+  },
+  "spiker.en.baron_rakip": {
+    "sounds": [
+      "sampiyonlar:spiker/en/baron_rakip"
+    ]
+  },
+  "spiker.en.hos_geldin": {
+    "sounds": [
+      "sampiyonlar:spiker/en/hos_geldin"
+    ]
+  },
+  "spiker.en.minyon_30": {
+    "sounds": [
+      "sampiyonlar:spiker/en/minyon_30"
+    ]
+  },
+  "spiker.en.minyon_hareket": {
+    "sounds": [
+      "sampiyonlar:spiker/en/minyon_hareket"
+    ]
+  },
+  "spiker.en.zafer": {
+    "sounds": [
+      "sampiyonlar:spiker/en/zafer"
+    ]
+  },
+  "spiker.en.bozgun": {
+    "sounds": [
+      "sampiyonlar:spiker/en/bozgun"
+    ]
+  }
+}

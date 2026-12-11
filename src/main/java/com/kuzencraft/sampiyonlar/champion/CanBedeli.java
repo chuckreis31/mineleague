@@ -22,7 +22,7 @@ public final class CanBedeli {
 	/** Yuvanın şu anki bedeli (LoL canı; düz + mevcut can oranı). */
 	public static double bedel(ServerPlayer p, PlayerState s, int slot) {
 		if (!candanMi(s)) return 0;
-		LolVeri.Yetenek y = s.statlar.veri.yetenek(slot);
+		LolVeri.Yetenek y = s.yetenekVerisi(slot);
 		if (y == null) return 0;
 		int derece = Math.max(1, s.statlar.derece[slot]);
 		double b = 0;

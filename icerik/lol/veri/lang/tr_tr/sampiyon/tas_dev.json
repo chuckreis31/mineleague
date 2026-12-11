@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.tas_dev": "Taş Dev",
+	"sampiyonlar.sampiyon.tas_dev": "Malphite",
 	"sampiyonlar.sampiyon.tas_dev.rol": "Tank · Öncü",
-	"sampiyonlar.sampiyon.tas_dev.yetenek.0": "Kaya Fırlatışı",
-	"sampiyonlar.sampiyon.tas_dev.yetenek.1": "Mermer Yumruklar",
-	"sampiyonlar.sampiyon.tas_dev.yetenek.2": "Ezen Tepiş",
-	"sampiyonlar.sampiyon.tas_dev.yetenek.3": "Heyelan Hücumu",
+	"sampiyonlar.sampiyon.tas_dev.yetenek.0": "Sismik Parça",
+	"sampiyonlar.sampiyon.tas_dev.yetenek.1": "Gök Gürültüsü",
+	"sampiyonlar.sampiyon.tas_dev.yetenek.2": "Yer Darbesi",
+	"sampiyonlar.sampiyon.tas_dev.yetenek.3": "Durdurulamaz Güç",
 	"sampiyonlar.sampiyon.tas_dev.yetenek.0.aciklama": "Kaya fırlatırsın: 70-270 (+%%60 YG) büyü hasarı, 3 sn %%20-40 yavaşlatma; o kadar hızlanırsın. (8 sn)",
 	"sampiyonlar.sampiyon.tas_dev.yetenek.1.aciklama": "Pasif: zırhın %%10-30 artar (Ana Kaya Derisi varken 3 katı). Aktif: sonraki vuruş +50 menzilli, +30-70 (+%%20 YG +%%15 zırh); 5 sn vuruşların önündeki koniye 15-55 yayar. Canavarlara %%180. (10-8 sn)",
 	"sampiyonlar.sampiyon.tas_dev.yetenek.2.aciklama": "Yer darbesi: 60-200 (+%%60 YG +%%40 zırh) büyü hasarı ve 3 sn %%30-50 saldırı hızı düşüşü. (7 sn)",
 	"sampiyonlar.sampiyon.tas_dev.yetenek.3.aciklama": "Durdurulamaz atılış: 200-400 (+%%90 YG) büyü hasarı ve 1,5 sn havaya kaldırma. (130-100 sn)",
-	"sampiyonlar.sampiyon.tas_dev.pasif": "Ana Kaya Derisi",
+	"sampiyonlar.sampiyon.tas_dev.pasif": "Granit Kalkan",
 	"sampiyonlar.sampiyon.tas_dev.pasif.aciklama": "8/7/6 sn hasar almazsan en yüksek canının %%10'u kadar taş kalkan oluşur.",
-	"sampiyonlar.mesaj.tas_dev.sismik_nisan": "Kaya Fırlatışı: bir düşmana nişan al"
+	"sampiyonlar.mesaj.tas_dev.sismik_nisan": "Sismik Parça: bir düşmana nişan al"
 }

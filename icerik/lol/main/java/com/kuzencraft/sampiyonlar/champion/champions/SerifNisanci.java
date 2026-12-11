@@ -30,7 +30,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Şerif Nişancı (Şerif Nişancı esinli): uzun tüfekli, kapan kuran, kaçarken ağ atan şehir şerifi.
+ * Şerif Nişancı (Caitlyn esinli): uzun tüfekli, kapan kuran, kaçarken ağ atan şehir şerifi.
  * <ul>
  *   <li>Pasif – Kafa Vuruşu: normal vuruşlar yük biriktirir (çalıda iki kat); 5 yükte (çalıda 4) sonraki vuruş SG'nin
  *       %60-80'i (+kritik şansıyla %0-80) ek fiziksel hasar verir (şampiyon olmayanlara %110). Kapana ya da ağa yakalanan
@@ -48,7 +48,7 @@ import net.minecraft.world.phys.Vec3;
 @StilAraligi(2000)
 public class SerifNisanci extends Champion {
 	// Görsel stiller (2000-2099; çizimleri istemcide client/efekt/stil/SerifNisanciEfektleri)
-	// Şerif Nişancı (Şerif Nişancı esinli; lacivert-mor üniforma, pirinç-altın)
+	// Şerif Nişancı (Caitlyn esinli; lacivert-mor üniforma, pirinç-altın)
 	public static final int STIL_SN_MERMI = 2001;       // Barış Yapıcı: altın çekirdekli mor şok mermisi (mermi)
 	public static final int STIL_SN_TUZAK = 2002;       // yerde kapan: pirinç dişli halka (yer)
 	public static final int STIL_SN_YAKALANDI = 2003;   // kapana yakalanan: ayakta kapanmış dişler (varlık)
@@ -63,7 +63,7 @@ public class SerifNisanci extends Champion {
 	private static final int BARIS = 0, KAPAN = 1, AG = 2, KOZ = 3;
 
 	public SerifNisanci() {
-		super("serif_nisanci", "Şerif Nişancı");
+		super("serif_nisanci", "Caitlyn");
 	}
 
 	/** Kurulu kapan. */
@@ -121,7 +121,7 @@ public class SerifNisanci extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Kanunun Uzun Kolu", "Demir Çeneli Kapan", "Geri Tepen Ağ", "Son Yakalama Emri"};
+		return new String[] {"Barış Yapıcı", "Kapan", "90 Kalibre Ağ", "Kozunu Oyna"};
 	}
 
 	@Override
@@ -131,7 +131,7 @@ public class SerifNisanci extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Tetik Disiplini",
+		return new String[] {"Kafa Vuruşu",
 				"Normal vuruşların yük biriktirir (çalıdayken iki kat). 5 yükte (çalıda 4) sonraki vuruş SG'nin %60-80'i "
 						+ "(+kritik şansına göre %0-80) ek fiziksel hasar verir; şampiyon olmayanlara %110. Kapana ya da ağa yakalanan "
 						+ "hedefe 1,8 sn içinde iki kat uzaktan (1300) yük harcamadan bir Tetik Disiplini daha atarsın."};
@@ -173,7 +173,7 @@ public class SerifNisanci extends Champion {
 		};
 	}
 
-	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). E geri sıçrama (wiki Şerif Nişancı: Grounded Disabled). */
+	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). E geri sıçrama (wiki Caitlyn: Grounded Disabled). */
 	@Override
 	public boolean hareketYetenegi(ServerPlayer oyuncu, PlayerState durum, int slot) {
 		return slot == AG;

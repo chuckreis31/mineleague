@@ -28,6 +28,13 @@ public class GeriCagirHud implements HudElement {
 		return bitis != 0;
 	}
 
+	/** Testler için: çubuğun toplam süresi (tick; sunucunun bildirdiği gerçek kanal süresi) ve şu anki doluluk oranı (0..1). */
+	public static float[] cubuk() {
+		Minecraft mc = Minecraft.getInstance();
+		float kalan = bitis == 0 || mc.level == null ? 0 : bitis - mc.level.getGameTime();
+		return new float[] {toplam, bitis == 0 ? 0 : Math.max(0, Math.min(1, 1 - kalan / toplam))};
+	}
+
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, DeltaTracker delta) {
 		Minecraft mc = Minecraft.getInstance();

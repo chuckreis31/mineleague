@@ -1,0 +1,22 @@
+{
+	"sampiyonlar.sampiyon.cekic_mucit": "Jayce",
+	"sampiyonlar.sampiyon.cekic_mucit.pasif": "Hextech Capacitor",
+	"sampiyonlar.sampiyon.cekic_mucit.pasif.aciklama": "Each time you transform you gain 30 movement speed for 0.75 s.",
+	"sampiyonlar.sampiyon.cekic_mucit.rol": "Top · Ranged Fighter",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.0": "To the Skies!",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.0.aciklama": "Hammer: leap to an enemy; on landing deal 60-310 (+135%% bonus AD) physical damage around you and slow by 35-60%% for 2 s. (16-6 s)",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.1": "Lightning Field",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.1.aciklama": "Hammer: for 4 s deal 35-110 (+25%% AP) magic damage per second to nearby enemies. Passive: each basic attack in hammer form restores 15-25 mana. (10 s)",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.2": "Thundering Blow",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.2.aciklama": "Hammer: deal magic damage equal to 8-22%% of a nearby enemy's max health (+100%% bonus AD) (max 200-700 to monsters) and knock them back. (20-10 s)",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.3": "Mercury Cannon",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.3.aciklama": "Switch to the cannon (500 range, ranged attacks); its first attack reduces the target's armor and magic resist by 20-35%% for 5 s. (6 s)",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.4": "Shock Blast",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.4.aciklama": "Cannon: fire a shell that explodes on the first hit, dealing 80-285 (+130%% bonus AD) physical damage around it. If it passes through Velocity Arch it deals 40%% more damage, speeds up, travels farther and explodes wider. (8 s)",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.5": "Hyper Charge",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.5.aciklama": "Cannon: your next 3 basic attacks within 4 s gain 360%% attack speed and deal 70-110%% AD each. (13-5 s)",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.6": "Acceleration Gate",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.6.aciklama": "Cannon: build a speed arch ahead of you (4 s); allies passing through gain 35-60%% movement speed, decaying over 3 s. (16 s)",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.7": "Mercury Hammer",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.7.aciklama": "Switch to the hammer (melee); while in hammer form gain 5-26 (+7.5%% bonus AD) bonus armor and magic resist; your first attack deals +25-130 (+30%% bonus AD) magic damage. (6 s)"
+}

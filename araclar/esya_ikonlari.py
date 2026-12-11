@@ -2255,6 +2255,16 @@ ESYALAR += [
     E("sahir_pabuclari", "cizme", "#3a2a6a", S="obsidyen", G="kan", D="#ffb0e0", ek=[("rune", 5, 4, "D"), ("yildiz_k", 11, 2, "D")]),
     E("zirhli_atilim", "cizme", "demir", S="obsidyen", G="kan", ek=[("cizgi_y", 4, 9, "G"), ("kare", 10, 3, "G")]),
     E("zincirli_eziciler", "cizme", "civa", S="kan", G="turkuaz", D="turkuaz", ek=[("zincir", 4, 5, "G"), ("nokta", 6, 6, "D")]),
+    # B1+B3: Uzak Görüş Dönüşümü + Destek görev eşyası zinciri
+    E("uzak_gorus", "totem", "deniz", G="elektrik", D="beyaz", ek=[("goz_b", 5, 2, "D")]),
+    E("dunya_atlasi", "kitap", "deniz", S="parsomen", G="altin", D="turkuaz", ek=[("yildiz_k", 6, 5, "D")]),
+    E("runik_pusula", "cakra", "altin", G="turkuaz", D="elektrik", ek=[("rune", 5, 5, "D")]),
+    E("dunyanin_odulu", "kure", "#4ad8e8", G="altin", D="beyaz", ek=[("yildiz_k", 1, 1, "G"), ("yildiz_k", 11, 11, "G")]),
+    E("kan_sarkisi", "kilic:pala", "kan", S="altin", G="yakut", D="#ffd0b0", ek=[("damla", 2, 3, "D"), ("nota", 10, 10, "D")]),
+    E("semavi_direnis", "kalkan", "#7ae0ff", G="altin", D="beyaz", ek=[("yildiz", 5, 4, "D")]),
+    E("hayalperest", "diadem", "lavanta", S="cam", G="ametist", D="#ffe8ff", ek=[("parilti", 1, 2, "D"), ("parilti", 11, 9, "D")]),
+    E("gundonumu_kizagi", "ay", "altin", G="buz", D="buz", ek=[("kar", 3, 4, "D"), ("hiz", 9, 10, "G")]),
+    E("zazzakin_taskini", "alev", "bosluk", G="ametist", D="#f0b0ff", ek=[("rune", 6, 8, "D")]),
 ]
 
 

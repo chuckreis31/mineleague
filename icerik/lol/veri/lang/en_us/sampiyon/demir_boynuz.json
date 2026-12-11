@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.demir_boynuz": "Iron Horn",
+	"sampiyonlar.sampiyon.demir_boynuz": "Alistar",
 	"sampiyonlar.sampiyon.demir_boynuz.rol": "Support · Tank",
-	"sampiyonlar.sampiyon.demir_boynuz.yetenek.0": "Hoof Quake",
-	"sampiyonlar.sampiyon.demir_boynuz.yetenek.1": "Horn Ram",
-	"sampiyonlar.sampiyon.demir_boynuz.yetenek.2": "Grinding Hooves",
-	"sampiyonlar.sampiyon.demir_boynuz.yetenek.3": "Stubborn Bull",
+	"sampiyonlar.sampiyon.demir_boynuz.yetenek.0": "Pulverize",
+	"sampiyonlar.sampiyon.demir_boynuz.yetenek.1": "Headbutt",
+	"sampiyonlar.sampiyon.demir_boynuz.yetenek.2": "Trample",
+	"sampiyonlar.sampiyon.demir_boynuz.yetenek.3": "Unbreakable Will",
 	"sampiyonlar.sampiyon.demir_boynuz.yetenek.0.aciklama": "Smash the ground: nearby enemies take 60-220 (+80%% AP) magic and are knocked up and stunned for 1 s. Pressed during Horn Ram, it lands on arrival. (14-10 s)",
 	"sampiyonlar.sampiyon.demir_boynuz.yetenek.1.aciklama": "Charge the enemy under your crosshair: it takes 55-275 (+100%% AP) magic, is knocked back and stunned for 0.75 s (a shorter knockback combined with Hoof Quake). (14-10 s)",
 	"sampiyonlar.sampiyon.demir_boynuz.yetenek.2.aciklama": "Trample the ground for 5 s: 8-20 (+7%% AP) magic every 0.5 s. Each pulse that hits a champion gives a stack; at 5 stacks your next attack on an enemy champion within 6 s deals 20-275 bonus magic and stuns for 1 s. (12-10 s)",
 	"sampiyonlar.sampiyon.demir_boynuz.yetenek.3.aciklama": "Remove all crowd control on you; take 55-75%% less damage for 7 s. (120-80 s)",
-	"sampiyonlar.sampiyon.demir_boynuz.pasif": "Herd Bellow",
+	"sampiyonlar.sampiyon.demir_boynuz.pasif": "Triumphant Roar",
 	"sampiyonlar.sampiyon.demir_boynuz.pasif.aciklama": "Each enemy champion you stun or displace and each enemy minion/monster dying nearby gives a stack. At 7 stacks, or when an enemy champion dies nearby, you roar: heal 5%% of your max health and nearby allied champions heal 7%% of theirs (once every 3 s).",
 	"sampiyonlar.yuk.demir_boynuz": "♉ %s Triumph"
 }

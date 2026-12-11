@@ -51,14 +51,27 @@ public final class Gecitler {
 		}
 	}
 
-	/**
-	 * Setin hazır haritasının geçit kutuları ({@link HaritaTanimi#gecitler}; SR'de ölçülen camlar ±1 blok payla, y'de pay yok:
-	 * üstteki lambalar y 15-16). Yerel koordinat. Hazır harita yoksa boş.
-	 */
-	public static final Gecit[] GECITLER = kutular();
+	/** {@link #gecitler()} önbelleği ve hangi tanımdan kurulduğu (seçili harita değişince yeniden kurulur). */
+	private static volatile Gecit[] gecitler;
+	private static volatile HaritaTanimi gecitTanimi;
 
-	private static Gecit[] kutular() {
-		var l = HaritaTanimi.hazir().gecitler();
+	/**
+	 * Seçili haritanın geçit kutuları ({@link HaritaTanimi#gecitler}; SR'de ölçülen camlar ±1 blok payla, y'de pay yok:
+	 * üstteki lambalar y 15-16). Yerel koordinat. Hazır harita yoksa boş. Paylaşılan dizi: değiştirme.
+	 */
+	public static Gecit[] gecitler() {
+		HaritaTanimi t = HaritaTanimi.hazir();
+		Gecit[] g = gecitler;
+		if (g == null || gecitTanimi != t) {
+			g = kutular(t);
+			gecitler = g;
+			gecitTanimi = t;
+		}
+		return g;
+	}
+
+	private static Gecit[] kutular(HaritaTanimi t) {
+		var l = t.gecitler();
 		Gecit[] d = new Gecit[l.size()];
 		for (int i = 0; i < d.length; i++) {
 			HaritaTanimi.Gecit g = l.get(i);
@@ -89,7 +102,7 @@ public final class Gecitler {
 		VadiYerlesimi y = VadiAlani.yerlesim(level);
 		if (y == null) return null;
 		int x = pos.getX() - y.kx(), by = pos.getY() - y.ky(), z = pos.getZ() - y.kz();
-		for (Gecit g : GECITLER) if (g.icinde(x, by, z)) return g.takim();
+		for (Gecit g : gecitler()) if (g.icinde(x, by, z)) return g.takim();
 		return null;
 	}
 
@@ -105,7 +118,7 @@ public final class Gecitler {
 			by -= y.ky();
 			z -= y.kz();
 		}
-		for (Gecit g : GECITLER) if (g.icinde(x, by, z)) return true;
+		for (Gecit g : gecitler()) if (g.icinde(x, by, z)) return true;
 		return false;
 	}
 

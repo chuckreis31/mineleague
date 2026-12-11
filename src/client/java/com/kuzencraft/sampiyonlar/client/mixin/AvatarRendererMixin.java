@@ -21,7 +21,7 @@ public abstract class AvatarRendererMixin {
 			at = @At("TAIL"))
 	private void sampiyonlar$skinVePoz(Avatar entity, AvatarRenderState state, float partialTicks, CallbackInfo ci) {
 		// Şampiyon seçiliyse model şampiyonun skinini giyer (pelerin gizlenir). Birinci şahıs el de bunu kullanır.
-		String secili = entity.getAttached(Sampiyonlar.SECILI_SAMPIYON);
+		String secili = com.kuzencraft.sampiyonlar.champion.KitOdunc.gorunum(entity); // ödünç kit: ele geçirilen şampiyonun skini
 		if (secili != null && ChampionRegistry.get(secili) != null) {
 			// Pelerin şampiyon görünüşünü bozmasın: şampiyon seçiliyken gizlenir (bırakınca geri gelir)
 			state.skin = com.kuzencraft.sampiyonlar.client.Dokular.sampiyonSkini(secili, state.skin.elytra());

@@ -83,7 +83,7 @@ public class DuvarAtilmaTest extends TestTabani {
 		duvar("air", 3, 4);
 		double taban = atilVeOlc();
 		yaz("duvarsiz E: z = " + f(taban));
-		// Çifte Tabanca E: ince duvar, basılı tut (önizleme) → bırak
+		// Lucian E: ince duvar, basılı tut (önizleme) → bırak
 		duvar("stone", 3, 4);
 		hazirla("cifte_tabanca");
 		c.getInput().holdKey(SampiyonlarClient.TUSLAR[2]);
@@ -194,7 +194,7 @@ public class DuvarAtilmaTest extends TestTabani {
 		c.runOnClient(mc -> SampiyonlarClient.hizliAtis = false);
 		kontrol("Sicrama hizli atis modunda basinca hemen, gosterge yok", f(z), z > 6.5 && gostergeYok);
 
-		// Dönen Kesik (Ölmez Savaşçı E) ve Gizemli Göç (Kaşif E): ince duvar
+		// Dönen Kesik (Tryndamere E) ve Gizemli Göç (Ezreal E): ince duvar
 		duvar("stone", 3, 4);
 		z = atilVeOlc("olmez_savasci");
 		kontrol("Donen Kesik ince duvari asar", f(z), z > 5.3);

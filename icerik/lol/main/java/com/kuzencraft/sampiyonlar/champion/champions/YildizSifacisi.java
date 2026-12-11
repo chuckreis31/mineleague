@@ -69,12 +69,12 @@ public class YildizSifacisi extends Champion {
 	}
 
 	public YildizSifacisi() {
-		super("yildiz_sifacisi", "Yıldız Şifacısı");
+		super("yildiz_sifacisi", "Soraka");
 	}
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Kuyrukluyıldız Parçası", "Can Işığı Armağanı", "Sessiz Takımyıldız", "Gök Kubbe Lütfu"};
+		return new String[] {"Yıldız Düşüşü", "Astral Bağış", "Eşitleme", "Dilek"};
 	}
 
 	@Override
@@ -94,7 +94,7 @@ public class YildizSifacisi extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Hızlandıran Işık", "Yakınındaki bir dostun canı %40'ın altına düşünce hızlanırsın."};
+		return new String[] {"Kurtuluş", "Yakınındaki bir dostun canı %40'ın altına düşünce hızlanırsın."};
 	}
 
 	@Override

@@ -59,9 +59,9 @@ public class SecimEkraniTest extends TestTabani {
 			for (int i = 1; i < adlar.size(); i++) if (k.compare(adlar.get(i - 1), adlar.get(i)) > 0) sirali = false;
 			int toplam = com.kuzencraft.sampiyonlar.champion.ChampionRegistry.all().size();
 			kontrol("butun sampiyonlar alfabetik (tr Collator)", sira.size(), sirali && sira.size() == toplam);
-			// Türkçe sıra: "Çifte Tabanca" C'lerden sonra, D'lerden önce (Unicode sırası olsaydı en sonda kalırdı)
-			int cifte = sira.indexOf("cifte_tabanca");
-			kontrol("Turkce harf sirasi: Cifte Tabanca sonda degil", cifte, cifte >= 0 && cifte < toplam - 5);
+			// Alfabetik uçlar: Aatrox yok, Ahri en başta ve Zyra en sonda
+			int ahri = sira.indexOf("tilki_buyucu"), zyra = sira.indexOf("diken_bahcivan");
+			kontrol("Alfabetik sira: Ahri basta, Zyra sonda", ahri, ahri == 0 && zyra == toplam - 1);
 			c.takeScreenshot("secim-alfabetik");
 
 			// --- Arama: gerçek klavye; kutu açılışta odakta ---
@@ -75,19 +75,51 @@ public class SecimEkraniTest extends TestTabani {
 			if (takmaAdVar) kontrol("LoL adiyla arama (VAYNE -> Gece Avcisi)", vayne.size(), vayne.equals(List.of("gece_avcisi")));
 			else kontrol("ozgun sette LoL adiyla arama bos (VAYNE)", vayne.size(), vayne.isEmpty());
 			c.takeScreenshot("secim-arama-lol-adi");
+			if (takmaAdVar) {
+				// Her şampiyonun LoL adı var (yeni parti eklenince araclar/arama_takma_adlari.py unutulmasın) + dükkânda LoL adı / kısaltma
+				List<String> adsiz = c.computeOnClient(cl -> com.kuzencraft.sampiyonlar.champion.ChampionRegistry.all().stream()
+						.map(ch -> ch.id()).filter(id -> !SecimEkrani.takmaAdiVar(id)).toList());
+				kontrol("her sampiyonun LoL adiyla aramasi var " + adsiz, adsiz.size(), adsiz.isEmpty());
+				// Beklenen adlar dosyadan (kaynakta LoL eşya adı yazılmaz; açık depoya bu dosya girmez): her eşyanın her adı/kısaltması
+				// kendi eşyasını bulur, ilk eşyanın adı ikinci eşyayı bulmaz
+				boolean esya = true;
+				String ilk = null, ikinci = null, ilkAd = null;
+				try (java.io.InputStream in = SecimEkraniTest.class.getResourceAsStream("/assets/sampiyonlar/arama_esya_takma_adlari.json")) {
+					if (in == null) esya = false;
+					else for (var e : com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject().entrySet()) {
+						if (!e.getValue().isJsonArray()) continue;
+						for (var a : e.getValue().getAsJsonArray()) {
+							String id = e.getKey(), ad = a.getAsString();
+							if (!c.computeOnClient(cl -> com.kuzencraft.sampiyonlar.client.DukkanEkrani.aramayaUyar(id, SecimEkrani.normal(ad)))) esya = false;
+						}
+						if (ilk == null) { ilk = e.getKey(); ilkAd = e.getValue().getAsJsonArray().get(0).getAsString(); }
+						else if (ikinci == null) ikinci = e.getKey();
+					}
+				} catch (java.io.IOException ex) {
+					throw new RuntimeException(ex);
+				}
+				String ik = ikinci, ia = ilkAd;
+				if (ik != null && c.computeOnClient(cl -> com.kuzencraft.sampiyonlar.client.DukkanEkrani.aramayaUyar(ik, SecimEkrani.normal(ia)))) esya = false;
+				kontrol("dukkanda LoL adiyla arama (her esya adi ve kisaltmasi kendi esyasini bulur)", esya ? 1 : 0, esya);
+			}
 			sil(5);
-			c.getInput().typeChars("isik");
+			c.getInput().typeChars("kaisa");
 			c.waitTicks(3);
-			List<String> isik = c.computeOnClient(SecimEkrani::gosterilenler);
-			kontrol("Turkce karakter duyarsiz (isik -> Isik Buyucusu)", isik.size(), isik.contains("isik_buyucusu"));
-			sil(4);
-			c.getInput().typeChars("MUHAFIZ");
+			List<String> kaisa = c.computeOnClient(SecimEkrani::gosterilenler);
+			kontrol("Noktalama duyarsiz (kaisa -> Kai'Sa)", kaisa.size(), kaisa.contains("bosluk_gezgini"));
+			sil(5);
+			c.getInput().typeChars("chogath");
 			c.waitTicks(3);
-			List<String> muhafiz = c.computeOnClient(SecimEkrani::gosterilenler);
-			System.out.println("[SECIM] MUHAFIZ: " + muhafiz);
-			kontrol("ad icinde gecen, buyuk harf (MUHAFIZ)", muhafiz.size(), muhafiz.contains("gunes_muhafizi") && muhafiz.contains("kral_muhafizi"));
-			c.takeScreenshot("secim-arama-muhafiz");
+			List<String> cho = c.computeOnClient(SecimEkrani::gosterilenler);
+			kontrol("Kesme duyarsiz (chogath -> Cho'Gath)", cho.size(), cho.contains("doymaz_canavar"));
 			sil(7);
+			c.getInput().typeChars("YASUO");
+			c.waitTicks(3);
+			List<String> yasuo = c.computeOnClient(SecimEkrani::gosterilenler);
+			System.out.println("[SECIM] YASUO: " + yasuo);
+			kontrol("buyuk harf (YASUO -> ruzgar_kilici)", yasuo.size(), yasuo.contains("ruzgar_kilici"));
+			c.takeScreenshot("secim-arama-muhafiz");
+			sil(5);
 			c.getInput().typeChars("zzqq");
 			c.waitTicks(3);
 			kontrol("eslesme yok -> bos liste", 0, c.computeOnClient(SecimEkrani::gosterilenler).isEmpty());

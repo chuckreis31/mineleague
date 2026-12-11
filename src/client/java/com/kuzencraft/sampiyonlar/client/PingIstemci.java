@@ -2,6 +2,7 @@ package com.kuzencraft.sampiyonlar.client;
 
 import com.kuzencraft.sampiyonlar.Sampiyonlar;
 import com.kuzencraft.sampiyonlar.mac.Pingler;
+import com.kuzencraft.sampiyonlar.network.DurumPingPayload;
 import com.kuzencraft.sampiyonlar.network.PingPayload;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,7 +17,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
@@ -32,11 +32,13 @@ import net.minecraft.world.phys.Vec3;
  * Minimap tıklanamadığı için (oyunda imleç yok) ping yalnız dünyadan atılır.
  */
 public final class PingIstemci implements HudElement {
-	/** Türe göre simge ve renk ({@link Pingler#GENEL} ... {@link Pingler#SALDIR}). */
-	public static final String[] SIMGE = {"!", "⚠", "«", "➜", "?", "✚", "◉", "⚔"};
-	public static final int[] RENK = {0x5AC8FF, 0xFF4A3A, 0xFFA030, 0x5AE06A, 0xFFD23A, 0x5A9AFF, 0xC08AFF, 0xFF3030};
-	/** Radyal menü dilimleri, saat yönünde yukarıdan başlayarak (60°'de bir). */
-	public static final int[] DILIM = {Pingler.TEHLIKE, Pingler.GELIYORUM, Pingler.YARDIM, Pingler.GERI_CEKIL, Pingler.TOTEM, Pingler.KAYIP};
+	/** Türe göre simge ve renk ({@link Pingler#GENEL} ... {@link Pingler#GORUS_TEMIZLENDI}). */
+	public static final String[] SIMGE = {"!", "⚠", "«", "➜", "?", "✚", "◉", "⚔", "»", "✦", "×", "✔"};
+	public static final int[] RENK = {0x5AC8FF, 0xFF4A3A, 0xFFA030, 0x5AE06A, 0xFFD23A, 0x5A9AFF, 0xC08AFF, 0xFF3030,
+			0x60E0A0, 0xFF6A30, 0xE06080, 0x70E0D0};
+	/** Radyal menü dilimleri, saat yönünde yukarıdan başlayarak (36°'de bir, indeks 0 = TEHLIKE). */
+	public static final int[] DILIM = {Pingler.TEHLIKE, Pingler.ITTIR, Pingler.GELIYORUM, Pingler.HEPSI_GIR, Pingler.YARDIM,
+			Pingler.GERI_CEKIL, Pingler.GORUS_TEMIZLENDI, Pingler.TOTEM, Pingler.GORUS_YOK, Pingler.KAYIP};
 	/** Bu kadar tick basılı tutunca menü görünür. */
 	private static final int MENU_GECIKME = 4;
 	/** Fare bu kadar (kamera dönüş birimi) kayınca dilim seçilir. */
@@ -49,12 +51,14 @@ public final class PingIstemci implements HudElement {
 	private static final List<Ping> AKTIF = new ArrayList<>();
 	private static boolean basiliydi;
 	private static int basiliTick;
+	private static boolean durumPingiAtildi;
+	private static int objeIndeks;
 	private static Vec3 yer;
 	private static int hedef = -1;
 	/** Menü açıkken fareyle biriken yön (ekran koordinatı: sağ +x, aşağı +y). */
 	private static double fareX, fareY;
 	/** Testler için: gönderilen son pingin türü (-1 yok) ve gönderilen / alınan sayıları. */
-	public static volatile int sonGonderilen = -1, gonderilen, alinan;
+	public static volatile int sonGonderilen = -1, gonderilen, alinan, durumGonderilen;
 
 	public static void kaydet() {
 		ClientTickEvents.START_CLIENT_TICK.register(PingIstemci::tick);
@@ -62,6 +66,11 @@ public final class PingIstemci implements HudElement {
 	}
 
 	/** Menü açık mı (kamera dönmez, fare dilim seçer; mixin.MouseHandlerMixin). */
+	/** Ping tuşu basılı mı (basılıyken yetenek tuşu durum pingidir, yetenek atılmaz). */
+	public static boolean pingBasili() {
+		return basiliydi;
+	}
+
 	public static boolean menuAcik() {
 		return basiliydi && yer != null;
 	}
@@ -81,7 +90,7 @@ public final class PingIstemci implements HudElement {
 	public static int secili() {
 		if (Math.hypot(fareX, fareY) < ESIK) return Pingler.GENEL;
 		double aci = Math.toDegrees(Math.atan2(fareX, -fareY));
-		int i = (int) Math.round(((aci % 360) + 360) % 360 / 60.0) % 6;
+		int i = (int) Math.round(((aci % 360) + 360) % 360 / (360.0 / DILIM.length)) % DILIM.length;
 		return DILIM[i];
 	}
 
@@ -95,6 +104,7 @@ public final class PingIstemci implements HudElement {
 			basiliydi = false;
 			yer = null;
 			fareX = fareY = 0;
+			durumPingiAtildi = false;
 			sure(mc);
 			return;
 		}
@@ -109,8 +119,47 @@ public final class PingIstemci implements HudElement {
 			bitir();
 		}
 		basiliydi = basili;
-		if (basili) basiliTick++;
+		if (basili) {
+			basiliTick++;
+			durumTuslari(p);
+		}
 		sure(mc);
+	}
+
+	private static void durumTuslari(LocalPlayer p) {
+		if (p == null || !SampiyonlarClient.modEtkin()) return;
+		for (int i = 0; i < SampiyonlarClient.TUSLAR.length; i++) {
+			if (TusOku.basis(SampiyonlarClient.TUSLAR[i]) > 0) {
+				durumGonder(DurumPingPayload.YETENEK, i, "");
+				durumPingiAtildi = true;
+			}
+		}
+		for (int i = 0; i < SampiyonlarClient.BUYU_TUSLARI.length; i++) {
+			if (TusOku.basis(SampiyonlarClient.BUYU_TUSLARI[i]) > 0) {
+				durumGonder(DurumPingPayload.BUYU, i, "");
+				durumPingiAtildi = true;
+			}
+		}
+		if (TusOku.basis(SampiyonlarClient.GERI_CAGIR_TUSU) > 0) {
+			durumGonder(DurumPingPayload.CAN_MANA, 0, "");
+			durumPingiAtildi = true;
+		}
+		if (TusOku.basis(SampiyonlarClient.HEDEF_TUSU) > 0) {
+			durumGonder(DurumPingPayload.ESYA, 0, "");
+			durumPingiAtildi = true;
+		}
+		if (TusOku.basis(SampiyonlarClient.MENZIL_TUSU) > 0) {
+			durumGonder(DurumPingPayload.OBJE, objeIndeks, "");
+			objeIndeks = (objeIndeks + 1) % 3;
+			durumPingiAtildi = true;
+		}
+	}
+
+	/** Sunucuya durum pingi paketi gönderir (Dükkân Alt+Sol tık da burayı kullanır). */
+	public static void durumGonder(int kategori, int indeks, String ekId) {
+		if (!ClientPlayNetworking.canSend(DurumPingPayload.TYPE)) return;
+		ClientPlayNetworking.send(new DurumPingPayload(kategori, indeks, ekId == null ? "" : ekId));
+		durumGonderilen++;
 	}
 
 	/** Süresi dolan pingleri siler. */
@@ -143,6 +192,8 @@ public final class PingIstemci implements HudElement {
 	private static void basla(Minecraft mc) {
 		fareX = fareY = 0;
 		basiliTick = 0;
+		durumPingiAtildi = false;
+		objeIndeks = 0;
 		hedef = -1;
 		yer = null;
 		LocalPlayer p = mc.player;
@@ -181,12 +232,13 @@ public final class PingIstemci implements HudElement {
 	}
 
 	private static void bitir() {
-		if (yer != null && ClientPlayNetworking.canSend(PingPayload.TYPE)) {
+		if (!durumPingiAtildi && yer != null && ClientPlayNetworking.canSend(PingPayload.TYPE)) {
 			int tur = secili();
 			ClientPlayNetworking.send(new PingPayload(tur, yer.x, yer.y, yer.z, hedef));
 			sonGonderilen = tur;
 			gonderilen++;
 		}
+		durumPingiAtildi = false;
 		yer = null;
 		fareX = fareY = 0;
 	}
@@ -199,18 +251,8 @@ public final class PingIstemci implements HudElement {
 		AKTIF.add(new Ping(tur, p, hedefId, gonderen, t + SURE));
 		while (AKTIF.size() > 40) AKTIF.removeFirst();
 		alinan++;
-		// Özgün kısa sesler (vanilla nota bloğu): uyarılar alçak, diğerleri tiz
-		var ses = switch (tur) {
-			case Pingler.TEHLIKE, Pingler.GERI_CEKIL, Pingler.SALDIR -> SoundEvents.NOTE_BLOCK_BIT;
-			case Pingler.KAYIP -> SoundEvents.NOTE_BLOCK_XYLOPHONE;
-			default -> SoundEvents.NOTE_BLOCK_CHIME;
-		};
-		float perde = switch (tur) {
-			case Pingler.TEHLIKE, Pingler.GERI_CEKIL -> 0.6F;
-			case Pingler.SALDIR -> 0.8F;
-			default -> 1.4F;
-		};
-		mc.getSoundManager().play(SimpleSoundInstance.forUI(ses.value(), perde, 0.7F));
+		// Özgün ping sesleri (Ar-Ge 25 P2; 4 aile: genel, tehlike, saldırı, kayıp)
+		mc.getSoundManager().play(SimpleSoundInstance.forUI(com.kuzencraft.sampiyonlar.mac.ModSesleri.ping(tur), 1.0F, 0.7F));
 	}
 
 	/** Testler ve minimap için: süren pingler. */
@@ -222,6 +264,8 @@ public final class PingIstemci implements HudElement {
 		AKTIF.clear();
 		yer = null;
 		basiliydi = false;
+		durumPingiAtildi = false;
+		objeIndeks = 0;
 	}
 
 	/** Minimapte süren pingler: ilk saniye genişleyen halka, sonra yanıp sönen simge. */
@@ -253,12 +297,12 @@ public final class PingIstemci implements HudElement {
 		g.fill(x1 - 1, y0, x1, y1, renk);
 	}
 
-	/** Radyal menü: ekranın ortasında altı dilim, merkezde genel ping; seçili dilim parlak. */
+	/** Radyal menü: ekranın ortasında on dilim, merkezde genel ping; seçili dilim parlak. */
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, DeltaTracker delta) {
 		if (!menuAcik() || basiliTick < MENU_GECIKME && Math.hypot(fareX, fareY) < ESIK) return;
 		Font f = Minecraft.getInstance().font;
-		int cx = g.guiWidth() / 2, cy = g.guiHeight() / 2, r = 46;
+		int cx = g.guiWidth() / 2, cy = g.guiHeight() / 2, r = 56;
 		int sec = secili();
 		// merkez
 		boolean merkez = sec == Pingler.GENEL;
@@ -266,7 +310,7 @@ public final class PingIstemci implements HudElement {
 		g.text(f, SIMGE[Pingler.GENEL], cx - f.width(SIMGE[Pingler.GENEL]) / 2 + 1, cy - 4, 0xFF000000 | RENK[Pingler.GENEL], true);
 		for (int i = 0; i < DILIM.length; i++) {
 			int tur = DILIM[i];
-			double a = Math.toRadians(i * 60);
+			double a = Math.toRadians(i * (360.0 / DILIM.length));
 			int x = cx + (int) Math.round(Math.sin(a) * r), y = cy - (int) Math.round(Math.cos(a) * r);
 			boolean bu = tur == sec;
 			int k = bu ? 13 : 11;

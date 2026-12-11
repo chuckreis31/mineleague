@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.kucuk_cekic": "Küçük Çekiç",
+	"sampiyonlar.sampiyon.kucuk_cekic": "Poppy",
 	"sampiyonlar.sampiyon.kucuk_cekic.rol": "Tank · Savaşçı",
-	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.0": "İkiz Sarsıntı",
-	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.1": "Kök Salmış Duruş",
-	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.2": "Duvara İtiş",
-	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.3": "Göğe Savuruş",
+	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.0": "Çekiç Şoku",
+	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.1": "Sarsılmaz Duruş",
+	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.2": "Kahramanca Hücum",
+	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.3": "Hüküm Çekici",
 	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.0.aciklama": "Önündeki yeri dövüp çatlatırsın (8 blok): hemen ve 1 sn sonra patlayınca iki kez 30-130 (+%%75 bonus SG) (+hedefin azami canının %%7-9'u) fiziksel. Çatlak %%20-32 yavaşlatır. (8-4 sn)",
 	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.1.aciklama": "Pasif: %%16 zırh ve büyü direnci (canın %%40'ın altındayken %%32). Etkin: 2 sn %%40 hız ve çevrende aura: auraya atılan düşman durur, 0,5 sn havaya kalkar, 70-230 (+%%70 YG) büyü alır, 2 sn atılamaz ve %%25 yavaşlar. (20-12 sn)",
 	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.2.aciklama": "Nişangahtaki hedefe atılırsın: 40-120 (+%%60 bonus SG) fiziksel; onu 7 blok önüne katıp taşırsın. Duvara çarparsa aynı hasarı tekrar alır ve 1,6-2 sn sersemler. (14-10 sn)",
 	"sampiyonlar.sampiyon.kucuk_cekic.yetenek.3.aciklama": "Çekici 4 sn'ye kadar yüklersin (%%15 yavaş), tekrar basınca vurursun. Kısa basış (yarım sn'den az): 9 blok, 100-200 (+%%45 bonus SG), 1 sn havaya kaldırma. Yüklü: 15-21 blok, 200-400 (+%%90 bonus SG); düşmanlar 60 bloğa kadar savrulur. Kanal kesilir ya da süre dolarsa 30 sn bekleme. (140-100 sn)",
-	"sampiyonlar.sampiyon.kucuk_cekic.pasif": "Seken Kalkancık",
+	"sampiyonlar.sampiyon.kucuk_cekic.pasif": "Demir Elçi",
 	"sampiyonlar.sampiyon.kucuk_cekic.pasif.aciklama": "Sonraki vuruşun +350 menzilden kalkanını fırlatır: 20-199 ek büyü (16-6 sn'de bir). Kalkan hedefin yanına düşer; 4 sn içinde alırsan 3 sn azami canının %%11-21'i kadar kalkan. Düşman şampiyon üstünden geçerse kırılır."
 }

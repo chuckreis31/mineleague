@@ -17,7 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Antrenman kuklası ve rüzgar duvarı denetimi (kullanıcı: "Yasuo'nun duvarı Işık Büyücüsü, Kara Büyücü, Taş Dev Q'su gibi yetenekleri de
+ * Antrenman kuklası ve rüzgar duvarı denetimi (kullanıcı: "Yasuo'nun duvarı Lux, Veigar, Malphite Q'su gibi yetenekleri de
  * durdurmalı"). LoL'de Rüzgar Duvarı'nın durdurduğu her mermi yeteneği için: önce duvarsız kuklaya isabet ettiği, sonra araya
  * düşman rüzgar duvarı konunca kuklanın hiç hasar almadığı ölçülür. Ayrıca dost kukla iyileştirme alır, düşman kukla
  * kendini yeniler, ölen kukla yeniden çıkar.
@@ -29,58 +29,71 @@ public class KuklaTest extends TestTabani {
 	private record Durum(String sampiyon, int yuva, String ad, float egim, boolean ikinciBasis) {}
 
 	private static final Durum[] DURUMLAR = {
-			new Durum("isik_buyucusu", 0, "Işık Büyücüsü Q", 0, false),
-			new Durum("isik_buyucusu", 2, "Işık Büyücüsü E", 11, true),
-			new Durum("kara_buyucu", 0, "Kara Büyücü Q", 0, false),
-			new Durum("kara_buyucu", 3, "Kara Büyücü R", 0, false),
-			new Durum("tas_dev", 0, "Taş Dev Q", 0, false),
-			new Durum("kasif", 0, "Kaşif Q", 0, false),
-			new Durum("kasif", 1, "Kaşif W (+Q ile patlatma)", 0, false),
-			new Durum("kasif", 3, "Kaşif R", 0, false),
-			new Durum("zincir_bekcisi", 0, "Zincir Bekçisi Q", 0, false),
-			new Durum("tilki_buyucu", 0, "Tilki Büyücü Q", 0, false),
-			new Durum("tilki_buyucu", 1, "Tilki Büyücü W", 0, false),
-			new Durum("tilki_buyucu", 2, "Tilki Büyücü E", 0, false),
-			new Durum("roketci", 1, "Roketçi W", 0, false),
-			new Durum("roketci", 3, "Roketçi R", 0, false),
-			new Durum("gece_avcisi", 2, "Gece Avcısı E", 0, false),
-			new Durum("gunes_muhafizi", 2, "Güneş Muhafızı E", 0, false),
-			new Durum("hancer_dansci", 0, "Hançer Dansçısı Q", 0, false),
-			new Durum("hancer_dansci", 3, "Hançer Dansçısı R", 0, false),
-			new Durum("lanetli_mumya", 0, "Lanetli Mumya Q", 0, false),
-			new Durum("golge_ustasi", 0, "Gölge Ustası Q", 0, false),
-			new Durum("peri_cadisi", 0, "Peri Cadısı Q (cadi + peri mizragi)", 0, false),
-			new Durum("serif_nisanci", 0, "Şerif Nişancı Q", 0, false),
-			new Durum("serif_nisanci", 2, "Şerif Nişancı E", 0, false),
-			new Durum("serif_nisanci", 3, "Şerif Nişancı R (kanal + kursun)", 0, false),
-			new Durum("kor_kesis", 0, "Kör Keşiş Q", 0, false),
-			new Durum("kor_kiz", 0, "Kor Kız Q", 0, false),
-			new Durum("kara_melek", 0, "Kara Melek Q", 0, false),
-			new Durum("buz_okcusu", 1, "Buz Okçusu W", 0, false),
-			new Durum("buz_okcusu", 3, "Buz Okçusu R", 0, false),
-			new Durum("alev_lordu", 0, "Alev Lordu Q", 0, false),
-			new Durum("alev_lordu", 3, "Alev Lordu R", 0, false),
-			new Durum("derin_dalgic", 0, "Derin Dalgıç Q", 0, false),
-			new Durum("kurmali_bebek", 0, "Kurmalı Bebek Q (top)", 0, false),
-			new Durum("koca_yurek", 0, "Koca Yürek Q", 0, false),
-			new Durum("zehirli_izci", 0, "Zehirli İzci Q (dart)", 0, false),
+			new Durum("isik_buyucusu", 0, "Lux Q", 0, false),
+			new Durum("isik_buyucusu", 2, "Lux E", 11, true),
+			new Durum("kara_buyucu", 0, "Veigar Q", 0, false),
+			new Durum("kara_buyucu", 3, "Veigar R", 0, false),
+			new Durum("tas_dev", 0, "Malphite Q", 0, false),
+			new Durum("kasif", 0, "Ezreal Q", 0, false),
+			new Durum("kasif", 1, "Ezreal W (+Q ile patlatma)", 0, false),
+			new Durum("kasif", 3, "Ezreal R", 0, false),
+			new Durum("zincir_bekcisi", 0, "Thresh Q", 0, false),
+			new Durum("tilki_buyucu", 0, "Ahri Q", 0, false),
+			new Durum("tilki_buyucu", 1, "Ahri W", 0, false),
+			new Durum("tilki_buyucu", 2, "Ahri E", 0, false),
+			new Durum("roketci", 1, "Jinx W", 0, false),
+			new Durum("roketci", 3, "Jinx R", 0, false),
+			new Durum("gece_avcisi", 2, "Vayne E", 0, false),
+			new Durum("gunes_muhafizi", 2, "Leona E", 0, false),
+			new Durum("hancer_dansci", 0, "Katarina Q", 0, false),
+			new Durum("hancer_dansci", 3, "Katarina R", 0, false),
+			new Durum("lanetli_mumya", 0, "Amumu Q", 0, false),
+			new Durum("golge_ustasi", 0, "Zed Q", 0, false),
+			new Durum("peri_cadisi", 0, "Lulu Q (cadi + peri mizragi)", 0, false),
+			new Durum("serif_nisanci", 0, "Caitlyn Q", 0, false),
+			new Durum("serif_nisanci", 2, "Caitlyn E", 0, false),
+			new Durum("serif_nisanci", 3, "Caitlyn R (kanal + kursun)", 0, false),
+			new Durum("kor_kesis", 0, "Lee Sin Q", 0, false),
+			new Durum("kor_kiz", 0, "Annie Q", 0, false),
+			new Durum("kara_melek", 0, "Morgana Q", 0, false),
+			new Durum("buz_okcusu", 1, "Ashe W", 0, false),
+			new Durum("buz_okcusu", 3, "Ashe R", 0, false),
+			new Durum("alev_lordu", 0, "Brand Q", 0, false),
+			new Durum("alev_lordu", 3, "Brand R", 0, false),
+			new Durum("derin_dalgic", 0, "Nautilus Q", 0, false),
+			new Durum("kurmali_bebek", 0, "Orianna Q (top)", 0, false),
+			new Durum("koca_yurek", 0, "Braum Q", 0, false),
+			new Durum("zehirli_izci", 0, "Teemo Q (dart)", 0, false),
 			// Parti 14
-			new Durum("fitil_cini", 0, "Fitil Cini Q (seken bomba)", 0, false),
-			new Durum("fitil_cini", 1, "Fitil Cini W (canta, tekrar bas)", 0, true),
-			new Durum("fitil_cini", 2, "Fitil Cini E (mayin kesesi)", 0, false),
-			new Durum("ak_melek", 0, "Ak Melek Q", 0, false),
-			new Durum("hilal_mizrak", 1, "Hilal Mızrak W (saplama)", 0, false),
-			new Durum("olumsuz_komutan", 2, "Ölümsüz Komutan E", 0, false),
-			new Durum("kucuk_cekic", 3, "Küçük Çekiç R (yuklu dalga)", 0, true),
-			new Durum("deli_hekim", 0, "Deli Hekim Q", 0, false), // Parti 12
-			// Parti 15 (Korsan Kraliçe R ve Çifte Tabanca R kuklayı 2 sn içinde öldürür, kanal sonraki denemeye taşar: Parti15Test.ultiDuvari)
-			new Durum("korsan_kralice", 0, "Korsan Kraliçe Q (hedefli kursun)", 0, false),
-			new Durum("minik_topcu", 3, "Minik Topçu R (gulle)", 0, false),
-			new Durum("cifte_tabanca", 1, "Çifte Tabanca W", 0, false),
-			new Durum("buhar_golemi", 0, "Buhar Golemi Q", 0, false),
-			new Durum("sis_nisancisi", 1, "Sis Nişancısı W", 0, false),
-			new Durum("sis_nisancisi", 3, "Sis Nişancısı R", 0, false),
-			new Durum("nehir_oburu", 0, "Nehir Oburu Q", 0, false),
+			new Durum("fitil_cini", 0, "Ziggs Q (seken bomba)", 0, false),
+			new Durum("fitil_cini", 1, "Ziggs W (canta, tekrar bas)", 0, true),
+			new Durum("fitil_cini", 2, "Ziggs E (mayin kesesi)", 0, false),
+			new Durum("ak_melek", 0, "Kayle Q", 0, false),
+			new Durum("hilal_mizrak", 1, "Xin Zhao W (saplama)", 0, false),
+			new Durum("olumsuz_komutan", 2, "Sion E", 0, false),
+			new Durum("kucuk_cekic", 3, "Poppy R (yuklu dalga)", 0, true),
+			new Durum("deli_hekim", 0, "Dr. Mundo Q", 0, false), // Parti 12
+			// Parti 15 (Miss Fortune R ve Lucian R kuklayı 2 sn içinde öldürür, kanal sonraki denemeye taşar: Parti15Test.ultiDuvari)
+			new Durum("korsan_kralice", 0, "Miss Fortune Q (hedefli kursun)", 0, false),
+			new Durum("minik_topcu", 3, "Tristana R (gulle)", 0, false),
+			new Durum("cifte_tabanca", 1, "Lucian W", 0, false),
+			new Durum("buhar_golemi", 0, "Blitzcrank Q", 0, false),
+			new Durum("sis_nisancisi", 1, "Senna W", 0, false),
+			new Durum("sis_nisancisi", 3, "Senna R", 0, false),
+			new Durum("nehir_oburu", 0, "Tahm Kench Q", 0, false),
+			// Parti 18 (Janna Q: ilk basış hortumu kurar, ikinci basış yollar)
+			new Durum("ruzgar_perisi", 0, "Janna Q", 0, true),
+			new Durum("ruzgar_perisi", 1, "Janna W", 0, false),
+			new Durum("mantra_bilgesi", 0, "Karma Q", 0, false),
+			new Durum("yeminli_mizrak", 0, "Kalista Q", 0, false),
+			// Parti 19 (Fener Ustası'nın mermisi yok: sıçrayışı rüzgar duvarına takılmaz, LoL'deki gibi)
+			new Durum("diken_bahcivan", 2, "Zyra E (sarmasik)", 0, false),
+			new Durum("disli_profesor", 1, "Heimerdinger W (roketler)", 0, false),
+			new Durum("disli_profesor", 2, "Heimerdinger E (bomba)", 11, false),
+			// Parti 21 (dönüşüm: Jayce'in güllesi top formunda, "ikinci form" adlı durumda önce forma geçilir)
+			new Durum("vahsi_cadi", 0, "Nidalee Q (mizrak)", 0, false),
+			new Durum("orumcek_kralice", 0, "Elise Q (zehir, hedefli)", 0, false),
+			new Durum("cekic_mucit", 0, "Jayce Q (gulle, ikinci form)", 0, false),
 	};
 
 	@Override
@@ -190,12 +203,13 @@ public class KuklaTest extends TestTabani {
 			}
 			var durum = AbilityManager.durum(oyuncu(sv));
 			if (durum != null && durum.statlar != null) durum.statlar.mana = 10000;
+			if (d.ad().contains("ikinci form")) com.kuzencraft.sampiyonlar.champion.Donusum.formaGec(oyuncu(sv), durum, 1);
 		});
 		c.waitTicks(3);
 		s.runOnServer(sv -> AbilityManager.useAbility(oyuncu(sv), new YetenekKullanPayload(d.yuva(), 0, 0)));
 		c.waitTicks(d.ikinciBasis() ? 15 : 40);
-		// Kaşif W kendi başına hasar vermez, işaretler; Q ile patlatılır (duvar ikisini de keser)
-		if (d.ad().startsWith("Kaşif W")) {
+		// Ezreal W kendi başına hasar vermez, işaretler; Q ile patlatılır (duvar ikisini de keser)
+		if (d.ad().startsWith("Ezreal W")) {
 			s.runOnServer(sv -> {
 				AbilityManager.sayaclariSifirla(oyuncu(sv));
 				AbilityManager.useAbility(oyuncu(sv), new YetenekKullanPayload(0, 0, 0));
@@ -206,7 +220,7 @@ public class KuklaTest extends TestTabani {
 			s.runOnServer(sv -> AbilityManager.useAbility(oyuncu(sv), new YetenekKullanPayload(d.yuva(), 0, 0)));
 			c.waitTicks(25);
 		}
-		if (duvarVar && "Işık Büyücüsü Q".equals(d.ad())) c.takeScreenshot("kukla-ruzgar-duvari");
+		if (duvarVar && "Lux Q".equals(d.ad())) c.takeScreenshot("kukla-ruzgar-duvari");
 		float kayip = s.computeOnServer(sv -> {
 			float k = 0;
 			for (Kukla x : kuklalar(sv)) k += x.getMaxHealth() - x.getHealth();

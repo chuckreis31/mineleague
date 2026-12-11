@@ -47,7 +47,7 @@ public final class HaritaHedefi {
 	static boolean sor(ServerPlayer p, Champion c, int yuva) {
 		Tur tur = c.haritaHedefi(yuva);
 		if (tur == Tur.YOK || SECIM.containsKey(p.getUUID()) || !haritadan(p)) return false;
-		Nisan n = c.nisan(yuva, null);
+		Nisan n = c.nisan(yuva, (int[]) null);
 		boolean nokta = tur == Tur.NOKTA;
 		ServerPlayNetworking.send(p, new HaritaHedefPayload(HaritaHedefPayload.YETENEK, yuva, nokta, 0, 0, 0,
 				nokta ? (float) n.menzil() : 0, nokta ? (float) n.genislik() : 0));
@@ -108,6 +108,11 @@ public final class HaritaHedefi {
 	/** Hedefi bilerek verilen kullanım (bot, test): {@code is} boyunca seçili dost budur. */
 	public static void secili(ServerPlayer p, ServerPlayer dost, Runnable is) {
 		secili(p, new Secim(dost, null), is);
+	}
+
+	/** Haritadan nokta seçilmiş gibi kullanım (bot: Kart Falcısı'nın Yol Falı ışınlanması): {@code is} boyunca seçili nokta budur. */
+	public static void seciliNokta(ServerPlayer p, Vec3 nokta, Runnable is) {
+		secili(p, new Secim(null, nokta), is);
 	}
 
 	private static void secili(ServerPlayer p, Secim s, Runnable is) {

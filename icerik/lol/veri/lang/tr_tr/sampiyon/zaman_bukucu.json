@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.zaman_bukucu": "Ekko",
+	"sampiyonlar.sampiyon.zaman_bukucu.rol": "Suikastçı · Büyücü",
+	"sampiyonlar.sampiyon.zaman_bukucu.yetenek.0": "Kurmalı Kapan",
+	"sampiyonlar.sampiyon.zaman_bukucu.yetenek.1": "Paralel Yakınsama",
+	"sampiyonlar.sampiyon.zaman_bukucu.yetenek.2": "Zaman Sıçraması",
+	"sampiyonlar.sampiyon.zaman_bukucu.yetenek.3": "Kronokırılma",
+	"sampiyonlar.sampiyon.zaman_bukucu.yetenek.0.aciklama": "Bakış yönüne zaman cihazı atarsın (19 blok): yoldakilere 80-140 (+%%30 YG) büyü. İlk şampiyonda ya da menzil sonunda 1,75 sn'lik alana açılır (içindekiler %%40-60 yavaşlar), sonra sana döner: 40-140 (+%%70 YG) büyü. (9-7 sn)",
+	"sampiyonlar.sampiyon.zaman_bukucu.yetenek.1.aciklama": "Pasif: canı %%30 altındaki hedefe vuruşun kayıp canının %%3'ü (+100 YG başına %%3) büyü (minyon/canavara 15-150). Etkin: nişanladığın noktada (28 blok) 3 sn sonra 1,5 sn'lik küre oluşur (%%40 yavaşlatma); içine girersen patlar: 2,25 sn sersemletme ve 2 sn 100-180 (+%%150 YG) kalkan. (22-14 sn)",
+	"sampiyonlar.sampiyon.zaman_bukucu.yetenek.2.aciklama": "Baktığın yöne 6 blok atılırsın; 3 sn içindeki sonraki vuruşun 5 blok daha uzağa yeter, hedefin yanına ışınlanıp 50-150 (+%%40 YG) ek büyü vurur. (9-7 sn)",
+	"sampiyonlar.sampiyon.zaman_bukucu.yetenek.3.aciklama": "4 sn önceki yerine dönersin (0,5 sn hedef alınamazsın; o yeri yalnız sen görürsün). Varınca çevrene (6,7 blok) 200-500 (+%%175 YG) büyü ve 100-200 (+%%60 YG) iyileşme; son 4 sn'de kaybettiğin canın her %%1'i iyileşmeyi %%3 artırır (en çok %%300). (110-50 sn)",
+	"sampiyonlar.sampiyon.zaman_bukucu.pasif": "Z-Kapsülü Rezonansı",
+	"sampiyonlar.sampiyon.zaman_bukucu.pasif.aciklama": "Vuruşların ve yeteneklerin hedefe 4 sn'lik yük koyar. 3. yük patlar: 30-140 (+%%80 YG) büyü (canavara ×2,7); aynı hedef 4 sn yeniden yüklenemez. Şampiyonda patlarsa 2-3 sn %%50-80 hareket hızı kazanırsın."
+}

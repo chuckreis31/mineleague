@@ -47,6 +47,8 @@ public final class VadiPaketi {
 
 	private static final Map<Long, Parca> PARCALAR = new ConcurrentHashMap<>();
 	private static CompletableFuture<Void> hazirlik;
+	/** {@link #unut} her çağrıda artar: yarıda kalan eski hazırlık yeni haritanın parçalarına karışmasın. */
+	private static volatile int nesil;
 	/** Paketin parça sınırları (yerel parça koordinatı). */
 	private static volatile int cx0, cz0, cx1, cz1;
 
@@ -62,6 +64,7 @@ public final class VadiPaketi {
 		CompoundTag baglam = ChunkMap.getChunkDataFixContextTag(VadiBoyutu.ANAHTAR, uretec);
 		int surum = SharedConstants.getCurrentVersion().dataVersion().version();
 		var fabrika = herhangi.palettedContainerFactory();
+		int benim = nesil;
 		hazirlik = CompletableFuture.runAsync(() -> {
 			long t0 = System.currentTimeMillis();
 			List<VadiHaritasi.Parca> parcalar;
@@ -73,6 +76,7 @@ public final class VadiPaketi {
 			int x0 = Integer.MAX_VALUE, z0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, z1 = Integer.MIN_VALUE;
 			int hatali = 0;
 			for (VadiHaritasi.Parca p : parcalar) {
+				if (nesil != benim) throw new CompletionException(new java.io.IOException("harita değişti"));
 				try {
 					CompoundTag t = depo.upgradeChunkTag(VadiHaritasi.nbt(p), -1, baglam.copy(), surum);
 					// Gerçek bir Level ver (Vadi boyutu, yüksekliği YUKSEKLIK ile aynı: 0…256): bazı modlar parse'a mixin'le girip
@@ -180,9 +184,16 @@ public final class VadiPaketi {
 
 	// --- Harita yaması -------------------------------------------------------------------------------------------------
 
-	/** Harita yaması: {@code vadi_haritasi/yama.json} (küçük düzeltmeler; {@code araclar/vadi_maskesi.py} de okur). */
-	public static final String YAMA = java.util.Objects.requireNonNullElse(com.kuzencraft.sampiyonlar.mac.HaritaTanimi.hazir().yamaYolu(),
-			com.kuzencraft.sampiyonlar.mac.HaritaTanimi.KLASOR + "yama.json");
+	/**
+	 * Seçili haritanın yaması: SR'de {@code vadi_haritasi/yama.json} (küçük düzeltmeler; {@code araclar/vadi_maskesi.py} de okur).
+	 * Tanımında yama yoksa olmayan dosya (yama boş).
+	 */
+	public static String yama() {
+		var t = com.kuzencraft.sampiyonlar.mac.HaritaTanimi.hazir();
+		if (t.yamaYolu() != null) return t.yamaYolu();
+		return t == com.kuzencraft.sampiyonlar.mac.HaritaTanimi.varsayilan() ? com.kuzencraft.sampiyonlar.mac.HaritaTanimi.KLASOR + "yama.json"
+				: com.kuzencraft.sampiyonlar.mac.HaritaTanimi.KLASOR + "yama_" + t.kimlik() + ".json";
+	}
 
 	/** Bir taşıma: kutu (yerel, kapsayan), taşınan bloklar, öteleme, hedefte önce kaldırılanlar. */
 	public record Tasima(String ad, net.minecraft.world.level.levelgen.structure.BoundingBox kutu, java.util.Set<net.minecraft.world.level.block.Block> bloklar,
@@ -200,7 +211,7 @@ public final class VadiPaketi {
 		List<Tasima> l = tasimalar;
 		if (l != null) return l;
 		List<Tasima> y = new java.util.ArrayList<>();
-		try (java.io.InputStream in = VadiPaketi.class.getResourceAsStream(YAMA)) {
+		try (java.io.InputStream in = VadiPaketi.class.getResourceAsStream(yama())) {
 			if (in != null) {
 				var kok = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
 				for (var e : kok.getAsJsonArray("tasimalar")) {
@@ -246,7 +257,7 @@ public final class VadiPaketi {
 		List<Dolgu> l = dolgular;
 		if (l != null) return l;
 		List<Dolgu> y = new java.util.ArrayList<>();
-		try (java.io.InputStream in = VadiPaketi.class.getResourceAsStream(YAMA)) {
+		try (java.io.InputStream in = VadiPaketi.class.getResourceAsStream(yama())) {
 			if (in != null) {
 				var kok = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
 				if (kok.has("dolgular")) {
@@ -378,10 +389,16 @@ public final class VadiPaketi {
 	/** Paketin en üst yerel y'si (bölüm 0-1). */
 	public static final int YEREL_UST = 31;
 
+	/** Okunmuş paketi ve yamayı unutur (sunucu durunca ve seçili harita değişince: {@code HaritaSecimi}). */
+	public static synchronized void unut() {
+		nesil++;
+		PARCALAR.clear();
+		hazirlik = null;
+		tasimalar = null;
+		dolgular = null;
+	}
+
 	static {
-		MacDurumu.sunucuDurunca("VadiPaketi", () -> {
-			PARCALAR.clear();
-			hazirlik = null;
-		});
+		MacDurumu.sunucuDurunca("VadiPaketi", VadiPaketi::unut);
 	}
 }

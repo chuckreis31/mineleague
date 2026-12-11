@@ -64,9 +64,10 @@ public final class Modeller {
 		return sampiyon == null || kapali ? null : kayitlar.get(sampiyon);
 	}
 
-	/** Bu varlığın (oyuncu / bot) seçili şampiyonunun modeli; yoksa null. */
+	/** Bu varlığın (oyuncu / bot) seçili şampiyonunun modeli (görünüş bayrağına göre biçimi); yoksa null. */
 	public static @Nullable ModelKaydi get(Entity e) {
-		return get(e.getAttached(Sampiyonlar.SECILI_SAMPIYON));
+		ModelKaydi k = get(com.kuzencraft.sampiyonlar.champion.KitOdunc.gorunum(e)); // ödünç kit: ele geçirilen şampiyonun bedeni
+		return k == null ? null : k.bicim(com.kuzencraft.sampiyonlar.champion.ModelBayraklari.deger(e)); // dönüşümlü: ikinci form
 	}
 
 	/** Görünen modelin boyu (blok, ölçeksiz); modeli yoksa ya da oyuncu boyundaysa 0. */

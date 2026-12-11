@@ -25,8 +25,12 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  * ({@link #yolBoyu}) orada da maskenin hattında biter.
  */
 public final class VadiMaskesi {
-	/** Setin hazır haritasının maskesi ({@link com.kuzencraft.sampiyonlar.mac.HaritaTanimi#maskeYolu}); tanım yoksa olmayan dosya. */
-	public static final String KAYNAK = java.util.Objects.requireNonNullElse(com.kuzencraft.sampiyonlar.mac.HaritaTanimi.hazir().maskeYolu(),
+	/**
+	 * Varsayılan haritanın maskesi ({@link com.kuzencraft.sampiyonlar.mac.HaritaTanimi#maskeYolu}); tanım yoksa olmayan dosya.
+	 * Bütün sorular bu maskeyi kullanır (gerçek dünyaya yerleşim yalnız varsayılan haritayla); yalnız {@link #yolBoyu(HaritaTanimi, double, double, double, double, double)}
+	 * seçili ek haritanın kendi maskesine bakar (Ar-Ge 26 §2).
+	 */
+	public static final String KAYNAK = java.util.Objects.requireNonNullElse(com.kuzencraft.sampiyonlar.mac.HaritaTanimi.varsayilan().maskeYolu(),
 			com.kuzencraft.sampiyonlar.mac.HaritaTanimi.KLASOR + "maske.bin");
 	/** Uzaklık tablosunun kutunun dışına taştığı pay (kenar yamacından geniş). */
 	public static final int PAY = 16;
@@ -81,12 +85,31 @@ public final class VadiMaskesi {
 	 * @return en çok {@code menzil}
 	 */
 	public static double yolBoyu(double lx, double lz, double dx, double dz, double menzil) {
+		return yolBoyu(com.kuzencraft.sampiyonlar.mac.HaritaTanimi.varsayilan(), lx, lz, dx, dz, menzil);
+	}
+
+	/** {@link #yolBoyu(double, double, double, double, double)}, verilen haritanın maskesiyle (maçta: seçili harita). */
+	public static double yolBoyu(com.kuzencraft.sampiyonlar.mac.HaritaTanimi harita, double lx, double lz, double dx, double dz, double menzil) {
+		Veri v = harita == com.kuzencraft.sampiyonlar.mac.HaritaTanimi.varsayilan() ? veri() : ekVeri(harita);
 		boolean girdi = false;
 		for (double t = 0; t < menzil; t += 0.4) {
-			if (icinde((int) Math.floor(lx + dx * t), (int) Math.floor(lz + dz * t))) girdi = true;
+			int x = (int) Math.floor(lx + dx * t) - v.x0, z = (int) Math.floor(lz + dz * t) - v.z0;
+			if (x >= 0 && z >= 0 && x < v.w && z < v.h && v.maske[z * v.w + x]) girdi = true;
 			else if (girdi) return t;
 		}
 		return menzil;
+	}
+
+	/** Ek haritaların maskeleri (yalnız maske katmanı; kimlik → veri). Jar değişmez: sıfırlanmaz. */
+	private static final java.util.Map<String, Veri> EKLER = new java.util.concurrent.ConcurrentHashMap<>();
+
+	private static Veri ekVeri(com.kuzencraft.sampiyonlar.mac.HaritaTanimi t) {
+		return EKLER.computeIfAbsent(String.valueOf(t.kimlik()), k -> {
+			Veri v = new Veri();
+			BoundingBox a = t.cerceve();
+			if (!maskeOku(v, t.maskeYolu() == null ? "" : t.maskeYolu())) tamKutu(v, a);
+			return v;
+		});
 	}
 
 	/** Bu maske sütununda zeminin üstündeki yaprak/kütük budanır mı? */
@@ -146,8 +169,20 @@ public final class VadiMaskesi {
 		long t0 = System.nanoTime();
 		Veri v = new Veri();
 		BoundingBox a = VadiYerlesimi.YEREL_ALAN;
-		try (InputStream ham = VadiMaskesi.class.getResourceAsStream(KAYNAK)) {
-			if (ham == null) throw new IOException("maske yok: " + KAYNAK);
+		if (!maskeOku(v, KAYNAK)) tamKutu(v, a);
+		for (boolean b : v.maske) if (b) v.sayi++;
+		uzakliklar(v);
+		halka(v);
+		v.hat = hat(v);
+		Sampiyonlar.LOGGER.info("VadiMaskesi: {} sütun, {} halka, sınır halkası {} sütun ({} ms)", v.sayi, v.hat.size(), v.halkaListesi.length / 2,
+				(System.nanoTime() - t0) / 1_000_000);
+		return v;
+	}
+
+	/** Maske dosyasını okur (maske + budama katmanı); okunamazsa false (log'a yazar). */
+	private static boolean maskeOku(Veri v, String kaynak) {
+		try (InputStream ham = VadiMaskesi.class.getResourceAsStream(kaynak)) {
+			if (ham == null) throw new IOException("maske yok: " + kaynak);
 			DataInputStream in = new DataInputStream(new java.io.BufferedInputStream(ham));
 			byte[] imza = new byte[4];
 			in.readFully(imza);
@@ -159,23 +194,22 @@ public final class VadiMaskesi {
 			int katman = in.readInt();
 			v.maske = bitler(in, v.w * v.h);
 			v.budama = katman > 1 ? bitler(in, v.w * v.h) : new boolean[v.w * v.h];
+			return true;
 		} catch (IOException e) {
-			Sampiyonlar.LOGGER.error("VadiMaskesi: okunamadı, bütün kutu kullanılıyor", e);
-			v.x0 = a.minX();
-			v.z0 = a.minZ();
-			v.w = a.getXSpan();
-			v.h = a.getZSpan();
-			v.maske = new boolean[v.w * v.h];
-			Arrays.fill(v.maske, true);
-			v.budama = new boolean[v.w * v.h];
+			Sampiyonlar.LOGGER.error("VadiMaskesi: {} okunamadı, bütün kutu kullanılıyor", kaynak, e);
+			return false;
 		}
-		for (boolean b : v.maske) if (b) v.sayi++;
-		uzakliklar(v);
-		halka(v);
-		v.hat = hat(v);
-		Sampiyonlar.LOGGER.info("VadiMaskesi: {} sütun, {} halka, sınır halkası {} sütun ({} ms)", v.sayi, v.hat.size(), v.halkaListesi.length / 2,
-				(System.nanoTime() - t0) / 1_000_000);
-		return v;
+	}
+
+	/** Maske = bütün kutu (dosya yoksa; eski davranış). */
+	private static void tamKutu(Veri v, BoundingBox a) {
+		v.x0 = a.minX();
+		v.z0 = a.minZ();
+		v.w = a.getXSpan();
+		v.h = a.getZSpan();
+		v.maske = new boolean[v.w * v.h];
+		Arrays.fill(v.maske, true);
+		v.budama = new boolean[v.w * v.h];
 	}
 
 	private static boolean[] bitler(DataInputStream in, int n) throws IOException {

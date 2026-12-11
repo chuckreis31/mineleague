@@ -47,7 +47,7 @@ public final class Alay {
 
 	/** {@code e}'yi {@code kaynak}'a alay ettirir ({@code tick} süre, sebatla kısalır). */
 	public static void alayEt(LivingEntity e, LivingEntity kaynak, int tick) {
-		if (!e.isAlive() || KitleKontrol.bagisikMi(e) || com.kuzencraft.sampiyonlar.mac.Izleyiciler.karisamaz(kaynak, e)) return;
+		if (!e.isAlive() || KitleKontrol.kkEngellendi(e) || com.kuzencraft.sampiyonlar.mac.Izleyiciler.karisamaz(kaynak, e)) return;
 		tick = KitleKontrol.sebatli(e, tick);
 		if (tick <= 0) return;
 		Kayit eski = ALAYLAR.get(e);

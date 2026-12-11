@@ -37,7 +37,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * 10. parti: Zehirli İzci (Zehirli İzci), Ölmez Savaşçı (Ölmez Savaşçı), Buz Trolü (Buz Trolü). Hedefler antrenman kuklası (1000 can,
+ * 10. parti: Zehirli İzci (Teemo), Ölmez Savaşçı (Tryndamere), Buz Trolü (Trundle). Hedefler antrenman kuklası (1000 can,
  * 0 zırh / büyü direnci, şampiyon sayılır). Oyuncu mavi takımda, (0.5, -60, 0.5)'te güneye (+Z) bakar; seviye 18 kum havuzu
  * (dereceler en üstte, eşya yok: YG 0, bonus SG 0, kritik 0). 1 blok = 56 LoL birimi.
  * SG (18): Zehirli İzci 54 + 3×17 = 105; Ölmez Savaşçı 66 + 4,5×17 = 142,5; Buz Trolü 68 + 4,5×17 = 144,5.
@@ -188,7 +188,7 @@ public class Parti10Test extends TestTabani {
 		kontrol("ZI R: iki kukla %50 yavas", patlama[1] + patlama[2], Math.abs(patlama[1] - 0.5) < 0.001 && Math.abs(patlama[2] - 0.5) < 0.001);
 		kontrol("ZI R: 4 sn'de 450 buyu zehri (ikisine)", z1 + z2, Math.abs(z1 - 450) < 1 && Math.abs(z2 - 450) < 1);
 		// Kalan mantar: vanilya yaratık (gerçek dünyadaki Vadi) basınca patlamaz; rakip minyon basınca patlar
-		// (LoL wiki Zehirli İzci: "will explode upon enemy contact"; eskiden minyonlar tetiklemiyordu)
+		// (LoL wiki Teemo: "will explode upon enemy contact"; eskiden minyonlar tetiklemiyordu)
 		Vec3 m2 = s.computeOnServer(sv -> {
 			List<GizliTuzak> l = ZehirliIzci.mantarlar(oyuncu(sv));
 			return l.isEmpty() ? null : l.getFirst().position();

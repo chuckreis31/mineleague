@@ -1,3 +1,16 @@
 {
+	"sampiyonlar.istatistik.ek.buyuDelme": "Büyü Delme (düz)",
+	"sampiyonlar.istatistik.ek.canCalma": "Can Çalma",
+	"sampiyonlar.istatistik.ek.canYenilemeDuz": "Can Yenilenmesi (5 sn)",
+	"sampiyonlar.istatistik.ek.iyilestirmeGucu": "İyileştirme ve Kalkan Gücü",
+	"sampiyonlar.istatistik.ek.kritikHasari": "Kritik Hasarı",
+	"sampiyonlar.istatistik.ek.manaYenilemeYuzde": "Kaynak Yenilenmesi (5 sn)",
+	"sampiyonlar.istatistik.ek.menzil": "Saldırı Menzili",
+	"sampiyonlar.istatistik.ek.olumculluk": "Ölümcüllük",
+	"sampiyonlar.istatistik.ek.sebat": "Sebat",
+	"sampiyonlar.istatistik.ek.tumCanCalma": "Mutlak Sömürü",
+	"sampiyonlar.istatistik.ek.yuzdeBuyuDelme": "Büyü Delme",
+	"sampiyonlar.istatistik.ek.yuzdeZirhDelme": "Zırh Delme",
+	"sampiyonlar.istatistik.genis": "İstatistikler",
 	"sampiyonlar.istatistik.yuzde": "%%%s"
 }

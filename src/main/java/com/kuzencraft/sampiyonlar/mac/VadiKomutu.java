@@ -86,6 +86,13 @@ public final class VadiKomutu {
 							Mac.bitir(ctx.getSource().getServer(), Takimlar.KIRMIZI);
 							return 1;
 						})))
+				// Seçili harita (Ar-Ge 26 §2: maç, kurulum, git, onarım bu haritayla)
+				.then(Commands.literal("harita").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+						.executes(ctx -> HaritaSecimi.goster(ctx.getSource()))
+						.then(Commands.argument("kimlik", com.mojang.brigadier.arguments.StringArgumentType.word())
+								.suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(HaritaTanimi.kimlikler(), b))
+								.executes(ctx -> HaritaSecimi.komut(ctx.getSource(),
+										com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "kimlik")))))
 				.then(Commands.literal("kur").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 						.executes(ctx -> VadiHaritasi.bilgi(ctx.getSource()))
 						.then(Commands.literal("onay").executes(ctx -> VadiHaritasi.komut(ctx.getSource())))

@@ -1,0 +1,213 @@
+{
+  "roller": [
+    "ust"
+  ],
+  "kaynak": "YOK",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/RingPatronuModeli), saniye. sol_kroşe / sag_kroşe düz vuruşta saldırı aralığına gerilir (buradaki yedek); yumruk_sikma Q; balyoz W (vuruş %70'te: 1,07 × 0,7 = 0,75 sn = W hazırlığı); kafa_kafaya E (çarpma %40: 0,62 × 0,4 = 0,25 sn); kavrayip_carpma R (taşıma süresi sunucudan gelir).",
+  "mcKlipSuresi": {
+    "sol_krose": 0.45,
+    "sag_krose": 0.4,
+    "yumruk_sikma": 0.5,
+    "balyoz": 1.07,
+    "kafa_kafaya": 0.62,
+    "kavrayip_carpma": 0.75
+  },
+  "can": [
+    670,
+    114
+  ],
+  "canYenileme": [
+    7,
+    0.5
+  ],
+  "mana": [
+    0,
+    0
+  ],
+  "manaYenileme": [
+    0,
+    0
+  ],
+  "zirh": [
+    33,
+    4.7
+  ],
+  "buyuDirenci": [
+    28,
+    2.05
+  ],
+  "saldiriGucu": [
+    60,
+    4
+  ],
+  "saldiriHizi": 0.625,
+  "saldiriHiziOrani": 0.625,
+  "saldiriHiziArtisi": 1.75,
+  "menzil": 125,
+  "hareketHizi": 340,
+  "pasif": {
+    "sagYumruk": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90
+    ],
+    "sagYumrukBonusAdOrani": 0.55,
+    "sagMenzil": 50,
+    "sifirlanma": 2,
+    "yenilenme": [
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.03,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.4,
+      0.4,
+      0.4
+    ]
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "bekleme": [
+        9,
+        8,
+        7,
+        6,
+        5
+      ],
+      "sure": 4,
+      "vurus": 2,
+      "menzilEk": 50,
+      "hasar": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "azamiCanOrani": 0.01,
+      "azamiCanAdOrani": [
+        0.01,
+        0.015,
+        0.02,
+        0.025,
+        0.03
+      ],
+      "canavarSiniri": 400,
+      "hareket": 0.3,
+      "hareketSure": 1.5,
+      "hareketMenzil": 2000
+    },
+    {
+      "ad": "W",
+      "bekleme": [
+        18,
+        16.5,
+        15,
+        13.5,
+        12
+      ],
+      "gecikme": 0.75,
+      "hasar": [
+        80,
+        100,
+        120,
+        140,
+        160
+      ],
+      "inatOrani": 0.25,
+      "inatBonusAdOrani": 0.0025,
+      "kalkanOrani": 1,
+      "kalkanSure": 3,
+      "inatSiniri": 0.5,
+      "inatSonmeBekleme": 4,
+      "inatSonme": 0.3,
+      "menzil": 720,
+      "basGenislik": 300,
+      "sonGenislik": 620,
+      "merkezYariGenislik": 70
+    },
+    {
+      "ad": "E",
+      "bekleme": [
+        16,
+        14.5,
+        13,
+        11.5,
+        10
+      ],
+      "gecikme": 0.25,
+      "menzil": 490,
+      "genislik": 280,
+      "geriSekme": 150,
+      "hasar": [
+        50,
+        70,
+        90,
+        110,
+        130
+      ],
+      "adOrani": 0.6,
+      "sersem": 1,
+      "yavas": 0.7,
+      "yavasSure": 0.5,
+      "canavarSv1": 125,
+      "canavarSv18": 250,
+      "kilit": 0.25,
+      "mcCekisHizi": 1.4,
+      "mcCekisSure": 0.4
+    },
+    {
+      "ad": "R",
+      "bekleme": [
+        120,
+        100,
+        80
+      ],
+      "menzil": 400,
+      "tasima": 600,
+      "tasimaHizi": 800,
+      "yaricap": 600,
+      "tamYaricap": 125,
+      "kenarCarpani": 0.5,
+      "hasar": [
+        200,
+        300,
+        400
+      ],
+      "bonusAdOrani": 1.2,
+      "bonusCanOrani": [
+        0.4,
+        0.5,
+        0.6
+      ],
+      "yavas": 0.99,
+      "yavasSure": 1
+    }
+  ]
+}

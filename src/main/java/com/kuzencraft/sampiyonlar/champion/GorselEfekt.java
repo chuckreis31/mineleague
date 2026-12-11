@@ -64,6 +64,7 @@ public final class GorselEfekt {
 	// kimlik aralığında tanımlar (çakışmayı açılışta StilDenetimi yakalar); çizimi istemcide client/efekt/stil/ altında.
 	public static final int STIL_OTOMATIK = 50;         // otomatik saldırı mermisi (küçük parlak top)
 	public static final int STIL_YAPI_PATLAMA = 51;     // yıkılan kule/inhibitör/Nexus patlaması (patlama)
+	public static final int STIL_BAG = 52;              // ortak Bag ipi: sarkan, nabız atan büyü ipi; kalınlık = ip kalınlığı (bağ; Parti 18)
 	/** Tarihsel istisna: aralık kuralından önce Fırtına Ayısı'nın aralığında (6100-6199) verilmiş ortak kimlik; sayısı değişmez. */
 	public static final int STIL_KULE_KAPALI = 6107;    // devre dışı kule (ortak KuleKapatma): tepede dönen kara bulut, kıvılcımlar (varlık)
 
@@ -350,6 +351,24 @@ public final class GorselEfekt {
 	public static void ping(ServerPlayer o, Vec3 p, int tur, int hedefId, int gonderenId) {
 		if (!ServerPlayNetworking.canSend(o, GorselPayload.TYPE)) return;
 		ServerPlayNetworking.send(o, new GorselPayload(TUR_PING, 0, 0, hedefId, f(p.x, p.y, p.z, tur, gonderenId)));
+	}
+
+	/**
+	 * Yalnız bu oyuncunun gördüğü yer görseli (LoL: rakibin göremediği halka; Akali'nin Suikastçı İşareti).
+	 * @return kimlik (erken bitirmek için {@link #bitirYalniz}); gönderilemediyse -1
+	 */
+	public static int yerYalniz(ServerPlayer o, int stil, Vec3 p, double yaricap, int sure) {
+		if (!ServerPlayNetworking.canSend(o, GorselPayload.TYPE)) return -1;
+		p = Hedefleme.zemineOturt(o.level(), p, 1.5);
+		int id = yeniId();
+		ServerPlayNetworking.send(o, new GorselPayload(TUR_YER, stil, id, -1, f(p.x, p.y, p.z, yaricap, sure)));
+		return id;
+	}
+
+	/** {@link #yerYalniz} görselini erken bitirir. */
+	public static void bitirYalniz(ServerPlayer o, int id) {
+		if (id < 0 || !ServerPlayNetworking.canSend(o, GorselPayload.TYPE)) return;
+		ServerPlayNetworking.send(o, new GorselPayload(TUR_BITIR, 0, id, -1, f(o.getX(), o.getY(), o.getZ())));
 	}
 
 	public static void patlama(ServerLevel level, int stil, Vec3 p, double boyut, int sure) {

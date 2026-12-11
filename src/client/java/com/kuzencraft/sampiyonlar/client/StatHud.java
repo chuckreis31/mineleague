@@ -30,6 +30,17 @@ public class StatHud implements HudElement {
 		};
 	}
 
+	/** Saniyelik yenilenme yazısı ({@code onda} = ×10): "+1.6". */
+	public static String yenilenmeYazisi(int onda) {
+		return "+" + String.format(java.util.Locale.ROOT, "%.1f", onda / 10.0);
+	}
+
+	private static void yenilenme(GuiGraphicsExtractor g, Font f, int onda, int sag, float y, int renk) {
+		String r = yenilenmeYazisi(onda);
+		float o = 0.6F;
+		AltPanel.kucukYazi(g, f, r, sag - f.width(r) * o, y, o, renk, true);
+	}
+
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, DeltaTracker delta) {
 		if (!AltPanel.gorunur()) return;
@@ -58,6 +69,8 @@ public class StatHud implements HudElement {
 		}
 		String canYazi = Math.round(can) + (kalkan > 0 ? " (+" + Math.round(kalkan) + ")" : "") + " / " + Math.round(max);
 		g.text(f, canYazi, x0 + w / 2 - f.width(canYazi) / 2, hy + 1, 0xFFFFFFFF, true);
+		// Saniyelik yenilenme sağ uçta (LoL; Ar-Ge 23 A8)
+		if (!olu && s.canYenilenme() > 0) yenilenme(g, f, s.canYenilenme(), x0 + w - 2, hy + 2.5F, 0xFFC8F0C0);
 
 		// Kaynak çubuğu (stat/KaynakCubugu: mana mavi, enerji sarı, akış beyaz, pasif yük kırmızı; yoksa boş koyu şerit).
 		// Başın üstündeki çubukla (CanCubugu) aynı tür ve renk.
@@ -77,6 +90,7 @@ public class StatHud implements HudElement {
 			String m = s.mana() + " / " + s.maxMana();
 			float o = 0.7F;
 			AltPanel.kucukYazi(g, f, m, x0 + w / 2F - f.width(m) * o / 2, my + 1, o, 0xFFFFFFFF, true);
+			if (s.kaynakYenilenme() > 0) yenilenme(g, f, s.kaynakYenilenme(), x0 + w - 2, my + 1.5F, 0xFFC8DCFF);
 		}
 		g.pose().popMatrix();
 	}

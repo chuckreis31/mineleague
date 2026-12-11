@@ -29,6 +29,21 @@ public final class Kanama {
 
 	private static final Map<LivingEntity, Map<Anahtar, Yigin>> YIGINLAR = new HashMap<>();
 
+	/** Okuma (Ar-Ge 23 A1, {@code stat/EtkiListesi}): hedefteki bir yığın grubu. */
+	public record Gorunum(String ad, int adet, int kalan, Hasar.Tur tur) {}
+
+	/** Okuma: hedefteki bütün süreli hasar yığınları (kaynak başına ayrı). */
+	public static java.util.List<Gorunum> yiginlar(LivingEntity hedef) {
+		Map<Anahtar, Yigin> m = YIGINLAR.get(hedef);
+		if (m == null || m.isEmpty()) return java.util.List.of();
+		java.util.List<Gorunum> l = new java.util.ArrayList<>();
+		for (Map.Entry<Anahtar, Yigin> en : m.entrySet()) {
+			Yigin y = en.getValue();
+			if (y.adet > 0 && y.kalan > 0) l.add(new Gorunum(en.getKey().ad(), y.adet, y.kalan, y.tur));
+		}
+		return l;
+	}
+
 	private Kanama() {}
 
 	public static void init() {

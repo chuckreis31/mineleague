@@ -33,7 +33,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Peri Cadısı (Peri Cadısı esinli): yanındaki peri Pırıl'la dostlarını koruyan, düşmanlarını zararsız hayvancıklara çeviren cadı.
+ * Peri Cadısı (Lulu esinli): yanındaki peri Pırıl'la dostlarını koruyan, düşmanlarını zararsız hayvancıklara çeviren cadı.
  * <ul>
  *   <li>Z – Pırıltı Mızrağı: kendisi ve Pırıl birer delici mızrak atar: 60-200 (+%50 YG) büyü, %80 yavaşlatma (2 sn'de azalır).
  *       İkinci mızrak aynı hedefe %50 vurur.</li>
@@ -67,7 +67,7 @@ public class PeriCadisi extends Champion {
 	private static final int PIX_GORSEL_SURE = 1200;
 
 	public PeriCadisi() {
-		super("peri_cadisi", "Peri Cadısı");
+		super("peri_cadisi", "Lulu");
 	}
 
 	static final class Veri {
@@ -94,7 +94,7 @@ public class PeriCadisi extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Peri Tozu Oku", "Kaprisli Büyü", "Kılavuz Peri", "Dev Çiçeklenme"};
+		return new String[] {"Pırıltı Mızrağı", "Heves", "Yardım Et Pırıl!", "Vahşi Büyüme"};
 	}
 
 	@Override
@@ -104,7 +104,7 @@ public class PeriCadisi extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Peri Kıvılcımları",
+		return new String[] {"Peri Yoldaşı",
 				"Perin Pırıl yanında uçar. Taşıyıcısı (sen ya da Kılavuz Peri ile dostun) her normal vuruş yaptığında Pırıl hedefe "
 						+ "3 küçük mermi atar: her biri 5-39 (+%5 YG) büyü. Yoldaki ilk düşmana çarparlar."};
 	}
@@ -160,6 +160,7 @@ public class PeriCadisi extends Champion {
 
 	/** Nişangahtaki dost ya da düşman (kendin hariç); yoksa null. */
 	private static LivingEntity nisandaki(ServerPlayer oyuncu, double menzil) {
+		if (Hedefleme.kendineAtis()) return null;
 		return Hedefleme.nisangahtaki(oyuncu, menzil + 1,
 				e -> e != oyuncu && !(e instanceof Yapi) && (KitleKontrol.dusmanMi(oyuncu, e) || KitleKontrol.dostMu(oyuncu, e)));
 	}

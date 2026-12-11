@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.zincir_bekcisi": "Chain Warden",
+	"sampiyonlar.sampiyon.zincir_bekcisi": "Thresh",
 	"sampiyonlar.sampiyon.zincir_bekcisi.rol": "Support · Catcher",
-	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.0": "Shackle Hook",
+	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.0": "Death Sentence",
 	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.0.aciklama": "Hook: 100-300 (+90%% AP) magic damage, stuns for 1.5 s and pulls; while shackled you cannot attack and are slowed by 20%% for 1 s. Press again to dash to it. (19-9 s)",
-	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.1": "Haven Lantern",
+	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.1": "Dark Passage",
 	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.1.aciklama": "Lantern: you and nearby allies get a 50-130 (+2 per soul) shield. An ally crouching (Shift) next to it is pulled to you. (21-17 s)",
-	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.2": "Backlash Chain",
+	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.2": "Flay",
 	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.2.aciklama": "Chain sweep: 65-245 (+60%% AP), 20-40%% slow; enemies are flung behind you. (13-10 s)",
-	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.3": "Spectral Cell",
+	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.3": "The Box",
 	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.3.aciklama": "A five-walled soul cage: an enemy breaking a wall takes 200-500 (+100%% AP) on the first break and is slowed by 99%% for 2 s; further walls slow for 1 s. (120-80 s)",
-	"sampiyonlar.sampiyon.zincir_bekcisi.pasif": "Soul Ledger",
+	"sampiyonlar.sampiyon.zincir_bekcisi.pasif": "Damnation",
 	"sampiyonlar.sampiyon.zincir_bekcisi.pasif.aciklama": "Collect the soul of every enemy that dies near you. Each soul gives +1 armor and +1 ability power (no limit).",
 	"sampiyonlar.yuk.zincir_bekcisi": "☠ %s Souls"
 }

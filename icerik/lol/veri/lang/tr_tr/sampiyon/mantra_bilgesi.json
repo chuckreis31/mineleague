@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.mantra_bilgesi": "Karma",
+	"sampiyonlar.sampiyon.mantra_bilgesi.rol": "Destek · Büyülü Destek",
+	"sampiyonlar.sampiyon.mantra_bilgesi.yetenek.0": "İçindeki Alev",
+	"sampiyonlar.sampiyon.mantra_bilgesi.yetenek.1": "Değişmez Karar",
+	"sampiyonlar.sampiyon.mantra_bilgesi.yetenek.2": "Esin",
+	"sampiyonlar.sampiyon.mantra_bilgesi.yetenek.3": "Mantra",
+	"sampiyonlar.sampiyon.mantra_bilgesi.yetenek.0.aciklama": "Bir alev küresi atarsın; ilk düşmanda patlar: çevreye 60-260 (+%%70 YG) büyü ve 1,5 sn %%40 yavaşlatma. Güçlü: +40-220 (+%%30 YG) hasar; küre durduğu yerde 1,5 sn %%50 yavaşlatan bir alan bırakır, alan 40-310 (+%%50 YG) büyüyle patlar. (9-5 sn)",
+	"sampiyonlar.sampiyon.mantra_bilgesi.yetenek.1.aciklama": "Rakibe 40-140 (+%%45 YG) büyü ve 2 sn bağ. Bağ kopmazsa (çok uzaklaşmazsa) yine aynı hasar ve 1,6-2 sn kök. Güçlü: kök +0,5-1,25 sn; başta ve bağ tutunca eksik canının %%17'si (+%%1/100 YG) kadar iyileşirsin. (12 sn)",
+	"sampiyonlar.sampiyon.mantra_bilgesi.yetenek.2.aciklama": "Dosta ya da kendine 2,5 sn 80-280 (+%%60 YG) kalkan ve 2 sn %%40 hareket hızı. Güçlü: kalkan +45-165 (+%%45 YG); hedefin çevresindeki dost şampiyonlara da 45-165 (+%%45 YG) kalkan ve %%15 hız. (10-8 sn)",
+	"sampiyonlar.sampiyon.mantra_bilgesi.yetenek.3.aciklama": "Sonraki 8 sn içinde kullandığın temel yetenek güçlenir. 1. seviyede açıktır, 1/6/11/16'da derece alır. (40-34 sn)",
+	"sampiyonlar.sampiyon.mantra_bilgesi.pasif": "Güçlenen Ateş",
+	"sampiyonlar.sampiyon.mantra_bilgesi.pasif.aciklama": "Hasar veren yeteneklerin isabet ettiği her rakip şampiyon için Sözün Gücü'nün beklemesi 4 sn kısalır."
+}

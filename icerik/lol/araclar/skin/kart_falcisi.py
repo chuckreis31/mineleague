@@ -1,6 +1,6 @@
 """Kart Falcısı skini (64x64; araclar/skinler.py → textures/skin/kart_falcisi.png). Parti 17.
 
-İnce bıyıklı, keçi sakallı yüz; şapka katmanında mor şapka gövdesi ve altın bant (geniş kenar katmanda çizilemez); mor yelek,
+İnce bıyıklı, keçi sakallı yüz (şapka, yaka, ceket kuyruğu 3B modelde: araclar/model/kart_falcisi.py); mor yelek,
 krem gömlek, kırmızı kuşak, altın düğmeler; kollarda mor ceket, manşetten çıkan kart; koyu pantolon ve cilalı ayakkabı.
 """
 from _insan import insan_yuzu
@@ -26,14 +26,8 @@ def skin():
         s.p("kafa", "on", i, 5, SAC, 1)
     s.p("kafa", "on", 3, 7, SAC, 1)  # keçi sakal
     s.p("kafa", "on", 4, 7, SAC, 1)
-    # Şapka katmanı: mor tepe ve altın bant
+    # Şapka katmanı boş: şapka 3B modelde (araclar/model/kart_falcisi.py)
     s.parca("sapka", None)
-    for yz in ("on", "arka", "sag", "sol"):
-        x, y, w, h = PARCALAR["sapka"][yz]
-        for j in range(3):
-            for i in range(w):
-                s.nokta(x + i, y + j, ALTIN if j == 2 else MOR, 3)
-    s.yuz("sapka", "ust", MOR)
     # Gövde: yelek kenarları mor, ortada krem gömlek, kırmızı kuşak, altın düğmeler
     for yz in ("on", "arka", "sag", "sol"):
         x, y, w, h = PARCALAR["govde"][yz]

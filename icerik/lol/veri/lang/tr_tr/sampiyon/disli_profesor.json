@@ -1,0 +1,18 @@
+{
+	"sampiyonlar.birim.disli_profesor.taret": "H-28G Evrim Tareti",
+	"sampiyonlar.birim.disli_profesor.ustun": "H-28Q Zirve Tareti",
+	"sampiyonlar.mesaj.disli_profesor.kit_yok": "Taret kiti yok (%s sn)",
+	"sampiyonlar.sampiyon.disli_profesor": "Heimerdinger",
+	"sampiyonlar.sampiyon.disli_profesor.pasif": "Hextech Takviyesi",
+	"sampiyonlar.sampiyon.disli_profesor.pasif.aciklama": "Dost bir kulenin ya da kendi taretinin 300 birim yakınında %%20 hareket hızı kazanırsın.",
+	"sampiyonlar.sampiyon.disli_profesor.rol": "Büyücü · Alan Kontrolü",
+	"sampiyonlar.sampiyon.disli_profesor.yetenek.0": "H-28G Evrim Tareti",
+	"sampiyonlar.sampiyon.disli_profesor.yetenek.0.aciklama": "Taret kiti harcayarak (en çok 3; 20 sn'de bir dolar) nişan noktasına taret kurarsın (en çok 3 taret, 4.'sü en eskisini söker). Taret 7-23 (+%%35 YG) büyü vurur, saniyede %%1,1 dolan ışını 40-120 (+%%55 YG) büyü verir; senden uzun süre uzak kalırsa uyur. Vurduğun düşmanı önce vurur. (1 sn)",
+	"sampiyonlar.sampiyon.disli_profesor.yetenek.1": "Hextech Mikro Roketler",
+	"sampiyonlar.sampiyon.disli_profesor.yetenek.1.aciklama": "Nişan yönüne yelpaze hâlinde 5 roket atarsın: ilk roket 50-150 (+%%55 YG), aynı hedefe sonrakiler 10-30 (+%%12 YG) büyü (minyona 30-90). Şampiyona her roket yakındaki taretlerin ışınını %%20 doldurur. (11-7 sn)",
+	"sampiyonlar.sampiyon.disli_profesor.yetenek.2": "CH-2 Elektron Bombası",
+	"sampiyonlar.sampiyon.disli_profesor.yetenek.2.aciklama": "Nişan noktasına şimşek bombası atarsın: 60-220 (+%%60 YG) büyü, 2 sn %%35 yavaşlatma, ortadakilere 1,5 sn sersemletme. Şampiyona isabet yakındaki taretlerin ışınını doldurur. (11 sn)",
+	"sampiyonlar.sampiyon.disli_profesor.yetenek.3": "GELİŞTİR!!!",
+	"sampiyonlar.sampiyon.disli_profesor.yetenek.3.aciklama": "Sonraki yeteneğin güçlenir ve mana harcamaz: Üstün Taret (8 sn, şampiyon öncelikli, yavaşlatan ağır atış), Roket Sağanağı (4 dalga × 5 roket), Seken Bomba (3 kez patlar). Tekrar basarsan vazgeçersin. (100-70 sn)",
+	"sampiyonlar.yuk.disli_profesor": "⚙ %s/3"
+}

@@ -2,6 +2,7 @@
 Icerik setinin hazir haritasini (lol: indirilen haritalar/sr) moda gomulecek tek bir pakete cevirir.
 
   python araclar/harita_paketle.py --icerik=lol
+  python araclar/harita_paketle.py --harita=aram       ek harita (Ar-Ge 26): harita_aram.json -> aram.bin + maske_aram.bin
 
 Girdi klasoru, paket alani ve cikti adi setin harita tanimindan (icerik/<set>/main/resources/data/sampiyonlar/vadi_haritasi/
 harita.json -> "arac", "paket"). lol ciktisi: icerik/lol/.../vadi_haritasi/sr.bin (gitignore'da; harita ucuncu kisinin eseri).

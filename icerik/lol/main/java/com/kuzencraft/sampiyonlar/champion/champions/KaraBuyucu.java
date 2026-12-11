@@ -95,7 +95,7 @@ public class KaraBuyucu extends Champion {
 	}
 
 	public KaraBuyucu() {
-		super("kara_buyucu", "Kara Büyücü");
+		super("kara_buyucu", "Veigar");
 	}
 
 	static final class Veri {
@@ -132,7 +132,7 @@ public class KaraBuyucu extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Fesat Küresi", "Kara Göktaşı", "Çekim Kafesi", "Bitmeyen Garez"};
+		return new String[] {"Kötücül Darbe", "Karanlık Madde", "Olay Ufku", "İlkel Patlama"};
 	}
 
 	@Override
@@ -152,7 +152,7 @@ public class KaraBuyucu extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Biriken Kin",
+		return new String[] {"Sınırsız Kötülük",
 				"Yeteneklerinin vurduğu her rakip şampiyon +1 Güç, şampiyon öldürmek +5 verir. "
 						+ "Her Güç +1 yetenek gücü (YG) ve hiç kaybolmaz."};
 	}
@@ -365,7 +365,7 @@ public class KaraBuyucu extends Champion {
 
 	private boolean ilkelPatlama(ServerPlayer oyuncu, PlayerState durum) {
 		double menzil = durum.blok(PATLAMA, "menzil");
-		// LoL Kara Büyücü R: yalnız düşman şampiyona (kullanıcı geri bildirimi 21 Kasım, madde 17); minyona/canavara atılmaz, harcanmaz
+		// LoL Veigar R: yalnız düşman şampiyona (kullanıcı geri bildirimi 21 Kasım, madde 17); minyona/canavara atılmaz, harcanmaz
 		LivingEntity hedef = Hedefleme.nisanAlinanSampiyon(oyuncu, menzil);
 		if (hedef == null) {
 			oyuncu.sendOverlayMessage(Component.translatable("sampiyonlar.mesaj.nisangahta_dusman_yok", com.kuzencraft.sampiyonlar.Ceviri.yetenekAdi(this, 3)));

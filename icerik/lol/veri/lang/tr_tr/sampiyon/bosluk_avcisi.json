@@ -1,0 +1,22 @@
+{
+	"sampiyonlar.evrim.bosluk_avcisi.0": "Gelişmiş Keskin Pençe",
+	"sampiyonlar.evrim.bosluk_avcisi.0.aciklama": "Normal vuruş ve Yarık Pençe menzili +50 birim; yalnız hedefe vuran Yarık Pençe beklemesinin %%45'ini geri verir.",
+	"sampiyonlar.evrim.bosluk_avcisi.1": "Gelişmiş Diken Sıraları",
+	"sampiyonlar.evrim.bosluk_avcisi.1.aciklama": "Diken Atışı konide üç diken atar; vurulanlar 2 sn %%40 (yalnızsa %%60) yavaşlar, şampiyonlar 2,25 sn görünür olur.",
+	"sampiyonlar.evrim.bosluk_avcisi.2": "Gelişmiş Kanatlar",
+	"sampiyonlar.evrim.bosluk_avcisi.2.aciklama": "Av Sıçrayışı'nın menzili 1000 olur; şampiyon katılımında beklemesi sıfırlanır.",
+	"sampiyonlar.evrim.bosluk_avcisi.3": "Gelişmiş Adaptif Gizlenme",
+	"sampiyonlar.evrim.bosluk_avcisi.3.aciklama": "Gölge Kılığı'nın görünmezliği 2 sn olur ve pencerede toplam üç kez kullanılır.",
+	"sampiyonlar.sampiyon.bosluk_avcisi": "Kha'Zix",
+	"sampiyonlar.sampiyon.bosluk_avcisi.pasif": "Görünmez Tehdit",
+	"sampiyonlar.sampiyon.bosluk_avcisi.pasif.aciklama": "Rakip seni göremez olunca (ya da Gölge Kılığı'yla) rakip şampiyona sonraki vuruşun 22-141 (+%%50 bonus SG) ek büyü hasarı verir ve 2 sn %%25 yavaşlatır.",
+	"sampiyonlar.sampiyon.bosluk_avcisi.rol": "Orman · Suikastçı",
+	"sampiyonlar.sampiyon.bosluk_avcisi.yetenek.0": "Korkularından Beslen",
+	"sampiyonlar.sampiyon.bosluk_avcisi.yetenek.0.aciklama": "Yakındaki hedefe pençe: 80-180 (+%%105 bonus SG) fiziksel. Hedefin yakınında kendi dostu yoksa (yalnız) hasar ×2,1. Evrim: vuruş ve pençe menzili artar, yalnız hedefe beklemenin %%45'i geri gelir. (4 sn)",
+	"sampiyonlar.sampiyon.bosluk_avcisi.yetenek.1": "Hiçlik Dikenleri",
+	"sampiyonlar.sampiyon.bosluk_avcisi.yetenek.1.aciklama": "Diken fırlatırsın; ilk birimde patlar: 75-195 (+%%100 bonus SG) fiziksel. Patlamanın içindeysen 55-135 (+%%50 YG) iyileşirsin. Evrim: konide üç diken, %%40 yavaşlatma (yalnıza %%60), vurulan şampiyon 2,25 sn görünür. (9 sn)",
+	"sampiyonlar.sampiyon.bosluk_avcisi.yetenek.2": "Çullan",
+	"sampiyonlar.sampiyon.bosluk_avcisi.yetenek.2.aciklama": "Bir noktaya sıçrarsın; inişte çevreye 65-205 (+%%40 bonus SG) fiziksel. Evrim: menzil 1000 olur, şampiyon katılımında bekleme sıfırlanır. (20-12 sn)",
+	"sampiyonlar.sampiyon.bosluk_avcisi.yetenek.3": "Hiçlik Saldırısı",
+	"sampiyonlar.sampiyon.bosluk_avcisi.yetenek.3.aciklama": "1,25 sn görünmez olur, %%40 hızlanırsın; Pusu İçgüdüsü hazırlanır. 12 sn içinde bir kez daha kullanılır. 6/11/16. seviyede (her derece) bir yeteneğini evrimleştirebilirsin (Y). Evrim: görünmezlik 2 sn, toplam üç kullanım. (100-70 sn)"
+}

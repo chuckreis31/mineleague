@@ -197,7 +197,7 @@ final class BotTakas {
 	private static double rakipMenzili(ServerPlayer p) {
 		PlayerState ps = AbilityManager.durum(p);
 		if (ps == null || ps.statlar == null) return 3;
-		return Math.max(OtomatikSaldiri.temelMenzil(ps.statlar), ps.statlar.veri.yakin() ? 2.6 : 0);
+		return Math.max(OtomatikSaldiri.temelMenzil(ps.statlar), ps.statlar.yakin() ? 2.6 : 0);
 	}
 
 	/** Rakip kulesinin menzilinde ve altında onu oyalayacak minyonu yok (dalınmaz / orada takas edilmez). */

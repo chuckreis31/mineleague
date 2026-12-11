@@ -31,7 +31,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Bulut Maymunu (Bulut Maymunu esinli): bulut üstünde gezen, taş derili, asalı hilebaz savaşçı.
+ * Bulut Maymunu (Wukong esinli): bulut üstünde gezen, taş derili, asalı hilebaz savaşçı.
  * <ul>
  *   <li>Pasif – Taş Deri: bonus zırh ve can yenilenmesi; şampiyona/canavara hasar verdikçe yığın (en çok 5), her yığın etkiyi
  *       bir kat daha artırır.</li>
@@ -58,7 +58,7 @@ public class BulutMaymunu extends Champion {
 	private static final String KOPYA = "bm_w";
 
 	public BulutMaymunu() {
-		super("bulut_maymunu", "Bulut Maymunu");
+		super("bulut_maymunu", "Wukong");
 	}
 
 	static final class Veri {
@@ -89,7 +89,7 @@ public class BulutMaymunu extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Uzayan Asa", "Hayalet İkiz", "Bulut Sıçrayışı", "Asa Fırtınası"};
+		return new String[] {"Ezici Darbe", "Savaşçı Hilekâr", "Bulut Darbesi", "Kasırga"};
 	}
 
 	@Override
@@ -99,7 +99,7 @@ public class BulutMaymunu extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Sertleşmiş Kürk",
+		return new String[] {"Taş Deri",
 				"4,5-10 bonus zırh ve 5 sn'de azami canının %0,35'i kadar yenilenme. Şampiyona ya da canavara hasar verince 5 sn yığın "
 						+ "kazanırsın (en çok 5); her yığın bu etkiyi bir kat daha artırır."};
 	}

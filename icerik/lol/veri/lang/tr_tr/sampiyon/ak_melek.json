@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.ak_melek": "Ak Melek",
+	"sampiyonlar.sampiyon.ak_melek": "Kayle",
 	"sampiyonlar.sampiyon.ak_melek.rol": "Büyücü · Dövüşçü (Orta · Üst)",
-	"sampiyonlar.sampiyon.ak_melek.yetenek.0": "Gökte Dövülmüş Kılıç",
-	"sampiyonlar.sampiyon.ak_melek.yetenek.1": "Lütuf Kanatları",
-	"sampiyonlar.sampiyon.ak_melek.yetenek.2": "Kutsal Közler",
-	"sampiyonlar.sampiyon.ak_melek.yetenek.3": "Kılıçlar Sığınağı",
+	"sampiyonlar.sampiyon.ak_melek.yetenek.0": "Işık Patlaması",
+	"sampiyonlar.sampiyon.ak_melek.yetenek.1": "Göksel Lütuf",
+	"sampiyonlar.sampiyon.ak_melek.yetenek.2": "Yıldız Ateşi Kılıcı",
+	"sampiyonlar.sampiyon.ak_melek.yetenek.3": "İlahi Yargı",
 	"sampiyonlar.sampiyon.ak_melek.yetenek.0.aciklama": "Önüne ışık kılıcı atarsın: ilk düşmanda genişler, çevresindeki bütün düşmanlar 60-180 (+%%60 bonus SG +%%50 YG) büyü alır, 2 sn %%25-45 yavaşlar, zırhı ve büyü direnci 4 sn %%15 düşer. (10-8 sn)",
 	"sampiyonlar.sampiyon.ak_melek.yetenek.1.aciklama": "Nişangahtaki dostu (yoksa yakındaki canı en düşük dostu) ve kendini 55-155 (+%%25 YG) iyileştirirsin; ikiniz 2 sn %%24-40 (+100 YG başına %%8) hızlanırsınız. (15 sn)",
 	"sampiyonlar.sampiyon.ak_melek.yetenek.2.aciklama": "Vuruşların 15-35 (+%%10 bonus SG +%%20 YG) ek büyü verir. Etkin: 6 sn içindeki sonraki vuruşun hedefin eksik canının %%8-10'u (+100 YG başına %%1,5) büyü hasarı verir (canavarlara en çok 400); 6. seviyeden önce menzili 525. (8-6 sn)",
 	"sampiyonlar.sampiyon.ak_melek.yetenek.3.aciklama": "Nişangahtaki dostu (yoksa kendini) 2,5 sn ölümsüz kılarsın; süre sonunda çevresine kılıçlar yağar: 200-400 (+%%100 bonus SG +%%70 YG) büyü. (140-80 sn)",
-	"sampiyonlar.sampiyon.ak_melek.pasif": "Yükselen Şevk",
+	"sampiyonlar.sampiyon.ak_melek.pasif": "İlahi Yükseliş",
 	"sampiyonlar.sampiyon.ak_melek.pasif.aciklama": "Her vuruş 5 sn'lik bir Gayret yığını verir (en çok 5): yığın başına %%6 saldırı hızı, 5 yığında %%10 hareket hızı. 6. seviye: menzil 525 (uzak saldırı). 11. seviye: 5 yığındayken vuruşların ileri 20-41 (+%%10 bonus SG +%%25 YG) büyü hasarlı alev dalgası atar. 16. seviye: menzil 625 ve Gayret hep dolu."
 }

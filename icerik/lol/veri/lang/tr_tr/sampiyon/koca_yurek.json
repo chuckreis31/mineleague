@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.koca_yurek": "Koca Yürek",
+	"sampiyonlar.sampiyon.koca_yurek": "Braum",
 	"sampiyonlar.sampiyon.koca_yurek.rol": "Destek · Tank",
-	"sampiyonlar.sampiyon.koca_yurek.yetenek.0": "Buz Fırlatışı",
-	"sampiyonlar.sampiyon.koca_yurek.yetenek.1": "Omuz Omuza",
-	"sampiyonlar.sampiyon.koca_yurek.yetenek.2": "Demir Kapı",
-	"sampiyonlar.sampiyon.koca_yurek.yetenek.3": "Parçalanan Tundra",
+	"sampiyonlar.sampiyon.koca_yurek.yetenek.0": "Kış Isırığı",
+	"sampiyonlar.sampiyon.koca_yurek.yetenek.1": "Arkamda Dur",
+	"sampiyonlar.sampiyon.koca_yurek.yetenek.2": "Kırılmaz",
+	"sampiyonlar.sampiyon.koca_yurek.yetenek.3": "Buzul Yarığı",
 	"sampiyonlar.sampiyon.koca_yurek.yetenek.0.aciklama": "Önüne buz fırlatırsın: ilk düşmana 75-255 (+azami canının %%2,5'i) büyü; %%70 yavaşlatma (2 sn'de azalır) ve bir Gümleyen Yumruklar yığını. (8-6 sn)",
 	"sampiyonlar.sampiyon.koca_yurek.yetenek.1.aciklama": "Nişangahtaki dosta atılır, en yakın düşman şampiyonla onun arasına inersin. 3 sn dosta 20-40 (+bonus zırh/büyü direncinin %%12'si), sana 20-40 (+%%36) zırh ve büyü direnci. (12-8 sn)",
 	"sampiyonlar.sampiyon.koca_yurek.yetenek.2.aciklama": "3-4 sn kalkanını baktığın yöne kaldırırsın: önden gelen düşman mermileri kalkanda durur, önden gelen ilk şampiyon hasarı yok olur, sonrakiler %%35-55 azalır. %%10 hareket hızı. (16-8 sn)",
 	"sampiyonlar.sampiyon.koca_yurek.yetenek.3.aciklama": "Yarım saniye sonra önündeki yeri yararsın: yoldaki düşmanlar 150-350 (+%%60 YG) büyü alır ve havaya kalkar (ilk şampiyon uzaklığa göre 0,6-2 sn, diğerleri 0,6 sn). Yarık 4 sn %%40-60 yavaşlatan buz alanı bırakır. (130-100 sn)",
-	"sampiyonlar.sampiyon.koca_yurek.pasif": "Gümleyen Yumruklar",
+	"sampiyonlar.sampiyon.koca_yurek.pasif": "Sarsıcı Darbeler",
 	"sampiyonlar.sampiyon.koca_yurek.pasif.aciklama": "Vuruşların ve Buz Fırlatışı hedefe yığın koyar (4 sn); dostların vuruşları da yığın ekler. 4. yığında hedef 26-196 büyü alır ve 1,25-1,75 sn sersemler; sonra 8-4 sn bağışıktır, bu sürede vuruşların %%40'ı kadar ek büyü verir."
 }

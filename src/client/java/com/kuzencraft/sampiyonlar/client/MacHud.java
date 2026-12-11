@@ -14,6 +14,8 @@ import net.minecraft.client.resources.language.I18n;
  */
 public class MacHud implements HudElement {
 	public static volatile MacPayload durum = MacPayload.BOS;
+	/** Bu karede üstteki parçaların (sağ üst şerit, Nexus çubukları, objektif şeridi) alt kenarı: izleyici şeridi altına çizilir. */
+	public static int ustBitis = 16;
 
 	private static final int MAVI = 0xFF4A8AFF, KIRMIZI = 0xFFFF4A4A, ALTIN = 0xFFFFD060, BEYAZ = 0xFFFFFFFF;
 
@@ -41,6 +43,7 @@ public class MacHud implements HudElement {
 		if (d.asama() == 0 || mc.player == null || !Gorus.macBenim()) return;
 		Font f = mc.font;
 		int orta = g.guiWidth() / 2;
+		ustBitis = 16; // sağ üst şeridin altı
 		boolean benMavi = TakimRengi.benim() != 1;
 		int dostSkor = benMavi ? d.maviSkor() : d.kirmiziSkor(), rakipSkor = benMavi ? d.kirmiziSkor() : d.maviSkor();
 
@@ -83,7 +86,8 @@ public class MacHud implements HudElement {
 			nexusCubugu(g, f, "Nexus", benMavi ? d.maviNexus() : d.kirmiziNexus(), orta - 3 - 80, ny, MAVI);
 			nexusCubugu(g, f, "Nexus", benMavi ? d.kirmiziNexus() : d.maviNexus(), orta + 3, ny, KIRMIZI);
 			// Objektif zamanlayıcıları (ejderha, Baron, ...): Nexus çubuklarının altında kısa hâli; Tab'da ayrıntılı
-			if (d.asama() == 2) ObjektifHud.ustSerit(g, f, orta, ny + 11);
+			int obj = d.asama() == 2 ? ObjektifHud.ustSerit(g, f, orta, ny + 11) : 0;
+			ustBitis = Math.max(ustBitis, ny + 11 + obj); // izleyici şeridi bunun altına (Ar-Ge 23 A15)
 		} else if (d.asama() == 1) {
 			String s = I18n.get("sampiyonlar.hud.secim", d.kalanSn());
 			g.text(f, s, orta - f.width(s) / 2, 6, ALTIN, true);

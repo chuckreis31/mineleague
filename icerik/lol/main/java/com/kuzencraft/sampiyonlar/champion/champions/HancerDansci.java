@@ -32,7 +32,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Hançer Dansçısı (Hançer Dansçısı esinli): yere düşen hançerleri toplayarak dönen, öldürdükçe yetenekleri yenilenen suikastçı.
+ * Hançer Dansçısı (Katarina esinli): yere düşen hançerleri toplayarak dönen, öldürdükçe yetenekleri yenilenen suikastçı.
  * <ul>
  *   <li>Z – Seken Bıçak: hedefe hançer fırlatır, 2 düşmana daha seker; hançer ilk hedefin arkasına düşer.</li>
  *   <li>X – Hazırlık: havaya hançer atar (1,25 sn sonra olduğun yere düşer), hızlanırsın.</li>
@@ -47,7 +47,7 @@ import net.minecraft.world.phys.Vec3;
 @StilAraligi(1400)
 public class HancerDansci extends Champion {
 	// Görsel stiller (1400-1499; çizimleri istemcide client/efekt/stil/HancerDansciEfektleri)
-	// Hançer Dansçısı (Hançer Dansçısı esinli; kızıl-çelik)
+	// Hançer Dansçısı (Katarina esinli; kızıl-çelik)
 	public static final int STIL_HD_HANCER = 1401;      // dönerek uçan hançer (mermi)
 	public static final int STIL_HD_UYARI = 1402;       // hançerin düşeceği yer: daralan kızıl halka (yer)
 	public static final int STIL_HD_YERDE = 1403;       // yerde duran hançer: dikey bıçak + nabız halkası (yer)
@@ -61,7 +61,7 @@ public class HancerDansci extends Champion {
 	public static final int ANIM_DONUS = 0;
 
 	public HancerDansci() {
-		super("hancer_dansci", "Hançer Dansçısı");
+		super("hancer_dansci", "Katarina");
 	}
 
 	/** Yerdeki (ya da havada düşmekte olan) bir hançer. */
@@ -96,7 +96,7 @@ public class HancerDansci extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Fırlayan Çelik", "Hokkabaz Adımı", "Anlık Adım", "Kızıl Kasırga"};
+		return new String[] {"Seken Bıçak", "Hazırlık", "Şunpo", "Ölüm Lotusu"};
 	}
 
 	@Override
@@ -106,7 +106,7 @@ public class HancerDansci extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Bıçak Hasadı",
+		return new String[] {"Doymazlık",
 				"Yerdeki hançerinin üstünden geçince alırsın: çevrendeki düşmanlara 68-240 (+%60 bonus SG, +%70-100 YG) büyü hasarı, Anlık Adım'ın "
 						+ "beklemesi %78-96 kısalır. Şampiyon katılımı bütün yetenek beklemelerini 15 sn azaltır."};
 	}

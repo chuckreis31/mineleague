@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 
 /**
  * Alt orta HUD'un ortak yerleşimi (LoL'deki alt panel düzeni; çizimler özgün): solda istatistik kutusu (maçta, {@link IstatistikHud}), portre + seviye + TP, ortada
- * ana rün + 4 yetenek + 2 sihirdar büyüsü ve altında can/mana çubukları, sağda 6 eşya + totem ve altın.
+ * ana rün + şampiyon pasifi + 4 yetenek + 2 sihirdar büyüsü ve altında can/mana çubukları, sağda 6 eşya + totem ve altın.
  * <p>
  * Bütün parçalar (YetenekHud, StatHud, BuyuHud, RunHud, EsyaHud) aynı yerel koordinatlarda çizer: {@link #ac} panelin
  * sol üst köşesine taşır ve ölçekler; ölçek ekran genişliğine göre küçülür ki minimap ve dar pencerelerde çakışmasın.
@@ -26,7 +26,9 @@ public class AltPanel implements HudElement {
 	public static final int ANA_X = 40;
 	public static final int UST = 5;
 	public static final int RUN = 16, RUN_X = ANA_X + 4, RUN_Y = UST + 3;
-	public static final int YETENEK = 22, YETENEK_ARA = 24, YETENEK_X = RUN_X + RUN + 3;
+	/** Şampiyon pasifi (Ar-Ge 23 A7; LoL'deki gibi Q'nun solunda, ana rün onun soluna kaydı). */
+	public static final int PASIF = 18, PASIF_X = RUN_X + RUN + 3, PASIF_Y = UST + 2;
+	public static final int YETENEK = 22, YETENEK_ARA = 24, YETENEK_X = PASIF_X + PASIF + 3;
 	public static final int BUYU = 18, BUYU_ARA = 20, BUYU_X = YETENEK_X + 4 * YETENEK_ARA + 2, BUYU_Y = UST + 2;
 	public static final int ANA_SAG = BUYU_X + 2 * BUYU_ARA + 2;
 	public static final int CUBUK_X = ANA_X + 4, CUBUK_W = ANA_SAG - 4 - CUBUK_X;
@@ -117,8 +119,10 @@ public class AltPanel implements HudElement {
 	public static int ust(int w, int h) {
 		if (!gorunur()) return h - 22 - 27;
 		Yer y = yer(w, h);
-		// Seviye atlama yazısı ve okları panelin 22 birim üstüne kadar çıkar
-		return (int) Math.floor(y.y() - (SampiyonlarClient.stat.puan() > 0 ? 24 : 12) * y.olcek());
+		// Seviye atlama yazısı ve okları panelin 22 birim üstüne kadar çıkar; etki çubuğu (EtkiHud) 14 birim
+		int ust = SampiyonlarClient.stat.puan() > 0 ? 24 : 12;
+		if (EtkiHud.gorunur()) ust = Math.max(ust, 1 - EtkiHud.Y);
+		return (int) Math.floor(y.y() - ust * y.olcek());
 	}
 
 	// --- Ortak çizim yardımcıları ---

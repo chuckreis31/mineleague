@@ -4,7 +4,7 @@
   "_mcKlipSuresi": "3B model klipleri (düz vuruş klibinin süresi saldırı aralığından, buradaki yalnız yedek; client/model/sampiyon/GunesMuhafiziModeli), saniye. kalkan_kaldirma Q; kalkan_darbesi Q'nun güçlenen vuruşu (ozel, vuruş 0,3'te); kalkan_siperi W; kilic_firlatma E (fırlatış 0,3'te); goge_isaret: kılıç 0,625'te iner (× 1,0 = 0,625 sn = R gecikme).",
   "mcKlipSuresi": {"kalkan_kaldirma": 0.6, "kalkan_darbesi": 0.6, "kalkan_siperi": 0.8, "kilic_firlatma": 0.6, "goge_isaret": 1.0, "ters_kesis": 0.6},
   "can": [646, 101], "canYenileme": [8.5, 0.85], "mana": [302, 40], "manaYenileme": [6, 0.8],
-  "zirh": [43, 4.8], "buyuDirenci": [32, 2.05], "saldiriGucu": [60, 3],
+  "zirh": [38, 4.8], "buyuDirenci": [32, 2.05], "saldiriGucu": [60, 3],
   "saldiriHizi": 0.625, "saldiriHiziOrani": 0.625, "saldiriHiziArtisi": 2.9, "menzil": 125, "hareketHizi": 335,
   "pasif": {"hasarSv1": 32, "hasarSv18": 151, "sure": 2.5},
   "yetenekler": [

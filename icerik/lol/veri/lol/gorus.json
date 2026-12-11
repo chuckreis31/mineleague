@@ -34,5 +34,19 @@
     "kalanAciga": 2,
     "siluetAraligi": 0.5
   },
+  "uzakGorus": {
+    "seviye": 9,
+    "menzil": 4000,
+    "can": 1,
+    "gorus": 500,
+    "ilkGorus": 800,
+    "ilkSure": 2,
+    "uyariGorus": 800,
+    "uyariSure": 3,
+    "dolumMaks": 198,
+    "dolumMin": 99,
+    "sarj": 1,
+    "odul": 15
+  },
   "gorunmezlik": {}
 }

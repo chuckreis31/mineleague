@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.bosluk_kahini": "Malzahar",
+	"sampiyonlar.sampiyon.bosluk_kahini.rol": "Mage · Controller",
+	"sampiyonlar.sampiyon.bosluk_kahini.yetenek.0": "Call of the Void",
+	"sampiyonlar.sampiyon.bosluk_kahini.yetenek.1": "Void Swarm",
+	"sampiyonlar.sampiyon.bosluk_kahini.yetenek.2": "Malefic Visions",
+	"sampiyonlar.sampiyon.bosluk_kahini.yetenek.3": "Nether Grasp",
+	"sampiyonlar.sampiyon.bosluk_kahini.yetenek.0.aciklama": "Open two portals at the target point, perpendicular to your view; after 0.4 s, enemies between them take 70-210 (+55%% AP) magic damage and are silenced for 1-2 s. (6 s)",
+	"sampiyonlar.sampiyon.bosluk_kahini.yetenek.1.aciklama": "Each ability cast grants a stack (max 2). Summon 1 + stacks Voidlings (0.5 s apart, 8-10 s): their attacks deal 5-64.5 + 12-20 (+40%% bonus AD) (+20%% AP) magic; triple against minions. They prioritise targets afflicted by Malefic Visions or Nether Grasp. (8 s)",
+	"sampiyonlar.sampiyon.bosluk_kahini.yetenek.2.aciklama": "Deal 80-220 (+80%% AP) magic damage to the target enemy over 4 s. If it dies, the visions spread to the nearest enemy and you restore 2%% of your maximum mana; executes minions below 10-30 health. Call of the Void and Nether Grasp refresh its duration. (11-7 s)",
+	"sampiyonlar.sampiyon.bosluk_kahini.yetenek.3.aciklama": "Suppress an enemy champion for 2.5 s while channelling: 125-275 (+80%% AP) magic. A Null Zone opens at its location for 5 s: 2-4%% (+0.5%% per 100 AP) of maximum health as magic damage per second. (140-80 s)",
+	"sampiyonlar.sampiyon.bosluk_kahini.pasif": "Void Shift",
+	"sampiyonlar.sampiyon.bosluk_kahini.pasif.aciklama": "While ready, take 90%% less damage from non-minion sources and ignore crowd control; it fades 0.25 s after the first hit or blocked crowd control. Recharges after 30-12 s (based on level) without taking non-minion damage.",
+	"sampiyonlar.yuk.bosluk_kahini": "Swarm stacks: %s"
+}

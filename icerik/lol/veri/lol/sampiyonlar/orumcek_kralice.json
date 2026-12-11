@@ -1,0 +1,252 @@
+{
+  "roller": [
+    "orman"
+  ],
+  "kaynak": "MANA",
+  "mcKlipSuresi": {
+    "ok_ip": 0.9
+  },
+  "ultiSeviyeleri": [
+    1,
+    6,
+    11,
+    16
+  ],
+  "can": [
+    620,
+    109
+  ],
+  "canYenileme": [
+    5.5,
+    0.6
+  ],
+  "mana": [
+    324,
+    50
+  ],
+  "manaYenileme": [
+    6,
+    0.8
+  ],
+  "zirh": [
+    30,
+    4.5
+  ],
+  "buyuDirenci": [
+    30,
+    1.3
+  ],
+  "saldiriGucu": [
+    55,
+    3
+  ],
+  "saldiriHizi": 0.625,
+  "saldiriHiziOrani": 0.625,
+  "saldiriHiziArtisi": 1.75,
+  "menzil": 550,
+  "orumcekMenzil": 125,
+  "hareketHizi": 330,
+  "pasif": {
+    "yavruSinir": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "vurusHasar": [
+      14,
+      24,
+      34,
+      44
+    ],
+    "vurusApOrani": 0.15,
+    "iyilesme": [
+      6,
+      8,
+      10,
+      12
+    ],
+    "iyilesmeApOrani": 0.08,
+    "yavruCan": [
+      85,
+      390
+    ],
+    "yavruHasar": [
+      10,
+      20,
+      30,
+      40
+    ],
+    "yavruApOrani": 0.15,
+    "yavruSaldiriHizi": 0.665,
+    "yavruMenzil": 100,
+    "yavruZirh": [
+      30,
+      50,
+      70,
+      90
+    ],
+    "yavruBd": [
+      50,
+      70,
+      90,
+      110
+    ],
+    "yavruHiz": 350,
+    "orumcekHizi": 25,
+    "mcYavruOlcek": 0.3
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "bekleme": 6,
+      "gecikme": 0.25,
+      "menzil": 575,
+      "hiz": 2200,
+      "hasar": [
+        40,
+        70,
+        100,
+        130,
+        160
+      ],
+      "yuzde": 0.04,
+      "yuzdeApOrani": 0.0003,
+      "canavarSinir": [
+        65,
+        85,
+        105,
+        125,
+        145
+      ],
+      "canavarApOrani": 0.9
+    },
+    {
+      "ad": "W",
+      "mana": [
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "bekleme": 12,
+      "gecikme": 0.125,
+      "menzil": 950,
+      "carpisma": 150,
+      "yaricap": 275,
+      "arama": 550,
+      "sure": 3,
+      "hasar": [
+        60,
+        100,
+        140,
+        180,
+        220
+      ],
+      "apOrani": 0.75,
+      "mcHiz": 0.45
+    },
+    {
+      "ad": "E",
+      "mana": 50,
+      "bekleme": [
+        12,
+        11.5,
+        11,
+        10.5,
+        10
+      ],
+      "gecikme": 0.25,
+      "menzil": 1100,
+      "genislik": 110,
+      "hiz": 1600,
+      "sersem": [
+        1.6,
+        1.8,
+        2,
+        2.2,
+        2.4
+      ]
+    },
+    {
+      "ad": "R",
+      "mana": 0,
+      "bekleme": 3
+    },
+    {
+      "ad": "Q2",
+      "mana": 0,
+      "bekleme": 6,
+      "menzil": 475,
+      "hasar": [
+        50,
+        80,
+        110,
+        140,
+        170
+      ],
+      "yuzde": 0.08,
+      "yuzdeApOrani": 0.0003,
+      "canavarSinir": [
+        65,
+        85,
+        105,
+        125,
+        145
+      ],
+      "canavarApOrani": 0.9,
+      "mcHiz": 1.2
+    },
+    {
+      "ad": "W2",
+      "mana": 0,
+      "bekleme": 6,
+      "sure": 3,
+      "saldiriHizi": [
+        0.7,
+        0.85,
+        1.0,
+        1.15,
+        1.3
+      ],
+      "yavruPasif": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25
+      ]
+    },
+    {
+      "ad": "E2",
+      "mana": 0,
+      "bekleme": [
+        22,
+        21,
+        20,
+        19,
+        18
+      ],
+      "yukselme": 0.6,
+      "sure": 1.95,
+      "menzil": 825,
+      "guclenme": [
+        0.4,
+        0.55,
+        0.7,
+        0.85,
+        1.0
+      ],
+      "guclenmeSure": 5,
+      "mcYukseklik": 3
+    }
+  ]
+}

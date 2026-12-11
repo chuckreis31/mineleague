@@ -26,7 +26,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Kanlı Balta (Kanlı Balta esinli): dev baltasıyla düşmanlarını kanatan, kanayan hedefleri infaz eden savaş lordu.
+ * Kanlı Balta (Darius esinli): dev baltasıyla düşmanlarını kanatan, kanayan hedefleri infaz eden savaş lordu.
  * <ul>
  *   <li>Z – Kıyım: 0,75 sn sonra baltayı çevresinde savurur: dış halkadakiler 50-170 (+%100-140 SG) fiziksel ve kanar, iç
  *       halkadakiler %35. Bıçağın vurduğu her şampiyon/büyük canavar için eksik canının %17'si (en çok 3) kadar iyileşirsin.</li>
@@ -63,7 +63,7 @@ public class KanliBalta extends Champion {
 	public static final String KANAMA = "kb_kanama";
 
 	public KanliBalta() {
-		super("kanli_balta", "Kanlı Balta");
+		super("kanli_balta", "Darius");
 	}
 
 	static final class Veri {
@@ -90,7 +90,7 @@ public class KanliBalta extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Biçen Çember", "Topallatan Darbe", "Balta Kancası", "Son Savuruş"};
+		return new String[] {"Kıyım", "Sakatlayan Vuruş", "Yakalama", "Nox Giyotini"};
 	}
 
 	@Override
@@ -100,7 +100,7 @@ public class KanliBalta extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Sızan Yara",
+		return new String[] {"Kanama",
 				"Vuruşların ve hasar veren yeteneklerin 5 sn kanatır (en çok 5 yığın): 1,25 sn'de bir yığın başı 3,25-7,5 (+%7,5 bonus SG) "
 						+ "fiziksel. Bir şampiyonu 5 yığına ulaştırınca Kan Kızgınlığı: 5 sn +30-230 SG ve her vuruşun doğrudan 5 yığın."};
 	}
@@ -157,7 +157,7 @@ public class KanliBalta extends Champion {
 		return b;
 	}
 
-	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). R (wiki Kanlı Balta: "disabled while grounded or rooted even if Kanlı Balta is in the range in which he does not leap"). */
+	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). R (wiki Darius: "disabled while grounded or rooted even if Darius is in the range in which he does not leap"). */
 	@Override
 	public boolean hareketYetenegi(ServerPlayer oyuncu, PlayerState durum, int slot) {
 		return slot == GIYOTIN;

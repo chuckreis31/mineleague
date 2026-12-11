@@ -187,7 +187,7 @@ public final class Yerlesim {
 	 * ikisi de değilse null (ana dünyaya elle kurulmuş eski harita, özgün harita ya da hiç kurulum yok).
 	 */
 	public static VadiYerlesimi etkin(MinecraftServer server) {
-		return VadiNoktalari.get(server).alanYerlesimi();
+		return VadiNoktalari.alanYerlesimi(server); // yerleşim yalnız varsayılan haritayla (Ar-Ge 26 §2)
 	}
 
 	public static ServerLevel seviye(MinecraftServer server, VadiYerlesimi yer) {
@@ -307,6 +307,8 @@ public final class Yerlesim {
 		if (Mac.asama() != Mac.Asama.BEKLEME) return Ceviri.kod("sampiyonlar.yerlesim.macta");
 		if (Insaci.calisiyor()) return Ceviri.kod("sampiyonlar.yerlesim.suruyor", (int) (Insaci.ilerleme() * 100));
 		if (VadiHaritasi.kuruluyor() || HaritaOnarim.suruyor()) return Ceviri.kod("sampiyonlar.yerlesim.baska_is");
+		String secim = com.kuzencraft.sampiyonlar.mac.HaritaSecimi.yerlesimHatasi(server);
+		if (secim != null) return secim;
 		if (!com.kuzencraft.sampiyonlar.mac.HaritaTanimi.tanimli()) return Ceviri.kod("sampiyonlar.vadi.hazir_yok");
 		if (!VadiHaritasi.var()) return Ceviri.kod("sampiyonlar.yerlesim.paket_yok");
 		if (level.dimension() == VadiBoyutu.ANAHTAR) return Ceviri.kod("sampiyonlar.yerlesim.vadi_boyutu");
@@ -345,6 +347,8 @@ public final class Yerlesim {
 		ServerPlayer p = src.getPlayer();
 		String dil = KomutDili.dil(src);
 		if (p == null) return hata(src, Ceviri.kod("sampiyonlar.yerlesim.oyuncu_gerekli", komut(dil, "vadi yerlestir onay", "x y z")));
+		String secim = com.kuzencraft.sampiyonlar.mac.HaritaSecimi.yerlesimHatasi(src.getServer());
+		if (secim != null) return hata(src, secim);
 		if (!ServerPlayNetworking.canSend(p, KalipAcPayload.TYPE)) {
 			return hata(src, Ceviri.kod("sampiyonlar.yerlesim.kalip_yok", komut(dil, "vadi yerlestir", "~ ~ ~")));
 		}
@@ -433,6 +437,8 @@ public final class Yerlesim {
 		if (Mac.asama() != Mac.Asama.BEKLEME) return Ceviri.kod("sampiyonlar.yerlesim.macta");
 		if (Insaci.calisiyor()) return Ceviri.kod("sampiyonlar.yerlesim.suruyor", (int) (Insaci.ilerleme() * 100));
 		if (HaritaOnarim.suruyor()) return Ceviri.kod("sampiyonlar.yerlesim.baska_is");
+		String secim = com.kuzencraft.sampiyonlar.mac.HaritaSecimi.yerlesimHatasi(server);
+		if (secim != null) return secim;
 		if (seviye(server, k.yerlesim()) == null) return Ceviri.kod("sampiyonlar.yerlesim.dunya_yok", k.dunya);
 		return null;
 	}

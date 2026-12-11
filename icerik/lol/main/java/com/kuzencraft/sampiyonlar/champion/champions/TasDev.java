@@ -60,7 +60,7 @@ public class TasDev extends Champion {
 	private static final double KONI_YARIM_ACI = Math.toRadians(45);
 
 	public TasDev() {
-		super("tas_dev", "Taş Dev");
+		super("tas_dev", "Malphite");
 	}
 
 	static final class Veri {
@@ -84,7 +84,7 @@ public class TasDev extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Kaya Fırlatışı", "Mermer Yumruklar", "Ezen Tepiş", "Heyelan Hücumu"};
+		return new String[] {"Sismik Parça", "Gök Gürültüsü", "Yer Darbesi", "Durdurulamaz Güç"};
 	}
 
 	@Override
@@ -104,7 +104,7 @@ public class TasDev extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Ana Kaya Derisi", "8/7/6 sn hasar almazsan en yüksek canının %10'u kadar taş kalkan oluşur."};
+		return new String[] {"Granit Kalkan", "8/7/6 sn hasar almazsan en yüksek canının %10'u kadar taş kalkan oluşur."};
 	}
 
 	@Override
@@ -128,7 +128,7 @@ public class TasDev extends Champion {
 		};
 	}
 
-	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). R atılma (wiki Taş Dev: Grounded Disabled). */
+	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). R atılma (wiki Malphite: Grounded Disabled). */
 	@Override
 	public boolean hareketYetenegi(ServerPlayer oyuncu, PlayerState durum, int slot) {
 		return slot == GUC;
@@ -270,7 +270,7 @@ public class TasDev extends Champion {
 		// LoL: atılma hızı 1500 + hareket hızının %100'ü (birim/sn)
 		double hareket = durum.statlar == null ? 0 : durum.statlar.hareketHizi();
 		double hiz = com.kuzencraft.sampiyonlar.stat.LolVeri.blok(durum.d(GUC, "hiz") + hareket) / 20;
-		// Wiki Taş Dev: "The dash cannot be deterred by crowd control" (Counters: Knockdown Not Interrupted): atılma boyunca
+		// Wiki Malphite: "The dash cannot be deterred by crowd control" (Counters: Knockdown Not Interrupted): atılma boyunca
 		// durdurulamaz, Sarsılmaz Duruş gibi kesiciler durdurmaz (AtilmaEngeli)
 		com.kuzencraft.sampiyonlar.champion.Durdurulamaz.ver(oyuncu, 21);
 		boolean basladi = Hareket.atil(oyuncu, m, hiz, 20, varan -> {
@@ -279,7 +279,7 @@ public class TasDev extends Champion {
 		}, p -> GorselEfekt.patlama(level, STIL_TD_HUCUM, p.add(0, 1, 0), 1.3, 10));
 		if (basladi) Hareket.kesilince(oyuncu, sebep -> {
 			com.kuzencraft.sampiyonlar.champion.Durdurulamaz.kaldir(oyuncu);
-			// Wiki: "If Taş Dev dies during his dash, the ability cancels"; durdurulup kaldığı yerde ise ("he halts and the
+			// Wiki: "If Malphite dies during his dash, the ability cancels"; durdurulup kaldığı yerde ise ("he halts and the
 			// ability instead affects enemies at the stopped location") etki orada olur. Süre dolup varamamak (duvar) da durmaktır.
 			if (sebep == Hareket.Kesilme.SURE || sebep == Hareket.Kesilme.DURDURMA) carp(oyuncu, durum, oyuncu.position(), r);
 		});
@@ -317,12 +317,7 @@ public class TasDev extends Champion {
 		if (v.gokSure > 0) v.gokSure--;
 		int sv = durum.statlar == null ? 18 : durum.statlar.seviye;
 		var pasif = com.kuzencraft.sampiyonlar.stat.LolVeri.get(id()).pasif;
-		// Granit Kalkan bekleme: "beklemeSeviye" eşiklerine göre (1-6: 8 sn, 7-12: 7 sn, 13-18: 6 sn)
-		int kademe = 0;
-		for (var e : pasif.dizi("beklemeSeviye")) {
-			if (sv >= e.getAsInt()) kademe++;
-		}
-		int gecikme = (int) Math.round(pasif.d("bekleme", kademe) * 20);
+		int gecikme = granitGecikmesi(durum);
 		boolean kalkanVar = oyuncu.getAbsorptionAmount() >= 0.1F;
 		com.kuzencraft.sampiyonlar.champion.ModelBayraklari.ayarla(oyuncu, BAYRAK_KABUK, kalkanVar);
 		// Gök Gürültüsü pasifi: zırh %10-30 (Granit Kalkan varken 3 katı)
@@ -344,5 +339,25 @@ public class TasDev extends Champion {
 	public int[] hudAktifSureler(PlayerState durum) {
 		Veri v = durum.veri();
 		return new int[] {0, v.gokSure, 0, 0};
+	}
+
+	/** Granit Kalkan'ın yeniden oluşma gecikmesi (tick): "beklemeSeviye" eşiklerine göre (1-6: 8 sn, 7-12: 7 sn, 13-18: 6 sn). */
+	private int granitGecikmesi(PlayerState durum) {
+		int sv = durum.statlar == null ? 18 : durum.statlar.seviye;
+		var pasif = com.kuzencraft.sampiyonlar.stat.LolVeri.get(id()).pasif;
+		int kademe = 0;
+		for (var e : pasif.dizi("beklemeSeviye")) {
+			if (sv >= e.getAsInt()) kademe++;
+		}
+		return (int) Math.round(pasif.d("bekleme", kademe) * 20);
+	}
+
+	/** Pasif yuvasının beklemesi (Ar-Ge 23 A17): {kalan, toplam} tick. */
+	@Override
+	public int[] pasifBeklemesi(ServerPlayer oyuncu, PlayerState durum) {
+		// Granit Kalkan: kalkan yokken yeniden oluşmasına kalan (hasar almadan geçmesi gereken süre)
+		if (!(durum.veri instanceof Veri v) || oyuncu.getAbsorptionAmount() >= 0.1F) return PASIF_BEKLEMESIZ;
+		int gecikme = granitGecikmesi(durum);
+		return kalanBekleme(v.sonHasarTick + gecikme, oyuncu.tickCount, gecikme);
 	}
 }

@@ -30,7 +30,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Ölmez Savaşçı (Ölmez Savaşçı esinli): kurt postu omuzluklu, dev çift elli kılıçlı kuzey savaşçısı; gözlerinde kızıl öfke.
+ * Ölmez Savaşçı (Tryndamere esinli): kurt postu omuzluklu, dev çift elli kılıçlı kuzey savaşçısı; gözlerinde kızıl öfke.
  * <ul>
  *   <li>Pasif – Savaş Öfkesi: kaynak Öfke (en çok 100). Vuruş 5, kritik 10, öldürme 10 Öfke; 8 sn savaşmazsan söner.
  *       Öfke kritik şansı verir (%0-50).</li>
@@ -55,7 +55,7 @@ public class OlmezSavasci extends Champion {
 	private static final int KAN = 0, KUKREME = 1, KESIK = 2, OFKE = 3;
 
 	public OlmezSavasci() {
-		super("olmez_savasci", "Ölmez Savaşçı");
+		super("olmez_savasci", "Tryndamere");
 		OlumEsigi.init();
 	}
 
@@ -75,7 +75,7 @@ public class OlmezSavasci extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Kan ve Sebat", "Alay Eden Haykırış", "Kasırga Kesiği", "Ölüme İnat"};
+		return new String[] {"Kan Hırsı", "Alaycı Kükreme", "Dönen Kesik", "Ölümsüz Öfke"};
 	}
 
 	@Override
@@ -85,7 +85,7 @@ public class OlmezSavasci extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Kabaran Hiddet",
+		return new String[] {"Savaş Öfkesi",
 				"Kaynağın Öfke (en çok 100): vuruş 5, kritik 10, öldürme 10 Öfke. 8 sn hasar vermez ya da almazsan saniyede 5 Öfke "
 						+ "söner. Öfke başına %0,5 kritik şansı (en çok %50)."};
 	}

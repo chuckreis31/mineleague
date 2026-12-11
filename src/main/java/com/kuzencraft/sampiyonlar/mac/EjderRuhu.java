@@ -76,6 +76,12 @@ public final class EjderRuhu {
 		return true;
 	}
 
+	/** Okuma (Ar-Ge 23 A1, {@code stat/EtkiListesi}): ruh etkisinin ({@code ad}: cehennem, hextech, bulut) kalan beklemesi (tick). */
+	public static int beklemeKalan(ServerPlayer p, String ad) {
+		Map<String, Integer> m = BEKLEME.get(p.getUUID());
+		return m == null ? 0 : Math.max(0, m.getOrDefault(ad, -100000) - Mac.oyunSuresi());
+	}
+
 	private static Statlar st(ServerPlayer p) {
 		PlayerState ps = AbilityManager.durum(p);
 		return ps == null ? null : ps.statlar;
@@ -136,7 +142,7 @@ public final class EjderRuhu {
 	private static void hextech(ServerPlayer p, Statlar s, LivingEntity hedef) {
 		JsonObject k = ruh().getAsJsonObject("hextech");
 		double hasar = LolVeri.seviyeArasi(k.getAsJsonArray("hasar").get(0).getAsDouble(), k.getAsJsonArray("hasar").get(1).getAsDouble(), s.seviye);
-		double yavas = (s.veri.yakin() ? k.get("yavasYakin") : k.get("yavasUzak")).getAsDouble();
+		double yavas = (s.yakin() ? k.get("yavasYakin") : k.get("yavasUzak")).getAsDouble();
 		int sure = (int) Math.round(k.get("yavasSure").getAsDouble() * 20);
 		List<LivingEntity> zincir = new ArrayList<>();
 		zincir.add(hedef);
@@ -240,7 +246,7 @@ public final class EjderRuhu {
 		}
 		for (Zamanli z : gelen) {
 			ServerPlayer p = server.getPlayerList().getPlayer(z.kaynak());
-			if (p == null || !z.hedef().isAlive()) continue;
+			if (p == null || !Mac.canliMi(z.hedef())) continue;
 			isleniyor = true;
 			try {
 				if (z.infaz()) {
@@ -257,7 +263,7 @@ public final class EjderRuhu {
 		for (Iterator<Iyilesme> it = IYILESME.iterator(); it.hasNext();) {
 			Iyilesme i = it.next();
 			ServerPlayer p = server.getPlayerList().getPlayer(i.oyuncu());
-			if (p == null || simdi >= i.bitis()) {
+			if (!Mac.canliMi(p) || simdi >= i.bitis()) {
 				it.remove();
 				continue;
 			}

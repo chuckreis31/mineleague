@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.zincir_bekcisi": "Zincir Bekçisi",
+	"sampiyonlar.sampiyon.zincir_bekcisi": "Thresh",
 	"sampiyonlar.sampiyon.zincir_bekcisi.rol": "Destek · Tutucu",
-	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.0": "Pranga Kancası",
-	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.1": "Sığınak Feneri",
-	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.2": "Ters Zincir Savuruşu",
-	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.3": "Hayalet Hücre",
+	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.0": "Ölüm Hükmü",
+	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.1": "Karanlık Geçit",
+	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.2": "Savuruş",
+	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.3": "Ruh Kafesi",
 	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.0.aciklama": "Kanca: 100-300 (+%%90 YG) büyü hasarı, 1,5 sn sersemletir ve çeker; bağlıyken vuruş yapamaz, 1 sn %%20 yavaşlarsın. Tekrar basınca ona atılırsın. (19-9 sn)",
 	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.1.aciklama": "Fener: sana ve yanındaki dostlara 50-130 (+ruh başına 2) kalkan. Yanında eğilen (Shift) dost sana çekilir. (21-17 sn)",
 	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.2.aciklama": "Zincir savuruşu: 65-245 (+%%60 YG), %%20-40 yavaşlatma; düşmanlar arkana savrulur. (13-10 sn)",
 	"sampiyonlar.sampiyon.zincir_bekcisi.yetenek.3.aciklama": "5 duvarlı ruh kafesi: duvar kıran düşman ilk kırışında 200-500 (+%%100 YG) alır ve 2 sn %%99 yavaşlar; sonraki duvarlar 1 sn yavaşlatır. (120-80 sn)",
-	"sampiyonlar.sampiyon.zincir_bekcisi.pasif": "Ruh Defteri",
+	"sampiyonlar.sampiyon.zincir_bekcisi.pasif": "Ruh Hasadı",
 	"sampiyonlar.sampiyon.zincir_bekcisi.pasif.aciklama": "Yakınında ölen her düşmanın ruhunu toplarsın. Her ruh +1 zırh ve +1 yetenek gücü (sınırsız).",
 	"sampiyonlar.yuk.zincir_bekcisi": "☠ %s Ruh"
 }

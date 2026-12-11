@@ -86,6 +86,8 @@ public final class BotZeka {
 	final BotYetenek yetenek;
 	final BotOrman orman;
 	final BotDukkan dukkan;
+	/** Şampiyona özel kurallar (Dört Kurşun, Kart Falcısı; {@link BotOzel}). */
+	final BotOzel ozel;
 
 	// --- Durum ---
 	int sayac;
@@ -151,6 +153,7 @@ public final class BotZeka {
 		this.yetenek = new BotYetenek(this);
 		this.orman = new BotOrman(this);
 		this.dukkan = new BotDukkan(this);
+		this.ozel = new BotOzel(this);
 		// Aynı tick'te eklenen botlar aynı tick'te karar vermesin (B7): karar evresini sırayla kaydır
 		this.sayac = siraSayaci++ % 20;
 	}
@@ -164,6 +167,11 @@ public final class BotZeka {
 
 	public String rol() {
 		return rol;
+	}
+
+	/** Testler: şampiyona özel bot kuralları ({@link BotOzel}). */
+	public BotOzel ozel() {
+		return ozel;
 	}
 
 	/** Testler: koridorunda kendi nexusundan ilerlemesi (blok). */
@@ -262,6 +270,7 @@ public final class BotZeka {
 			dur();
 			return;
 		}
+		ozel.tick(); // kart seçimi, Yol Falı ikinci basışı (karar aralığından bağımsız, her tick)
 		if (elle) {
 			hareket.hareket(); // testler: kararı test verir (elleYuru), zekâ yalnız yürütür
 			return;
@@ -314,7 +323,7 @@ public final class BotZeka {
 			}
 		}
 		String takim = Takimlar.takimi(bot);
-		Champion c = Botlar.rastgeleSampiyon(takim, Botlar.takimdakiler(bot.level().getServer(), takim), rol, Mac.yasaklilar());
+		Champion c = Botlar.rastgeleSampiyon(takim, Botlar.takimdakiler(bot.level().getServer(), takim), rol, Mac.botKapali(bot)); // A13: rakibin kilitledikleri ve insanların ön seçimi de
 		ModNetworking.sec(bot, c.id());
 	}
 
@@ -346,7 +355,7 @@ public final class BotZeka {
 			dur();
 			return;
 		}
-		if (yetenek.evrenselKanalda()) {
+		if (yetenek.evrenselKanalda() || ozel.kanalda()) {
 			durum = "ulti_kanal";
 			dur();
 			return;
@@ -376,6 +385,7 @@ public final class BotZeka {
 			return;
 		}
 		ortak = yetenek.destekOrtagi(a.yol);
+		ozel.karar(a); // Yol Falı, tuzak, altın kartla karşılık (kararı bozmaz)
 		// Eşya etkinleri / iksir ve dosta yetenek (kararı bozmaz; üste gerek yok)
 		if (!Dukkan.dukkanda(bot)) {
 			yetenek.esyaKullan(a.oran, a.rakipler);

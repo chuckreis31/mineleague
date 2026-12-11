@@ -32,7 +32,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Korsan Kraliçe (Korsan Kraliçe esinli): iki tabancalı, gemisinin güvertesinden kurşun yağdıran korsan kaptanı.
+ * Korsan Kraliçe (Miss Fortune esinli): iki tabancalı, gemisinin güvertesinden kurşun yağdıran korsan kaptanı.
  * <ul>
  *   <li>Pasif – Aşk Dokunuşu: yeni bir hedefe ilk vuruş SG'nin %50-100'ü ek fiziksel hasar (minyonlara yarısı, yapılara
  *       yok); işaret başka düşmana vurunca geçer. Her yeni işaret Güverte Edası'nın beklemesini 2 sn kısaltır.</li>
@@ -60,7 +60,7 @@ public class KorsanKralice extends Champion {
 	private static final int CIFTE = 0, SALINIM = 1, YAGMUR = 2, KURSUN = 3;
 
 	public KorsanKralice() {
-		super("korsan_kralice", "Korsan Kraliçe");
+		super("korsan_kralice", "Miss Fortune");
 	}
 
 	/** Bekleyen iş (Kurşun Zamanı dalgasının hedefe varışı). */
@@ -85,7 +85,7 @@ public class KorsanKralice extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Seken Kurşun", "Güverte Edası", "Kurşun Sağanağı", "Bordadan Yaylım Ateşi"};
+		return new String[] {"Çifte Atış", "Salınım", "Yağmur Yağdır", "Kurşun Zamanı"};
 	}
 
 	@Override
@@ -95,7 +95,7 @@ public class KorsanKralice extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"İlk İzlenim",
+		return new String[] {"Aşk Dokunuşu",
 				"Yeni bir hedefe ilk normal vuruşun (ve Seken Kurşun'un) SG'nin %50-100'ü (seviyeye göre) ek fiziksel hasar verir; "
 						+ "minyonlara yarısı, yapılara yok. İşaret başka bir düşmana vurunca geçer. Her yeni işaret Güverte Edası'nın beklemesini 2 sn kısaltır."};
 	}

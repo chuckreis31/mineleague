@@ -31,7 +31,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Ağıt Hortlağı (Ağıt Hortlağı esinli): ölümü bir şarkıya, savaşı bir cenaze törenine çeviren yaşayan ölü ozan.
+ * Ağıt Hortlağı (Karthus esinli): ölümü bir şarkıya, savaşı bir cenaze törenine çeviren yaşayan ölü ozan.
  * <ul>
  *   <li>Pasif – Ölüme Meydan Okuma: ölümcül hasar alınca 7 sn hortlak olur ({@link OlumErtele}): hedef alınamaz, hasar
  *       almaz, kitle kontrole bağışık, yürüyemez ve saldıramaz, ama yeteneklerini bedelsiz kullanır. Sonra ölür.</li>
@@ -64,7 +64,7 @@ public class AgitHortlagi extends Champion implements OlumErtele.Erteleyen {
 	public static final int BAYRAK_HORTLAK = 0;
 
 	public AgitHortlagi() {
-		super("agit_hortlagi", "Ağıt Hortlağı");
+		super("agit_hortlagi", "Karthus");
 	}
 
 	static final class Patlama {
@@ -117,7 +117,7 @@ public class AgitHortlagi extends Champion implements OlumErtele.Erteleyen {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Yas Patlaması", "Ağlayan Perde", "Mezar Uğultusu", "Cenaze Korosu"};
+		return new String[] {"Çorak Toprak", "Acı Duvarı", "Kirletme", "Ağıt"};
 	}
 
 	@Override
@@ -127,7 +127,7 @@ public class AgitHortlagi extends Champion implements OlumErtele.Erteleyen {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Yarım Kalan Dize",
+		return new String[] {"Ölüme Meydan Okuma",
 				"Ölünce 7 sn hortlak olarak kalırsın: hedef alınamaz, hasar almaz ve kitle kontrolden etkilenmezsin; yürüyemez ve "
 						+ "saldıramazsın ama yeteneklerin bedelsizdir (Cenaze Korosu yalnız ilk 4 sn'de, Mezar Uğultusu kapanmaz). Sonra ölürsün."};
 	}

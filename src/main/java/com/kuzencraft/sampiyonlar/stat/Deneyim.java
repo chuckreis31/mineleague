@@ -89,7 +89,7 @@ public final class Deneyim {
 	/** Seviye + bu seviyedeki TP ilerlemesi (18'de 18). */
 	public static double ondalikSeviye(Statlar st) {
 		if (st == null) return 1;
-		int gerek = LolVeri.sonrakiTp(st.seviye);
+		int gerek = LolVeri.sonrakiTp(st.seviye, st.azamiSeviye);
 		return st.seviye + (gerek <= 0 ? 0 : Math.min(1, st.tp / (double) gerek));
 	}
 

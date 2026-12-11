@@ -37,12 +37,13 @@ final class SampiyonGorseli {
 					|| p.getTeam() != null && TakimRengi.dost(p.getTeam().getName());
 			int takim = dost ? CanCubugu.DOST : CanCubugu.RAKIP;
 			// Çentikler: her 100 can (oyuncu canı zaten LoL ölçeğinde)
-			CanCubugu.ciz(c, tepe, UZUN * o, KALIN * o, oran, CanCubugu.cubukRengi(p, takim), (int) (p.getMaxHealth() / 100));
 			// Altında kaynak çubuğu (stat/KaynakCubugu: alt paneldekiyle aynı tür; yoksa çubuk yok), solunda seviye kutusu:
 			// sunucudan, yalnız görülen şampiyon
 			var bilgi = CanCubugu.bilgi(p);
 			var tur = CanCubugu.kaynakTuru(bilgi);
 			boolean kaynakVar = tur.cubuk();
+			// Ar-Ge 23 A5/A6: eriyen iz, kalkanlar, infaz çizgisi, Ağır Yara, altta KK çubuğu (stat/BirimGorunumu)
+			CanCubugu.birimCiz(c, p, tepe, UZUN * o, KALIN * o, oran, CanCubugu.cubukRengi(p, takim), (int) (p.getMaxHealth() / 100), kaynakVar);
 			if (kaynakVar) {
 				CanCubugu.kaynakCiz(c, tepe, UZUN * o, KALIN * o, bilgi.kaynak() / (float) bilgi.maks(), tur.dunya,
 						tur.parlar(bilgi.kaynak(), bilgi.maks()));

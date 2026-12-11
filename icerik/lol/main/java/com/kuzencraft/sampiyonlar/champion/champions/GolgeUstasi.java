@@ -34,7 +34,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Gölge Ustası (Gölge Ustası esinli): enerji kullanan, gölge kopyalarıyla yeteneklerini çoğaltan suikastçı.
+ * Gölge Ustası (Zed esinli): enerji kullanan, gölge kopyalarıyla yeteneklerini çoğaltan suikastçı.
  * <ul>
  *   <li>Z – Keskin Yıldız: bakış yönüne delen yıldız bıçak; gölgeler aynı noktaya birer tane daha atar.</li>
  *   <li>X – Yaşayan Gölge: bakış yönüne gölge gönderir (5,25 sn); tekrar basınca gölgeyle yer değiştirirsin.
@@ -52,7 +52,7 @@ import net.minecraft.world.phys.Vec3;
 @StilAraligi(1600)
 public class GolgeUstasi extends Champion {
 	// Görsel stiller (1600-1699; çizimleri istemcide client/efekt/stil/GolgeUstasiEfektleri)
-	// Gölge Ustası (Gölge Ustası esinli; kara gölge ve kan kızılı)
+	// Gölge Ustası (Zed esinli; kara gölge ve kan kızılı)
 	public static final int STIL_GU_SURIKEN = 1601;     // dönen kara-kızıl yıldız bıçak (mermi)
 	public static final int STIL_GU_GOLGE = 1602;       // duran gölge kopya: kameraya dönük kara silüet + mor taban halkası (yer)
 	public static final int STIL_GU_KAYMA = 1603;       // kayan gölge: silüet + duman izi (mermi)
@@ -64,7 +64,7 @@ public class GolgeUstasi extends Champion {
 	private static final int YILDIZ = 0, GOLGE = 1, KESIK = 2, ISARET = 3;
 
 	public GolgeUstasi() {
-		super("golge_ustasi", "Gölge Ustası");
+		super("golge_ustasi", "Zed");
 	}
 
 	static final class Veri {
@@ -84,7 +84,7 @@ public class GolgeUstasi extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Gölge Yıldızı", "Siluet Salma", "Kasvet Girdabı", "Ertelenmiş Hüküm"};
+		return new String[] {"Keskin Yıldız", "Yaşayan Gölge", "Gölge Kesiği", "Ölüm İşareti"};
 	}
 
 	@Override
@@ -94,7 +94,7 @@ public class GolgeUstasi extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Zayıfı Ayıkla",
+		return new String[] {"Zayıfa Hor Bakış",
 				"Canı %50'nin altındaki hedefe normal vuruşun, hedefin en yüksek canının %5 / 7,5 / 10'u (seviyeye göre) kadar ek büyü "
 						+ "hasarı verir. Aynı hedefe 10 sn'de bir."};
 	}
@@ -143,7 +143,7 @@ public class GolgeUstasi extends Champion {
 		return false;
 	}
 
-	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). R atılma ve yer değiştirme; W yalnız ikinci basışta (wiki Gölge Ustası: "Living Shadow cannot be recast while grounded or rooted"). */
+	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). R atılma ve yer değiştirme; W yalnız ikinci basışta (wiki Zed: "Living Shadow cannot be recast while grounded or rooted"). */
 	@Override
 	public boolean hareketYetenegi(ServerPlayer oyuncu, PlayerState durum, int slot) {
 		return slot == ISARET || (slot == GOLGE && Golgeler.bul(oyuncu, "w") != null);
@@ -164,7 +164,7 @@ public class GolgeUstasi extends Champion {
 
 	// --- Ortak: gölgelerle taklit ---------------------------------------------------------------------------------
 
-	/** Bir yeteneğin bir kullanımı: kimin (Gölge Ustası / gölge) hangi hedefleri vurduğu, enerji iadesi bir kez. */
+	/** Bir yeteneğin bir kullanımı: kimin (Zed / gölge) hangi hedefleri vurduğu, enerji iadesi bir kez. */
 	private static final class Kullanim {
 		final Set<UUID> kendi = new HashSet<>(), golge = new HashSet<>();
 		boolean iade;

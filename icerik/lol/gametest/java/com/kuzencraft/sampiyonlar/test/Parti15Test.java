@@ -26,7 +26,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * 15. parti: Korsan Kraliçe (Korsan Kraliçe), Minik Topçu (Minik Topçu), Çifte Tabanca (Çifte Tabanca). Hedefler antrenman kuklası
+ * 15. parti: Korsan Kraliçe (Miss Fortune), Minik Topçu (Tristana), Çifte Tabanca (Lucian). Hedefler antrenman kuklası
  * (1000 can, 0 zırh / büyü direnci, şampiyon sayılır). Oyuncu mavi takımda, (0.5, -60, 0.5)'te güneye (+Z) bakar; seviye 18
  * kum havuzu (dereceler en üstte, eşya yok: YG 0, bonus SG 0, kritik 0). 1 blok = 56 LoL birimi.
  * SG (18): Korsan Kraliçe 55 + 2,4×17 = 95,8; Minik Topçu 60 + 3,4×17 = 117,8; Çifte Tabanca 60 + 2,9×17 = 109,3.

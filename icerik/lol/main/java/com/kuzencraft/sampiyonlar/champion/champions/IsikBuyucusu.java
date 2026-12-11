@@ -65,7 +65,7 @@ public class IsikBuyucusu extends Champion {
 	// Sayılar LoL verisinden (data/sampiyonlar/lol_degerleri.json)
 
 	public IsikBuyucusu() {
-		super("isik_buyucusu", "Işık Büyücüsü");
+		super("isik_buyucusu", "Lux");
 	}
 
 	static final class Veri {
@@ -83,7 +83,7 @@ public class IsikBuyucusu extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Nur Kapanı", "Bumerang Siperi", "Işıltı Havuzu", "Işıma Topu"};
+		return new String[] {"Işık Bağı", "Prizma Kalkanı", "Işık Kıvılcımı", "Son Kıvılcım"};
 	}
 
 	@Override
@@ -103,7 +103,7 @@ public class IsikBuyucusu extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Parıltı İzi",
+		return new String[] {"Aydınlanma",
 				"Yeteneklerin düşmanı 6 sn işaretler. Otomatik saldırın işareti patlatır: 30-200 (seviyeye göre) +%35 YG büyü hasarı."};
 	}
 

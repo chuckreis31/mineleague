@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.odunc.yikik_kral": "Possession",
+	"sampiyonlar.sampiyon.yikik_kral": "Viego",
+	"sampiyonlar.sampiyon.yikik_kral.pasif": "Sovereign's Domination",
+	"sampiyonlar.sampiyon.yikik_kral.pasif.aciklama": "When an enemy champion you damaged within the last 3 s dies, a wraith stays where they fell for 8 s. Basic attack the wraith to consume it for 1 s (you are untargetable), take its place, heal and possess that champion for 10 s: you gain their form, basic attack, basic abilities and items (abilities cost no mana). Heartbreaker sits free in your ultimate slot; casting it ends the possession. You move 10%% faster toward enemy champions.",
+	"sampiyonlar.sampiyon.yikik_kral.rol": "Assassin · Fighter",
+	"sampiyonlar.sampiyon.yikik_kral.yetenek.0": "Blade of the Ruined King",
+	"sampiyonlar.sampiyon.yikik_kral.yetenek.0.aciklama": "Stab forward (11 blocks): 25-85 (+70%% AD) physical damage, up to +60%% based on critical strike chance. Passive: your attacks deal 2-6%% of the target's current health as bonus physical damage; your first attack within 4 s against a target you hit with an ability strikes twice: 20%% AD (+15%% AP) physical damage, healing you for 100-150%% of the damage dealt. (5-3 s)",
+	"sampiyonlar.sampiyon.yikik_kral.yetenek.1": "Spectral Maw",
+	"sampiyonlar.sampiyon.yikik_kral.yetenek.1.aciklama": "Hold to charge: range and stun grow over 1 s (hold up to 3 s). On release you dash 5 blocks and hurl a ball of mist (9-16 blocks): the first enemy hit takes 80-300 (+100%% AP) magic damage and is stunned for 0.25-1.25 s. (8 s)",
+	"sampiyonlar.sampiyon.yikik_kral.yetenek.2": "Harrowed Path",
+	"sampiyonlar.sampiyon.yikik_kral.yetenek.2.aciklama": "Send a specter forward (14 blocks): mist lingers for 8 s along its path and around the wall it hits. In the mist you gain 30-50%% attack speed; while not attacking or casting you also gain 25-35%% (+4%% per 100 AP) move speed and camouflage. (14-6 s)",
+	"sampiyonlar.sampiyon.yikik_kral.yetenek.3": "Heartbreaker",
+	"sampiyonlar.sampiyon.yikik_kral.yetenek.3.aciklama": "Discard the body and teleport to the chosen spot (9 blocks): the most wounded enemy champion within 5 blocks takes 12-20%% (+5%% per 100 bonus AD) of their missing health as physical damage and is briefly slowed; nearby enemies take 120%% AD physical damage (up to +70%% based on critical strike chance) and are knocked away. (120-80 s)"
+}

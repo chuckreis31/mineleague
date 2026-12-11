@@ -41,7 +41,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Fırtına Ayısı (Fırtına Ayısı esinli): sırtında yıldırım taşıyan, kar beyazı dev ayı ruhu.
+ * Fırtına Ayısı (Volibear esinli): sırtında yıldırım taşıyan, kar beyazı dev ayı ruhu.
  * <ul>
  *   <li>Pasif – Dinmeyen Fırtına: hasar verdikçe saldırı hızı yığını (en çok 5); 5 yığında vuruşlar zincirlenen yıldırım atar.</li>
  *   <li>1 – Gök Gürültüsü Darbesi: hızlanır (düşman şampiyona koşarken iki kat); sonraki vuruş sersemletir.</li>
@@ -72,7 +72,7 @@ public class FirtinaAyisi extends Champion {
 	private static final String KALKAN_ANAHTAR = "fa_e";
 
 	public FirtinaAyisi() {
-		super("firtina_ayisi", "Fırtına Ayısı");
+		super("firtina_ayisi", "Volibear");
 	}
 
 	static final class Veri {
@@ -99,7 +99,7 @@ public class FirtinaAyisi extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Fırtına Atılışı", "Yırtan Pençeler", "Çağrılan Şimşek", "Fırtına Çöküşü"};
+		return new String[] {"Gök Gürültüsü Darbesi", "Çılgın Pençe", "Gök Yaran", "Fırtına Getiren"};
 	}
 
 	@Override
@@ -109,7 +109,7 @@ public class FirtinaAyisi extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Yüklü Post",
+		return new String[] {"Dinmeyen Fırtına",
 				"Hasar verdikçe 6 sn yığın kazanırsın (en çok 5): yığın başı %5 (+100 YG başına %4) saldırı hızı. 5 yığında vuruşların "
 						+ "11-68 (+%20 bonus SG) (+%45 YG) büyü hasarlı yıldırım atar; yıldırım yakındaki 4 düşmana daha sıçrar."};
 	}

@@ -2,6 +2,7 @@
 	"entity.sampiyonlar.epik_ejder": "Dragon",
 	"entity.sampiyonlar.gizli_tuzak": "Hidden Trap",
 	"entity.sampiyonlar.inhibitor": "Inhibitor",
+	"entity.sampiyonlar.kalinti": "Remnant",
 	"entity.sampiyonlar.kukla": "Training Dummy",
 	"entity.sampiyonlar.kule": "Turret",
 	"entity.sampiyonlar.minyon": "Minion",
@@ -13,5 +14,6 @@
 	"entity.sampiyonlar.orman_ravager": "Jungle Ravager",
 	"entity.sampiyonlar.orman_tavuk": "Jungle Raptor",
 	"entity.sampiyonlar.totem": "Ward",
+	"entity.sampiyonlar.yerlesik_birim": "Placed Unit",
 	"entity.sampiyonlar.yoldas": "Companion"
 }

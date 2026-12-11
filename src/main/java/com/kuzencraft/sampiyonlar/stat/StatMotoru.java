@@ -11,8 +11,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -35,10 +33,11 @@ public final class StatMotoru {
 		if (st == null) return;
 		long simdi = p.level().getGameTime();
 		st.geciciTemizle(simdi);
+		st.puansizUltiyiAyarla(); // Parti 21: Çekiç Mucit'in dönüşümü seviyeyle güçlenir
 		uygula(p, st);
 		if (p.tickCount % 10 == 0 && p.isAlive() && !p.isSpectator()) {
 			// LoL değerleri 5 saniyelik: yarım saniyede 1/10'u
-			if (p.getHealth() < p.getMaxHealth()) p.heal((float) (st.canYenileme() / 10));
+			if (p.getHealth() < p.getMaxHealth()) SavasSayilari.yenilenme(() -> p.heal((float) (st.canYenileme() / 10))); // yenilenme uçan sayı yazmaz (A4)
 			st.mana = Math.min(st.maxMana(), st.mana + st.manaYenileme() / 10);
 			// Açlık yok (LoL'de yok). Yemek 17: vanilla doğal yenilenme 18'de başlar (4 sn'de 1 can ekliyordu, LoL
 			// yenilenmesinin ~%30'u kadar); 7'nin üstünde koşma serbest. Doygunluk 0: hızlı yenilenme de olmasın.
@@ -93,17 +92,37 @@ public final class StatMotoru {
 	/** TP ver; seviye atlarsa duyur. */
 	public static void tpVer(ServerPlayer p, Statlar st, int miktar) {
 		if (com.kuzencraft.sampiyonlar.mac.Izleyiciler.kadroDisi(p)) return; // maç sürerken kadro dışı oyuncu TP kazanmaz
+		st.azamiSeviye = Math.max(st.azamiSeviye, com.kuzencraft.sampiyonlar.mac.RolGorevi.seviyeTavani(p));
+		int atlanan = st.tpEkle((int) Math.round(miktar * com.kuzencraft.sampiyonlar.mac.RolGorevi.tpCarpani(p)));
+		if (atlanan > 0) {
+			uygula(p, st);
+			p.sendOverlayMessage(Component.translatable("sampiyonlar.seviye.atladi", st.seviye, st.puan).withStyle(ChatFormatting.GOLD));
+			com.kuzencraft.sampiyonlar.mac.Sesler.arayuz(p, com.kuzencraft.sampiyonlar.mac.ModSesleri.SEVIYE_ATLA, 0.7F, 1.0F);
+		}
+	}
+
+	/** Sabit TP ver (rol görevi TP çarpanı uygulanmaz; ör. Üst katılımda +80 sabit TP). */
+	public static void tpVerSabit(ServerPlayer p, Statlar st, int miktar) {
+		if (miktar <= 0 || com.kuzencraft.sampiyonlar.mac.Izleyiciler.kadroDisi(p)) return;
+		st.azamiSeviye = Math.max(st.azamiSeviye, com.kuzencraft.sampiyonlar.mac.RolGorevi.seviyeTavani(p));
 		int atlanan = st.tpEkle(miktar);
 		if (atlanan > 0) {
 			uygula(p, st);
 			p.sendOverlayMessage(Component.translatable("sampiyonlar.seviye.atladi", st.seviye, st.puan).withStyle(ChatFormatting.GOLD));
-			p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8F, 1.2F);
+			com.kuzencraft.sampiyonlar.mac.Sesler.arayuz(p, com.kuzencraft.sampiyonlar.mac.ModSesleri.SEVIYE_ATLA, 0.7F, 1.0F);
 		}
 	}
 
 	/** Yetenek derecesini artırmayı dener. @return hata mesajı ya da null */
 	public static String dereceArtir(ServerPlayer p, Statlar st, int slot) {
 		if (slot < 0 || slot > 3) return null;
+		if (st.catalSahibi != null) { // ödünç kit (champion/KitOdunc): temel yetenekler kaynağının derecesinde kalır, ulti sahibinin
+			if (slot != 3) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.seviye.odunc");
+			st.catalEsitle();
+			String hata = dereceArtir(p, st.catalSahibi, slot);
+			st.catalEsitle();
+			return hata;
+		}
 		if (st.puan <= 0) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.seviye.puan_yok");
 		if (st.derece[slot] >= st.enFazlaDerece(slot)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.seviye.en_ust");
 		if (!st.artirilabilir(slot)) {
@@ -111,7 +130,7 @@ public final class StatMotoru {
 		}
 		st.derece[slot]++;
 		st.puan--;
-		p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.6F, 1.5F);
+		com.kuzencraft.sampiyonlar.mac.Sesler.arayuz(p, com.kuzencraft.sampiyonlar.mac.ModSesleri.YETENEK_YUKSELT, 0.6F, 1.0F);
 		return null;
 	}
 
@@ -122,13 +141,18 @@ public final class StatMotoru {
 		for (int i = 0; i < 4; i++) bedel.add((int) Math.round(manaBedeli(s, i)));
 		List<Integer> derece = new ArrayList<>(4);
 		for (int d : st.derece) derece.add(d);
+		if (st.catalSahibi != null) derece.set(3, st.catalSahibi.derece[3]); // ödünç kit: ulti sahibinin
 		// Kaynak çubuğu başın üstündekiyle aynı kuraldan (mana / enerji / akış / pasif yük ya da yok)
 		KaynakCubugu.Deger kc = KaynakCubugu.hesapla(p, s);
-		StatPayload paket = new StatPayload(st.seviye, st.tp, LolVeri.sonrakiTp(st.seviye), st.puan,
+		int[] pasif = s.sampiyon.pasifBeklemesi(p, s);
+		StatPayload paket = new StatPayload(st.seviye, st.tp, LolVeri.sonrakiTp(st.seviye, st.azamiSeviye), st.puan,
 				kc.deger(), kc.maks(), kc.tur().ordinal(), derece, bedel,
 				(int) Math.round(st.ad()), (int) Math.round(st.ap()), (int) Math.round(st.zirh()), (int) Math.round(st.buyuDirenci()),
-				(int) Math.round(st.saldiriHizi() * 100), (int) Math.round(st.hareketHizi()), (int) Math.round(st.veri.sayi("menzil")),
-				(int) Math.round(OtomatikSaldiri.halkaMenzili(p, s) * 100));
+				(int) Math.round(st.saldiriHizi() * 100), (int) Math.round(st.hareketHizi()), (int) Math.round(st.menzil()),
+				(int) Math.round(OtomatikSaldiri.halkaMenzili(p, s) * 100),
+				// Ar-Ge 23 A8: saniyelik yenilenme (canYenileme 5 sn'lik LoL değeri); A7: pasif beklemesi
+				(int) Math.round(st.canYenileme() / 5 * 10), kc.tur().bedelli ? (int) Math.round(st.manaYenileme() / 5 * 10) : 0,
+				(pasif[0] + 4) / 5 * 5, pasif[1]); // 5 tick'e yuvarlı: bekleme sürerken her tick paket gitmesin
 		// Değişmediyse gönderme (Ar-Ge 8 P4); tam değer en geç DegisinceGonder.TAZELE tick'te bir yine gider
 		if (GONDERILEN.gerekli(p, paket, p.level().getServer().getTickCount())) ServerPlayNetworking.send(p, paket);
 	}
@@ -138,8 +162,8 @@ public final class StatMotoru {
 
 	/** Yeteneğin şu anki derecedeki mana bedeli (veride yoksa 0). */
 	public static double manaBedeli(PlayerState s, int slot) {
-		LolVeri.Yetenek y = s.statlar.veri.yetenek(slot);
-		if (y == null || !y.var("mana")) return 0;
-		return y.mana(Math.max(1, s.statlar.derece[slot])) * (1 + s.statlar.bonus("manaBedeliArtis")); // Somut Mana: %100 fazla
+		LolVeri.Yetenek y = s.yetenekVerisi(slot); // dönüşümlüde şu anki formun yeteneği (Parti 21)
+		if (y == null || !y.var("mana") || s.statlar.bedelsiz) return 0; // ödünç kit mana / enerji harcamaz
+		return y.mana(s.derece(slot)) * (1 + s.statlar.bonus("manaBedeliArtis")); // Somut Mana: %100 fazla
 	}
 }

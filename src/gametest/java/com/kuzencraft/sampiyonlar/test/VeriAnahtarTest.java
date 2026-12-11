@@ -104,9 +104,11 @@ public class VeriAnahtarTest extends TestTabani {
 			if (v == null) continue; // yukarıda sayıldı
 			boolean var = switch (o.slot) {
 				case PASIF -> v.pasif.var(o.anahtar);
-				case HER_SLOT -> v.yetenek(0).var(o.anahtar) || v.yetenek(1).var(o.anahtar) || v.yetenek(2).var(o.anahtar)
-						|| v.yetenek(3).var(o.anahtar);
-				default -> o.slot < 4 && v.yetenek(o.slot).var(o.anahtar);
+				case HER_SLOT -> herhangi(v, o.anahtar);
+				// Dönüşümlü şampiyon (Parti 21, champion/Donusum): durum.d(Q, ...) ikinci formda yetenekler[4 + Q]'yu okur
+				default -> o.slot < v.yetenekSayisi() && v.yetenek(o.slot).var(o.anahtar)
+						|| o.slot < 3 && v.yetenekSayisi() > com.kuzencraft.sampiyonlar.champion.Donusum.VERI_BASI + o.slot
+								&& v.yetenek(com.kuzencraft.sampiyonlar.champion.Donusum.VERI_BASI + o.slot).var(o.anahtar);
 			};
 			if (!var) {
 				String yer = o.slot == PASIF ? "pasif" : o.slot == HER_SLOT ? "herhangi yetenek" : "yetenek " + o.slot;
@@ -172,6 +174,11 @@ public class VeriAnahtarTest extends TestTabani {
 		if (i instanceof IntInsnNode n && (n.getOpcode() == Opcodes.BIPUSH || n.getOpcode() == Opcodes.SIPUSH)) return n.operand;
 		if (i instanceof LdcInsnNode l && l.cst instanceof Integer n) return n;
 		return HER_SLOT;
+	}
+
+	private static boolean herhangi(LolVeri.Sampiyon v, String anahtar) {
+		for (int i = 0; i < v.yetenekSayisi(); i++) if (v.yetenek(i) != null && v.yetenek(i).var(anahtar)) return true;
+		return false;
 	}
 
 	/**

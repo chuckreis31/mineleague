@@ -31,7 +31,7 @@ import net.minecraft.world.phys.Vec3;
  * Bariyerler paketin bir parçası sayılır: {@link HaritaOnarim} referansına da eklenir (onarım silmez, kırılırsa geri koyar),
  * kurulum bitince ve sunucu açılınca dünyaya da yazılır. Yalnız hazır harita ({@link HaritaOnarim#uygun}); özgün haritada yok.
  * <p>
- * {@link #YAPILAR} yerel (paket) koordinatı; dünyaya Vadi yerleşimiyle ({@link VadiAlani#yerlesim}) çevrilir. Onarım referansı
+ * {@link #yapilar()} yerel (paket) koordinatı; dünyaya Vadi yerleşimiyle ({@link VadiAlani#yerlesim}) çevrilir. Onarım referansı
  * ({@link #referansaUygula}) paketin kendi (yerel) parça koordinatıyla çalışır.
  */
 public final class NexusEngeli {
@@ -47,8 +47,20 @@ public final class NexusEngeli {
 	 * Setin hazır haritasındaki nexus yapıları ({@link HaritaTanimi#nexusBariyerleri}; SR'de 16 Kasım 2026'da bölge dosyasının
 	 * döküm taramasıyla ölçüldü): mavi ve kırmızı nexus. Hazır harita yoksa boş.
 	 */
-	public static final List<Yapi> YAPILAR = HaritaTanimi.hazir().nexusBariyerleri().stream()
-			.map(b -> new Yapi(b.x, b.z, b.zemin, b.tepe)).toList();
+	public static List<Yapi> yapilar() {
+		HaritaTanimi t = HaritaTanimi.hazir();
+		List<Yapi> l = yapilar;
+		if (l == null || yapiTanimi != t) {
+			l = t.nexusBariyerleri().stream().map(b -> new Yapi(b.x, b.z, b.zemin, b.tepe)).toList();
+			yapilar = l;
+			yapiTanimi = t;
+		}
+		return l;
+	}
+
+	/** {@link #yapilar()} önbelleği ve hangi tanımdan kurulduğu (seçili harita değişince yeniden kurulur). */
+	private static volatile List<Yapi> yapilar;
+	private static volatile HaritaTanimi yapiTanimi;
 	/** Yapının kendisi (en dıştaki merdiven ~6,4) ve altındaki çukur bu yarıçapın içinde. */
 	public static final double YAPI_YARICAP = 6.5;
 	/** Bariyer halkası [YAPI_YARICAP, DUVAR_YARICAP); dışına itilen oyuncu biraz daha uzağa konur. */
@@ -135,14 +147,14 @@ public final class NexusEngeli {
 				if (bolumler[i] == null) bolumler[i] = new LevelChunkSection(level.palettedContainerFactory());
 				bolumler[i].setBlockState(x & 15, y & 15, z & 15, s, false);
 			}
-		}, YAPILAR, cx << 4, cz << 4, (cx << 4) + 15, (cz << 4) + 15);
+		}, yapilar(), cx << 4, cz << 4, (cx << 4) + 15, (cz << 4) + 15);
 	}
 
 	/** Yapılar dünya koordinatında (bu dünyadaki Vadi yerleşimiyle; Vadi dışında yerel). */
 	public static List<Yapi> dunyadaki(Level level) {
 		VadiYerlesimi y = VadiAlani.yerlesim(level);
-		if (y == null || y.kx() == 0 && y.ky() == 0 && y.kz() == 0) return YAPILAR;
-		return YAPILAR.stream().map(a -> a.dunyaya(y)).toList();
+		if (y == null || y.kx() == 0 && y.ky() == 0 && y.kz() == 0) return yapilar();
+		return yapilar().stream().map(a -> a.dunyaya(y)).toList();
 	}
 
 	/** Dünyadaki haritaya engelleri yazar (kurulum bitince, sunucu açılınca). @return konan bariyer */
@@ -164,7 +176,7 @@ public final class NexusEngeli {
 
 	/** Bu (yerel) noktaya en yakın paket nexus yapısı (4 blok içinde; yoksa null). */
 	public static Yapi yakin(double x, double z) {
-		for (Yapi y : YAPILAR) if (Math.hypot(x - y.x, z - y.z) < 4) return y;
+		for (Yapi y : yapilar()) if (Math.hypot(x - y.x, z - y.z) < 4) return y;
 		return null;
 	}
 

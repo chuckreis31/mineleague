@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.derin_dalgic": "Derin Dalgıç",
+	"sampiyonlar.sampiyon.derin_dalgic": "Nautilus",
 	"sampiyonlar.sampiyon.derin_dalgic.rol": "Tank · Öncü",
-	"sampiyonlar.sampiyon.derin_dalgic.yetenek.0": "Çapa Fırlatışı",
-	"sampiyonlar.sampiyon.derin_dalgic.yetenek.1": "Basınçlı Gövde",
-	"sampiyonlar.sampiyon.derin_dalgic.yetenek.2": "Gelgit Halkaları",
-	"sampiyonlar.sampiyon.derin_dalgic.yetenek.3": "Deniz Tabanı Patlaması",
+	"sampiyonlar.sampiyon.derin_dalgic.yetenek.0": "Tarama Halatı",
+	"sampiyonlar.sampiyon.derin_dalgic.yetenek.1": "Titanın Gazabı",
+	"sampiyonlar.sampiyon.derin_dalgic.yetenek.2": "Girdap",
+	"sampiyonlar.sampiyon.derin_dalgic.yetenek.3": "Derinlik Bombası",
 	"sampiyonlar.sampiyon.derin_dalgic.yetenek.0.aciklama": "Önüne çapa fırlatırsın (uçarken kımıldayamazsın). Düşmana: 85-245 (+%%90 YG) büyü, 1 sn sersemletme; ikiniz birbirinize çekilirsiniz. Duvara: sen duvara çekilirsin, bekleme ve mananın yarısı geri gelir. (14-10 sn)",
 	"sampiyonlar.sampiyon.derin_dalgic.yetenek.1.aciklama": "6 sn 50-90 (+en yüksek canın %%8-12'si) kalkan. Kalkan sürerken vuruşların hedefe ve çevresine 15-35 (+%%20 YG) büyü verir, 1,25 sn sonra bir kez daha. (12 sn)",
 	"sampiyonlar.sampiyon.derin_dalgic.yetenek.2.aciklama": "Çevrende üç halka dalga patlar: ilk dalga 55-195 (+%%50 YG), sonrakiler yarısı kadar büyü. Vurulanlar %%30-50 yavaşlar (1,5 sn'de azalır). (7-5 sn)",
 	"sampiyonlar.sampiyon.derin_dalgic.yetenek.3.aciklama": "Nişangahtaki düşmana yeraltından hızlanan bir şok dalgası gönderirsin. Yolundakiler 125-225 (+%%40 YG) büyü alır ve havaya fırlar; hedef 150-400 (+%%80 YG) büyü alır, havaya fırlar ve toplam 1-2 sn sersemler. (120-80 sn)",
-	"sampiyonlar.sampiyon.derin_dalgic.pasif": "Yosun Kapanı",
+	"sampiyonlar.sampiyon.derin_dalgic.pasif": "Sarsan Darbe",
 	"sampiyonlar.sampiyon.derin_dalgic.pasif.aciklama": "Bir hedefe ilk normal vuruşun 14-128 ek fiziksel hasar verir ve onu 0,75-1,5 sn kökler (aynı hedefe 6 sn'de bir)."
 }

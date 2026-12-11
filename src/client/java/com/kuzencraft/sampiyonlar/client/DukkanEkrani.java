@@ -12,6 +12,7 @@ import com.kuzencraft.sampiyonlar.mac.DukkanKurali;
 import com.kuzencraft.sampiyonlar.mac.Oneriler;
 import com.kuzencraft.sampiyonlar.mac.Totemler;
 import com.kuzencraft.sampiyonlar.network.DukkanPayload;
+import com.kuzencraft.sampiyonlar.network.DurumPingPayload;
 import com.kuzencraft.sampiyonlar.network.EnvanterPayload;
 import com.kuzencraft.sampiyonlar.stat.LolVeri;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -53,8 +54,8 @@ import net.minecraft.util.FormattedCharSequence;
  * alınamama nedeni {@link DukkanKurali} ile önceden gösterilir.
  */
 public class DukkanEkrani extends Screen {
-	public static final int ONERILEN = 0, TUM = 1;
-	private static final String[] SEKME_ADLARI = {"sampiyonlar.dukkan.sekme.onerilen", "sampiyonlar.dukkan.sekme.tum"};
+	public static final int ONERILEN = 0, TUM = 1, SETLER = 2;
+	private static final String[] SEKME_ADLARI = {"sampiyonlar.dukkan.sekme.onerilen", "sampiyonlar.dukkan.sekme.tum", "sampiyonlar.ayar.set.sekme"};
 	/** Son açık sekme ve görünüm (ekran yeniden açılınca hatırlanır). */
 	static int sekme = ONERILEN;
 	static boolean listeGorunumu;
@@ -120,7 +121,9 @@ public class DukkanEkrani extends Screen {
 	private final List<Integer> panelTikleri = new ArrayList<>();
 	private final List<Satir> filtreSatirlari = new ArrayList<>();
 	private int altY, panelX, panelG, filtreG, listeX, listeY, listeG, listeH, icerikH, filtreH, gorunumX, aramaSag;
-	private final int[] sekmeX = new int[3];
+	private final int[] sekmeX = new int[4];
+	private String seciliSetId = "";
+	private int setOncekiX, setSonrakiX, setYeniX, setYeniG, setDuzenleX, setDuzenleG;
 	private double kaydirma, filtreKaydirma;
 	private int ustKaydirma, detayKaydirma;
 	/** Panel bölgeleri (her karede hesaplanır): dönüşür satırı ve ayrıntı metni (kaydırma için). */
@@ -186,14 +189,29 @@ public class DukkanEkrani extends Screen {
 	private static List<String> sahip() {
 		List<String> l = new ArrayList<>(EsyaHud.durum.esyalar());
 		while (l.size() < Dukkan.yuvaSayisi()) l.add("");
-		return l.subList(0, Dukkan.yuvaSayisi());
+		// Görev yuvası açıksa (Alt rol görevi) liste bir uzundur: son eleman o yuva (yalnız çizme; DukkanKurali böyle okur)
+		return l.subList(0, Math.min(l.size(), Dukkan.yuvaSayisi() + 1));
 	}
 
 	/** Satın alınamama nedeni (çözülmüş metin) ya da null; altın ve fıskiye ayrı. */
 	private String engel(String id, List<String> sahip) {
 		String k = DukkanKurali.engel(id, sahip, EsyaHud.durum.adetler(), EsyaHud.durum.totem(), carpmali(),
-				EsyaHud.durum.yavru().tuketildi(), SampiyonlarClient.stat.aktif() ? SampiyonlarClient.stat.seviye() : DukkanKurali.SEVIYE_YOK);
+				EsyaHud.durum.yavru().tuketildi(), SampiyonlarClient.stat.aktif() ? SampiyonlarClient.stat.seviye() : DukkanKurali.SEVIYE_YOK,
+				EsyaHud.durum.rolTamam());
 		return k == null ? null : Ceviri.coz(k).getString();
+	}
+
+	/** B1 (Dünyaların Ödülü -> 5 son yükseltme) ve B2 (Orta rol görevi -> 3. kademe çizmeler) dükkânda görünür mü? */
+	private static boolean dukkanAcik(JsonObject e) {
+		if (!Dukkan.dukkandaYok(e)) return true;
+		if (e.has("destekSon") && e.get("destekSon").getAsBoolean() && sahip().contains("dunyanin_odulu")) return true;
+		return e.has("rolGorevi") && e.get("rolGorevi").getAsString().equals(EsyaHud.durum.rolTamam());
+	}
+
+	private static int fiyat(String id, List<String> sahip) {
+		int f = Dukkan.fiyat(id, sahip);
+		return Totemler.KONTROL.equals(id)
+				? com.kuzencraft.sampiyonlar.mac.RolGorevi.kontrolTotemiFiyati(EsyaHud.durum.rolTamam(), f) : f;
 	}
 
 	/** Eşyanın kademesi: 0 başlangıç/tüketim, 1 temel (parçasız çizme dahil), 2 destansı (yükseltilmiş çizme), 3 efsanevi. */
@@ -226,13 +244,26 @@ public class DukkanEkrani extends Screen {
 					Sampiyonlar.LOGGER.warn("dükkân araması: {} okunamadı: {}", dil, ex.toString());
 				}
 			}
+			// LoL adları ve kısaltmalar (ekranda görünmez; dosya yoksa arama yalnız özgün adla): araclar/arama_takma_adlari.py
+			try (InputStream in = DukkanEkrani.class.getResourceAsStream("/assets/sampiyonlar/arama_esya_takma_adlari.json")) {
+				if (in != null) {
+					JsonObject o = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+					for (Map.Entry<String, JsonElement> e : o.entrySet()) {
+						if (e.getKey().startsWith("_") || !e.getValue().isJsonArray()) continue;
+						List<String> l = m.computeIfAbsent(e.getKey(), x -> new ArrayList<>());
+						for (JsonElement a : e.getValue().getAsJsonArray()) l.add(SecimEkrani.normal(a.getAsString()));
+					}
+				}
+			} catch (Exception ex) {
+				Sampiyonlar.LOGGER.warn("dükkân araması: arama_esya_takma_adlari.json okunamadı: {}", ex.toString());
+			}
 			adlar = m;
 		}
 		return adlar.getOrDefault(id, List.of());
 	}
 
 	/** Eşya aramaya uyuyor mu? (gösterilen ad, Türkçe ve İngilizce ad, kimlik; büyük/küçük harf ve aksan duyarsız) */
-	static boolean aramayaUyar(String id, String aramaNormal) {
+	public static boolean aramayaUyar(String id, String aramaNormal) {
 		if (aramaNormal.isEmpty()) return true;
 		JsonObject e = esya(id);
 		if (e == null) return false;
@@ -262,7 +293,7 @@ public class DukkanEkrani extends Screen {
 		for (Suzgec s : tanimlar) {
 			for (Map.Entry<String, JsonElement> en : LolVeri.ekonomi().getAsJsonObject("esyalar").entrySet()) {
 				JsonObject e = en.getValue().getAsJsonObject();
-				if (com.kuzencraft.sampiyonlar.mac.Dukkan.dukkandaYok(e)) continue;
+				if (!dukkanAcik(e)) continue;
 				boolean var = false;
 				if (stat) {
 					for (String k : s.degerler()) if (e.has("statlar") && e.getAsJsonObject("statlar").has(k)) var = true;
@@ -283,8 +314,8 @@ public class DukkanEkrani extends Screen {
 		List<String> l = new ArrayList<>();
 		if (id == null || id.isEmpty()) return l;
 		for (Map.Entry<String, JsonElement> en : LolVeri.ekonomi().getAsJsonObject("esyalar").entrySet()) {
-			// Dükkânda satılmayan (rol görevi çizmeleri, rün eşyaları) gösterilmez; dönüşüm eşyaları (Mana Akışı) gösterilir
-			if (Dukkan.dukkandaYok(en.getValue().getAsJsonObject())) continue;
+			// Dükkânda satılmayan (kilitli rol görevi çizmeleri, destek sonları, rün eşyaları) gösterilmez; dönüşüm eşyaları gösterilir
+			if (!dukkanAcik(en.getValue().getAsJsonObject())) continue;
 			if (DukkanKurali.parcalari(en.getKey()).contains(id)) l.add(en.getKey());
 		}
 		return l;
@@ -294,20 +325,23 @@ public class DukkanEkrani extends Screen {
 
 	@Override
 	protected void init() {
-		if (oynanan() == null) sekme = TUM;
+		alt = false;
+		ctrl = false;
+		if (oynanan() == null && sekme == ONERILEN) sekme = TUM;
 		altY = this.height - ALT_H;
 		panelG = Math.max(128, Math.min(210, (int) (this.width * 0.34)));
 		panelX = this.width - KENAR - panelG;
 		int solSag = panelX - 8;
-		int x = KENAR;
-		for (int i = 0; i < 2; i++) {
-			sekmeX[i] = x;
-			x += this.font.width(I18n.get(SEKME_ADLARI[i])) + 12 + 2;
-		}
-		sekmeX[2] = x;
 		gorunumX = solSag - 30;
-		int aramaX = sekmeX[2] + 4;
-		int aramaG = Math.max(36, Math.min(150, gorunumX - 4 - aramaX));
+		int tabPad = solSag < 310 ? 6 : 12;
+		int x = KENAR;
+		for (int i = 0; i < 3; i++) {
+			sekmeX[i] = x;
+			x += this.font.width(I18n.get(SEKME_ADLARI[i])) + tabPad + 2;
+		}
+		sekmeX[3] = x;
+		int aramaX = sekmeX[3] + 4;
+		int aramaG = Math.max(24, Math.min(150, gorunumX - 4 - aramaX));
 		aramaSag = aramaX + aramaG;
 		arama = new EditBox(this.font, aramaX, UST_Y, aramaG, SEKME_H, Component.translatable("sampiyonlar.dukkan.ara"));
 		arama.setMaxLength(32);
@@ -382,13 +416,20 @@ public class DukkanEkrani extends Screen {
 		if (sekme == ONERILEN) {
 			Champion c = oynanan();
 			for (String b : Oneriler.BLOKLAR) bolumIcerik.put("sampiyonlar.dukkan.oneri." + b, Oneriler.blok(c, rol(), b));
+		} else if (sekme == SETLER) {
+			EsyaSetleri.SetKaydi sec = aktifSet();
+			if (sec != null) {
+				for (EsyaSetleri.Blok b : sec.bloklar()) {
+					if (!b.esyalar().isEmpty()) bolumIcerik.put(b.ad(), b.esyalar());
+				}
+			}
 		} else {
 			String q = SecimEkrani.normal(aramaMetni);
 			List<List<String>> kademe = new ArrayList<>();
 			for (int i = 0; i < KADEMELER.length; i++) kademe.add(new ArrayList<>());
 			for (Map.Entry<String, JsonElement> en : LolVeri.ekonomi().getAsJsonObject("esyalar").entrySet()) {
 				JsonObject e = en.getValue().getAsJsonObject();
-				if (com.kuzencraft.sampiyonlar.mac.Dukkan.dukkandaYok(e)) continue; // rünlerin verdiği eşyalar (bisküvi, iksir, bedava çizme) dükkânda yok
+				if (!dukkanAcik(e)) continue; // rünlerin verdiği eşyalar (bisküvi, iksir, bedava çizme) dükkânda yok
 				if (suzgeceUyar(e) && aramayaUyar(en.getKey(), q)) kademe.get(kademe(e)).add(en.getKey());
 			}
 			Comparator<String> sira = Comparator.comparingInt((String id) -> esya(id).get("altin").getAsInt())
@@ -424,10 +465,6 @@ public class DukkanEkrani extends Screen {
 		}
 		icerikH = y;
 		kaydirma = Math.max(0, Math.min(kaydirma, maksKaydirma()));
-	}
-
-	private int maksKaydirma() {
-		return Math.max(0, icerikH - listeH);
 	}
 
 	private void sekmeSec(int s) {
@@ -470,7 +507,7 @@ public class DukkanEkrani extends Screen {
 		List<FormattedCharSequence> ipucu = null;
 
 		// Sekmeler ve görünüm düğmeleri
-		for (int i = 0; i < 2; i++) {
+		for (int i = 0; i < 3; i++) {
 			boolean acik = sekme == i, ust = icinde(mx, my, sekmeX[i], UST_Y, sekmeX[i + 1] - 2 - sekmeX[i], SEKME_H);
 			g.fill(sekmeX[i], UST_Y, sekmeX[i + 1] - 2, UST_Y + SEKME_H, acik ? 0xFF2C3846 : ust ? 0xFF1E2833 : 0xFF141C24);
 			g.outline(sekmeX[i], UST_Y, sekmeX[i + 1] - 2 - sekmeX[i], SEKME_H, acik ? AltPanel.KENAR_ACIK : AltPanel.KENAR);
@@ -555,11 +592,82 @@ public class DukkanEkrani extends Screen {
 		g.fill(x, bas, x + 2, bas + boy, 0xC0D8C080);
 	}
 
+	private List<EsyaSetleri.SetKaydi> uygunSetler() {
+		Champion c = oynanan();
+		return EsyaSetleri.sampiyonIcin(c != null ? c.id() : "");
+	}
+
+	private EsyaSetleri.SetKaydi aktifSet() {
+		List<EsyaSetleri.SetKaydi> l = uygunSetler();
+		if (l.isEmpty()) return null;
+		for (EsyaSetleri.SetKaydi s : l) if (s.id().equals(seciliSetId)) return s;
+		seciliSetId = l.get(0).id();
+		return l.get(0);
+	}
+
+	private int icerikListeY() {
+		return sekme == SETLER ? listeY + 20 : listeY;
+	}
+
+	private int icerikListeH() {
+		return Math.max(20, listeH - (sekme == SETLER ? 20 : 0));
+	}
+
+	private int maksKaydirma() {
+		return Math.max(0, icerikH - icerikListeH());
+	}
+
+	private void setCubuguCiz(GuiGraphicsExtractor g, int mx, int my) {
+		setOncekiX = setSonrakiX = setYeniX = setYeniG = setDuzenleX = setDuzenleG = 0;
+		List<EsyaSetleri.SetKaydi> setler = uygunSetler();
+		EsyaSetleri.SetKaydi sec = aktifSet();
+		int y = listeY + 1;
+		int sag = listeX + listeG - 4;
+		String yeniAd = I18n.get("sampiyonlar.ayar.set.yeni");
+		setYeniG = Math.min(72, this.font.width(yeniAd) + 8);
+		setYeniX = sag - setYeniG;
+		boolean yeniUst = icinde(mx, my, setYeniX, y, setYeniG, 15);
+		g.fill(setYeniX, y, setYeniX + setYeniG, y + 15, yeniUst ? 0xFF284638 : 0xFF1A3024);
+		g.outline(setYeniX, y, setYeniG, 15, yeniUst ? ALTIN : 0xFF4A7A5A);
+		g.centeredText(this.font, kirp(yeniAd, setYeniG - 4), setYeniX + setYeniG / 2, y + 4, 0xFF9AE0A0);
+
+		int solSon = setYeniX - 3;
+		if (sec != null) {
+			String duzAd = I18n.get("sampiyonlar.ayar.set.duzenle");
+			setDuzenleG = Math.min(54, this.font.width(duzAd) + 8);
+			setDuzenleX = solSon - setDuzenleG;
+			boolean duzUst = icinde(mx, my, setDuzenleX, y, setDuzenleG, 15);
+			g.fill(setDuzenleX, y, setDuzenleX + setDuzenleG, y + 15, duzUst ? 0xFF2C3846 : 0xFF18222C);
+			g.outline(setDuzenleX, y, setDuzenleG, 15, duzUst ? ALTIN : AltPanel.KENAR);
+			g.centeredText(this.font, kirp(duzAd, setDuzenleG - 4), setDuzenleX + setDuzenleG / 2, y + 4, YAZI);
+			solSon = setDuzenleX - 4;
+		}
+
+		setOncekiX = listeX;
+		setSonrakiX = Math.max(listeX + 14, solSon - 12);
+		boolean cok = setler.size() > 1;
+		g.fill(setOncekiX, y, setOncekiX + 12, y + 15, cok && icinde(mx, my, setOncekiX, y, 12, 15) ? 0xFF2C3846 : 0xFF141C24);
+		g.outline(setOncekiX, y, 12, 15, AltPanel.KENAR);
+		g.centeredText(this.font, "<", setOncekiX + 6, y + 4, cok ? YAZI : SOLUK);
+
+		g.fill(setSonrakiX, y, setSonrakiX + 12, y + 15, cok && icinde(mx, my, setSonrakiX, y, 12, 15) ? 0xFF2C3846 : 0xFF141C24);
+		g.outline(setSonrakiX, y, 12, 15, AltPanel.KENAR);
+		g.centeredText(this.font, ">", setSonrakiX + 6, y + 4, cok ? YAZI : SOLUK);
+
+		int adX = setOncekiX + 14, adW = Math.max(10, setSonrakiX - 2 - adX);
+		g.fill(adX, y, adX + adW, y + 15, 0xFF101820);
+		g.outline(adX, y, adW, 15, AltPanel.KENAR);
+		String ad = sec != null ? sec.ad() : I18n.get("sampiyonlar.ayar.set.yok");
+		g.centeredText(this.font, kirp(ad, adW - 6), adX + adW / 2, y + 4, sec != null ? ALTIN : SOLUK);
+	}
+
 	private List<FormattedCharSequence> listeCiz(GuiGraphicsExtractor g, int mx, int my, List<String> sahip, int altin) {
 		List<FormattedCharSequence> ipucu = null;
-		boolean fareIcinde = icinde(mx, my, listeX, listeY, listeG, listeH);
-		g.enableScissor(listeX, listeY, listeX + listeG, listeY + listeH);
-		int oy = listeY - (int) kaydirma;
+		if (sekme == SETLER) setCubuguCiz(g, mx, my);
+		int ly = icerikListeY(), lh = icerikListeH();
+		boolean fareIcinde = icinde(mx, my, listeX, ly, listeG, lh);
+		g.enableScissor(listeX, ly, listeX + listeG, ly + lh);
+		int oy = ly - (int) kaydirma;
 		if (sekme == ONERILEN) {
 			Champion c = oynanan();
 			String tur = Oneriler.tur(c, rol());
@@ -568,19 +676,23 @@ public class DukkanEkrani extends Screen {
 		}
 		for (Baslik b : basliklar) {
 			int y = oy + b.y();
-			yaz(g, I18n.get(b.metin()), listeX, y + 1, listeG - 8, BASLIK);
+			String baslikMetin = sekme == SETLER ? b.metin() : I18n.get(b.metin());
+			yaz(g, baslikMetin, listeX, y + 1, listeG - 8, BASLIK);
 			g.fill(listeX, y + 10, listeX + listeG - 8, y + 11, 0x406E5E36);
 		}
-		if (kutular.isEmpty()) g.centeredText(this.font, I18n.get("sampiyonlar.dukkan.sonuc_yok"), listeX + listeG / 2, listeY + 20, SOLUK);
+		if (kutular.isEmpty()) {
+			String bosMetin = sekme == SETLER ? I18n.get("sampiyonlar.ayar.set.bos") : I18n.get("sampiyonlar.dukkan.sonuc_yok");
+			g.centeredText(this.font, kirp(bosMetin, listeG - 10), listeX + listeG / 2, ly + 20, SOLUK);
+		}
 		for (Kutu k : kutular) {
 			int x = listeX + k.x(), y = oy + k.y();
-			if (y + k.h() < listeY || y > listeY + listeH) continue;
+			if (y + k.h() < ly || y > ly + lh) continue;
 			boolean ust = fareIcinde && k.icinde(mx, my, listeX, oy);
 			esyaCiz(g, k, x, y, ust, sahip, altin);
 			if (ust) ipucu = esyaIpucu(k.id(), sahip, altin, true);
 		}
 		g.disableScissor();
-		kaydirmaCubugu(g, listeX + listeG - 3, listeY, listeH, kaydirma, icerikH);
+		kaydirmaCubugu(g, listeX + listeG - 3, ly, lh, kaydirma, icerikH);
 		return ipucu;
 	}
 
@@ -589,7 +701,7 @@ public class DukkanEkrani extends Screen {
 		String id = k.id();
 		JsonObject e = esya(id);
 		if (e == null) return;
-		int fiyat = Dukkan.fiyat(id, sahip);
+		int fiyat = fiyat(id, sahip);
 		String engel = engel(id, sahip);
 		boolean yeter = altin >= fiyat, alinir = yeter && engel == null, var = sahip.contains(id) || id.equals(EsyaHud.durum.totem()), sec = id.equals(secili);
 		int cerceve = sec ? ALTIN : ust ? 0xFFFFE8A0 : engel != null ? 0xFF7A3434 : yeter ? 0xFF4A5A4A : 0xFF3A3A44;
@@ -666,7 +778,7 @@ public class DukkanEkrani extends Screen {
 		int sarma = Math.max(120, Math.min(220, this.width / 2 - 20));
 		boolean efs = "efsanevi".equals(tur(e)) || "donusum".equals(tur(e));
 		l.addAll(this.font.split(Ceviri.esyaAdi(id).withColor(efs ? EFSANEVI : 0xFFFFD86A), sarma));
-		int fiyat = Dukkan.fiyat(id, sahip), tam = e.get("altin").getAsInt();
+		int fiyat = fiyat(id, sahip), tam = e.get("altin").getAsInt();
 		if (!"donusum".equals(tur(e))) {
 			String f = fiyat < tam ? I18n.get("sampiyonlar.dukkan.fiyat_indirimli", fiyat, tam) : I18n.get("sampiyonlar.dukkan.fiyat", fiyat);
 			l.add(Component.literal(f).withColor(altin >= fiyat ? ALTIN : KIRMIZI).getVisualOrderText());
@@ -757,7 +869,7 @@ public class DukkanEkrani extends Screen {
 		// 3. Ayrıntı + Satın al
 		int dy = agacSonu + 5;
 		g.fill(px, dy - 2, px + pg, dy - 1, 0x606E5E36);
-		int fiyat = Dukkan.fiyat(secili, sahip), tam = kok.get("altin").getAsInt();
+		int fiyat = fiyat(secili, sahip), tam = kok.get("altin").getAsInt();
 		String engel = engel(secili, sahip);
 		boolean efs = "efsanevi".equals(tur(kok)) || "donusum".equals(tur(kok));
 		EsyaHud.yuvaCiz(g, this.font, px, dy + 1, secili, 1, efs ? EFSANEVI : AltPanel.KENAR_ACIK);
@@ -814,7 +926,7 @@ public class DukkanEkrani extends Screen {
 		EsyaIkonu.ciz(g, hedef, hedefX + 2, hedefY + 1, 12);
 		String tus = SampiyonlarClient.HEDEF_TUSU.getTranslatedKeyMessage().getString();
 		String metin = parca == null ? I18n.get("sampiyonlar.dukkan.hedef_dugme_yok", tus)
-				: I18n.get("sampiyonlar.dukkan.hedef_dugme", Ceviri.esyaAdi(parca).getString(), String.valueOf(Dukkan.fiyat(parca, sahip)), tus);
+				: I18n.get("sampiyonlar.dukkan.hedef_dugme", Ceviri.esyaAdi(parca).getString(), String.valueOf(fiyat(parca, sahip)), tus);
 		yaz(g, metin, hedefX + 16, hedefY + 3, hedefG - 18, alinir ? 0xFFFFE8A0 : 0xFFA09070);
 		if (!ust) return null;
 		List<FormattedCharSequence> l = new ArrayList<>();
@@ -843,7 +955,7 @@ public class DukkanEkrani extends Screen {
 	private List<FormattedCharSequence> panelSimge(GuiGraphicsExtractor g, String id, int x, int y, int mx, int my, List<String> sahip,
 			int altin, List<FormattedCharSequence> ipucu, boolean var) {
 		boolean ustunde = icinde(mx, my, x, y, Y, Y);
-		int fiyat = Dukkan.fiyat(id, sahip);
+		int fiyat = fiyat(id, sahip);
 		EsyaHud.yuvaCiz(g, this.font, x, y, id, 1, ustunde ? 0xFFFFD86A : id.equals(secili) ? ALTIN : var ? 0xFF50D060 : altin >= fiyat ? 0xFF4A5A4A : 0xFF4A3A3A);
 		if (var) g.text(this.font, "✔", x + Y - 6, y - 2, YESIL, true);
 		if (id.equals(EsyaHud.durum.hedef())) hedefIsareti(g, x, y);
@@ -859,7 +971,7 @@ public class DukkanEkrani extends Screen {
 	}
 
 	private int totemX() {
-		return yuvaX(Dukkan.yuvaSayisi()) + 5;
+		return yuvaX(Dukkan.yuvaSayisi() + (EsyaHud.gorevYuvasiAcik(EsyaHud.durum) ? 1 : 0)) + 5;
 	}
 
 	private int altinX() {
@@ -869,12 +981,13 @@ public class DukkanEkrani extends Screen {
 	private List<FormattedCharSequence> altCiz(GuiGraphicsExtractor g, int mx, int my, List<String> sahip, EnvanterPayload d) {
 		List<FormattedCharSequence> ipucu = null;
 		int sy = altY + 4;
-		for (int i = 0; i < Dukkan.yuvaSayisi(); i++) {
+		for (int i = 0; i < sahip.size(); i++) {
 			int x = yuvaX(i);
-			boolean ustunde = icinde(mx, my, x, sy, Y, Y);
+			boolean ustunde = icinde(mx, my, x, sy, Y, Y), gorev = i >= Dukkan.yuvaSayisi(); // görev yuvası: yalnız çizme
 			String id = sahip.get(i);
 			EsyaHud.yuvaCiz(g, this.font, x, sy, id, i < d.adetler().size() ? d.adetler().get(i) : 0,
-					id.equals(secili) && !id.isEmpty() ? ALTIN : ustunde ? 0xFFFFD86A : 0xFF3A3A48);
+					id.equals(secili) && !id.isEmpty() ? ALTIN : ustunde ? 0xFFFFD86A : gorev ? 0xFF4A7AB0 : 0xFF3A3A48);
+			if (gorev && id.isEmpty() && ustunde) ipucu = new ArrayList<>(this.font.split(Component.translatable("sampiyonlar.dukkan.gorev_yuvasi").withColor(0xFF9AC0F0), 200));
 			EsyaHud.beklemeCiz(g, this.font, x, sy, i < d.beklemeler().size() ? d.beklemeler().get(i) : 0,
 					i < d.toplamBeklemeler().size() ? d.toplamBeklemeler().get(i) : 0);
 			g.text(this.font, EsyaHud.tus(i), x + 1, sy + 1, 0x80FFFFFF, false);
@@ -940,7 +1053,7 @@ public class DukkanEkrani extends Screen {
 			mesajGeldi(false, engel);
 			return;
 		}
-		int fiyat = Dukkan.fiyat(id, sahip);
+		int fiyat = fiyat(id, sahip);
 		if (d.altin() < fiyat) {
 			mesajGeldi(false, I18n.get("sampiyonlar.dukkan.yetersiz_altin", d.altin(), fiyat));
 			return;
@@ -994,6 +1107,8 @@ public class DukkanEkrani extends Screen {
 	public void removed() {
 		if (!bekleyenAl.isEmpty()) al(bekleyenAl); // ekran kapanırken bekleyen sağ tık kaybolmasın
 		bekleyenAl = "";
+		alt = false;
+		ctrl = false;
 		super.removed();
 	}
 
@@ -1035,17 +1150,50 @@ public class DukkanEkrani extends Screen {
 		}
 		if (super.mouseClicked(e, ciftTik)) return true;
 		if (!sol && !sag) return false;
-		for (int i = 0; i < 2; i++) {
+		for (int i = 0; i < 3; i++) {
 			if (sol && icinde(mx, my, sekmeX[i], UST_Y, sekmeX[i + 1] - 2 - sekmeX[i], SEKME_H)) {
 				sekmeSec(i);
 				return true;
 			}
-			if (sol && icinde(mx, my, gorunumX + i * 15, UST_Y, 14, SEKME_H)) {
+			if (i < 2 && sol && icinde(mx, my, gorunumX + i * 15, UST_Y, 14, SEKME_H)) {
 				listeGorunumu = i == 1;
 				yenile();
 				return true;
 			}
 		}
+		if (sekme == SETLER && sol && icinde(mx, my, listeX, listeY, listeG, 18)) {
+			int y = listeY + 1;
+			if (setYeniG > 0 && icinde(mx, my, setYeniX, y, setYeniG, 15)) {
+				Champion c = oynanan();
+				minecraft.gui.setScreen(new EsyaSetiEkrani(this, null, c != null ? c.id() : EsyaSetleri.TUM_SAMPIYONLAR));
+				return true;
+			}
+			if (setDuzenleG > 0 && icinde(mx, my, setDuzenleX, y, setDuzenleG, 15)) {
+				EsyaSetleri.SetKaydi sec = aktifSet();
+				Champion c = oynanan();
+				minecraft.gui.setScreen(new EsyaSetiEkrani(this, sec != null ? sec.id() : null, c != null ? c.id() : EsyaSetleri.TUM_SAMPIYONLAR));
+				return true;
+			}
+			List<EsyaSetleri.SetKaydi> setler = uygunSetler();
+			if (setler.size() > 1) {
+				int cur = 0;
+				for (int i = 0; i < setler.size(); i++) if (setler.get(i).id().equals(seciliSetId)) cur = i;
+				if (icinde(mx, my, setOncekiX, y, 12, 15)) {
+					seciliSetId = setler.get((cur - 1 + setler.size()) % setler.size()).id();
+					kaydirma = 0;
+					yenile();
+					return true;
+				}
+				if (icinde(mx, my, setSonrakiX, y, 12, 15)) {
+					seciliSetId = setler.get((cur + 1) % setler.size()).id();
+					kaydirma = 0;
+					yenile();
+					return true;
+				}
+			}
+			return true;
+		}
+		boolean altTik = sol && altBasili(e);
 		if (filtreG > 0 && sol && icinde(mx, my, KENAR, listeY, filtreG, altY - 4 - listeY)) {
 			int oy = listeY - (int) filtreKaydirma;
 			for (Satir s : filtreSatirlari) {
@@ -1059,39 +1207,46 @@ public class DukkanEkrani extends Screen {
 			}
 			return true;
 		}
-		if (icinde(mx, my, listeX, listeY, listeG, listeH)) {
-			int oy = listeY - (int) kaydirma;
+		int ly = icerikListeY(), lh = icerikListeH();
+		if (icinde(mx, my, listeX, ly, listeG, lh)) {
+			int oy = ly - (int) kaydirma;
 			for (Kutu k : kutular) {
 				if (!k.icinde(mx, my, listeX, oy)) continue;
-				esyaTik(k.id(), sol, false);
+				if (altTik) PingIstemci.durumGonder(DurumPingPayload.ESYA, 0, k.id());
+				else esyaTik(k.id(), sol, false);
 				return true;
 			}
 			return true;
 		}
 		if (alG > 0 && sol && icinde(mx, my, alX, alY, alG, 14)) {
-			al(secili);
+			if (altTik) PingIstemci.durumGonder(DurumPingPayload.ESYA, 0, secili);
+			else al(secili);
 			return true;
 		}
 		if (hedefG > 0 && icinde(mx, my, hedefX, hedefY, hedefG, 14)) {
-			if (sol) hedefParcasiAl();
+			if (altTik) PingIstemci.durumGonder(DurumPingPayload.ESYA, 0, EsyaHud.durum.hedef());
+			else if (sol) hedefParcasiAl();
 			else hedefSec(EsyaHud.durum.hedef()); // sağ tık: hedefi kaldır
 			return true;
 		}
 		for (Kutu k : panelKutulari) {
 			if (!k.icinde(mx, my, 0, 0)) continue;
-			esyaTik(k.id(), sol, true); // panel: sağ tık görünümü değiştirmez
+			if (altTik) PingIstemci.durumGonder(DurumPingPayload.ESYA, 0, k.id());
+			else esyaTik(k.id(), sol, true); // panel: sağ tık görünümü değiştirmez
 			return true;
 		}
 		int sy = altY + 4;
 		List<String> sahip = sahip();
-		for (int i = 0; i < Dukkan.yuvaSayisi(); i++) {
+		for (int i = 0; i < sahip.size(); i++) {
 			if (!icinde(mx, my, yuvaX(i), sy, Y, Y)) continue;
-			if (sag) ClientPlayNetworking.send(new DukkanPayload(DukkanPayload.SAT, "", i));
+			if (altTik && !sahip.get(i).isEmpty()) PingIstemci.durumGonder(DurumPingPayload.ESYA, 0, sahip.get(i));
+			else if (sag) ClientPlayNetworking.send(new DukkanPayload(DukkanPayload.SAT, "", i));
 			else if (!sahip.get(i).isEmpty()) sec(sahip.get(i));
 			return true;
 		}
 		if (sol && icinde(mx, my, totemX(), sy, Y, Y) && !EsyaHud.durum.totem().isEmpty()) {
-			sec(EsyaHud.durum.totem());
+			if (altTik) PingIstemci.durumGonder(DurumPingPayload.ESYA, 0, EsyaHud.durum.totem());
+			else sec(EsyaHud.durum.totem());
 			return true;
 		}
 		return false;
@@ -1126,22 +1281,32 @@ public class DukkanEkrani extends Screen {
 		return true;
 	}
 
-	/** Ctrl basılı mı (olayın değiştiricisi yoksa da; ör. bazı klavye düzenleri ve test girdisi). */
-	private boolean ctrl;
+	/** Ctrl / Alt basılı mı (olayın değiştiricisi yoksa da; ör. bazı klavye düzenleri ve test girdisi). */
+	private boolean ctrl, alt;
 
 	private static boolean ctrlTusu(KeyEvent e) {
 		return e.key() == InputConstants.KEY_LCONTROL || e.key() == InputConstants.KEY_RCONTROL;
 	}
 
+	private static boolean altTusu(KeyEvent e) {
+		return e.key() == InputConstants.KEY_LALT || e.key() == InputConstants.KEY_RALT;
+	}
+
+	private boolean altBasili(MouseButtonEvent e) {
+		return alt || e.hasAltDown() || (minecraft != null && minecraft.hasAltDown());
+	}
+
 	@Override
 	public boolean keyReleased(KeyEvent e) {
 		if (ctrlTusu(e)) ctrl = false;
+		if (altTusu(e)) alt = false;
 		return super.keyReleased(e);
 	}
 
 	@Override
 	public boolean keyPressed(KeyEvent e) {
 		if (ctrlTusu(e)) ctrl = true;
+		if (altTusu(e)) alt = true;
 		boolean odak = arama != null && arama.isFocused();
 		if (e.isEscape()) {
 			// Esc önce aramayı temizler (odak da kalkar: sonraki P dükkânı kapatır), sonra kapatır
@@ -1199,6 +1364,8 @@ public class DukkanEkrani extends Screen {
 		STAT_SECIM.clear();
 		TUR_SECIM.clear();
 	}
+
+	static { com.kuzencraft.sampiyonlar.mac.MacDurumu.kanca("DukkanEkrani.tercihler", DukkanEkrani::varsayilan); } // sıfırlama defteri (yalnız testler)
 
 	/** Testler için: "Geri al" düğmesinin ortası (pencere pikseli) ve etkin mi (1/0). */
 	public static int[] geriAlDugmesi(net.minecraft.client.Minecraft mc) {
@@ -1304,6 +1471,11 @@ public class DukkanEkrani extends Screen {
 			case "liste" -> piksel(mc, d.gorunumX + 22, UST_Y + 7);
 			case "onerilen" -> piksel(mc, (d.sekmeX[0] + d.sekmeX[1]) / 2.0, UST_Y + 7);
 			case "tum" -> piksel(mc, (d.sekmeX[1] + d.sekmeX[2]) / 2.0, UST_Y + 7);
+			case "setler" -> piksel(mc, (d.sekmeX[2] + d.sekmeX[3]) / 2.0, UST_Y + 7);
+			case "yeni_set" -> d.setYeniG > 0 ? piksel(mc, d.setYeniX + d.setYeniG / 2.0, d.listeY + 8) : new int[] {-1, -1};
+			case "duzenle_set" -> d.setDuzenleG > 0 ? piksel(mc, d.setDuzenleX + d.setDuzenleG / 2.0, d.listeY + 8) : new int[] {-1, -1};
+			case "set_onceki" -> piksel(mc, d.setOncekiX + 6, d.listeY + 8);
+			case "set_sonraki" -> piksel(mc, d.setSonrakiX + 6, d.listeY + 8);
 			default -> new int[] {-1, -1};
 		};
 	}
@@ -1387,12 +1559,13 @@ public class DukkanEkrani extends Screen {
 	public static int[] konum(net.minecraft.client.Minecraft mc, String id) {
 		DukkanEkrani d = acik(mc);
 		if (d == null) return new int[] {-1, -1};
+		int ly = d.icerikListeY(), lh = d.icerikListeH();
 		for (Kutu k : d.kutular) {
 			if (!k.id().equals(id)) continue;
-			if (k.y() < d.kaydirma || k.y() + k.h() > d.kaydirma + d.listeH) {
-				d.kaydirma = Math.max(0, Math.min(d.maksKaydirma(), k.y() - d.listeH / 2.0));
+			if (k.y() < d.kaydirma || k.y() + k.h() > d.kaydirma + lh) {
+				d.kaydirma = Math.max(0, Math.min(d.maksKaydirma(), k.y() - lh / 2.0));
 			}
-			return piksel(mc, d.listeX + k.x() + k.w() / 2.0, d.listeY - (int) d.kaydirma + k.y() + Math.min(k.h(), Y) / 2.0 + 1);
+			return piksel(mc, d.listeX + k.x() + k.w() / 2.0, ly - (int) d.kaydirma + k.y() + Math.min(k.h(), Y) / 2.0 + 1);
 		}
 		return new int[] {-1, -1};
 	}
@@ -1403,7 +1576,7 @@ public class DukkanEkrani extends Screen {
 		DukkanEkrani d = acik(mc);
 		if (d == null) return List.of("dükkân açık değil");
 		Map<String, int[]> b = new LinkedHashMap<>();
-		b.put("sekmeler", new int[] {d.sekmeX[0], UST_Y, d.sekmeX[2] - 2, UST_Y + SEKME_H});
+		b.put("sekmeler", new int[] {d.sekmeX[0], UST_Y, d.sekmeX[3] - 2, UST_Y + SEKME_H});
 		b.put("arama", new int[] {d.arama.getX(), d.arama.getY(), d.arama.getX() + d.arama.getWidth(), d.arama.getY() + d.arama.getHeight()});
 		b.put("gorunum", new int[] {d.gorunumX, UST_Y, d.gorunumX + 29, UST_Y + SEKME_H});
 		if (d.filtreG > 0) b.put("suzgec", new int[] {KENAR, d.listeY, KENAR + d.filtreG + 3, d.altY - 4});

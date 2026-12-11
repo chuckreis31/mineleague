@@ -95,7 +95,7 @@ public class DuyuruTest extends TestTabani {
 		Duyurular.Sonuc u = s3.oldurme(b, kirmizi.get(2), 100 + 300, pencere, penta);
 		kontrol("ciftenin 15 sn sonrasi: uclu yok", u.coklu(), u.coklu() == 1);
 
-		// Seriler: 3 Kızışıyor → 8+ Destan (yavaş öldürmeler, çoklu yok); her eşikte seri başlığı
+		// Seriler: 3 Seriye başladı → 8+ Destan yazdı (yavaş öldürmeler, çoklu yok); her eşikte seri başlığı
 		Duyurular.Sayac s4 = new Duyurular.Sayac();
 		UUID d = mavi.get(2);
 		List<String> seriBasliklari = new ArrayList<>();
@@ -166,13 +166,34 @@ public class DuyuruTest extends TestTabani {
 		kontrol("kapatma (rakip, kirmizi)", 0, !d2 && !b2.isEmpty() && b2.equals(c.computeOnClient(mc -> net.minecraft.client.resources.language.I18n.get("sampiyonlar.duyuru.kapatma"))));
 		c.takeScreenshot("duyuru-kapatma");
 		c.waitTicks(40);
-		kontrol("ace (rakip)", 0, c.computeOnClient(mc -> DuyuruHud.sonBaslik).startsWith("ACE") && !c.computeOnClient(mc -> DuyuruHud.sonDost));
+		kontrol("ace (rakip)", 0, c.computeOnClient(mc -> DuyuruHud.sonBaslik).equals(c.computeOnClient(mc -> net.minecraft.client.resources.language.I18n.get("sampiyonlar.duyuru.ace.rakip"))) && !c.computeOnClient(mc -> DuyuruHud.sonDost));
 		c.takeScreenshot("duyuru-ace");
 		c.waitTicks(40);
 		System.out.println("[DUYURU] yapi: " + c.computeOnClient(mc -> DuyuruHud.sonBaslik));
+		kontrol("yapi (inhibitor, dost)", 0, c.computeOnClient(mc -> DuyuruHud.sonBaslik).equals(c.computeOnClient(mc -> net.minecraft.client.resources.language.I18n.get("sampiyonlar.duyuru.yapi.inhib.dost"))));
 		c.takeScreenshot("duyuru-yapi");
 		c.waitTicks(40);
 		System.out.println("[DUYURU] epik: " + c.computeOnClient(mc -> DuyuruHud.sonBaslik));
+		// Spiker (Ar-Ge 25 P1): son başlığın satırı oyunun dilinde çaldı; başlıksız spiker anonsu kuyruğa girmez
+		String dil = c.computeOnClient(mc -> com.kuzencraft.sampiyonlar.client.Spiker.dil(mc));
+		kontrol("spiker satiri (baron, dost)", 0, c.computeOnClient(mc -> com.kuzencraft.sampiyonlar.client.Spiker.sonSatir).equals(dil + "/baron_dost"));
+		s.runOnServer(sv -> Duyurular.spiker(sv, Takimlar.KIRMIZI, "mac_sonu"));
+		c.waitTicks(5);
+		kontrol("spiker mac sonu (rakip kazandi -> bozgun, baslik yok)", 0,
+				c.computeOnClient(mc -> com.kuzencraft.sampiyonlar.client.Spiker.sonSatir).equals(dil + "/bozgun") && c.computeOnClient(mc -> DuyuruHud.sonBaslik).equals(
+						c.computeOnClient(mc -> net.minecraft.client.resources.language.I18n.get("sampiyonlar.duyuru.epik.baron.dost"))));
+		// Her spiker satırının sounds.json olayı ve .ogg dosyası (iki dil, 41'er satır)
+		List<String> eksik = c.computeOnClient(mc -> {
+			List<String> l = new ArrayList<>();
+			var dosyalar = mc.getResourceManager().listResources("sounds/spiker", r -> r.getPath().endsWith(".ogg")).keySet();
+			if (dosyalar.size() != 82) l.add("dosya sayisi " + dosyalar.size());
+			for (var r : dosyalar) {
+				String yol = r.getPath().substring("sounds/".length(), r.getPath().length() - 4).replace('/', '.');
+				if (mc.getSoundManager().getSoundEvent(net.minecraft.resources.Identifier.fromNamespaceAndPath(r.getNamespace(), yol)) == null) l.add(yol);
+			}
+			return l;
+		});
+		kontrol("spiker 82 ses dosyasi + sounds.json (eksik " + eksik + ")", eksik.size(), eksik.isEmpty());
 		c.takeScreenshot("duyuru-epik");
 		c.waitTicks(45);
 		int sonra = c.computeOnClient(mc -> DuyuruHud.gosterilen);
@@ -184,7 +205,7 @@ public class DuyuruTest extends TestTabani {
 		List<String> son = s.computeOnServer(sv -> new ArrayList<>(Duyurular.SON));
 		kontrol("olum kancasi: idam", son.size(), son.getLast().equals("idam") && !son.contains("ace"));
 		kontrol("istemci idam basligi", 0, c.computeOnClient(mc -> DuyuruHud.sonBaslik).equals(
-				c.computeOnClient(mc -> net.minecraft.client.resources.language.I18n.get("sampiyonlar.duyuru.idam"))));
+				c.computeOnClient(mc -> net.minecraft.client.resources.language.I18n.get("sampiyonlar.duyuru.idam.ben"))));
 		c.takeScreenshot("duyuru-idam");
 		c.runOnClient(mc -> DuyuruHud.sifirla());
 	}

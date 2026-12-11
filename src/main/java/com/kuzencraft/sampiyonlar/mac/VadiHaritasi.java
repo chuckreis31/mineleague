@@ -47,8 +47,10 @@ import net.minecraft.world.level.chunk.storage.SimpleRegionStorage;
  * yüklü bir parçanın üstüne yazılsaydı bellekteki eski hâli sonra dosyaya geri kaydedilirdi.
  */
 public final class VadiHaritasi {
-	/** Setin harita paketinin jar yolu ({@link HaritaTanimi#paketYolu}); tanım yoksa olmayan bir dosya. */
-	public static final String KAYNAK = java.util.Objects.requireNonNullElse(HaritaTanimi.hazir().paketYolu(), HaritaTanimi.KLASOR + "paket.bin");
+	/** Seçili haritanın paketinin jar yolu ({@link HaritaTanimi#paketYolu}); tanım yoksa olmayan bir dosya. */
+	public static String kaynak() {
+		return java.util.Objects.requireNonNullElse(HaritaTanimi.hazir().paketYolu(), HaritaTanimi.KLASOR + "paket.bin");
+	}
 	/** Paket alanının çevresinde temizlenen halka (parça): eski kurulumların (ör. VadiUretici) kalıntıları. */
 	static final int TEMIZLIK_PAYI = 8;
 	/** Yüklü parçaların boşalmasını en çok bu kadar bekle (tick). */
@@ -85,7 +87,7 @@ public final class VadiHaritasi {
 	 */
 	public static boolean var() {
 		if (!HaritaTanimi.tanimli()) return false;
-		try (InputStream in = VadiHaritasi.class.getResourceAsStream(KAYNAK)) {
+		try (InputStream in = VadiHaritasi.class.getResourceAsStream(kaynak())) {
 			return in != null;
 		} catch (IOException e) {
 			return false;
@@ -93,8 +95,9 @@ public final class VadiHaritasi {
 	}
 
 	public static List<Parca> oku() throws IOException {
-		try (InputStream ham = VadiHaritasi.class.getResourceAsStream(KAYNAK)) {
-			if (ham == null) throw new IOException("harita paketi yok: " + KAYNAK);
+		String kaynak = kaynak();
+		try (InputStream ham = VadiHaritasi.class.getResourceAsStream(kaynak)) {
+			if (ham == null) throw new IOException("harita paketi yok: " + kaynak);
 			DataInputStream in = new DataInputStream(new java.io.BufferedInputStream(ham));
 			byte[] imza = new byte[4];
 			in.readFully(imza);

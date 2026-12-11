@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.fener_ustasi": "Jax",
+	"sampiyonlar.sampiyon.fener_ustasi.pasif": "Relentless Assault",
+	"sampiyonlar.sampiyon.fener_ustasi.pasif.aciklama": "Each basic attack grants a stack lasting 2.5 s (up to 8): 5-12.5%% attack speed per stack (by level). When the time runs out stacks fall off one by one.",
+	"sampiyonlar.sampiyon.fener_ustasi.rol": "Fighter · Skirmisher",
+	"sampiyonlar.sampiyon.fener_ustasi.yetenek.0": "Leap Strike",
+	"sampiyonlar.sampiyon.fener_ustasi.yetenek.0.aciklama": "Leap to the enemy in your crosshair; on arrival deal 65-225 (+100%% bonus AD) physical damage. (8-6 s)",
+	"sampiyonlar.sampiyon.fener_ustasi.yetenek.1": "Empower",
+	"sampiyonlar.sampiyon.fener_ustasi.yetenek.1.aciklama": "Your next basic attack or Lantern Leap (within 10 s) deals +50-190 (+60%% AP) magic damage (half to structures); your attack timer resets and the attack gains 50 range. (7-3 s)",
+	"sampiyonlar.sampiyon.fener_ustasi.yetenek.2": "Counter Strike",
+	"sampiyonlar.sampiyon.fener_ustasi.yetenek.2.aciklama": "For 2 s dodge all non-tower basic attacks and take 25%% less damage from champion abilities. You can press again after 1 s; at the end nearby enemies are stunned for 1 s and take 40-160 (+70%% AP) (+4%% of their max health) magic damage; each dodged attack adds 20%% (up to double). (17-9 s)",
+	"sampiyonlar.sampiyon.fener_ustasi.yetenek.3": "Grandmaster-at-Arms",
+	"sampiyonlar.sampiyon.fener_ustasi.yetenek.3.aciklama": "Passive: every 3rd basic attack deals 75-185 (+60%% AP) bonus magic damage. Active: after 0.25 s slam your lantern: 100-250 (+100%% AP) magic around you; for 8 s gain +45-75 (+40%% bonus AD) armor and +27-45 (+24%% bonus AD) magic resist (more for each extra champion hit), and every 2nd attack is empowered. (110-90 s)",
+	"sampiyonlar.yuk.fener_ustasi": "🏮 %s/8"
+}

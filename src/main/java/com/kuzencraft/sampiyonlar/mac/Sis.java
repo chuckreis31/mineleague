@@ -59,6 +59,11 @@ public final class Sis {
 	/** Takımsız oyuncunun sis anahtarı (ortak sis: iki takımın ikisinin de gördüğü görünür). Takım adı olamaz. */
 	private static final String ORTAK = "*ortak";
 	/**
+	 * İzleyici yayınının "iki takım" görüşü (Ar-Ge 23 A15; LoL izleyicisindeki iki takımın birleşik görüşü): iki takımdan
+	 * en az birinin gördüğü görünür. Yalnız tam görüşlü izleyici seçebilir ({@link IzleyiciYayini#gorusAnahtari}).
+	 */
+	public static final String BIRLESIK = "*birlesik";
+	/**
 	 * Anahtar (takım / {@link #ORTAK}) → o tarafın en az bir hesapta gördüğü (gizli olmayan) bilinen birimler. {@link SisPayload}
 	 * yalnız bunların gizli kimliklerini taşır; bilinenlerden çıkan (ölen, silinen) düşer.
 	 */
@@ -162,6 +167,9 @@ public final class Sis {
 		AKTIF = null;
 		ALAN = null;
 		Cali.temizle();
+		YAPRAK_TEPE.clear();
+		yaprakSeviye = null;
+		yaprakTick = Long.MIN_VALUE;
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
 			takipGuncelle(p);
 			if (ServerPlayNetworking.canSend(p, SisPayload.TYPE)) ServerPlayNetworking.send(p, new SisPayload(List.of()));
@@ -179,6 +187,7 @@ public final class Sis {
 		String t = sisTakimi(izleyen);
 		if (t == null) return false;
 		if (ORTAK.equals(t)) return takimdanGizli(Takimlar.MAVI, le) || takimdanGizli(Takimlar.KIRMIZI, le);
+		if (BIRLESIK.equals(t)) return takimdanGizli(Takimlar.MAVI, le) && takimdanGizli(Takimlar.KIRMIZI, le);
 		return takimdanGizli(t, le);
 	}
 
@@ -190,6 +199,7 @@ public final class Sis {
 		if (e instanceof Totem to) return !t.equals(to.takim());
 		if (e instanceof com.kuzencraft.sampiyonlar.champion.GizliTuzak gt) return !t.equals(gt.takim());
 		if (e instanceof DusenBeden b) return !t.equals(b.takim());
+		if (e instanceof com.kuzencraft.sampiyonlar.champion.YerlesikBirim yb) return !t.equals(yb.takim());
 		if (e instanceof ServerPlayer p) { // yeniden bağlanan / maça geç giren rakip (yeni kimlik): seviyesi sızmasın
 			String pt = Mac.katilimciTakimi(p);
 			return pt != null && !t.equals(pt);
@@ -213,7 +223,9 @@ public final class Sis {
 		// Takımının görüşü yalnız maçın kadrosundakine (M1): eski takımı kalmış maç dışı oyuncu takımsız izleyici sayılır
 		String t = Mac.katilimciTakimi(izleyen);
 		if (t != null) return t;
-		if (izleyen.level() != VADI || TAKIMSIZ.equals("herkes") || SERBEST.contains(izleyen.getUUID())) return null;
+		if (izleyen.level() != VADI) return null;
+		// Tam görüşlü izleyici yayında bir görüş seçtiyse (mavi / kırmızı / iki takım) o görüşe tabi; seçmediyse tam görüş
+		if (TAKIMSIZ.equals("herkes") || SERBEST.contains(izleyen.getUUID())) return IzleyiciYayini.gorusAnahtari(izleyen);
 		return ORTAK;
 	}
 
@@ -247,7 +259,7 @@ public final class Sis {
 	 */
 	public static boolean ortakAlanDisi(String takim, Vec3 p) {
 		AABB a = ALAN;
-		return ORTAK.equals(takim) && a != null && !a.contains(p);
+		return (ORTAK.equals(takim) || BIRLESIK.equals(takim)) && a != null && !a.contains(p);
 	}
 
 	/** Son birim görüşü hesabının tick'i (testler: nokta görüşünün o hesaptan bağımsız güncel olduğunu ölçmek için). */
@@ -315,6 +327,7 @@ public final class Sis {
 			AABB a = ALAN;
 			return a == null || !a.contains(p) || noktaGoruyor(Takimlar.MAVI, level, p) && noktaGoruyor(Takimlar.KIRMIZI, level, p);
 		}
+		if (BIRLESIK.equals(takim)) return noktaGoruyor(Takimlar.MAVI, level, p) || noktaGoruyor(Takimlar.KIRMIZI, level, p);
 		MinecraftServer sv = AKTIF;
 		if (!KAYNAKLAR.containsKey(takim) || sv == null) return true;
 		if (noktaTick != sv.getTickCount()) {
@@ -352,7 +365,7 @@ public final class Sis {
 			if (yatayUzaklikKare(k.goz(), p) > k.yaricap() * k.yaricap()) continue;
 			if (k.duvarGecer()) return true;
 			for (Vec3 h : new Vec3[] {ayak, gogus}) {
-				if (!duvarEngeli(level, k.goz(), h) && !caliEngeli(level, k.goz(), h, acik, cali)) return true;
+				if (!engelVar(level, k.goz(), h, acik, cali)) return true;
 			}
 		}
 		return false;
@@ -366,6 +379,19 @@ public final class Sis {
 	/** Son hesapta bu şampiyonu karşı takım görüyor muydu (hesaba girmemiş şampiyon görülmemiş sayılır)? */
 	static boolean rakipGordu(String takim, ServerPlayer p) {
 		return BILINEN.contains(p.getId()) && !gizliMi(Takimlar.MAVI.equals(takim) ? Takimlar.KIRMIZI : Takimlar.MAVI, p);
+	}
+
+	/**
+	 * "Görüldün" (Ar-Ge 23 A11): şampiyon normalde gizlenmiş olmalıyken (çalıda, görünmez, kamuflajlı) karşı takım onu
+	 * görüyor mu (totem, Kâhin Merceği, Kontrol Totemi, yetenek, çalıya giren rakip...). Sis uygulanmıyorsa false.
+	 */
+	public static boolean goruldu(ServerPlayer p) {
+		if (!aktif()) return false;
+		String t = Mac.katilimciTakimi(p);
+		if (t == null) return false;
+		boolean gizlenmeli = Cali.icinde(p) || com.kuzencraft.sampiyonlar.champion.Gorunmezlik.aktif(p)
+				|| com.kuzencraft.sampiyonlar.champion.Kamuflaj.aktif(p);
+		return gizlenmeli && rakipGordu(t, p);
 	}
 
 	/** Bu birim bu takımdan gizli mi (son hesaba göre)? */
@@ -430,8 +456,13 @@ public final class Sis {
 		ortak.addAll(GIZLI.get(Takimlar.KIRMIZI));
 		Set<Integer> eskiOrtak = GIZLI.put(ORTAK, ortak);
 		degisti.put(ORTAK, yeniBilinen || !ortak.equals(eskiOrtak));
+		// İzleyici yayınının iki takım görüşü: iki takımdan da gizli olan (A15)
+		Set<Integer> birlesik = new HashSet<>(GIZLI.get(Takimlar.MAVI));
+		birlesik.retainAll(GIZLI.get(Takimlar.KIRMIZI));
+		Set<Integer> eskiBirlesik = GIZLI.put(BIRLESIK, birlesik);
+		degisti.put(BIRLESIK, yeniBilinen || !birlesik.equals(eskiBirlesik));
 		// Görülenler: bir kez görülmüş (gizli olmayan) bilinen birimler; sis paketi yalnız bunları taşır
-		for (String k : new String[] {Takimlar.MAVI, Takimlar.KIRMIZI, ORTAK}) {
+		for (String k : new String[] {Takimlar.MAVI, Takimlar.KIRMIZI, ORTAK, BIRLESIK}) {
 			Set<Integer> gor = GORULEN.computeIfAbsent(k, x -> new HashSet<>());
 			gor.retainAll(bilinen);
 			Set<Integer> gizli = GIZLI.get(k);
@@ -517,10 +548,28 @@ public final class Sis {
 		double h = e.getBbHeight();
 		for (double y : new double[] {h * 0.85, h * 0.45}) {
 			Vec3 hedef = e.position().add(0, y, 0);
-			if (duvarEngeli(level, goz, hedef)) continue;
-			if (acikCalilar == null || !caliEngeli(level, goz, hedef, acikCalilar, hedefCali)) return true;
+			if (!engelVar(level, goz, hedef, acikCalilar, hedefCali)) return true;
 		}
 		return false;
+	}
+
+	/** Tek ışın geçişiyle duvar, yaprak çiti ve (varsa) kapalı çalı engeli denetimi. */
+	private static boolean engelVar(Level level, Vec3 goz, Vec3 hedef, Set<Long> acikCalilar, long hedefCali) {
+		if (!makulIsin(goz, hedef)) return true;
+		double ust = Math.max(goz.y, hedef.y) + 0.5;
+		return BlockGetter.traverseBlocks(goz, hedef, level, (lv, pos) -> {
+			if (!yuklu(lv, pos)) return null;
+			var st = lv.getBlockState(pos);
+			if (st.isAir() || st.is(net.minecraft.world.level.block.Blocks.BARRIER)) return null;
+			if (acikCalilar != null && Cali.caliBlok(st)) {
+				long k = Cali.kimlik(lv, pos);
+				if (k != hedefCali && !acikCalilar.contains(k)) return Boolean.TRUE;
+			}
+			if (st.is(BlockTags.LEAVES) && !yaprakDuvar(lv, pos, ust)) return null;
+			var sekil = st.getVisualShape(lv, pos, CollisionContext.empty());
+			if (sekil.isEmpty()) return null;
+			return sekil.clip(goz, hedef, pos) != null ? Boolean.TRUE : null;
+		}, lv -> Boolean.FALSE);
 	}
 
 	/**
@@ -571,20 +620,41 @@ public final class Sis {
 		return !(lv instanceof Level l) || l.isClientSide() || l.isLoaded(pos);
 	}
 
+	/** Sunucuda bu tick içindeki yaprak sütunu yüksekliği önbelleği (pos -> tepe + 1, zemine oturmuyorsa MIN_VALUE). */
+	private static final Map<Long, Integer> YAPRAK_TEPE = new HashMap<>();
+	private static long yaprakTick = Long.MIN_VALUE;
+	private static ServerLevel yaprakSeviye;
+
 	/**
 	 * Bu yaprak bloğu bir yaprak çiti/duvarı mı? Yaprak sütunu yere (yaprak olmayan dolu bloğa) oturuyor ve tepesi
 	 * {@code ust} yüksekliğinin (ışının en yüksek ucu + 0.5) üstüne çıkıyorsa evet.
 	 */
 	private static boolean yaprakDuvar(BlockGetter lv, BlockPos pos, double ust) {
+		if (!yuklu(lv, pos)) return false;
+		ServerLevel sl = lv instanceof ServerLevel s ? s : null;
+		if (sl != null) {
+			long simdi = sl.getGameTime();
+			if (sl != yaprakSeviye || simdi != yaprakTick || YAPRAK_TEPE.size() > 16384) {
+				YAPRAK_TEPE.clear();
+				yaprakSeviye = sl;
+				yaprakTick = simdi;
+			}
+			Integer on = YAPRAK_TEPE.get(pos.asLong());
+			if (on != null) return on > ust;
+		}
 		BlockPos.MutableBlockPos m = pos.mutable();
 		int alt = pos.getY();
-		if (!yuklu(lv, pos)) return false;
 		for (int i = 0; i < 24 && lv.getBlockState(m.setY(alt - 1)).is(BlockTags.LEAVES); i++) alt--;
 		var altindaki = lv.getBlockState(m.setY(alt - 1));
-		if (altindaki.isAir() || altindaki.getCollisionShape(lv, m).isEmpty()) return false;
+		boolean zemin = !altindaki.isAir() && !altindaki.getCollisionShape(lv, m).isEmpty();
 		int tepe = pos.getY();
 		for (int i = 0; i < 24 && lv.getBlockState(m.setY(tepe + 1)).is(BlockTags.LEAVES); i++) tepe++;
-		return tepe + 1 > ust;
+		int sonuc = zemin ? tepe + 1 : Integer.MIN_VALUE;
+		if (sl != null) {
+			int x = pos.getX(), z = pos.getZ();
+			for (int y = alt; y <= tepe; y++) YAPRAK_TEPE.put(BlockPos.asLong(x, y, z), sonuc);
+		}
+		return sonuc > ust;
 	}
 
 	/** Gözden hedefe giden çizgi, bu takıma kapalı (içinde görüş kaynağı olmayan) bir çalı bloğundan geçiyor mu? */
@@ -597,7 +667,7 @@ public final class Sis {
 		}, lv -> Boolean.FALSE);
 	}
 
-	/** Sisle gizlenebilecek birimler: maçtaki şampiyonlar, minyonlar, totemler, kuklalar ve orman / epik canavarlar. */
+	/** Sisle gizlenebilecek birimler: maçtaki şampiyonlar, minyonlar, totemler, kuklalar, çağrılmış birimler ve orman / epik canavarlar. */
 	private static List<LivingEntity> gizlenebilirler(MinecraftServer server) {
 		List<LivingEntity> l = new ArrayList<>();
 		for (ServerPlayer p : Mac.katilimcilar(server)) {
@@ -609,10 +679,13 @@ public final class Sis {
 		l.addAll(Totemler.canli());
 		l.addAll(com.kuzencraft.sampiyonlar.champion.GizliTuzak.canli());
 		l.addAll(DusenBeden.canli()); // bağlantısı kopan katılımcının üsse yürüyen bedeni
+		l.addAll(com.kuzencraft.sampiyonlar.champion.YerlesikBirim.canli()); // taret / bitki
 		AABB alan = alan(server);
 		if (alan != null) {
 			l.addAll(VadiNoktalari.seviye(server).getEntitiesOfClass(LivingEntity.class, alan,
-					e -> e.isAlive() && (e instanceof OrmanCanavari || e instanceof EpikCanavar || e instanceof Kukla)));
+					e -> e.isAlive() && (e instanceof OrmanCanavari || e instanceof EpikCanavar || e instanceof Kukla
+							// yürüyen yoldaş (Tibbers, örümcek, Hiçlik yaratığı); yerleşik birim yukarıda
+							|| e instanceof com.kuzencraft.sampiyonlar.champion.Yoldas && !(e instanceof com.kuzencraft.sampiyonlar.champion.YerlesikBirim))));
 		}
 		return l;
 	}
@@ -640,6 +713,9 @@ public final class Sis {
 				l.add(new Kaynak(t.position().add(0, goz, 0), Totemler.gorus(t), Cali.kimlik(t), false));
 			}
 		}
+		for (var b : com.kuzencraft.sampiyonlar.champion.YerlesikBirim.canli()) { // taret / bitki görüşü
+			if (b.gorusBlok() > 0 && takim.equals(b.takim())) l.add(new Kaynak(b.position().add(0, goz, 0), b.gorusBlok(), Cali.kimlik(b), false));
+		}
 		for (VadiYapisi y : Yapilar.hepsi()) {
 			if (y.isAlive() && takim.equals(y.takim())) l.add(new Kaynak(y.position(), rY, 0, true));
 		}
@@ -658,6 +734,8 @@ public final class Sis {
 		if (e instanceof com.kuzencraft.sampiyonlar.champion.GizliTuzak gt) return gt.takim();
 		if (e instanceof Kukla && e.getTeam() != null) return e.getTeam().getName();
 		if (e instanceof DusenBeden b) return b.takim();
+		if (e instanceof com.kuzencraft.sampiyonlar.champion.YerlesikBirim yb) return yb.takim();
+		if (e instanceof com.kuzencraft.sampiyonlar.champion.Yoldas && e.getTeam() != null) return e.getTeam().getName();
 		return null;
 	}
 

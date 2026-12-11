@@ -26,6 +26,11 @@ import net.minecraft.world.entity.LivingEntity;
 public final class MacSonu {
 	/** Takım toplamları: [0] mavi, [1] kırmızı. */
 	private static final int[] KULE = new int[2], INHIBITOR = new int[2], EJDER = new int[2], BARON = new int[2];
+
+	/** Okuma (Ar-Ge 23 A10, Tab başlığı): takımın bu maçta yıktığı kule sayısı (herkese açık bilgi). */
+	public static int kule(String takim) {
+		return KULE[indeks(takim)];
+	}
 	/** Son maçın tablosu (maç sıfırlanınca da kalır). */
 	private static MacSonuPayload son;
 

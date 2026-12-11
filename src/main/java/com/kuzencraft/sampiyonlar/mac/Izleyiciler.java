@@ -57,6 +57,7 @@ public final class Izleyiciler {
 	/** Mac.init çağırır. */
 	public static void init() {
 		ServerTickEvents.END_SERVER_TICK.register(Izleyiciler::tick);
+		IzleyiciYayini.init(); // tam görüşlü izleyiciye 5v5 şerit, görüş seçimi, kamera (Ar-Ge 23 A15)
 	}
 
 	// --- Yüklemler -----------------------------------------------------------------------------------------------------

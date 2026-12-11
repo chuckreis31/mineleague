@@ -29,7 +29,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * 16. parti: Buhar Golemi (Buhar Golemi), Demir Boynuz (Demir Boynuz), Sis Nişancısı (Sis Nişancısı), Nehir Oburu (Nehir Oburu). Hedefler
+ * 16. parti: Buhar Golemi (Blitzcrank), Demir Boynuz (Alistar), Sis Nişancısı (Senna), Nehir Oburu (Tahm Kench). Hedefler
  * antrenman kuklası (1000 can, 0 zırh / büyü direnci, şampiyon sayılır). Oyuncu mavi takımda, (0.5, -60, 0.5)'te güneye (+Z)
  * bakar; seviye 18 kum havuzu (dereceler en üstte, eşya yok: YG 0, bonus SG 0, kritik 0). 1 blok = 56 LoL birimi.
  * Buhar Golemi (18): SG 62 + 3,5 × 17 = 121,5; mana 267 + 40 × 17 = 947; can 600 + 109 × 17 = 2453.
@@ -253,7 +253,7 @@ public class Parti16Test extends TestTabani {
 		kontrol("DB E: guclu vurus 400,75 ve sersem", e2, Math.abs(e2 - 400.75) < 1 && eSersem);
 		temizle();
 
-		// R: yavaşlatma temizlenir; 100 gerçek hasar %75 azalır → 25
+		// R: yavaşlatma temizlenir; 100 fiziksel hasar zırh + %75 azalır, gerçek hasar tam (100)
 		hazirla("demir_boynuz");
 		s.runOnServer(sv -> KitleKontrol.yavaslat(oyuncu(sv), 200, 0.5));
 		yetenek(3);
@@ -261,12 +261,16 @@ public class Parti16Test extends TestTabani {
 		double[] r = s.computeOnServer(sv -> {
 			ServerPlayer o = oyuncu(sv);
 			double yavas = KitleKontrol.yavaslamaOrani(o);
+			var f = net.fabricmc.fabric.api.entity.FakePlayer.get(sv.overworld());
 			float once = o.getHealth();
-			Hasar.yetenek(net.fabricmc.fabric.api.entity.FakePlayer.get(sv.overworld()), o, 100, Hasar.Tur.GERCEK);
-			return new double[] {yavas, once - o.getHealth()};
+			Hasar.yetenek(f, o, 100, Hasar.Tur.FIZIKSEL);
+			double fizikselKayip = once - o.getHealth();
+			double beklenen = Hasar.azalt(100, st(sv).zirh()) * 0.25;
+			double gercek = Hasar.sonMiktar(f, o, 100, Hasar.Tur.GERCEK);
+			return new double[] {yavas, fizikselKayip, beklenen, gercek};
 		});
 		kontrol("DB R: yavaslatma temizlendi", r[0], r[0] == 0);
-		kontrol("DB R: 100 hasar %75 azaldi (25)", r[1], Math.abs(r[1] - 25) < 0.5);
+		kontrol("DB R: 100 fiziksel hasar %75 azaldi, gercek 100 kaldi", r[1], Math.abs(r[1] - r[2]) < 0.5 && Math.abs(r[3] - 100) < 0.01);
 		f5Ekran("db-r-irade");
 		temizle();
 

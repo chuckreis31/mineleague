@@ -21,7 +21,7 @@ import net.minecraft.sounds.SoundEvents;
  * Maç duyuruları (LoL duyurucusu gibi; sunucu {@code mac.Duyurular}): ekranın üst ortasında kısa süreli büyük başlık,
  * solunda öldürenin, sağında ölenin portresi, altında adlar. Renk göreli: kazançlı takım senin takımınsa mavi, değilse
  * kırmızı ({@link TakimRengi}). Duyurular sırayla gösterilir (en fazla {@link #KUYRUK} bekler), her biri başlarken
- * vanilla seslerden kısa, abartısız bir işaret çalar (Riot ses dosyası yok).
+ * spikerin o satırını oyunun dilinde okur ({@link Spiker}; satırı olmayan duyuruda vanilya işaret sesi).
  */
 public class DuyuruHud implements HudElement {
 	private static final int KUYRUK = 4;
@@ -45,6 +45,12 @@ public class DuyuruHud implements HudElement {
 	}
 
 	public static synchronized void al(DuyuruPayload d) {
+		// Yalnız sesli anons (maç başı, minyonlar, inhibitör doğdu, zafer/bozgun): başlık yok, hemen çalar
+		if (d.tur().equals("spiker")) {
+			Minecraft mc = Minecraft.getInstance();
+			Spiker.duyuru(mc, d, TakimRengi.dost(d.takim()));
+			return;
+		}
 		BEKLEYEN.addLast(d);
 		// Kuyruk taşarsa önce sıradan öldürme başlıkları düşer, yoksa en eskisi
 		while (BEKLEYEN.size() > KUYRUK) {
@@ -100,6 +106,7 @@ public class DuyuruHud implements HudElement {
 		// Açılışta hafif büyüyüp yerine oturur
 		float olcek = buyuk * (t < 4 ? 1.25F - 0.25F * t / 4F : 1F);
 		int cx = g.guiWidth() / 2, cy = Math.max(40, g.guiHeight() / 5);
+		cy = Math.max(cy, IzleyiciHud.altKenar() + PORTRE / 2 + 6); // izleyici şeridinin altına (Ar-Ge 23 A15)
 		int baslikW = (int) (f.width(baslik) * buyuk);
 		boolean solP = !d.oldurenSampiyon().isEmpty(), sagP = !d.kurbanSampiyon().isEmpty();
 		// Bant başlığa göre simetrik: tek portre olsa da iki yanda yer açılır
@@ -138,7 +145,9 @@ public class DuyuruHud implements HudElement {
 			case "coklu" -> I18n.get(k + "coklu." + Math.min(5, d.sayi()));
 			case "seri" -> I18n.get(k + "seri." + Math.min(8, d.sayi()));
 			case "ace" -> I18n.get(k + (dost ? "ace.dost" : "ace.rakip"));
-			case "yapi" -> I18n.get(k + (dost ? "yapi.dost" : "yapi.rakip"), I18n.get("sampiyonlar.yapi." + d.ek()));
+			// LoL ekran anonsları: idamda "kimin" öldüğü; inhibitör yıkılınca süper minyon cümlesi, öbür yapılarda kule cümlesi
+			case "idam" -> I18n.get(k + (d.kurban().equals(ben) ? "idam.ben" : dost ? "idam.dost" : "idam.rakip"));
+			case "yapi" -> I18n.get(k + ("inhibitor".equals(d.ek()) ? "yapi.inhib." : "yapi.kule.") + (dost ? "dost" : "rakip"));
 			case "epik" -> I18n.get(k + "epik." + d.ek() + (dost ? ".dost" : ".rakip"));
 			default -> I18n.get(k + d.tur());
 		};
@@ -151,7 +160,8 @@ public class DuyuruHud implements HudElement {
 			case "seri" -> I18n.get(k + "seri", d.olduren(), d.sayi());
 			case "kapatma" -> I18n.get(k + "kapatma", d.olduren(), d.kurban(), d.sayi());
 			case "idam" -> d.kurban();
-			case "ace", "yapi", "epik" -> d.olduren().isEmpty() ? "" : I18n.get(k + "son_darbe", d.olduren());
+			case "yapi" -> I18n.get("sampiyonlar.yapi." + d.ek()) + (d.olduren().isEmpty() ? "" : "  ·  " + I18n.get(k + "son_darbe", d.olduren()));
+			case "ace", "epik" -> d.olduren().isEmpty() ? "" : I18n.get(k + "son_darbe", d.olduren());
 			default -> d.olduren().isEmpty() ? d.kurban() : d.olduren() + "  ⚔  " + d.kurban();
 		};
 	}
@@ -162,6 +172,7 @@ public class DuyuruHud implements HudElement {
 		sonBaslik = baslik(mc, d, dost);
 		sonAlt = alt(d);
 		sonDost = dost;
+		if (Spiker.duyuru(mc, d, dost)) return; // sesli spiker; satırı yoksa eski kısa işaret sesi
 		switch (d.tur()) {
 			case "oldurme" -> ses(mc, dost ? SoundEvents.NOTE_BLOCK_CHIME.value() : SoundEvents.NOTE_BLOCK_BASS.value(), dost ? 1.4F : 0.8F, 0.5F);
 			case "idam" -> ses(mc, SoundEvents.NOTE_BLOCK_BASS.value(), 0.6F, 0.5F);

@@ -1,5 +1,11 @@
 {
+	"sampiyonlar.izleyici.gorus_ikisi": "İki takım",
+	"sampiyonlar.izleyici.gorus_kirmizi": "Kırmızı takım",
+	"sampiyonlar.izleyici.gorus_mavi": "Mavi takım",
+	"sampiyonlar.izleyici.gorus_tam": "Tam görüş",
 	"sampiyonlar.izleyici.izle_dugme": "[Maçı izle]",
 	"sampiyonlar.izleyici.kadroda": "Bu maçın kadrosundasın; izleyici olamazsın.",
-	"sampiyonlar.izleyici.mac_yok": "Şu an izlenecek bir maç yok."
+	"sampiyonlar.izleyici.kamera_serbest": "serbest",
+	"sampiyonlar.izleyici.mac_yok": "Şu an izlenecek bir maç yok.",
+	"sampiyonlar.izleyici.serit_ipucu": "Görüş: %s [%s]  ·  Kamera: %s [%s / %s, bırak: %s]"
 }

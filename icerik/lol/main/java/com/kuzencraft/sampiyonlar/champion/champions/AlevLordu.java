@@ -30,7 +30,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Alev Lordu (Alev Lordu esinli): bedeni alevden, her büyüsü düşmanı tutuşturan intikamcı ateş ruhu.
+ * Alev Lordu (Brand esinli): bedeni alevden, her büyüsü düşmanı tutuşturan intikamcı ateş ruhu.
  * <ul>
  *   <li>Pasif – Alev: yetenekler hedefi tutuşturur (yığın başı 4 sn'de en yüksek canın %2'si; en çok 3 yığın). 3. yığında
  *       şampiyonun çevresinde bir halka belirir, 2 sn sonra patlar (%6-12 en yüksek can + 100 YG başına %2) ve
@@ -60,7 +60,7 @@ public class AlevLordu extends Champion {
 	public static final String YANMA = "alev";
 
 	public AlevLordu() {
-		super("alev_lordu", "Alev Lordu");
+		super("alev_lordu", "Brand");
 	}
 
 	/** Gecikmeli alev sütunu. */
@@ -105,7 +105,7 @@ public class AlevLordu extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Kor Atışı", "Magma Fışkırması", "Kül Çiçeği", "Sıçrayan Cehennem"};
+		return new String[] {"Kavurma", "Alev Sütunu", "Yangın", "Alevler Fırtınası"};
 	}
 
 	@Override
@@ -115,7 +115,7 @@ public class AlevLordu extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Tutuşma İzi",
+		return new String[] {"Alev",
 				"Yeteneklerin hedefi tutuşturur: yığın başına 4 sn'de en yüksek canın %2'si büyü hasarı (en çok 3 yığın). 3 yığına "
 						+ "ulaşan şampiyonun çevresinde halka belirir ve 2 sn sonra patlar: en yüksek canın %6-12'si (+100 YG başına %2) "
 						+ "büyü, çevredekiler tutuşur. Alevli bir düşmanı öldürünce 20-40 mana kazanırsın."};

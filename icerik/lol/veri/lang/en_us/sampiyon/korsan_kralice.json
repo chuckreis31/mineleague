@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.korsan_kralice": "Corsair Queen",
+	"sampiyonlar.sampiyon.korsan_kralice": "Miss Fortune",
 	"sampiyonlar.sampiyon.korsan_kralice.rol": "Marksman · Siege",
-	"sampiyonlar.sampiyon.korsan_kralice.yetenek.0": "Skipping Bullet",
-	"sampiyonlar.sampiyon.korsan_kralice.yetenek.1": "Deck Swagger",
-	"sampiyonlar.sampiyon.korsan_kralice.yetenek.2": "Lead Shower",
-	"sampiyonlar.sampiyon.korsan_kralice.yetenek.3": "Broadside Barrage",
+	"sampiyonlar.sampiyon.korsan_kralice.yetenek.0": "Double Up",
+	"sampiyonlar.sampiyon.korsan_kralice.yetenek.1": "Strut",
+	"sampiyonlar.sampiyon.korsan_kralice.yetenek.2": "Make It Rain",
+	"sampiyonlar.sampiyon.korsan_kralice.yetenek.3": "Bullet Time",
 	"sampiyonlar.sampiyon.korsan_kralice.yetenek.0.aciklama": "Shoot the target in your crosshair: 20-120 (+100%% AD) (+35%% AP) physical; the bullet bounces to an enemy behind it for the same damage. If the first target dies, the bounce crits (150%%). (7-3 s)",
 	"sampiyonlar.sampiyon.korsan_kralice.yetenek.1.aciklama": "After 4 s without taking damage gain +30-50 movement speed, 3 s later +60-100. Casting grants the full bonus at once and +40-100%% attack speed for 4 s. (12 s)",
 	"sampiyonlar.sampiyon.korsan_kralice.yetenek.2.aciklama": "After 0.25 s, bullets rain on your aim point for 2 s: 90-210 (+120%% AP) magic damage in total and a 40%% (+6%% per 100 AP) slow. (18-14 s)",
 	"sampiyonlar.sampiyon.korsan_kralice.yetenek.3.aciklama": "Channel for 3 s (you stay in place): 14/16/18 waves of bullets into the 30 degree cone ahead; each wave deals 20-40 (+60%% AD) (+25%% AP) physical and crits separately (145%%). (120-100 s)",
-	"sampiyonlar.sampiyon.korsan_kralice.pasif": "First Impression",
+	"sampiyonlar.sampiyon.korsan_kralice.pasif": "Love Tap",
 	"sampiyonlar.sampiyon.korsan_kralice.pasif.aciklama": "Your first basic attack (or Skipping Bullet) on a new target deals 50-100%% AD (by level) bonus physical damage; half against minions, none against structures. The mark moves when you hit another enemy. Each new mark lowers Deck Swagger's cooldown by 2 s."
 }

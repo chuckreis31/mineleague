@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.kara_buyucu": "Kara Büyücü",
+	"sampiyonlar.sampiyon.kara_buyucu": "Veigar",
 	"sampiyonlar.sampiyon.kara_buyucu.rol": "Büyücü · Patlayıcı",
-	"sampiyonlar.sampiyon.kara_buyucu.yetenek.0": "Fesat Küresi",
-	"sampiyonlar.sampiyon.kara_buyucu.yetenek.1": "Kara Göktaşı",
-	"sampiyonlar.sampiyon.kara_buyucu.yetenek.2": "Çekim Kafesi",
-	"sampiyonlar.sampiyon.kara_buyucu.yetenek.3": "Bitmeyen Garez",
+	"sampiyonlar.sampiyon.kara_buyucu.yetenek.0": "Kötücül Darbe",
+	"sampiyonlar.sampiyon.kara_buyucu.yetenek.1": "Karanlık Madde",
+	"sampiyonlar.sampiyon.kara_buyucu.yetenek.2": "Olay Ufku",
+	"sampiyonlar.sampiyon.kara_buyucu.yetenek.3": "İlkel Patlama",
 	"sampiyonlar.sampiyon.kara_buyucu.yetenek.0.aciklama": "İlk iki düşmanı delen karanlık büyü topu: 80-240 (+%%50-70 YG) büyü hasarı. Öldürdüğün birim +1, büyük birim +3 Güç. (6-4 sn)",
 	"sampiyonlar.sampiyon.kara_buyucu.yetenek.1.aciklama": "Baktığın yere 1,2 sn sonra karanlık madde düşer: 85-305 (+%%70-110 YG). Her 50 Güç beklemeyi %%10 kısaltır. (8 sn)",
 	"sampiyonlar.sampiyon.kara_buyucu.yetenek.2.aciklama": "Gecikmeyle 3 sn süren kafes. Duvarından geçen herkes 1,5-2,5 sn sersemler. (20-14 sn)",
 	"sampiyonlar.sampiyon.kara_buyucu.yetenek.3.aciklama": "Takip eden patlama: 175-325 (+%%65-75 YG); hedefin eksik canına göre 2 katına kadar. (120-60 sn)",
-	"sampiyonlar.sampiyon.kara_buyucu.pasif": "Biriken Kin",
+	"sampiyonlar.sampiyon.kara_buyucu.pasif": "Sınırsız Kötülük",
 	"sampiyonlar.sampiyon.kara_buyucu.pasif.aciklama": "Yeteneklerinin vurduğu her rakip şampiyon +1 Güç, şampiyon öldürmek +5 verir. Her Güç +1 yetenek gücü (YG) ve hiç kaybolmaz.",
 	"sampiyonlar.yuk.kara_buyucu": "✦ %s Güç"
 }

@@ -34,7 +34,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Sis Nişancısı (Sis Nişancısı esinli): kara sisin içinden dönmüş, kendi boyundan büyük eski bir kalıntı topu taşıyan bir kurtarıcı.
+ * Sis Nişancısı (Senna esinli): kara sisin içinden dönmüş, kendi boyundan büyük eski bir kalıntı topu taşıyan bir kurtarıcı.
  * <ul>
  *   <li>Pasif – Kurtuluş: düşman şampiyona isabet işaret koyar, sonraki isabet işareti tüketir: mevcut canın %1-10'u ek hasar
  *       ve bir Sis yükü. Ölen birimlerden Sis hayaletleri çıkar; topladıkça kalıcı SG, her 20'de menzil ve kritik kazanır.
@@ -65,7 +65,7 @@ public class SisNisancisi extends Champion {
 	public static DoubleSupplier zar = Math::random;
 
 	public SisNisancisi() {
-		super("sis_nisancisi", "Sis Nişancısı");
+		super("sis_nisancisi", "Senna");
 	}
 
 	record Ruh(Vec3 konum, long bitis, int gorsel) {}
@@ -93,7 +93,7 @@ public class SisNisancisi extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Alacakaranlık Işını", "Yapışkan Pus", "Pus Peçesi", "Diyar Aşan Işın"};
+		return new String[] {"Delen Karanlık", "Son Kucak", "Kara Sis Laneti", "Şafak Gölgesi"};
 	}
 
 	@Override
@@ -103,7 +103,7 @@ public class SisNisancisi extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Sis Hasadı",
+		return new String[] {"Kurtuluş",
 				"Düşman şampiyona isabetin 4 sn işaret koyar; sonraki isabet işareti tüketir: mevcut canının %1-10'u ek fiziksel ve "
 						+ "1 Sis. Ölen düşmanlardan Sis hayaletleri çıkar (şampiyon hep, minyon bazen); üstünden geçince toplarsın. "
 						+ "Sis başına +0,75 SG, her 20 Sis'te +20 menzil ve +%10 kritik. Vuruşların +%20 SG ek fiziksel verir ve "

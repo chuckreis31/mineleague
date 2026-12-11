@@ -35,7 +35,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Ölümsüz Komutan (Ölümsüz Komutan esinli): eski bir imparatorluğun kara büyüyle diriltilmiş dev generali; paslı zırh, çatlak miğfer,
+ * Ölümsüz Komutan (Sion esinli): eski bir imparatorluğun kara büyüyle diriltilmiş dev generali; paslı zırh, çatlak miğfer,
  * omzunda kocaman bir balta.
  * <ul>
  *   <li>Pasif – Ölümde Şan: ölünce 1,5 sn durgunlaşır, sonra azami canla dirilir; can hızla erir. Bu sürede saldırı hızı
@@ -51,7 +51,7 @@ import net.minecraft.world.phys.Vec3;
  * </ul>
  * Sayılar LoL verisinden ({@code lol_degerleri.json → olumsuz_komutan}). Ölüm ertelemesi ortak {@link OlumErteleme},
  * durdurulamazlık ortak {@link Durdurulamaz}; hücum {@link AtilmaEngeli}'ne sorar ama durdurulamaz olduğu için Sarsılmaz
- * Duruş gibi kesiciler onu durdurmaz (wiki Ölümsüz Komutan: hücumda "Cc-immune"; wiki Dash: knockdown bağışık birimi durdurmaz).
+ * Duruş gibi kesiciler onu durdurmaz (wiki Sion: hücumda "Cc-immune"; wiki Dash: knockdown bağışık birimi durdurmaz).
  */
 @KayitSirasi(40)
 @StilAraligi(5400)
@@ -78,7 +78,7 @@ public class OlumsuzKomutan extends Champion {
 	private static OlumsuzKomutan ornek;
 
 	public OlumsuzKomutan() {
-		super("olumsuz_komutan", "Ölümsüz Komutan");
+		super("olumsuz_komutan", "Sion");
 		ornek = this;
 		OlumErteleme.ERTELEYICILER.add(OlumsuzKomutan::ertele);
 	}
@@ -120,7 +120,7 @@ public class OlumsuzKomutan extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Cellat Yarması", "Kemik Fırını", "Mezar Böğürtüsü", "Koçbaşı Yürüyüşü"};
+		return new String[] {"Kıyım Darbesi", "Ruh Ocağı", "Gözdağı Kükremesi", "Durdurulamaz Saldırı"};
 	}
 
 	@Override
@@ -130,7 +130,7 @@ public class OlumsuzKomutan extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Huzursuz Ceset",
+		return new String[] {"Ölümde Şan",
 				"Ölünce 1,5 sn sonra azami canla dirilirsin; canın giderek hızlanan biçimde erir. Bu sürede saldırı hızın 1,75, "
 						+ "vuruşların hedefin azami canının %10'unu ekler ve %100 can çalar; yeteneklerin yerine Ölüm Atılışı (%67 hız)."};
 	}
@@ -184,7 +184,7 @@ public class OlumsuzKomutan extends Champion {
 		};
 	}
 
-	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). R hücum (wiki Ölümsüz Komutan: Grounded Disabled); ölüyken basış hız patlaması, atılma değil. */
+	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). R hücum (wiki Sion: Grounded Disabled); ölüyken basış hız patlaması, atılma değil. */
 	@Override
 	public boolean hareketYetenegi(ServerPlayer oyuncu, PlayerState durum, int slot) {
 		return slot == SALDIRI && !((Veri) durum.veri()).zombi;
@@ -283,7 +283,7 @@ public class OlumsuzKomutan extends Champion {
 		}
 		sonKiyim = new double[] {sn, h, sersem ? ser : 0, hava};
 		GorselEfekt.isin(level, STIL_OK_Q_DARBE, bas, bas.add(v.qYon.scale(menzil)), durum.blok(KIYIM, "genislik"), 14);
-		KitleKontrol.yavaslat(oyuncu, 5, 0.5);
+		KitleKontrol.kendiYavaslat(oyuncu, 5, 0.5);
 		level.playSound(null, oyuncu.getX(), oyuncu.getY(), oyuncu.getZ(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.5F, 0.5F);
 		level.playSound(null, oyuncu.getX(), oyuncu.getY(), oyuncu.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.6F, 1.2F);
 	}
@@ -725,5 +725,14 @@ public class OlumsuzKomutan extends Champion {
 	public static double kaliciCan(PlayerState durum) {
 		Veri v = durum.veri();
 		return v.kaliciCan;
+	}
+
+	/** Pasif yuvasının beklemesi (Ar-Ge 23 A17): {kalan, toplam} tick. */
+	@Override
+	public int[] pasifBeklemesi(ServerPlayer oyuncu, PlayerState durum) {
+		// Ölüm Atılışı: yalnız ölümden sonraki (zombi) hâlde
+		if (!(durum.veri instanceof Veri v) || !v.zombi) return PASIF_BEKLEMESIZ;
+		var ps = LolVeri.get(id()).pasif;
+		return kalanBekleme(v.atilmaHazir, oyuncu.level().getGameTime(), Math.round(ps.d("atilmaBekleme") * 20));
 	}
 }

@@ -109,6 +109,11 @@ public final class EsyaPasifleriDovuscu {
 		MINYON_DIRENCI.clear();
 	}
 
+	/** Şampiyon değişti / bırakıldı: ondan kaynaklanan buz alanlarını siler. */
+	static void oyuncuTemizle(UUID oyuncu) {
+		BUZ_ALANLARI.removeIf(b -> b.kaynak.equals(oyuncu));
+	}
+
 	private static Pasif pasif(LivingEntity e, String tip) {
 		return EsyaPasifleri.pasif(e, tip);
 	}
@@ -188,7 +193,7 @@ public final class EsyaPasifleriDovuscu {
 		com.kuzencraft.sampiyonlar.mac.Mac.Istatistik s = com.kuzencraft.sampiyonlar.mac.Mac.istatistik(p);
 		if (s == null) return 0;
 		double t = 0;
-		for (int i = 0; i < com.kuzencraft.sampiyonlar.mac.Dukkan.yuvaSayisi() && i < s.esyalar.size(); i++) {
+		for (int i = 0; i < com.kuzencraft.sampiyonlar.mac.Dukkan.yuvaSayisi(s) && i < s.esyalar.size(); i++) {
 			JsonObject e = LolVeri.esya(s.esyalar.get(i));
 			if (e == null) continue;
 			JsonElement c = e.getAsJsonObject("statlar").get("can");
@@ -210,20 +215,18 @@ public final class EsyaPasifleriDovuscu {
 			Durum d = DURUMLAR.get(kaynak.getUUID());
 			if (d != null && d.odakYuk > 0 && kaynak.level().getGameTime() < d.odakBitis) c *= 1 + o.d("yuzde") * d.odakYuk;
 		}
-		if (tur == Hasar.Tur.BUYU && sampiyon(hedef) && ucurumda(hedef)) c *= 1 + ucurumOrani(hedef);
+		if (tur == Hasar.Tur.BUYU && sampiyon(hedef)) {
+			double u = ucurumOrani(hedef);
+			if (u > 0) c *= 1 + u;
+		}
 		return c;
-	}
-
-	/** Hedefe 700 birimde Bozgun'lu (Derinlik Maskesi) bir rakip var mı? */
-	private static boolean ucurumda(LivingEntity hedef) {
-		return ucurumOrani(hedef) > 0;
 	}
 
 	private static double ucurumOrani(LivingEntity hedef) {
 		if (hedef.level().getServer() == null) return 0;
 		for (ServerPlayer s : hedef.level().getServer().getPlayerList().getPlayers()) {
 			Pasif x = pasif(s, "ucurum");
-			if (x == null || s == hedef || !s.isAlive() || s.level() != hedef.level() || !KitleKontrol.dusmanMi(s, hedef)) continue;
+			if (x == null || s == hedef || !com.kuzencraft.sampiyonlar.mac.Mac.canliMi(s) || s.level() != hedef.level() || !KitleKontrol.dusmanMi(s, hedef)) continue;
 			if (s.distanceTo(hedef) <= LolVeri.blok(x.d("yaricap"))) return x.d("oran");
 		}
 		return 0;

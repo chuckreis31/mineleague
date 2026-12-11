@@ -469,7 +469,7 @@ public class Minyon extends PathfinderMob implements LolBirimi {
 		if (e instanceof ServerPlayer p) return sampiyonaSaldirir() && Mac.katilimciMi(p) && !Mac.oluMu(p) && !p.isCreative();
 		if (e instanceof com.kuzencraft.sampiyonlar.champion.Yapi y) return (e instanceof Nexus || e instanceof VadiYapisi) && !y.korunuyor();
 		if (sadeceYapi()) return false;
-		return e instanceof Minyon;
+		return e instanceof Minyon || e instanceof com.kuzencraft.sampiyonlar.champion.YerlesikBirim; // taret / bitki minyon gibi
 	}
 
 	private boolean gecerli(LivingEntity e) {
@@ -531,7 +531,7 @@ public class Minyon extends PathfinderMob implements LolBirimi {
 			if (kurbanDost && kurban instanceof ServerPlayer && m <= yardim) return SAMPIYONA_SALDIRAN_SAMPIYON;
 			return edinilir ? EN_YAKIN_SAMPIYON : YOK;
 		}
-		if (e instanceof Minyon) {
+		if (e instanceof Minyon || e instanceof com.kuzencraft.sampiyonlar.champion.YerlesikBirim) {
 			if (!edinilir) return YOK;
 			if (kurbanDost && kurban instanceof ServerPlayer) return SAMPIYONA_SALDIRAN_MINYON;
 			if (kurbanDost && kurban instanceof Minyon) return MINYONA_SALDIRAN_MINYON;

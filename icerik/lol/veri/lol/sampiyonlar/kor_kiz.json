@@ -185,10 +185,11 @@
       ],
       "sure": 45,
       "tibbersCan": [
-        1150,
-        4100
+        1275,
+        4000
       ],
       "tibbersCanApOrani": 0.5,
+      "tibbersCanBonusCanOrani": 1.5,
       "tibbersZirh": [
         30,
         100
@@ -199,8 +200,8 @@
       ],
       "tibbersHasar": [
         30,
-        45,
-        60
+        50,
+        70
       ],
       "tibbersHasarApOrani": 0.1,
       "tibbersSaldiriHizi": 0.625,
@@ -212,9 +213,9 @@
       ],
       "auraYaricap": 350,
       "auraHasar": [
-        2,
-        3,
-        4
+        2.5,
+        3.75,
+        5
       ],
       "auraApOrani": 0.01,
       "auraAralik": 0.25,

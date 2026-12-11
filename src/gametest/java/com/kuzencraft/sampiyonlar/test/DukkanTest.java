@@ -971,7 +971,16 @@ public class DukkanTest extends TestTabani {
 			c.waitTicks(3);
 			List<String> enBulunan = c.computeOnClient(DukkanEkrani::listeIdleri);
 			java.util.Set<String> enBeklenen = new java.util.HashSet<>();
-			for (String id : hepsi) if (en.getOrDefault(id, "").contains("blade") || tr.getOrDefault(id, "").contains("blade")) enBeklenen.add(id);
+			// LoL adları da aranır (arama_esya_takma_adlari.json; ekranda görünmez): "Doran's Blade" vb.
+			java.util.Map<String, String> lolAd = new java.util.HashMap<>();
+			try (java.io.InputStream in = DukkanTest.class.getResourceAsStream("/assets/sampiyonlar/arama_esya_takma_adlari.json")) {
+				if (in != null) for (var e : com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject().entrySet()) {
+					if (e.getValue().isJsonArray()) lolAd.put(e.getKey(), com.kuzencraft.sampiyonlar.client.SecimEkrani.normal(e.getValue().toString()));
+				}
+			} catch (java.io.IOException ex) {
+				throw new RuntimeException(ex);
+			}
+			for (String id : hepsi) if (en.getOrDefault(id, "").contains("blade") || tr.getOrDefault(id, "").contains("blade") || lolAd.getOrDefault(id, "").contains("blade")) enBeklenen.add(id);
 			kontrol("Ctrl+Enter odakladi; Ingilizce istemcide 'blade': " + enBulunan, enBulunan.size(), odakEn == 1 && enBulunan.size() > 2
 					&& c.computeOnClient(mc -> DukkanEkrani.sekme()) == DukkanEkrani.TUM && new java.util.HashSet<>(enBulunan).equals(enBeklenen));
 			c.takeScreenshot("en-dukkan-arama");

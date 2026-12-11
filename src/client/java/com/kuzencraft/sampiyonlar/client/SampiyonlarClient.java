@@ -74,6 +74,16 @@ public class SampiyonlarClient implements ClientModInitializer {
 	/** Ping (PingIstemci): kısa bas = genel ping, basılı tut + fare = radyal menü. Orta tık: V Simple Voice Chat'in menü tuşu. */
 	public static final KeyMapping PING_TUSU = new KeyMapping("key.sampiyonlar.ping", InputConstants.Type.MOUSE,
 			InputConstants.MOUSE_BUTTON_MIDDLE, KATEGORI);
+	/** Yalnız şampiyonları hedefle (Z; LoL Target Champions Only). */
+	public static final KeyMapping YALNIZ_SAMPIYON_TUSU = tus("yalniz_sampiyon", InputConstants.KEY_Z);
+	/** Kendine atış (basılı tut + yetenek tuşu; LoL Alt+Q/W/E/R). */
+	public static final KeyMapping KENDINE_TUSU = tus("kendine_atis", InputConstants.KEY_LALT);
+	/** Atış ayarları ekranı (yuva başına Hızlı/Göstergeli/Normal ve Z tercihi). */
+	public static final KeyMapping ATIS_AYAR_TUSU = tus("atis_ayari", InputConstants.KEY_X);
+	/** Antrenman aracı paneli (B14). */
+	public static final KeyMapping ANTRENMAN_TUSU = tus("antrenman", InputConstants.KEY_M);
+	/** Skor tablosu imleci: "kamera serbest" ayarında Tab ile birlikte basılı tutulunca tabloya tıklanır ({@link TabEkrani#etkilesim}). */
+	public static final KeyMapping TABLO_IMLEC_TUSU = tus("tablo_imleci", InputConstants.KEY_V);
 
 	public static volatile DurumPayload durum = DurumPayload.BOS;
 	public static volatile com.kuzencraft.sampiyonlar.network.StatPayload stat = com.kuzencraft.sampiyonlar.network.StatPayload.BOS;
@@ -81,8 +91,15 @@ public class SampiyonlarClient implements ClientModInitializer {
 
 	/** true: basınca hemen atılır (gösterge yok). false: basılı tutunca gösterge, bırakınca atılır. */
 	public static boolean hizliAtis = false;
+	private static boolean sonHizliAtis = false;
 	/** Şu an nişan alınan yuva (-1 = yok). */
 	private static int nisanYuva = -1;
+	/** Normal atış modunda sol tık bekleyen yetenek yuvası (-1 = yok). */
+	private static int normalNisanYuva = -1;
+	/** Normal atış modunda sol tık bekleyen büyü yuvası (-1 = yok). */
+	private static int normalBuyuYuva = -1;
+	/** Yalnız şampiyonları hedefle aç/kapa durumu. */
+	private static boolean yalnizSampiyonAcik = false;
 	private static final boolean[] ONCEKI = new boolean[4];
 
 	private static KeyMapping tus(String ad, int varsayilan) {
@@ -162,7 +179,17 @@ public class SampiyonlarClient implements ClientModInitializer {
 			}
 		});
 		KeyMappingHelper.registerKeyMapping(PING_TUSU);
+		KeyMappingHelper.registerKeyMapping(YALNIZ_SAMPIYON_TUSU);
+		KeyMappingHelper.registerKeyMapping(KENDINE_TUSU);
+		KeyMappingHelper.registerKeyMapping(ATIS_AYAR_TUSU);
+		KeyMappingHelper.registerKeyMapping(ANTRENMAN_TUSU);
+		KeyMappingHelper.registerKeyMapping(TABLO_IMLEC_TUSU);
+		AtisAyari.yukle();
+		modYenilendi();
 		PingIstemci.kaydet();
+		DonusumHud.init(); // Parti 21: dönüşümlü şampiyonun formu ve öbür formun beklemeleri
+		OduncHud.init(); // Parti 24: ödünç kit (ele geçirme) durumu
+		com.kuzencraft.sampiyonlar.champion.Kalinti.istemciSecilebilir = k -> k.sahibiIstemcide(Minecraft.getInstance().player);
 		ClientPlayNetworking.registerGlobalReceiver(com.kuzencraft.sampiyonlar.network.BuyuDurumPayload.TYPE,
 				(payload, context) -> BuyuHud.durum = payload);
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Sampiyonlar.id("buyu_hud"), izleyiciyeGizli(new BuyuHud()));
@@ -221,6 +248,7 @@ public class SampiyonlarClient implements ClientModInitializer {
 			MacHud.durum = payload;
 			if (payload.asama() == 0) {
 				TabEkrani.tablo = com.kuzencraft.sampiyonlar.network.TabloPayload.BOS;
+				TabEkrani.sifirla();
 				ObjektifHud.durum = com.kuzencraft.sampiyonlar.network.ObjektifPayload.BOS;
 				Gorus.sisTemizle();
 			}
@@ -254,6 +282,10 @@ public class SampiyonlarClient implements ClientModInitializer {
 		});
 		ClientPlayNetworking.registerGlobalReceiver(EkranAcPayload.TYPE, (payload, context) ->
 				context.client().gui.setScreen(new SecimEkrani()));
+		ClientPlayNetworking.registerGlobalReceiver(com.kuzencraft.sampiyonlar.network.AntrenmanDurumPayload.TYPE, (payload, context) -> {
+			AntrenmanEkrani.durum = payload;
+			if (payload.ekranAc() && context.client().gui.screen() == null) context.client().gui.setScreen(new AntrenmanEkrani());
+		});
 		// Rün sayfaları: koleksiyon ekranını aç (/sampiyon runler) ya da işlemin sonucu
 		ClientPlayNetworking.registerGlobalReceiver(com.kuzencraft.sampiyonlar.network.RunSayfaSonucPayload.TYPE,
 				(payload, context) -> RunSayfaIstemci.al(payload));
@@ -274,9 +306,15 @@ public class SampiyonlarClient implements ClientModInitializer {
 		ClientPlayNetworking.registerGlobalReceiver(com.kuzencraft.sampiyonlar.network.IstatistikPayload.TYPE,
 				(payload, context) -> IstatistikHud.durum = payload);
 		ClientTickEvents.END_CLIENT_TICK.register(IstatistikHud::tick);
+		EtkiHud.init(); // güçlendirme/zayıflatma çubuğu (Ar-Ge 23 A1-A2)
+		IstatistikHud.tusKaydet(); // C: genişletilmiş istatistik paneli (Ar-Ge 23 A8)
+		TabEkrani.ekKaydet(); // Tab: rünler, kule ve larva sayıları (Ar-Ge 23 A10) + tıklayıp ping / susturma (B15)
+		ClientTickEvents.END_CLIENT_TICK.register(TabEkrani::tick);
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Sampiyonlar.id("yetenek_hud"), izleyiciyeGizli(new YetenekHud()));
+		EvrimHud.kaydet(); // Parti 20: yetenek evrimi HUD işareti + Y seçim ekranı (yetenek_hud'dan sonra çizilir)
 		// Hotbar'a bağlı değil: ölüyken (izleyici modunda hotbar çizilmez) de görünsün
 		HudElementRegistry.addLast(Sampiyonlar.id("mac_hud"), new MacHud());
+		IzleyiciHud.kaydet(); // izleyici yayını: 5v5 şerit, I görüş, oklar kamera (Ar-Ge 23 A15; MacHud'dan sonra)
 		// LoL can/mana barı: şampiyon seçiliyken kalpler, açlık, zırh ve TP çubuğu gizlenir
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Sampiyonlar.id("stat_hud"), izleyiciyeGizli(new StatHud()));
 		// Ölüyken (izleyici modu) vanilla hotbar katmanı ve ona bağlı parçalar çizilmez; LoL'de panel ölüyken de durur
@@ -333,7 +371,11 @@ public class SampiyonlarClient implements ClientModInitializer {
 			}
 		});
 		net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(Sampiyonlar.YOLDAS, YoldasRenderer::new);
+		net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(com.kuzencraft.sampiyonlar.champion.YerlesikBirim.TUR, YerlesikBirimRenderer::new);
 		net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(Sampiyonlar.TOTEM, TotemRenderer::new);
+		// Kalıntı (hortlak): modeli yok, sunucunun varlık efekti çizer
+		net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(com.kuzencraft.sampiyonlar.champion.Kalinti.TUR,
+				net.minecraft.client.renderer.entity.NoopRenderer::new);
 		// Gizli tuzak (mantar): modeli yok, sunucunun varlık efekti çizer (görünmezse istemciye hiç gelmez)
 		net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(com.kuzencraft.sampiyonlar.champion.GizliTuzak.TUR,
 				net.minecraft.client.renderer.entity.NoopRenderer::new);
@@ -382,8 +424,36 @@ public class SampiyonlarClient implements ClientModInitializer {
 		if (saldiriBekle > 0) saldiriBekle--;
 		LocalPlayer p = mc.player;
 		if (p == null || mc.gui.screen() != null || !stat.aktif() || p.isSpectator()) return;
+		if (modEtkin() && (normalNisanYuva >= 0 || normalBuyuYuva >= 0)) {
+			boolean sagIptal = mc.options.keyUse.isDown();
+			while (mc.options.keyUse.consumeClick()) sagIptal = true;
+			if (sagIptal) {
+				normalNisanYuva = -1;
+				normalBuyuYuva = -1;
+				Gosterge.aktif = null;
+				p.sendOverlayMessage(Component.translatable("sampiyonlar.istemci.yetenek_iptal"));
+				return;
+			}
+			int ntik = 0;
+			while (mc.options.keyAttack.consumeClick()) ntik++;
+			if (ntik > 0) {
+				if (normalNisanYuva >= 0) {
+					gonder(p, normalNisanYuva);
+					normalNisanYuva = -1;
+				} else if (normalBuyuYuva >= 0) {
+					if (ClientPlayNetworking.canSend(com.kuzencraft.sampiyonlar.network.BuyuPayload.TYPE)) {
+						ClientPlayNetworking.send(new com.kuzencraft.sampiyonlar.network.BuyuPayload(normalBuyuYuva, ""));
+					}
+					normalBuyuYuva = -1;
+				}
+				Gosterge.aktif = null;
+				saldiriBekle = 3;
+			}
+			return;
+		}
+		boolean yalniz = yalnizSampiyonEtkin();
 		net.minecraft.world.entity.Entity hedef = mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult e ? e.getEntity() : null;
-		if (!(hedef instanceof net.minecraft.world.entity.LivingEntity) || p.isAlliedTo(hedef)) hedef = null;
+		if (!(hedef instanceof net.minecraft.world.entity.LivingEntity) || p.isAlliedTo(hedef) || (yalniz && !istemciSampiyonMu(hedef))) hedef = null;
 		// Gerçek saldırı menzili = yerdeki halka (sunucunun OtomatikSaldiri.halkaMenzili'si: seviye/yetenek ek menzilleri dahil;
 		// Ak Melek 6/16. seviye ve Yıldız Ateşi Kılıcı). Temel menzil yalnız halka henüz gelmediyse.
 		double menzil = stat.halkaBlok() > 0
@@ -393,15 +463,21 @@ public class SampiyonlarClient implements ClientModInitializer {
 		// Vanilla seçimi yapının taşını bulur (kule/nexus varlığı taşların içinde): ışını kendimiz yapıya kadar sürelim.
 		// Yakın dövüşte menzilin biraz ötesine de bak: sunucu "menzil dışı" desin, tık sessizce kaybolmasın.
 		if (hedef == null) {
-			hedef = VurusHissi.nisandaki(p, yakin ? Math.max(menzil, 2.6) + com.kuzencraft.sampiyonlar.stat.OtomatikSaldiri.MENZIL_PAYI + 2.5 : menzil + 1.5);
+			hedef = VurusHissi.nisandaki(p, yakin ? Math.max(menzil, 2.6) + com.kuzencraft.sampiyonlar.stat.OtomatikSaldiri.MENZIL_PAYI + 2.5 : menzil + 1.5, yalniz);
 		}
-		if (hedef == null && !yakin) hedef = nisandaki(p, menzil + 1.5);
-		if (hedef == null) return;
+		if (hedef == null && !yakin) hedef = nisandaki(p, menzil + 1.5, yalniz);
+		if (hedef == null) {
+			if (yalniz && mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult er
+					&& er.getEntity() instanceof net.minecraft.world.entity.LivingEntity) {
+				while (mc.options.keyAttack.consumeClick()) {}
+			}
+			return;
+		}
 		int tik = 0;
 		while (mc.options.keyAttack.consumeClick()) tik++;
 		if ((tik > 0 || (mc.options.keyAttack.isDown() && saldiriBekle == 0))
 				&& ClientPlayNetworking.canSend(com.kuzencraft.sampiyonlar.network.OtomatikSaldiriPayload.TYPE)) {
-			ClientPlayNetworking.send(new com.kuzencraft.sampiyonlar.network.OtomatikSaldiriPayload(hedef.getId()));
+			ClientPlayNetworking.send(new com.kuzencraft.sampiyonlar.network.OtomatikSaldiriPayload(hedef.getId(), yalniz));
 			saldiriBekle = 3;
 		}
 	}
@@ -463,12 +539,51 @@ public class SampiyonlarClient implements ClientModInitializer {
 	private static boolean etkinTusumuz(KeyMapping v) {
 		for (KeyMapping k : TUSLAR) if (v.same(k)) return true;
 		for (KeyMapping k : BUYU_TUSLARI) if (v.same(k)) return true;
-		if (v.same(MOD_TUSU) || v.same(GERI_CAGIR_TUSU) || v.same(MENZIL_TUSU) || v.same(BUYU_SECIM_TUSU)) return true;
+		if (v.same(MOD_TUSU) || v.same(GERI_CAGIR_TUSU) || v.same(MENZIL_TUSU) || v.same(BUYU_SECIM_TUSU)
+				|| v.same(YALNIZ_SAMPIYON_TUSU) || v.same(ATIS_AYAR_TUSU) || v.same(ANTRENMAN_TUSU)) return true;
+		if (IstatistikHud.gorunur() && v.same(IstatistikHud.TUS)) return true; // C: istatistik paneli (yalnız kutu görünürken iş görür)
 		if (OlumOzetiHud.gorunur() && v.same(OZET_TUSU)) return true;
 		if (!EsyaHud.durum.mac()) return false;
 		if (v.same(DUKKAN_TUSU) || v.same(TOTEM_TUSU) || v.same(HEDEF_TUSU)) return true;
 		for (KeyMapping k : ESYA_TUSLARI) if (v.same(k)) return true;
 		return false;
+	}
+
+	/** Yalnız şampiyonları hedefle modu şu an etkin mi? */
+	public static boolean yalnizSampiyonEtkin() {
+		return modEtkin() && (AtisAyari.get().yalnizSampiyonBasiliTut ? TusOku.basili(YALNIZ_SAMPIYON_TUSU) : yalnizSampiyonAcik);
+	}
+
+	/** İstemci tarafında hedef şampiyon sayılır mı (minyon, yapı, canavar, totem değil)? */
+	public static boolean istemciSampiyonMu(net.minecraft.world.entity.Entity e) {
+		return e instanceof net.minecraft.world.entity.player.Player
+				|| e instanceof com.kuzencraft.sampiyonlar.champion.Kalinti // ölen şampiyonun kalıntısı (yalnız sahibine seçilebilir)
+				|| e instanceof com.kuzencraft.sampiyonlar.champion.Kukla
+				|| (!(e instanceof com.kuzencraft.sampiyonlar.champion.LolBirimi)
+						&& !(e instanceof com.kuzencraft.sampiyonlar.champion.Yapi)
+						&& !(e instanceof com.kuzencraft.sampiyonlar.mac.Totem));
+	}
+
+	private static void senkronlaAtisModu() {
+		if (hizliAtis != sonHizliAtis) {
+			sonHizliAtis = hizliAtis;
+			AtisAyari.get().hepsiniAyarla(hizliAtis ? AtisAyari.Mod.HIZLI : AtisAyari.Mod.GOSTERGELI);
+		}
+	}
+
+	/** {@link AtisAyarEkrani} tarafından ayar güncellenince {@link #hizliAtis} alanını uyumlu tutar. */
+	public static void modYenilendi() {
+		hizliAtis = sonHizliAtis = AtisAyari.get().hepsiHizliMi();
+	}
+
+	public static AtisAyari.Mod yetenekModu(int slot) {
+		senkronlaAtisModu();
+		return AtisAyari.get().yetenekModu(slot);
+	}
+
+	public static AtisAyari.Mod buyuModu(int slot) {
+		senkronlaAtisModu();
+		return AtisAyari.get().buyuModu(slot);
 	}
 
 	/** Bu vanilla tuşu bizim yetenek / eşya / totem tuşlarımızdan biriyle aynı fiziksel tuşta mı? */
@@ -479,12 +594,13 @@ public class SampiyonlarClient implements ClientModInitializer {
 	}
 
 	/** Bakış doğrultusundaki en yakın canlı (uzak menzilli otomatik saldırı için). */
-	private static net.minecraft.world.entity.LivingEntity nisandaki(LocalPlayer p, double menzil) {
+	private static net.minecraft.world.entity.LivingEntity nisandaki(LocalPlayer p, double menzil, boolean yalnizSampiyon) {
 		Vec3 goz = p.getEyePosition(), bakis = p.getLookAngle();
 		net.minecraft.world.entity.LivingEntity en = null;
 		double enIyi = Double.MAX_VALUE;
 		for (net.minecraft.world.entity.LivingEntity e : p.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
-				p.getBoundingBox().inflate(menzil), x -> x != p && x.isAlive() && !x.isSpectator() && !p.isAlliedTo(x))) {
+				p.getBoundingBox().inflate(menzil),
+				x -> x != p && x.isAlive() && !x.isSpectator() && !p.isAlliedTo(x) && (!yalnizSampiyon || istemciSampiyonMu(x)))) {
 			Vec3 fark = e.getBoundingBox().getCenter().subtract(goz);
 			double ileri = fark.dot(bakis);
 			if (ileri <= 0 || ileri > menzil + e.getBbWidth()) continue;
@@ -498,11 +614,33 @@ public class SampiyonlarClient implements ClientModInitializer {
 	}
 
 	private static void tusTick(Minecraft client) {
+		senkronlaAtisModu();
 		LocalPlayer oyuncu = client.player;
 		// Tek kapı (U1): şampiyon da maç da yoksa aşağıdaki hiçbir tuş iş görmez. TusOku.basis yine her tick çağrılır
 		// (tuş kenarı durumu güncel kalsın: kapı açıldığı an basılı duran tuş yeni basış sayılmasın).
 		boolean etkin = modEtkin();
-		if (!etkin) buyuBekleyen = -1;
+		if (!etkin) {
+			buyuBekleyen = -1;
+			normalBuyuYuva = -1;
+		}
+		for (int tik = TusOku.basis(YALNIZ_SAMPIYON_TUSU); tik > 0; tik--) {
+			if (!etkin || oyuncu == null || client.gui.screen() != null || AtisAyari.get().yalnizSampiyonBasiliTut) continue;
+			yalnizSampiyonAcik = !yalnizSampiyonAcik;
+			oyuncu.sendOverlayMessage(Component.translatable(
+					yalnizSampiyonAcik ? "sampiyonlar.istemci.yalniz_sampiyon_acik" : "sampiyonlar.istemci.yalniz_sampiyon_kapali"));
+		}
+		for (int tik = TusOku.basis(ATIS_AYAR_TUSU); tik > 0; tik--) {
+			if (etkin && oyuncu != null && client.gui.screen() == null) {
+				TusOku.basiliSay(ATIS_AYAR_TUSU);
+				client.gui.setScreen(new AtisAyarEkrani());
+			}
+		}
+		for (int tik = TusOku.basis(ANTRENMAN_TUSU); tik > 0; tik--) {
+			if (etkin && oyuncu != null && client.gui.screen() == null) {
+				TusOku.basiliSay(ANTRENMAN_TUSU);
+				client.gui.setScreen(new AntrenmanEkrani());
+			}
+		}
 		for (int i = 0; i < BUYU_TUSLARI.length; i++) {
 			int tik = TusOku.basis(BUYU_TUSLARI[i]);
 			boolean basili = TusOku.basili(BUYU_TUSLARI[i]);
@@ -519,9 +657,16 @@ public class SampiyonlarClient implements ClientModInitializer {
 					ClientPlayNetworking.send(new com.kuzencraft.sampiyonlar.network.BuyuPayload(i, ""));
 				}
 			}
+			AtisAyari.Mod bMod = buyuModu(i);
 			for (; tik > 0; tik--) {
 				if (!gonderilebilir) continue;
-				if (basili && buyuBekleyen < 0 && !hizliAtis && sicramaMenzili(i) > 0) {
+				if (bMod == AtisAyari.Mod.NORMAL && sicramaMenzili(i) > 0) {
+					normalBuyuYuva = i;
+					normalNisanYuva = -1;
+					buyuBekleyen = -1;
+					break;
+				}
+				if (basili && buyuBekleyen < 0 && bMod == AtisAyari.Mod.GOSTERGELI && sicramaMenzili(i) > 0) {
 					// Konum hedefli büyü (Sıçrama/Flash): yetenekler gibi basılı tutunca nişan göstergesi + duvar önizlemesi,
 					// bırakınca atılır (kısa basış da bırakınca atılır); hızlı atış (N) modunda hemen atılır
 					buyuBekleyen = i;
@@ -553,13 +698,17 @@ public class SampiyonlarClient implements ClientModInitializer {
 		for (int tik = TusOku.basis(MOD_TUSU); tik > 0; tik--) {
 			if (!etkin) continue;
 			hizliAtis = !hizliAtis;
+			sonHizliAtis = hizliAtis;
+			AtisAyari.get().hepsiniAyarla(hizliAtis ? AtisAyari.Mod.HIZLI : AtisAyari.Mod.GOSTERGELI);
 			if (oyuncu != null) {
 				oyuncu.sendOverlayMessage(Component.translatable(hizliAtis ? "sampiyonlar.istemci.atis_hizli" : "sampiyonlar.istemci.atis_gostergeli"));
 			}
 		}
-		boolean oynanabilir = etkin && oyuncu != null && client.gui.screen() == null;
+		boolean oynanabilir = etkin && oyuncu != null && client.gui.screen() == null && !PingIstemci.pingBasili();
 		if (!oynanabilir) {
 			nisanYuva = -1;
+			normalNisanYuva = -1;
+			normalBuyuYuva = -1;
 			Gosterge.aktif = null;
 		}
 		// Ctrl + tuş yalnız harcanacak yetenek puanı varken derece artırır (U4: Sol Ctrl vanilyada koşma; koşarken basılan
@@ -569,9 +718,9 @@ public class SampiyonlarClient implements ClientModInitializer {
 		if (!ctrl) gelistirModu = false;
 		else if (stat.puan() > 0) gelistirModu = true;
 		boolean gelistir = ctrl && gelistirModu;
+		boolean kendine = TusOku.basili(KENDINE_TUSU);
 		for (int slot = 0; slot < TUSLAR.length; slot++) {
-			int tik = 0;
-			tik = TusOku.basis(TUSLAR[slot]);
+			int tik = TusOku.basis(TUSLAR[slot]);
 			boolean basili = TusOku.basili(TUSLAR[slot]);
 			if (oynanabilir && gelistir) {
 				// Ctrl + tuş: yetenek geliştir (atma)
@@ -582,42 +731,64 @@ public class SampiyonlarClient implements ClientModInitializer {
 					}
 				}
 				if (nisanYuva == slot) nisanYuva = -1;
+				if (normalNisanYuva == slot) normalNisanYuva = -1;
 			} else if (oynanabilir && tutulabilir(slot)) {
 				// Basılı tutulabilen yetenek (LoL "tut" biçimi): basınca hemen at, bırakınca bildir
-				for (int i = 0; i < tik; i++) gonder(oyuncu, slot);
+				for (int i = 0; i < tik; i++) gonder(oyuncu, slot, kendine);
 				if (nisanYuva == slot) nisanYuva = -1;
+				if (normalNisanYuva == slot) normalNisanYuva = -1;
 				if ((ONCEKI[slot] || tik > 0) && !basili
 						&& ClientPlayNetworking.canSend(com.kuzencraft.sampiyonlar.network.YetenekBirakPayload.TYPE)) {
 					ClientPlayNetworking.send(new com.kuzencraft.sampiyonlar.network.YetenekBirakPayload(slot));
 				}
+			} else if (oynanabilir && kendine) {
+				// Alt + tuş: gösterge ve normal atışı atlayıp doğrudan kendine atış gönder
+				for (int i = 0; i < tik; i++) gonder(oyuncu, slot, true);
+				if (nisanYuva == slot) nisanYuva = -1;
+				if (normalNisanYuva == slot) normalNisanYuva = -1;
 			} else if (oynanabilir) {
+				AtisAyari.Mod mod = yetenekModu(slot);
 				Nisan n = nisan(slot);
-				boolean goster = !hizliAtis && n.tur() != Nisan.Tur.YOK && !haritadanSecer(slot); // harita açan yetenekte nişan yok
+				boolean goster = mod != AtisAyari.Mod.HIZLI && n.tur() != Nisan.Tur.YOK && !haritadanSecer(slot); // harita açan yetenekte nişan yok
 				if (!goster) {
-					// Hızlı atış: her basışta bir kez
-					for (int i = 0; i < tik; i++) if (!nisandakiDosta(oyuncu, slot)) gonder(oyuncu, slot);
+					// Hızlı atış (veya göstergesiz yetenek): her basışta bir kez
+					for (int i = 0; i < tik; i++) if (!nisandakiDosta(oyuncu, slot)) gonder(oyuncu, slot, false);
 					// Gösterge açıkken yetenek göstergesiz olduysa (ör. Rüzgar Kılıcı E'si sürerken Q): bırakmayı bekleme, hemen at
 					if (nisanYuva == slot) {
-						if (tik == 0) gonder(oyuncu, slot);
+						if (tik == 0) gonder(oyuncu, slot, false);
 						nisanYuva = -1;
+					}
+					if (normalNisanYuva == slot) {
+						if (tik == 0) gonder(oyuncu, slot, false);
+						normalNisanYuva = -1;
+					}
+				} else if (mod == AtisAyari.Mod.NORMAL) {
+					if (tik > 0) {
+						normalNisanYuva = slot;
+						nisanYuva = -1;
+						normalBuyuYuva = -1;
 					}
 				} else if (basili && !ONCEKI[slot]) {
 					nisanYuva = slot; // basıldı: göstergeyi aç
+					normalNisanYuva = -1;
 				} else if (!basili && (ONCEKI[slot] || tik > 0)) {
 					// bırakıldı (ya da aynı tick içinde basılıp bırakıldı): at
-					if (nisanYuva == slot || (tik > 0 && !ONCEKI[slot])) gonder(oyuncu, slot);
+					if (nisanYuva == slot || (tik > 0 && !ONCEKI[slot])) gonder(oyuncu, slot, false);
 					if (nisanYuva == slot) nisanYuva = -1;
 				}
 			}
 			ONCEKI[slot] = basili;
 		}
 		// Sağ tık nişanı iptal eder (LoL'deki gibi)
-		if (nisanYuva >= 0 && client.options.keyUse.isDown()) {
+		if ((nisanYuva >= 0 || normalNisanYuva >= 0 || normalBuyuYuva >= 0) && client.options.keyUse.isDown()) {
 			nisanYuva = -1;
+			normalNisanYuva = -1;
+			normalBuyuYuva = -1;
 			if (oyuncu != null) oyuncu.sendOverlayMessage(Component.translatable("sampiyonlar.istemci.yetenek_iptal"));
 		}
-		if (oynanabilir && nisanYuva >= 0) {
-			Gosterge.aktif = nisan(nisanYuva);
+		int aktifNisan = normalNisanYuva >= 0 ? normalNisanYuva : nisanYuva;
+		if (oynanabilir && aktifNisan >= 0) {
+			Gosterge.aktif = nisan(aktifNisan);
 			Gosterge.hareketYonu = hareketYonu(oyuncu);
 		} else {
 			Gosterge.aktif = null;
@@ -625,7 +796,8 @@ public class SampiyonlarClient implements ClientModInitializer {
 		// Duvar aşan atılma önizlemesi (basılı tutunca duvar saydam, iniş işaretli): yetenek göstergesi ya da bekleyen Sıçrama
 		Vec3 onizYon = null;
 		double onizMenzil = 0;
-		if (oynanabilir && nisanYuva >= 0 && Gosterge.aktif != null && Gosterge.aktif.duvarAsar()) {
+		int aktifBuyu = normalBuyuYuva >= 0 ? normalBuyuYuva : buyuBekleyen;
+		if (oynanabilir && aktifNisan >= 0 && Gosterge.aktif != null && Gosterge.aktif.duvarAsar()) {
 			if (Gosterge.aktif.tur() == Nisan.Tur.ALAN) {
 				// Konuma sıçrama (Roket Zıplayışı): bakış duvara çarpıyorsa sunucuyla aynı uzaklıkta duvarın ardı
 				double d = DuvarAsimi.alanNisaniUzakligi(oyuncu.level(), oyuncu, oyuncu.getEyePosition(), oyuncu.getLookAngle(), Gosterge.aktif.menzil());
@@ -638,13 +810,16 @@ public class SampiyonlarClient implements ClientModInitializer {
 				onizYon = h.lengthSqr() > 1.0E-4 ? h : bakisDuz(oyuncu);
 				onizMenzil = Gosterge.aktif.menzil();
 			}
-		} else if (oynanabilir && buyuBekleyen >= 0) {
+		} else if (oynanabilir && aktifBuyu >= 0) {
 			onizYon = bakisDuz(oyuncu);
-			onizMenzil = sicramaMenzili(buyuBekleyen);
+			onizMenzil = sicramaMenzili(aktifBuyu);
 			Gosterge.aktif = Nisan.yon(onizMenzil).duvarAsan();
 			Gosterge.hareketYonu = Vec3.ZERO;
 		}
-		if (!oynanabilir) buyuBekleyen = -1;
+		if (!oynanabilir) {
+			buyuBekleyen = -1;
+			normalBuyuYuva = -1;
+		}
 		DuvarOnizleme.tick(oyuncu, onizYon, onizMenzil);
 	}
 
@@ -656,10 +831,18 @@ public class SampiyonlarClient implements ClientModInitializer {
 	/** {@link IstemciDurumu}: açık nişan, bekleyen Sıçrama ve tuş kenarları başka dünyaya taşınmasın. */
 	static void tuslariSifirla() {
 		nisanYuva = -1;
+		normalNisanYuva = -1;
 		buyuBekleyen = -1;
+		normalBuyuYuva = -1;
+		yalnizSampiyonAcik = false;
 		gelistirModu = false;
 		java.util.Arrays.fill(ONCEKI, false);
 		Gosterge.aktif = null;
+	}
+
+	/** Normal atış modunda şu an sol tık bekleyen yetenek yuvası (-1 = yok). */
+	public static int normalNisanYuva() {
+		return normalNisanYuva;
 	}
 
 	/** Bu büyü yuvası Sıçrama ise menzili (blok), değilse 0. */
@@ -694,7 +877,7 @@ public class SampiyonlarClient implements ClientModInitializer {
 	 * @return gönderildi; değilse olağan tuş yolu (sunucu {@link DostSecimEkrani} açtırır, hedefi kimse seçmez)
 	 */
 	private static boolean nisandakiDosta(LocalPlayer oyuncu, int slot) {
-		if (!hizliAtis || !Gorus.macta()) return false;
+		if (yetenekModu(slot) != AtisAyari.Mod.HIZLI || !Gorus.macta()) return false;
 		Champion c = ChampionRegistry.get(durum.sampiyon());
 		if (c == null || c.haritaHedefi(slot) != com.kuzencraft.sampiyonlar.champion.HaritaHedefi.Tur.DOST) return false;
 		int dost = DostSecimEkrani.nisandaki(oyuncu, nisan(slot).menzil());
@@ -706,7 +889,7 @@ public class SampiyonlarClient implements ClientModInitializer {
 
 	private static Nisan nisan(int slot) {
 		DurumPayload d = durum;
-		Champion c = ChampionRegistry.get(d.sampiyon());
+		Champion c = OduncHud.yuvaSampiyonu(ChampionRegistry.get(d.sampiyon()), slot); // ödünç kit: yuvanın sahibi
 		if (c == null) return Nisan.YOK;
 		int[] aktif = d.aktifSureler().stream().mapToInt(Integer::intValue).toArray();
 		return c.nisan(slot, aktif);
@@ -729,10 +912,16 @@ public class SampiyonlarClient implements ClientModInitializer {
 	public static volatile int derecePaketi;
 
 	private static void gonder(LocalPlayer oyuncu, int slot) {
+		gonder(oyuncu, slot, false);
+	}
+
+	private static void gonder(LocalPlayer oyuncu, int slot, boolean kendine) {
 		if (!ClientPlayNetworking.canSend(YetenekKullanPayload.TYPE)) return;
 		yetenekPaketi++;
 		Vec3 y = hareketYonu(oyuncu);
-		ClientPlayNetworking.send(new YetenekKullanPayload(slot, (float) y.x, (float) y.z));
+		int bayraklar = (yalnizSampiyonEtkin() ? YetenekKullanPayload.BAYRAK_YALNIZ_SAMPIYON : 0)
+				| (kendine ? YetenekKullanPayload.BAYRAK_KENDINE : 0);
+		ClientPlayNetworking.send(new YetenekKullanPayload(slot, (float) y.x, (float) y.z, bayraklar));
 	}
 
 	static Minecraft mc() {

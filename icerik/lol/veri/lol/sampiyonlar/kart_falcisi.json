@@ -2,6 +2,16 @@
   "roller": [
     "orta"
   ],
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/KartFalcisiModeli), saniye. kart_savurma / ustten_kart düz vuruş (yedek; gerçek süre saldırı aralığından); yelpaze_atis Q (atış 0,36 × 0,7 = 0,25 sn = Q gecikme); kart_karistirma W ilk basış; kart_secme W'de kart seçilince; fal_acma R ilk basış; isinlanma R ışınlanma kanalının bir turu (sunucu kanal süresini yollar, 1,5 sn = iki tur).",
+  "mcKlipSuresi": {
+    "kart_savurma": 0.5,
+    "ustten_kart": 0.5,
+    "yelpaze_atis": 0.7,
+    "kart_karistirma": 0.8,
+    "kart_secme": 0.5,
+    "fal_acma": 1.0,
+    "isinlanma": 0.75
+  },
   "kaynak": "MANA",
   "can": [
     604,

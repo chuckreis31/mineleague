@@ -194,6 +194,9 @@ public class DusenBeden extends Mannequin {
 			List<Vec3> rota = ag == null ? null : ag.rota(k.konum, hedef);
 			k.yol = rota != null ? new ArrayList<>(rota) : new ArrayList<>(List.of(hedef));
 			k.yol.set(k.yol.size() - 1, hedef);
+			// Rotanın ilk noktası bedenin durduğu düğümün merkezi: bedenin gerisinde kalabilir (düğüm aralığı kadar; beden önce
+			// geri yürüyüp sonra üsse dönüyordu). Sonraki noktaya düz yürünebiliyorsa atlanır (botların köşe kesmesi gibi).
+			if (rota != null && k.yol.size() >= 2 && ag.duz(k.konum.x, k.konum.z, k.yol.get(1).x, k.yol.get(1).z)) k.yol.remove(0);
 			k.indeks = 0;
 		}
 		double kalan = k.hiz;

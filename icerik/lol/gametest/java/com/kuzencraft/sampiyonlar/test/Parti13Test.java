@@ -28,7 +28,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * 13. parti: Bulut Maymunu (Bulut Maymunu), Hilal Mızrak (Hilal Mızrak), Fırtına Ayısı (Fırtına Ayısı). Hedefler antrenman kuklası (1000 can,
+ * 13. parti: Bulut Maymunu (Wukong), Hilal Mızrak (Xin Zhao), Fırtına Ayısı (Volibear). Hedefler antrenman kuklası (1000 can,
  * 0 zırh / büyü direnci, şampiyon sayılır). Oyuncu mavi takımda, (0.5, -60, 0.5)'te güneye (+Z) bakar; seviye 18 kum havuzu
  * (dereceler en üstte, eşya yok: YG 0, bonus SG 0, kritik 0). 1 blok = 56 LoL birimi.
  * SG (18): Bulut Maymunu 66 + 3,5×17 = 125,5; Hilal Mızrak 63 + 3×17 = 114; Fırtına Ayısı 65 + 3,5×17 = 124,5.
@@ -85,7 +85,7 @@ public class Parti13Test extends TestTabani {
 		kontrol("BM pasif: zırh 10 x (1 + 2) = 30", pasif[1], Math.abs(pasif[1] - 30) < 0.01);
 		temizle();
 
-		// W: görünmez olur, ileri atılır, yerinde kopya kalır; kopya yanındaki kuklaya %60 SG (75,3) vurur
+		// W: görünmez olur, ileri atılır, yerinde kopya kalır; kopya yanındaki kuklaya %55 SG (69,0; 26.24) vurur
 		hazirla("bulut_maymunu");
 		int yan = kukla(2, 0);
 		yetenek(1);
@@ -97,8 +97,8 @@ public class Parti13Test extends TestTabani {
 		kontrol("BM W: gorunmez", w[0] ? 1 : 0, w[0]);
 		kontrol("BM W: kopya olustu", w[1] ? 1 : 0, w[1]);
 		kontrol("BM W: ileri atildi (~5,4 blok)", w2[0], w2[0] > 4.5 && w2[0] < 7);
-		double vurus = w2[1] / 75.3;
-		kontrol("BM W: kopya kuklaya %60 SG ile vurdu (75,3'un kati)", w2[1], w2[1] > 70 && Math.abs(vurus - Math.round(vurus)) < 0.05);
+		double vurus = w2[1] / 69.025;
+		kontrol("BM W: kopya kuklaya %55 SG ile vurdu (69,0'un kati)", w2[1], w2[1] > 65 && Math.abs(vurus - Math.round(vurus)) < 0.05);
 		// Saldırmak görünmezliği bozar
 		hazirla("bulut_maymunu");
 		int yakin = kukla(0, 2);

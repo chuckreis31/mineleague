@@ -170,7 +170,8 @@ def paket_oku(yol=PAKET):
 
 # --- Harita yamasi (vadi_haritasi/yama.json; Java'da VadiPaketi ayni kurali uygular) -----------------------------------
 
-YAMA = str(P.HARITA_KLASORU / TANIM.get("yama", "yama.json"))
+# Ek haritanin (Ar-Ge 26) yamasi yoksa SR'nin yama.json'u okunmamali: tanimda "yama" yoksa yama yok
+YAMA = str(P.HARITA_KLASORU / TANIM["yama"]) if TANIM.get("yama") else ""
 
 
 def yama_oku(anahtar="tasimalar"):

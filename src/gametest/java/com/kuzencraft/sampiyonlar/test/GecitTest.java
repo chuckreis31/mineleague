@@ -134,12 +134,12 @@ public class GecitTest extends TestTabani {
 			sv.runCommand("gamerule advance_time false");
 			sv.runCommand("time set noon");
 
-			Gecitler.Gecit mavi = Gecitler.GECITLER[0], kirmizi = Gecitler.GECITLER[2];
+			Gecitler.Gecit mavi = Gecitler.gecitler()[0], kirmizi = Gecitler.gecitler()[2];
 			// Geçit camları: her geçitte en az 10 cam, hepsi y 12-14
 			String camSayisi = sv.computeOnServer(s -> {
 				ServerLevel level = VadiBoyutu.seviye(s);
 				StringBuilder sb = new StringBuilder();
-				for (Gecitler.Gecit g : Gecitler.GECITLER) {
+				for (Gecitler.Gecit g : Gecitler.gecitler()) {
 					int n = 0;
 					for (int x = g.x0(); x <= g.x1(); x++) for (int y = g.y0(); y <= g.y1(); y++) for (int z = g.z0(); z <= g.z1(); z++) {
 						BlockPos p = new BlockPos(x, y, z);

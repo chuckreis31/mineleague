@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.olmez_savasci": "Ölmez Savaşçı",
+	"sampiyonlar.sampiyon.olmez_savasci": "Tryndamere",
 	"sampiyonlar.sampiyon.olmez_savasci.rol": "Dövüşçü · Üst · Öfke",
-	"sampiyonlar.sampiyon.olmez_savasci.yetenek.0": "Kan ve Sebat",
-	"sampiyonlar.sampiyon.olmez_savasci.yetenek.1": "Alay Eden Haykırış",
-	"sampiyonlar.sampiyon.olmez_savasci.yetenek.2": "Kasırga Kesiği",
-	"sampiyonlar.sampiyon.olmez_savasci.yetenek.3": "Ölüme İnat",
+	"sampiyonlar.sampiyon.olmez_savasci.yetenek.0": "Kan Hırsı",
+	"sampiyonlar.sampiyon.olmez_savasci.yetenek.1": "Alaycı Kükreme",
+	"sampiyonlar.sampiyon.olmez_savasci.yetenek.2": "Dönen Kesik",
+	"sampiyonlar.sampiyon.olmez_savasci.yetenek.3": "Ölümsüz Öfke",
 	"sampiyonlar.sampiyon.olmez_savasci.yetenek.0.aciklama": "Pasif: eksik canının %%1'i başına 0,22-0,89 saldırı gücü (en çok 20-80). Kullanınca bütün Öfkeni yakıp 30-70 (+%%30 YG) + Öfke başına 0,5-2,3 (+%%1,2 YG) iyileşirsin. (12 sn)",
 	"sampiyonlar.sampiyon.olmez_savasci.yetenek.1.aciklama": "Çevrendeki düşman şampiyonların bonus saldırı gücü 4 sn 20-80 azalır; 3,25 sn sana sırtı dönükken %%30-50 yavaşlarlar. (14 sn)",
 	"sampiyonlar.sampiyon.olmez_savasci.yetenek.2.aciklama": "Nişangahtaki yere döne döne atılırsın: yoldaki düşmanlara 80-240 (+%%100 bonus SG, +%%80 YG) fiziksel; vurduğun her düşman 2 (şampiyon 5) Öfke. Kritik vuruşların beklemeyi 0,75 sn (şampiyona 1,5) kısaltır. (12-8 sn)",
 	"sampiyonlar.sampiyon.olmez_savasci.yetenek.3.aciklama": "5 sn canın 30-70'in altına inmez, ölemezsin; anında 50-100 Öfke kazanırsın. (120-80 sn)",
-	"sampiyonlar.sampiyon.olmez_savasci.pasif": "Kabaran Hiddet",
+	"sampiyonlar.sampiyon.olmez_savasci.pasif": "Savaş Öfkesi",
 	"sampiyonlar.sampiyon.olmez_savasci.pasif.aciklama": "Kaynağın Öfke (en çok 100): vuruş 5, kritik 10, öldürme 10 Öfke. 8 sn hasar vermez ya da almazsan saniyede 5 Öfke söner. Öfke başına %%0,5 kritik şansı (en çok %%50).",
 	"sampiyonlar.yuk.olmez_savasci": "🔥 Öfke %s"
 }

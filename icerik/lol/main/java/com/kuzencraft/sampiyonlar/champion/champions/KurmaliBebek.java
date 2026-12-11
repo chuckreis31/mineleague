@@ -27,7 +27,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Kurmalı Bebek (Kurmalı Bebek esinli): pirinç dişlilerle çalışan kurmalı bir bebek; büyüsünü yanında süzülen Top'a yaptırır.
+ * Kurmalı Bebek (Orianna esinli): pirinç dişlilerle çalışan kurmalı bir bebek; büyüsünü yanında süzülen Top'a yaptırır.
  * <ul>
  *   <li>Pasif – Kurgu: normal vuruşlar ek büyü hasarı verir; aynı hedefe art arda vuruşlar daha çok vurur (en çok 2 yığın).</li>
  *   <li>Top: yetenekler Top'un bulunduğu yerde çalışır. Top yerde durur, ya da sana / bir dosta bağlıdır; çok uzaklaşırsan
@@ -57,7 +57,7 @@ public class KurmaliBebek extends Champion {
 	private static final int GORSEL_SURE = 20 * 60 * 5;
 
 	public KurmaliBebek() {
-		super("kurmali_bebek", "Kurmalı Bebek");
+		super("kurmali_bebek", "Orianna");
 	}
 
 	/** Uçan Top (Saldırı ya da Koruma). */
@@ -109,7 +109,7 @@ public class KurmaliBebek extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Küre Fırlatışı", "Statik Uğultu", "Refakatçi Küre", "Ana Yay Patlaması"};
+		return new String[] {"Komut: Saldırı", "Komut: Ahenksizlik", "Komut: Koruma", "Komut: Şok Dalgası"};
 	}
 
 	@Override
@@ -119,7 +119,7 @@ public class KurmaliBebek extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Kurgu Yayı",
+		return new String[] {"Kurgu",
 				"Normal vuruşların 10-55 (+%15 YG) ek büyü hasarı verir. Aynı hedefe art arda vuruşlar her yığında 1,5-8,2 (+%2,25 YG) "
 						+ "daha fazla vurur (en çok 2 yığın, 4 sn). Yetenekler yanında süzülen Top'un yerinde çalışır."};
 	}

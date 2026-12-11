@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.yuk.ring_patronu": "💢 Grit %s",
+	"sampiyonlar.sampiyon.ring_patronu": "Sett",
+	"sampiyonlar.sampiyon.ring_patronu.rol": "Fighter · Top lane",
+	"sampiyonlar.sampiyon.ring_patronu.yetenek.0": "Knuckle Down",
+	"sampiyonlar.sampiyon.ring_patronu.yetenek.1": "Haymaker",
+	"sampiyonlar.sampiyon.ring_patronu.yetenek.2": "Facebreaker",
+	"sampiyonlar.sampiyon.ring_patronu.yetenek.3": "The Show Stopper",
+	"sampiyonlar.sampiyon.ring_patronu.yetenek.0.aciklama": "Your next two basic attacks (4 s) gain +50 range and deal 10-50 (+1%% of max health + 1-3%% per 100 AD) bonus physical damage (max 400 against monsters). If an enemy champion is nearby you gain 30%% move speed for 1.5 s. (9-5 s)",
+	"sampiyonlar.sampiyon.ring_patronu.yetenek.1.aciklama": "Passive: damage you take is stored as Grit (up to 50%% of your max health); it decays quickly after 4 s. Active: all Grit becomes a shield decaying over 3 s; after 0.75 s you throw a massive punch ahead: 80-160 (+25%% of Grit spent + 25%% per 100 bonus AD). Enemies in the center take true damage, those on the sides physical. (18-12 s)",
+	"sampiyonlar.sampiyon.ring_patronu.yetenek.2.aciklama": "Pull enemies in front of and behind you into each other: 50-130 (+60%% AD) physical. If there are enemies on both sides, all are stunned for 1 s; otherwise they are slowed by 70%% for 0.5 s. (16-10 s)",
+	"sampiyonlar.sampiyon.ring_patronu.yetenek.3.aciklama": "Grab an enemy champion and suppress them, carry them forward and slam them into the ground: 200-400 (+120%% bonus AD + 40-60%% of the grabbed enemy's bonus health) physical. Damage drops to 50%% the further enemies are from the landing point; everyone hit is slowed by 99%% for 1 s. (120-80 s)",
+	"sampiyonlar.sampiyon.ring_patronu.pasif": "Pit Grit",
+	"sampiyonlar.sampiyon.ring_patronu.pasif.aciklama": "Your basic attacks alternate between left and right punches (the order resets to left if you don't throw a right within 2 s). Right punches hit from +50 range and deal 5-90 (based on level) (+55%% bonus AD) bonus physical damage. You regenerate 0.03-0.4 (based on level) extra health per second for each 1%% of missing health."
+}

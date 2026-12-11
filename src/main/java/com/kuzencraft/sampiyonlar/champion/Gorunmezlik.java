@@ -66,5 +66,17 @@ public final class Gorunmezlik {
 		BITIS.clear();
 	}
 
+	/**
+	 * {@code bakan} bu birimi görünmezlik yüzünden göremiyor mu (hedef alamaz)? Vanilla görünmezlik (takım arkadaşı görür)
+	 * + LoL gerçek görüşü: {@link #ver} ile görünmez olan birim, bakanın takımının kule alanındaysa ({@code Sis.gercekGorus})
+	 * görülür ve seçilebilir ({@code Hedefleme.secilebilir}, {@code OtomatikSaldiri.hedefOlabilir}).
+	 */
+	public static boolean gizliMi(ServerPlayer bakan, LivingEntity e) {
+		if (!e.isInvisibleTo(bakan)) return false;
+		if (!aktif(e)) return true;
+		String takim = Takimlar.takimi(bakan);
+		return takim == null || !com.kuzencraft.sampiyonlar.mac.Sis.gercekGorus(takim, e);
+	}
+
 	static { com.kuzencraft.sampiyonlar.mac.MacDurumu.kaydet("Gorunmezlik", Gorunmezlik::hepsiniTemizle); } // sıfırlama defteri
 }

@@ -2,6 +2,7 @@
 	"entity.sampiyonlar.epik_ejder": "Ejderha",
 	"entity.sampiyonlar.gizli_tuzak": "Gizli Tuzak",
 	"entity.sampiyonlar.inhibitor": "İnhibitör",
+	"entity.sampiyonlar.kalinti": "Kalıntı",
 	"entity.sampiyonlar.kukla": "Antrenman Kuklası",
 	"entity.sampiyonlar.kule": "Kule",
 	"entity.sampiyonlar.minyon": "Minyon",
@@ -13,5 +14,6 @@
 	"entity.sampiyonlar.orman_ravager": "Orman Yağmacısı",
 	"entity.sampiyonlar.orman_tavuk": "Orman Kuşu",
 	"entity.sampiyonlar.totem": "Totem",
+	"entity.sampiyonlar.yerlesik_birim": "Yerleşik Birim",
 	"entity.sampiyonlar.yoldas": "Yoldaş"
 }

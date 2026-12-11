@@ -212,6 +212,15 @@ def main():
             kod = subprocess.call(komut, cwd=KOK, stdout=f, stderr=subprocess.STDOUT, shell=False)
         if kod != 0:
             print("ModelTest düştü (kod %d): %s ve build/run/clientGameTest/test-ozeti.txt" % (kod, log))
+    if kimlikler:  # dönüşümlü şampiyonun ikinci biçimleri (ModelTest "<id>_<ek>" adıyla çeker): ayrı sayfa
+        ekler = []
+        for dosya in os.listdir(EKRAN) if os.path.isdir(EKRAN) else []:
+            m = re.match(r"\d+_model-(.+)-1-on\.png$", dosya)
+            if m:
+                ad = m.group(1).replace("-", "_")
+                if any(ad.startswith(k + "_") for k in kimlikler) and ad not in kimlikler and ad not in ekler:
+                    ekler.append(ad)
+        kimlikler = kimlikler + sorted(ekler)
     if not kimlikler:  # eldeki bütün model görüntüleri
         adlar = set()
         for dosya in os.listdir(EKRAN) if os.path.isdir(EKRAN) else []:

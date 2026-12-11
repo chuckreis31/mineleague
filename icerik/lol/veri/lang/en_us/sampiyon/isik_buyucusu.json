@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.isik_buyucusu": "Light Mage",
+	"sampiyonlar.sampiyon.isik_buyucusu": "Lux",
 	"sampiyonlar.sampiyon.isik_buyucusu.rol": "Mage · Support",
-	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.0": "Lumen Snare",
+	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.0": "Light Binding",
 	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.0.aciklama": "Light orb that passes through up to two enemies: 80-240 (+75%% AP) magic damage and a 2 s root. (10 s)",
-	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.1": "Boomerang Ward",
+	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.1": "Prismatic Barrier",
 	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.1.aciklama": "Throw your wand forward and it comes back. You and allies in its path get a 40-100 (+40%% AP) shield. (12-10 s)",
-	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.2": "Glimmer Pool",
+	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.2": "Lucent Singularity",
 	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.2.aciklama": "A field of light on the ground that slows by 25-45%%. Press again, or after 5 s, it bursts: 65-265 (+80%% AP). (10-8 s)",
-	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.3": "Radiance Cannon",
+	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.3": "Final Spark",
 	"sampiyonlar.sampiyon.isik_buyucusu.yetenek.3.aciklama": "Charge for 1 s, then a huge 60-block beam: 300-500 (+120%% AP) magic damage. (60-40 s)",
-	"sampiyonlar.sampiyon.isik_buyucusu.pasif": "Sparkle Mark",
+	"sampiyonlar.sampiyon.isik_buyucusu.pasif": "Illumination",
 	"sampiyonlar.sampiyon.isik_buyucusu.pasif.aciklama": "Your abilities mark enemies for 6 s. Your basic attack detonates the mark: 30-200 (by level) +35%% AP magic damage."
 }

@@ -266,7 +266,7 @@ final class BotSavas {
 		if (!"tank".equals(tur) && !"destek".equals(tur)) return false;
 		if (st.derece[3] == 0 || ps.sayaclar[3] > 0 || hedefOran >= ayar("ultiTank") || oran < hedefOran - 0.1) return false;
 		if (st.veri.kaynak.bedelli() && st.mana < StatMotoru.manaBedeli(ps, 3)) return false;
-		Nisan n = ps.sampiyon.nisan(3, ps.sampiyon.hudAktifSureler(ps));
+		Nisan n = ps.sampiyon.nisan(3, ps);
 		if (n.tur() == Nisan.Tur.DOST || n.menzil() > 0 && z.kenarMesafe(hedef) > n.menzil() + n.genislik() * 0.5) return false;
 		String takim = Takimlar.takimi(bot);
 		int rakip = 0, dost = 1;

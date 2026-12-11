@@ -144,6 +144,11 @@ public final class Epikler {
 		return YUKLER.getOrDefault(takim, Map.of()).getOrDefault(element, 0);
 	}
 
+	/** Okuma (Ar-Ge 23 A1, {@code stat/EtkiListesi}): takımın bütün ejderha yükleri (tür → yük; kopya). */
+	public static Map<String, Integer> yukler(String takim) {
+		return takim == null ? Map.of() : Map.copyOf(YUKLER.getOrDefault(takim, Map.of()));
+	}
+
 	// --- Maç ------------------------------------------------------------------------------------------------
 
 	public static void kur(MinecraftServer server) {
@@ -233,6 +238,12 @@ public final class Epikler {
 	public static boolean yonVar(ServerPlayer p) {
 		Integer b = YON.get(p.getUUID());
 		return b != null && b > Mac.oyunSuresi();
+	}
+
+	/** Okuma (Ar-Ge 23 A1): Ejderha Yönü'nün kalan süresi (tick; yoksa 0). */
+	public static int yonKalan(ServerPlayer p) {
+		Integer b = YON.get(p.getUUID());
+		return b == null ? 0 : Math.max(0, b - Mac.oyunSuresi());
 	}
 
 	/** Testler için: Ejderha Yönü ver. */
@@ -390,6 +401,7 @@ public final class Epikler {
 		}
 		for (ServerPlayer p : Mac.katilimcilar(server)) bonuslariUygula(p, Mac.oyunSuresi());
 		Duyurular.epik(server, takim, olduren, "ejder");
+		HedefOdulu.odulVer(server, takim, "ejder");
 	}
 
 	private static void kadimOdulu(MinecraftServer server, ServerPlayer olduren) {
@@ -407,6 +419,7 @@ public final class Epikler {
 		Takimlar.duyurGoreli(server, takim, dost -> Component.translatable(dost ? "sampiyonlar.epik.kadim_kesti.dost" : "sampiyonlar.epik.kadim_kesti.rakip")
 				.withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD));
 		Duyurular.epik(server, takim, olduren, "kadim");
+		HedefOdulu.odulVer(server, takim, "ejder");
 	}
 
 	private static void baronOdulu(MinecraftServer server, ServerPlayer olduren) {
@@ -431,7 +444,17 @@ public final class Epikler {
 		Takimlar.duyurGoreli(server, takim, dost -> Component.translatable(dost ? "sampiyonlar.epik.baron_kesti.dost" : "sampiyonlar.epik.baron_kesti.rakip", sg, yg)
 				.withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
 		Duyurular.epik(server, takim, olduren, "baron");
+		HedefOdulu.odulVer(server, takim, "baron");
 		VadiNoktalari.seviye(server).playSound(null, olduren.getX(), olduren.getY(), olduren.getZ(), SoundEvents.WITHER_DEATH, SoundSource.HOSTILE, 1.0F, 1.0F);
+	}
+
+	/** Bir takımın kestiği toplam element ejderhası sayısı. */
+	public static int takimEjderSayisi(String takim) {
+		Map<String, Integer> m = YUKLER.get(takim);
+		if (m == null) return 0;
+		int t = 0;
+		for (int v : m.values()) t += v;
+		return t;
 	}
 
 	// --- Güçlendirmeler ---------------------------------------------------------------------------------------
@@ -439,6 +462,12 @@ public final class Epikler {
 	public static boolean baronEli(ServerPlayer p) {
 		int[] e = EL.get(p.getUUID());
 		return e != null && e[0] > Mac.oyunSuresi();
+	}
+
+	/** Okuma (Ar-Ge 23 A1): Baron Eli'nin kalan süresi (tick; yoksa 0). */
+	public static int baronEliKalan(ServerPlayer p) {
+		int[] e = EL.get(p.getUUID());
+		return e == null ? 0 : Math.max(0, e[0] - Mac.oyunSuresi());
 	}
 
 	/** Şampiyon öldü: Baron Eli biter (LoL). Ejderha yükleri kalıcı. */

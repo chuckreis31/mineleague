@@ -1,0 +1,7 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "sampiyonlar:item/silah/duman_ninja_sol"
+ },
+ "hand_animation_on_swap": false
+}

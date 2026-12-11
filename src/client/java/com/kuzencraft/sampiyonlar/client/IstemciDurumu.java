@@ -41,14 +41,20 @@ public final class IstemciDurumu {
 		// Maç eşya durumu da: kalırsa başka dünyada E envanteri kapalı ve 5-0 eşya tuşları maçtaymış gibi kalıyordu
 		EsyaHud.durum = EnvanterPayload.BOS;
 		TabEkrani.tablo = TabloPayload.BOS;
+		TabEkrani.ek = com.kuzencraft.sampiyonlar.network.TabEkPayload.BOS; // Tab ekleri (Ar-Ge 23 A10)
+		TabEkrani.sifirla();
 		ObjektifHud.durum = com.kuzencraft.sampiyonlar.network.ObjektifPayload.BOS;
 		SecimEkrani.takim = SecimDurumPayload.BOS;
 		LobiEkrani.sifirla();
 		BuyuHud.durum = BuyuDurumPayload.BOS;
 		RunHud.durum = RunDurumPayload.BOS;
+		com.kuzencraft.sampiyonlar.champion.Donusum.istemciAyarla(null); // dönüşümlü şampiyonun formu (Parti 21)
+		EvrimHud.sifirla(); // yetenek evrimi (Parti 20)
+		OduncHud.sifirla(); // ödünç kit (Parti 24)
 		RunSayfaIstemci.sifirla(); // son rün sayfası işleminin sonucu
 		MacSonuEkrani.birak(true);
 		DukkanEkrani.sifirla(); // son sunucu mesajı
+		AntrenmanEkrani.sifirla(); // antrenman aracı durumu (B14)
 		GeribildirimEkrani.sifirla(); // taslak, hedef satırı, açık pencere
 		SurumIstemci.sifirla();
 		TusKalkani.sifirla(); // Vadi kalkanı tuş katmanının sunucu ayarı
@@ -72,6 +78,9 @@ public final class IstemciDurumu {
 		EfektMotoru.temizle();
 		KuleGorseli.sifirla();
 		CanCubugu.sifirla();
+		com.kuzencraft.sampiyonlar.client.efekt.Gorunum.sifirla(); // Ar-Ge 23: halkalar, KK, kalkan, sabır, görüldün
 		IstatistikHud.sifirla(); // istatistik kutusu + incelenen birim
+		EtkiHud.sifirla(); // güçlendirme/zayıflatma çubuğu (Ar-Ge 23)
+		IzleyiciHud.sifirla(); // izleyici yayın şeridi (Ar-Ge 23 A15)
 	}
 }

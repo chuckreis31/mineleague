@@ -1,0 +1,7 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "sampiyonlar:item/silah/dort_kursun"
+ },
+ "hand_animation_on_swap": false
+}

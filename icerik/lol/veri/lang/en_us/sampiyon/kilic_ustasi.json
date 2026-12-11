@@ -1,16 +1,16 @@
 {
-	"sampiyonlar.sampiyon.kilic_ustasi": "Sword Master",
+	"sampiyonlar.sampiyon.kilic_ustasi": "Master Yi",
 	"sampiyonlar.sampiyon.kilic_ustasi.rol": "Fighter · Assassin",
-	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.0": "Phantom Cuts",
+	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.0": "Alpha Strike",
 	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.0.aciklama": "Become untargetable and strike the target and up to 4 nearby enemies: 20-100 (+70%% AD) physical, 25%% on repeat hits to the same target. Applies on-hit effects at 75%%. Basic attacks shorten the cooldown by 1 s. (20-18 s)",
-	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.1": "Inner Stillness",
+	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.1": "Meditate",
 	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.1.aciklama": "Channel for 4 s: heal 120-440 (+100%% AP), more with missing health; incoming damage is reduced by 45-55%% (70%% for the first 0.5 s; half against towers). Moving ends it. (10 s)",
-	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.2": "Pure Edge",
+	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.2": "Wuju Style",
 	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.2.aciklama": "For 5 s your basic attacks deal an extra 20-40 (+35%% bonus AD) true damage. (14 s)",
-	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.3": "Unbound Fervor",
+	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.3": "Highlander",
 	"sampiyonlar.sampiyon.kilic_ustasi.yetenek.3.aciklama": "For 7 s: +25-65%% attack speed, +40-60%% move speed, immune to slows. A champion takedown extends it by 7 s. (85 s)",
-	"sampiyonlar.sampiyon.kilic_ustasi.pasif": "Echo Edge",
+	"sampiyonlar.sampiyon.kilic_ustasi.pasif": "Double Strike",
 	"sampiyonlar.sampiyon.kilic_ustasi.pasif.aciklama": "Every 4th basic attack strikes a second time (50%% AD). A champion takedown reduces the remaining cooldown of your basic abilities by 70%%.",
 	"sampiyonlar.mesaj.kilic_ustasi.katilim": "Takedown! Ability cooldowns reduced by %s%%",
-	"sampiyonlar.yuk.kilic_ustasi": "Echo Edge %s/%s"
+	"sampiyonlar.yuk.kilic_ustasi": "Double Strike %s/%s"
 }

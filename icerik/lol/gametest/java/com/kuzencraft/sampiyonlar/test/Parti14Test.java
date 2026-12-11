@@ -29,7 +29,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * 14. parti: Fitil Cini (Fitil Cini), Ağıt Hortlağı (Ağıt Hortlağı), Ak Melek (Ak Melek). Hedefler antrenman kuklası (1000 can, 0 zırh /
+ * 14. parti: Fitil Cini (Ziggs), Ağıt Hortlağı (Karthus), Ak Melek (Kayle). Hedefler antrenman kuklası (1000 can, 0 zırh /
  * büyü direnci, şampiyon sayılır). Oyuncu mavi takımda, (0.5, -60, 0.5)'te güneye (+Z) bakar; seviye 18 kum havuzu (dereceler
  * en üstte, eşya yok: YG 0, bonus SG 0, kritik 0). 1 blok = 56 LoL birimi.
  * SG (18): Fitil Cini 55 + 3,1×17 = 107,7; Ak Melek 50 + 2,5×17 = 92,5.
@@ -103,7 +103,7 @@ public class Parti14Test extends TestTabani {
 		kontrol("FC Q: sekip kuklada patladi, 280", q1, Math.abs(q1 - 280) < 1);
 		temizle();
 
-		// W: kuklanın dibine çanta; tekrar basınca 210 ve kukla dışarı itilir
+		// W: kuklanın dibine çanta; tekrar basınca 250 (26.24) ve kukla dışarı itilir
 		hazirla("fitil_cini");
 		int w = kukla(0, 8);
 		yetenek(1);
@@ -117,7 +117,7 @@ public class Parti14Test extends TestTabani {
 			return Math.hypot(e.getX() - 0.5, e.getZ() - 8.5);
 		});
 		kontrol("FC W: canta yere dustu", yerde ? 1 : 0, yerde);
-		kontrol("FC W: tekrar basinca patladi, 210", w1, Math.abs(w1 - 210) < 1);
+		kontrol("FC W: tekrar basinca patladi, 250", w1, Math.abs(w1 - 250) < 1);
 		kontrol("FC W: kukla disari itildi (> 5 blok)", uzak, uzak > 5);
 		temizle();
 		// W kendiliğinden 4 sn sonra patlar
@@ -128,7 +128,7 @@ public class Parti14Test extends TestTabani {
 		float wErken = kayip(w2);
 		c.waitTicks(20);
 		float wSon = kayip(w2);
-		kontrol("FC W: 4 sn dolunca kendiliginden patladi", wSon, wErken < 0.5 && Math.abs(wSon - 210) < 1);
+		kontrol("FC W: 4 sn dolunca kendiliginden patladi", wSon, wErken < 0.5 && Math.abs(wSon - 250) < 1);
 		temizle();
 
 		// E: kuklanın üstüne mayınlar: iç halkadaki 3 mayın değer: 190 + 2 × 76 = 342, %50 yavaşlar

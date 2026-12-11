@@ -122,6 +122,20 @@
       "enFazla": 2,
       "yavaslatma": 0.35,
       "yavaslatmaSure": 0.25
+    },
+    "kesifCicegi": {
+      "ilk": [
+        180,
+        210
+      ],
+      "yeniden": [
+        300,
+        390
+      ],
+      "koniBoy": 1000,
+      "koniAci": 60,
+      "sampiyonAciga": 3,
+      "digerAciga": 12
     }
   },
   "yengec": {
@@ -640,6 +654,20 @@
       7,
       13
     ],
-    "yavasSure": 3
+    "yavasSure": 3,
+    "canYenilemeBasamak": [
+      1,
+      4,
+      6,
+      11
+    ],
+    "canYenilemeOran": [
+      0.005,
+      0.01,
+      0.015,
+      0.03
+    ],
+    "canYenilemeAralik": 5,
+    "canYenilemeSavasDisi": 5
   }
 }

@@ -33,11 +33,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 
 /**
- * 7. parti: Şerif Nişancı (Şerif Nişancı), Kör Keşiş (Kör Keşiş), Kor Kız (Kor Kız), Kara Melek (Kara Melek) ve yeni ortak parçalar
+ * 7. parti: Şerif Nişancı (Caitlyn), Kör Keşiş (Lee Sin), Kor Kız (Annie), Kara Melek (Morgana) ve yeni ortak parçalar
  * ({@code Kanal}, {@code IkiAsamali}, {@code Itme}, {@code Yoldas}, {@code BuyuKalkani}) şampiyonlar üzerinden.
  * Hedefler antrenman kuklası (1000 can, 0 zırh / büyü direnci, şampiyon sayılır). Oyuncu mavi takımda, (0.5, -60, 0.5)'te
  * güneye (+Z) bakar; seviye 18 kum havuzu (dereceler en üstte, eşya yok: YG 0, bonus SG 0).
- * SG (18. seviye): Şerif Nişancı 126,6; Kör Keşiş 123,8. 1 blok = 56 LoL birimi.
+ * SG (18. seviye): Caitlyn 126,6; Lee Sin 123,8. 1 blok = 56 LoL birimi.
  */
 public class Parti7Test extends TestTabani {
 
@@ -299,7 +299,7 @@ public class Parti7Test extends TestTabani {
 		kontrol("KZ E: saldiran zombi bir kez 65/30 = 2,17 aldi", zombiKayip, Math.abs(zombiKayip - 65 / 30.0) < 0.05);
 		temizle();
 
-		// R: nişan noktasına ayı iner: 400 büyü; ayı 4100 canla savaşır, yanma aurası ve vuruşlarıyla hasar sürer
+		// R: nişan noktasına ayı iner: 400 büyü; ayı 4000 canla savaşır, yanma aurası ve vuruşlarıyla hasar sürer
 		hazirla("kor_kiz");
 		int r = kukla(0, 8);
 		s.runCommand("tp @p 0.5 -60 0.5 0 11");
@@ -311,8 +311,8 @@ public class Parti7Test extends TestTabani {
 			Yoldas y = KorKiz.ayi(durum(sv));
 			return y == null ? -1 : (double) y.getMaxHealth();
 		});
-		kontrol("KZ R: inis 400 buyu (+ aura ve ilk pence)", rHasar, rHasar >= 399 && rHasar < 480);
-		kontrol("KZ R: ayi 4100 canla cikti", ayiCan, Math.abs(ayiCan - 4100) < 1);
+		kontrol("KZ R: inis 400 buyu (+ aura ve ilk pence)", rHasar, rHasar >= 399 && rHasar < 490);
+		kontrol("KZ R: ayi 4000 canla cikti", ayiCan, Math.abs(ayiCan - 4000) < 1);
 		f5Ekran("kz-r-ayi");
 		c.waitTicks(40);
 		float rSonra = kayip(r) - rHasar;

@@ -26,7 +26,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Demir Boynuz (Demir Boynuz esinli): burnunda kırık zincir halkası, boynuzlarına demir kakılmış dev bir boğa-adam; eski bir
+ * Demir Boynuz (Alistar esinli): burnunda kırık zincir halkası, boynuzlarına demir kakılmış dev bir boğa-adam; eski bir
  * arenadan kaçmış, artık zincirleri kıranları korur.
  * <ul>
  *   <li>Pasif – Zafer Kükremesi: sersemlettiği/savurduğu düşman şampiyonlar ve yakında ölen düşman birimler yük verir;
@@ -53,7 +53,7 @@ public class DemirBoynuz extends Champion {
 	private static final int EZME = 0, KAFA = 1, CIGNEME = 2, IRADE = 3;
 
 	public DemirBoynuz() {
-		super("demir_boynuz", "Demir Boynuz");
+		super("demir_boynuz", "Alistar");
 	}
 
 	static final class Veri {
@@ -77,7 +77,7 @@ public class DemirBoynuz extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Toynak Sarsıntısı", "Boynuz Toslaması", "Ezen Toynaklar", "İnatçı Boğa"};
+		return new String[] {"Ezme", "Kafa Atma", "Çiğneme", "Kırılmaz İrade"};
 	}
 
 	@Override
@@ -87,7 +87,7 @@ public class DemirBoynuz extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Sürü Böğürtüsü",
+		return new String[] {"Zafer Kükremesi",
 				"Sersemlettiğin ya da yerinden ettiğin her düşman şampiyon ve yakında ölen her düşman minyon/canavar 1 yük verir. "
 						+ "7 yükte ya da yakında bir düşman şampiyon ölünce kükrersin: azami canının %5'i kadar iyileşirsin, yakındaki "
 						+ "dost şampiyonlar azami canlarının %7'si kadar iyileşir (3 sn'de bir)."};
@@ -428,5 +428,12 @@ public class DemirBoynuz extends Champion {
 
 	public static boolean guclu(PlayerState durum, long simdi) {
 		return durum.veri instanceof Veri v && v.eGucBitis > simdi;
+	}
+
+	/** Pasif yuvasının beklemesi (Ar-Ge 23 A17): {kalan, toplam} tick. */
+	@Override
+	public int[] pasifBeklemesi(ServerPlayer oyuncu, PlayerState durum) {
+		if (durum.statlar == null || !(durum.veri instanceof Veri v)) return PASIF_BEKLEMESIZ;
+		return kalanBekleme(v.kukremeHazir, oyuncu.level().getGameTime(), Math.round(durum.statlar.veri.pasif.d("bekleme") * 20));
 	}
 }

@@ -120,7 +120,8 @@ public final class OlumOzeti {
 		String sampiyon = "";
 		Champion c = null;
 		UUID id = e == null ? null : e.getUUID();
-		PlayerState ps = e instanceof ServerPlayer sp ? AbilityManager.durum(sp) : null;
+		// Kaynağın kimliği asıl şampiyonudur: ödünç kit sürerken de (Viego bir bedeni ele geçirmişken) öldüren Viego görünür
+		PlayerState ps = e instanceof ServerPlayer sp ? AbilityManager.asilDurum(sp) : null;
 		if (ps != null && ps.sampiyon != null) {
 			kaynakTur = OlumOzetiPayload.SAMPIYON;
 			c = ps.sampiyon;
@@ -139,9 +140,15 @@ public final class OlumOzeti {
 			long[] son = id == null ? null : SON_YETENEK.get(id);
 			yuva = son != null && simdi - son[1] <= YETENEK_PENCERE ? (int) son[0] : OlumOzetiPayload.PASIF;
 		}
+		// Satırın adı yeteneğin gerçek sahibinden: ödünçte Q/W/E ödünç şampiyonun, serbest yuva (R) ve gerisi asıl şampiyonun
+		Champion y = c;
+		if (c != null && e instanceof ServerPlayer sp && com.kuzencraft.sampiyonlar.champion.KitOdunc.aktif(sp)) {
+			PlayerState ys = yuva >= 0 && yuva <= 3 ? AbilityManager.yuvaDurumu(sp, yuva) : AbilityManager.durum(sp);
+			if (ys != null && ys.sampiyon != null) y = ys.sampiyon;
+		}
 		Component satirAd = switch (yuva) {
-			case 0, 1, 2, 3 -> c != null ? Ceviri.yetenekAdi(c, yuva) : Component.translatable("sampiyonlar.olum_ozeti.yetenek");
-			case OlumOzetiPayload.PASIF -> c != null && Ceviri.pasifAdi(c) != null ? Ceviri.pasifAdi(c)
+			case 0, 1, 2, 3 -> y != null ? Ceviri.yetenekAdi(y, yuva) : Component.translatable("sampiyonlar.olum_ozeti.yetenek");
+			case OlumOzetiPayload.PASIF -> y != null && Ceviri.pasifAdi(y) != null ? Ceviri.pasifAdi(y)
 					: Component.translatable("sampiyonlar.olum_ozeti.yetenek");
 			case OlumOzetiPayload.OTOMATIK -> Component.translatable("sampiyonlar.olum_ozeti.otomatik");
 			case OlumOzetiPayload.EK -> Component.translatable("sampiyonlar.olum_ozeti.ek");

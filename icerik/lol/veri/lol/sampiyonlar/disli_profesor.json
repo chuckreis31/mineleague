@@ -1,0 +1,287 @@
+{
+  "roller": [
+    "orta",
+    "ust",
+    "destek"
+  ],
+  "kaynak": "MANA",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/DisliProfesorModeli), saniye. anahtar_atesi yalnız yedek (düz vuruşta süre saldırı aralığından); taret_koyma Q (bırakış 0,32 × 0,78 = 0,25 sn = gecikme); seri_atis W ve alttan_atis E (0,42 × 0,6 = 0,25 sn); anahtar_kaldirma R; tamir geri çağırmanın bir turu.",
+  "mcKlipSuresi": {
+    "anahtar_atesi": 0.5,
+    "taret_koyma": 0.78,
+    "seri_atis": 0.6,
+    "alttan_atis": 0.6,
+    "anahtar_kaldirma": 0.8,
+    "tamir": 1.2
+  },
+  "can": [
+    558,
+    105
+  ],
+  "canYenileme": [
+    7,
+    0.55
+  ],
+  "mana": [
+    385,
+    20
+  ],
+  "manaYenileme": [
+    8,
+    0.8
+  ],
+  "zirh": [
+    19,
+    4.2
+  ],
+  "buyuDirenci": [
+    30,
+    1.3
+  ],
+  "saldiriGucu": [
+    56,
+    2.7
+  ],
+  "saldiriHizi": 0.658,
+  "saldiriHiziOrani": 0.625,
+  "saldiriHiziArtisi": 1.36,
+  "menzil": 550,
+  "hareketHizi": 340,
+  "pasif": {
+    "yaricap": 300,
+    "hareket": 0.2
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "bekleme": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "gecikme": 0.25,
+      "menzil": 350,
+      "kit": 3,
+      "kitYenileme": 20,
+      "enCokTaret": 3,
+      "can": [
+        130,
+        700
+      ],
+      "canApOrani": [
+        0.05,
+        0.53
+      ],
+      "zirh": [
+        10,
+        110
+      ],
+      "buyuDirenci": [
+        25,
+        86
+      ],
+      "hasar": [
+        7,
+        11,
+        15,
+        19,
+        23
+      ],
+      "apOrani": 0.35,
+      "saldiriHizi": 1.75,
+      "taretMenzil": 550,
+      "gorus": 650,
+      "uykuGorus": 227.5,
+      "yakinVurusCarpani": 1.4,
+      "kuleCarpani": 1.4,
+      "isinDolum": 0.011,
+      "isinHasar": [
+        40,
+        60,
+        80,
+        100,
+        120
+      ],
+      "isinApOrani": 0.55,
+      "isinMenzil": 900,
+      "isinGenislik": 100,
+      "isinGecikme": 0.25,
+      "uykuMesafe": 1000,
+      "uykuSure": 8,
+      "isaretSure": 3,
+      "gucluMenzil": 450,
+      "gucluSure": 8,
+      "gucluCan": [
+        725,
+        1825
+      ],
+      "gucluCanApOrani": 0.5,
+      "gucluZirh": [
+        30,
+        100
+      ],
+      "gucluBuyuDirenci": [
+        30,
+        100
+      ],
+      "gucluHasar": [
+        80,
+        100,
+        120
+      ],
+      "gucluApOrani": 0.35,
+      "gucluSaldiriHizi": 1.05,
+      "gucluTaretMenzil": 650,
+      "gucluGorus": 900,
+      "gucluYavas": 0.25,
+      "gucluYavasSure": 1,
+      "gucluYaricap": 150,
+      "gucluIsinDolum": 0.125,
+      "gucluIsinVurusDolum": 0.2,
+      "gucluIsinHasar": [
+        100,
+        140,
+        180
+      ],
+      "gucluIsinApOrani": 0.7
+    },
+    {
+      "ad": "W",
+      "mana": [
+        50,
+        60,
+        70,
+        80,
+        90
+      ],
+      "bekleme": [
+        11,
+        10,
+        9,
+        8,
+        7
+      ],
+      "gecikme": 0.25,
+      "menzil": 1150,
+      "roket": 5,
+      "aci": 28,
+      "hiz": 1800,
+      "genislik": 60,
+      "ilkHasar": [
+        50,
+        75,
+        100,
+        125,
+        150
+      ],
+      "ilkApOrani": 0.55,
+      "sonrakiHasar": [
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "sonrakiApOrani": 0.12,
+      "minyonHasar": [
+        30,
+        45,
+        60,
+        75,
+        90
+      ],
+      "minyonApOrani": 0.36,
+      "taretYuk": 0.2,
+      "taretYaricap": 1000,
+      "gucluDalga": 4,
+      "gucluDalgaArasi": 0.25,
+      "gucluIlkHasar": [
+        135,
+        180,
+        225
+      ],
+      "gucluIlkApOrani": 0.45,
+      "gucluIkinciHasar": [
+        32,
+        45,
+        58
+      ],
+      "gucluIkinciApOrani": 0.12,
+      "gucluSonrakiHasar": [
+        16,
+        22.5,
+        29
+      ],
+      "gucluSonrakiApOrani": 0.06
+    },
+    {
+      "ad": "E",
+      "mana": [
+        85,
+        85,
+        85,
+        85,
+        85
+      ],
+      "bekleme": [
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "gecikme": 0.25,
+      "menzil": 925,
+      "hiz": 1200,
+      "yaricap": 250,
+      "icYaricap": 100,
+      "hasar": [
+        60,
+        100,
+        140,
+        180,
+        220
+      ],
+      "apOrani": 0.6,
+      "yavas": 0.35,
+      "yavasSure": 2,
+      "sersem": 1.5,
+      "gorusSure": 1.25,
+      "taretYuk": 1.0,
+      "taretYaricap": 1000,
+      "gucluSekme": 3,
+      "gucluSekmeAralik": 350,
+      "gucluYaricap": 300,
+      "gucluIcYaricap": 150,
+      "gucluHasar": [
+        100,
+        200,
+        300
+      ],
+      "gucluApOrani": 0.6
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        100,
+        85,
+        70
+      ],
+      "kapatmaBekleme": 3
+    }
+  ]
+}

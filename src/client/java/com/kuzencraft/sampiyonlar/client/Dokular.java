@@ -73,7 +73,7 @@ public final class Dokular {
 	 */
 	public static net.minecraft.world.entity.player.@org.jspecify.annotations.Nullable PlayerSkin secilenSkin(
 			net.minecraft.world.entity.Entity varlik, net.minecraft.core.ClientAsset.@org.jspecify.annotations.Nullable Texture elytra) {
-		String secili = varlik.getAttached(Sampiyonlar.SECILI_SAMPIYON);
+		String secili = com.kuzencraft.sampiyonlar.champion.KitOdunc.gorunum(varlik); // ödünç kit: ele geçirilen şampiyonun skini
 		return secili != null && com.kuzencraft.sampiyonlar.champion.ChampionRegistry.get(secili) != null ? sampiyonSkini(secili, elytra) : null;
 	}
 

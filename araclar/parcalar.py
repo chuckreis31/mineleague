@@ -67,12 +67,39 @@ HARITA_KLASORU = VERI_DATA / "vadi_haritasi"                       # hazır hari
 GUI_DOKULARI = VARLIK / "textures/gui"                             # minimap.png (hazır harita)
 
 
-def harita_tanimi(zorunlu=True):
-    """Setin hazır harita tanımı (Ar-Ge 21 §3.2; Java: mac/HaritaTanimi). Yoksa zorunluysa çıkar, değilse None."""
-    yol = HARITA_KLASORU / "harita.json"
+def _harita_adi():
+    """Ek harita seçimi (Ar-Ge 26): `--harita=<kimlik>` argümanı ya da SAMPIYONLAR_HARITA; yoksa varsayılan harita (SR)."""
+    for i, a in enumerate(list(sys.argv)):
+        if a.startswith("--harita="):
+            del sys.argv[i]
+            return a.split("=", 1)[1] or None
+        if a == "--harita" and i + 1 < len(sys.argv):
+            ad = sys.argv[i + 1]
+            del sys.argv[i:i + 2]
+            return ad
+    return os.environ.get("SAMPIYONLAR_HARITA") or None
+
+
+HARITA = _harita_adi()
+if HARITA:
+    os.environ["SAMPIYONLAR_HARITA"] = HARITA  # alt süreçler (vadi_maskesi) de aynı haritayı görsün
+
+
+def harita_dosyasi(kimlik=None):
+    """Harita tanımının yolu: varsayılan (SR) `harita.json`, ek harita `harita_<kimlik>.json` (Java: HaritaTanimi.al)."""
+    kimlik = kimlik or HARITA
+    if not kimlik or kimlik == "sr":
+        return HARITA_KLASORU / "harita.json"
+    return HARITA_KLASORU / f"harita_{kimlik}.json"
+
+
+def harita_tanimi(zorunlu=True, kimlik=None):
+    """Setin hazır harita tanımı (Ar-Ge 21 §3.2; Java: mac/HaritaTanimi). Yoksa zorunluysa çıkar, değilse None.
+    `kimlik` (ya da `--harita=<kimlik>`) ek haritayı seçer (Ar-Ge 26: ör. aram → harita_aram.json)."""
+    yol = harita_dosyasi(kimlik)
     if not yol.exists():
         if zorunlu:
-            raise SystemExit(f"'{ICERIK}' setinin hazır haritası yok ({yol}); SR için --icerik=lol")
+            raise SystemExit(f"'{ICERIK}' setinin hazır haritası yok ({yol}); SR için --icerik=lol, ek harita için --harita=<kimlik>")
         return None
     return json.loads(yol.read_text(encoding="utf-8"))
 

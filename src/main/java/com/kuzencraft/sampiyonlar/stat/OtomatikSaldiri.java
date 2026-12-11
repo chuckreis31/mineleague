@@ -50,7 +50,7 @@ public final class OtomatikSaldiri {
 
 	/** Hedefe bağlı olmayan saldırı menzili (blok; eşya bonusları dahil, yakın dövüşçüler en az 2.6). */
 	public static double temelMenzil(Statlar st) {
-		return Math.max(st.menzilBlok(), st.veri.yakin() ? 2.6 : 0);
+		return Math.max(st.menzilBlok(), st.yakin() ? 2.6 : 0);
 	}
 
 	/**
@@ -68,7 +68,7 @@ public final class OtomatikSaldiri {
 	public static void init() {
 		com.kuzencraft.sampiyonlar.network.PaketSiniri.al(OtomatikSaldiriPayload.TYPE, (payload, p) -> {
 			Entity e = payload.hedefId() >= 0 ? p.level().getEntity(payload.hedefId()) : null;
-			dene(p, e instanceof LivingEntity le ? le : null);
+			dene(p, e instanceof LivingEntity le ? le : null, payload.yalnizSampiyon());
 		});
 		// Vanilla vuruş: şampiyon seçiliyse iptal edip otomatik saldırıya çevir
 		AttackEntityCallback.EVENT.register((oyuncu, level, el, hedef, isabet) -> {
@@ -98,7 +98,15 @@ public final class OtomatikSaldiri {
 
 	/** Otomatik saldırı hedefi olabilir mi? (düşman ya da düşman yapısı) */
 	public static boolean hedefOlabilir(ServerPlayer p, LivingEntity e) {
+		return hedefOlabilir(p, e, false);
+	}
+
+	/** Otomatik saldırı hedefi olabilir mi? {@code yalnizSampiyon} açıkken yalnızca şampiyonlar (oyuncu, bot, kukla). */
+	public static boolean hedefOlabilir(ServerPlayer p, LivingEntity e, boolean yalnizSampiyon) {
 		if (e == null || !e.isAlive() || e == p || com.kuzencraft.sampiyonlar.mac.Izleyiciler.karisamaz(p, e)) return false;
+		// Kalıntı (hortlak): yalnız sahibi hedef alır; "yalnız şampiyon" kipinde de (ölen şampiyonun kalıntısı)
+		if (e instanceof com.kuzencraft.sampiyonlar.champion.Kalinti k) return k.sahibi(p);
+		if (yalnizSampiyon && !com.kuzencraft.sampiyonlar.champion.Katilim.sampiyonMu(e)) return false;
 		// Totem: görünmez (gizli) ya da sisteki totem hedef alınamaz
 		if (e instanceof com.kuzencraft.sampiyonlar.mac.Totem t && !com.kuzencraft.sampiyonlar.mac.Totemler.hedeflenebilir(p, t)) return false;
 		if (e instanceof com.kuzencraft.sampiyonlar.champion.GizliTuzak gt && !gt.hedeflenebilir(p)) return false; // görünmez tuzak (mantar)
@@ -107,6 +115,8 @@ public final class OtomatikSaldiri {
 		// Sis / çalı / görünmezlik: takımın görmediği birim hedef alınamaz. Kimlikle saldırı isteyen (değiştirilmiş) istemci
 		// gizli hedefi vuramaz; dene() buradan önce geri bildirim yollamadığı için cevap da dönmez (varlığı ele vermez).
 		if (!com.kuzencraft.sampiyonlar.champion.Hedefleme.gorunur(p, e)) return false;
+		// Görünmez birim (maç dışında sis yokken de; kule gerçek görüşü açar): Gorunmezlik.gizliMi
+		if (com.kuzencraft.sampiyonlar.champion.Gorunmezlik.gizliMi(p, e)) return false;
 		return KitleKontrol.dusmanMi(p, e);
 	}
 
@@ -116,11 +126,15 @@ public final class OtomatikSaldiri {
 	 * oyuncunun yetenek durumunu sıfırlar, paket işleyicisine / vanilya vuruş olayına taşmaz.
 	 */
 	public static void dene(ServerPlayer p, LivingEntity hedef) {
-		if (com.kuzencraft.sampiyonlar.mac.Izleyiciler.izleyiciMi(p)) return; // maçın izleyicisi (hakem dahil) saldıramaz
-		com.kuzencraft.sampiyonlar.champion.Baglam.calistir(p, "normal vuruş", () -> deneIc(p, hedef));
+		dene(p, hedef, false);
 	}
 
-	private static void deneIc(ServerPlayer p, LivingEntity hedef) {
+	public static void dene(ServerPlayer p, LivingEntity hedef, boolean yalnizSampiyon) {
+		if (com.kuzencraft.sampiyonlar.mac.Izleyiciler.izleyiciMi(p)) return; // maçın izleyicisi (hakem dahil) saldıramaz
+		com.kuzencraft.sampiyonlar.champion.Baglam.calistir(p, "normal vuruş", () -> deneIc(p, hedef, yalnizSampiyon));
+	}
+
+	private static void deneIc(ServerPlayer p, LivingEntity hedef, boolean yalnizSampiyon) {
 		PlayerState s = AbilityManager.durum(p);
 		if (s == null || s.statlar == null || !p.isAlive() || p.isSpectator()) return;
 		if (KitleKontrol.sersemMi(p) || KitleKontrol.havadaMi(p) || KitleKontrol.buyuluMu(p) || KitleKontrol.korkuMu(p)
@@ -131,15 +145,25 @@ public final class OtomatikSaldiri {
 		double menzil = temelMenzil(st);
 		if (hedef == null) {
 			if (simdi < st.sonrakiSaldiri) return;
-			hedef = nisandaki(p, menzil + s.sampiyon.azamiEkSaldiriMenzili(p, s) + 1.5);
+			hedef = nisandaki(p, menzil + s.sampiyon.azamiEkSaldiriMenzili(p, s) + 1.5, yalnizSampiyon);
 		}
 		if (hedef == null) return;
+		if (hedef instanceof com.kuzencraft.sampiyonlar.champion.Kalinti k) { // kalıntı: vuruş hasar vermez, sahibinin geri çağrısı çalışır
+			if (!hedefOlabilir(p, hedef, false)) return;
+			if (p.getEyePosition().distanceTo(enYakin(hedef, p.getEyePosition())) > menzil + MENZIL_PAYI) {
+				geriBildirim(p, hedef, VurusPayload.MENZIL_DISI);
+				return;
+			}
+			k.vuruldu(p);
+			return;
+		}
+		if (yalnizSampiyon && !com.kuzencraft.sampiyonlar.champion.Katilim.sampiyonMu(hedef)) return;
 		// Vuruş hissi: korunan rakip yapıya ya da menzil dışındaki hedefe tık boşa gitmesin, vurana söylensin
 		if (hedef instanceof Yapi y && hedef.isAlive() && hedef.getTeam() != null && !p.isAlliedTo(hedef) && y.korunuyor()) {
 			geriBildirim(p, hedef, VurusPayload.KORUNUYOR);
 			return;
 		}
-		if (!hedefOlabilir(p, hedef)) return;
+		if (!hedefOlabilir(p, hedef, yalnizSampiyon)) return;
 		// LoL menzili kenardan kenara: hedefin yarı genişliği + küçük pay; şampiyona özel hedef menzili (tuzaklı hedef)
 		double mesafe = p.getEyePosition().distanceTo(enYakin(hedef, p.getEyePosition()));
 		if (mesafe > menzil + s.sampiyon.ekSaldiriMenzili(p, s, hedef) + MENZIL_PAYI) {
@@ -184,12 +208,14 @@ public final class OtomatikSaldiri {
 		ServerLevel level = p.level();
 		if (yakin) {
 			if (com.kuzencraft.sampiyonlar.champion.VurusEngeli.engellendi(p, hedef)) return; // Ruh Sığınağı: vuruş boşa
+			vurusOncesiCan = hedef.getHealth();
 			Hasar.ver(p, hedef, hasar, tur, true);
 			com.kuzencraft.sampiyonlar.mac.Orman.isabet(p, hedef);
 			EsyaPasifleri.isabetEtkileri(p, hedef, true);
 			level.playSound(null, hedef.getX(), hedef.getY(), hedef.getZ(), SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 0.8F, 1.0F);
 			geriBildirim(p, hedef, kritik ? VurusPayload.KRITIK : VurusPayload.ISABET);
 			s.sampiyon.saldiriIsabet(p, s, hedef, hasar, kritik);
+			oduncIsabet(p, hedef, hasar, kritik);
 		} else if (s.sampiyon.ozelUzakSaldiri(p, s, hedef, hasar, kritik)) {
 			// Şampiyon kendi mermilerini attı (Saçma Haydut); hasar ve isabet etkileri onda (saldiriIsabeti)
 		} else {
@@ -260,11 +286,11 @@ public final class OtomatikSaldiri {
 	}
 
 	/** Nişangah doğrultusundaki en yakın uygun hedef (yapılar dahil). */
-	private static LivingEntity nisandaki(ServerPlayer p, double menzil) {
+	private static LivingEntity nisandaki(ServerPlayer p, double menzil, boolean yalnizSampiyon) {
 		Vec3 goz = p.getEyePosition(), bakis = p.getLookAngle();
 		LivingEntity en = null;
 		double enIyi = Double.MAX_VALUE;
-		for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(menzil), x -> hedefOlabilir(p, x))) {
+		for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(menzil), x -> hedefOlabilir(p, x, yalnizSampiyon))) {
 			Vec3 m = e.getBoundingBox().getCenter();
 			Vec3 fark = m.subtract(goz);
 			double ileri = fark.dot(bakis);
@@ -315,6 +341,7 @@ public final class OtomatikSaldiri {
 	 */
 	public static void saldiriIsabeti(ServerPlayer p, LivingEntity hedef, double hasar, Hasar.Tur tur, boolean kritik, boolean etkiler) {
 		if (!hedef.isAlive() || com.kuzencraft.sampiyonlar.champion.VurusEngeli.engellendi(p, hedef)) return;
+		if (etkiler) vurusOncesiCan = hedef.getHealth();
 		Hasar.ver(p, hedef, hasar, tur, true);
 		if (!etkiler) return;
 		com.kuzencraft.sampiyonlar.mac.Orman.isabet(p, hedef);
@@ -322,16 +349,31 @@ public final class OtomatikSaldiri {
 		geriBildirim(p, hedef, kritik ? VurusPayload.KRITIK : VurusPayload.ISABET);
 		PlayerState s = AbilityManager.durum(p);
 		if (s != null) s.sampiyon.saldiriIsabet(p, s, hedef, hasar, kritik);
+		oduncIsabet(p, hedef, hasar, kritik);
+	}
+
+	/**
+	 * Son normal vuruşun hasarı işlenmeden hemen önce hedefin canı (Minecraft canı). "Hedefin mevcut canının yüzdesi"
+	 * türünden isabet etkileri {@code saldiriIsabet} kancasında bunu okur: LoL'de bu etkiler vuruşun kendi hasarı
+	 * düşülmeden önceki canla hesaplanır (Viego'nun kılıç pasifi). Yalnız kanca sırasında anlamlıdır.
+	 */
+	public static float vurusOncesiCan;
+
+	/** Ödünç kit ({@code champion/KitOdunc}) sürerken normal vuruş isabeti asıl şampiyona da bildirilir (Viego'nun kılıç pasifi). */
+	private static void oduncIsabet(ServerPlayer p, LivingEntity hedef, double hasar, boolean kritik) {
+		com.kuzencraft.sampiyonlar.champion.KitOdunc.asilaDa(p, a -> a.sampiyon.saldiriIsabet(p, a, hedef, hasar, kritik));
 	}
 
 	private static void isabet(Ucan u) {
 		if (com.kuzencraft.sampiyonlar.champion.VurusEngeli.engellendi(u.kaynak, u.hedef)) return; // Ruh Sığınağı
+		vurusOncesiCan = u.hedef.getHealth();
 		Hasar.ver(u.kaynak, u.hedef, u.hasar, u.tur, true);
 		com.kuzencraft.sampiyonlar.mac.Orman.isabet(u.kaynak, u.hedef);
 		EsyaPasifleri.isabetEtkileri(u.kaynak, u.hedef, true);
 		geriBildirim(u.kaynak, u.hedef, u.kritik ? VurusPayload.KRITIK : VurusPayload.ISABET);
 		PlayerState s = AbilityManager.durum(u.kaynak);
 		if (s != null) s.sampiyon.saldiriIsabet(u.kaynak, s, u.hedef, u.hasar, u.kritik);
+		oduncIsabet(u.kaynak, u.hedef, u.hasar, u.kritik);
 	}
 
 	/** Maç başı/sonu temizliği ({@link com.kuzencraft.sampiyonlar.champion.MacTemizligi}): uçan normal vuruşlar isabet etmez. */

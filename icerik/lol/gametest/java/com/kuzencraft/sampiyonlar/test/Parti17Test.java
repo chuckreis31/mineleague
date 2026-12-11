@@ -14,7 +14,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.minecraft.world.phys.Vec3;
 
 /**
- * 17. parti: Dört Kurşun (Dört Kurşun), Saçma Haydut (Saçma Haydut), Kart Falcısı (Kart Falcısı) ve ortak parçalar {@link Cephane}
+ * 17. parti: Dört Kurşun (Jhin), Saçma Haydut (Graves), Kart Falcısı (Twisted Fate) ve ortak parçalar {@link Cephane}
  * (normal vuruş şarjörü) ile {@code UzakIsinlanma}. Hedefler antrenman kuklası (1000 can, 0 zırh / büyü direnci, şampiyon
  * sayılır). Oyuncu mavi takımda, (0.5, -60, 0.5)'te güneye (+Z) bakar; seviye 18 kum havuzu (dereceler en üstte, eşya yok,
  * kritik zarı hep tutmaz). 1 blok = 56 LoL birimi.

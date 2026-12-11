@@ -656,9 +656,9 @@ public final class EsyaPasifleriBuyucu {
 		d.zamansizYuk++;
 		d.zamansizSonraki = simdi + z.tick("aralik");
 		statGuncelle(p, st);
-		if (d.zamansizYuk >= z.d("enFazla") && st.seviye < 18) {
+		if (d.zamansizYuk >= z.d("enFazla") && st.seviye < st.azamiSeviye) {
 			st.seviye++;
-			st.puan++;
+			st.puanVer();
 			p.sendOverlayMessage(Component.translatable("sampiyonlar.seviye.atladi", st.seviye, st.puan).withStyle(ChatFormatting.GOLD));
 			p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8F, 1.2F);
 		}
@@ -699,7 +699,7 @@ public final class EsyaPasifleriBuyucu {
 			Yanma y = it.next();
 			ServerPlayer p = server.getPlayerList().getPlayer(y.kaynak);
 			long simdi = y.hedef.level().getGameTime();
-			if (p == null || !y.hedef.isAlive() || simdi > y.bitis) {
+			if (p == null || !com.kuzencraft.sampiyonlar.mac.Mac.canliMi(y.hedef) || simdi > y.bitis) {
 				it.remove();
 				continue;
 			}

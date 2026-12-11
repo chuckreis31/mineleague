@@ -35,7 +35,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Kılıç Ustası (Kılıç Ustası esinli): hızlı vuruşlu, öldürdükçe yetenekleri yenilenen yakın dövüşçü.
+ * Kılıç Ustası (Master Yi esinli): hızlı vuruşlu, öldürdükçe yetenekleri yenilenen yakın dövüşçü.
  * <ul>
  *   <li>Z – Alfa Saldırısı: hedef alınamaz olur, hedef ve çevresindeki düşmanlara 4 kez ışınlanıp keser.</li>
  *   <li>X – Meditasyon: 4 sn'ye kadar kanallar; can yeniler, gelen hasarı azaltır (hareket edince biter).</li>
@@ -49,7 +49,7 @@ import net.minecraft.world.phys.Vec3;
 @StilAraligi(1300)
 public class KilicUstasi extends Champion {
 	// Görsel stiller (1300-1399; çizimleri istemcide client/efekt/stil/KilicUstasiEfektleri)
-	// Kılıç Ustası (Kılıç Ustası esinli; yeşil-altın)
+	// Kılıç Ustası (Master Yi esinli; yeşil-altın)
 	public static final int STIL_KU_KESIK = 1301;       // Alfa Saldırısı kesiği: çapraz yeşil kılıç izleri (patlama)
 	public static final int STIL_KU_MEDITASYON = 1302;  // Meditasyon: altın halkalar ve yükselen ışık (varlık)
 	public static final int STIL_KU_WUJU = 1303;        // Wuju Tarzı: kılıçta yeşil parıltı (varlık)
@@ -62,7 +62,7 @@ public class KilicUstasi extends Champion {
 	private static final int ALFA = 0, MEDITASYON = 1, WUJU = 2, DAGLI = 3;
 
 	public KilicUstasi() {
-		super("kilic_ustasi", "Kılıç Ustası");
+		super("kilic_ustasi", "Master Yi");
 	}
 
 	static final class Veri {
@@ -95,7 +95,7 @@ public class KilicUstasi extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Hayalet Kesikler", "İç Dinginlik", "Saf Keskinlik", "Dizginsiz Coşku"};
+		return new String[] {"Alfa Saldırısı", "Meditasyon", "Wuju Tarzı", "Dağlı"};
 	}
 
 	@Override
@@ -105,7 +105,7 @@ public class KilicUstasi extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Yankılanan Kılıç",
+		return new String[] {"Çifte Vuruş",
 				"Her 4. normal vuruş ikinci kez (%50 SG) vurur. Şampiyon katılımı temel yeteneklerin kalan beklemesini %70 azaltır."};
 	}
 

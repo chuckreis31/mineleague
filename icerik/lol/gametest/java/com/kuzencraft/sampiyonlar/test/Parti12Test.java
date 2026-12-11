@@ -28,7 +28,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * 12. parti: Kum Bilgesi (Kum Bilgesi), Doymaz Canavar (Doymaz Canavar), Deli Hekim (Deli Hekim). Hedefler antrenman kuklası (1000 can,
+ * 12. parti: Kum Bilgesi (Nasus), Doymaz Canavar (Cho'Gath), Deli Hekim (Dr. Mundo). Hedefler antrenman kuklası (1000 can,
  * 0 zırh / büyü direnci, şampiyon sayılır). Oyuncu mavi takımda, (0.5, -60, 0.5)'te güneye (+Z) bakar; seviye 18 kum havuzu
  * (dereceler en üstte, eşya yok: YG 0, bonus SG 0, kritik 0). 1 blok = 56 LoL birimi.
  * SG (18): Kum Bilgesi 67 + 4×17 = 135; Doymaz Canavar 69 + 4,2×17 = 140,4; Deli Hekim 61 + 2,5×17 = 103,5 (+Künt Darbe pasifi

@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.zaman_bukucu": "Ekko",
+	"sampiyonlar.sampiyon.zaman_bukucu.rol": "Assassin · Mage",
+	"sampiyonlar.sampiyon.zaman_bukucu.yetenek.0": "Timewinder",
+	"sampiyonlar.sampiyon.zaman_bukucu.yetenek.1": "Parallel Convergence",
+	"sampiyonlar.sampiyon.zaman_bukucu.yetenek.2": "Phase Dive",
+	"sampiyonlar.sampiyon.zaman_bukucu.yetenek.3": "Chronobreak",
+	"sampiyonlar.sampiyon.zaman_bukucu.yetenek.0.aciklama": "Throw a time device where you look (19 blocks): 80-140 (+30%% AP) magic to enemies in its path. On the first champion hit or at max range it expands into a field for 1.75 s (enemies inside are slowed by 40-60%%), then returns to you: 40-140 (+70%% AP) magic. (9-7 s)",
+	"sampiyonlar.sampiyon.zaman_bukucu.yetenek.1.aciklama": "Passive: basic attacks against targets below 30%% health deal 3%% (+3%% per 100 AP) of their missing health as magic damage (15-150 against minions/monsters). Active: a sphere forms at the targeted point (28 blocks) after 3 s and lasts 1.5 s (40%% slow); if you enter it, it detonates: 2.25 s stun and a 100-180 (+150%% AP) shield for 2 s. (22-14 s)",
+	"sampiyonlar.sampiyon.zaman_bukucu.yetenek.2.aciklama": "Dash 6 blocks where you look; your next basic attack within 3 s reaches 5 blocks further, blinks you next to the target and deals 50-150 (+40%% AP) bonus magic damage. (9-7 s)",
+	"sampiyonlar.sampiyon.zaman_bukucu.yetenek.3.aciklama": "Return to where you were 4 s ago (untargetable for 0.5 s; only you can see that spot). On arrival deal 200-500 (+175%% AP) magic around you (6.7 blocks) and heal 100-200 (+60%% AP); every 1%% of health lost in the last 4 s increases the heal by 3%% (up to 300%%). (110-50 s)",
+	"sampiyonlar.sampiyon.zaman_bukucu.pasif": "Z-Drive Resonance",
+	"sampiyonlar.sampiyon.zaman_bukucu.pasif.aciklama": "Your basic attacks and abilities apply a 4 s stack to the target. The 3rd stack detonates: 30-140 (+80%% AP) magic (×2.7 against monsters); the same target can't be stacked again for 4 s. If it detonates on a champion you gain 50-80%% move speed for 2-3 s."
+}

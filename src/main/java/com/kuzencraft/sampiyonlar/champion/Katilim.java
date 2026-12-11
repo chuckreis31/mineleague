@@ -42,6 +42,8 @@ public final class Katilim {
 			if (s == null || !p.isAlive()) continue;
 			// Ölüm olayının içinde (maçta ALLOW_DEATH): bir oyuncunun pasifindeki hata ötekilerin katılımını kesmesin
 			Baglam.calistir(p, s.sampiyon.id() + ".katilim", () -> s.sampiyon.katilim(p, s, olen, (int) once));
+			// Ödünç kit sürerken asıl şampiyonun katılım pasifi de işler (Viego ele geçirmedeyken de yeni hortlak çıkar)
+			KitOdunc.asilaDa(p, a -> Baglam.calistir(p, a.sampiyon.id() + ".katilim", () -> a.sampiyon.katilim(p, a, olen, (int) once)));
 			HataKalkani.calistir("rün katılımı (" + p.getScoreboardName() + ")",
 					() -> com.kuzencraft.sampiyonlar.stat.Runler.katilim(p, olen, kaynak.getEntity() == p)); // Zafer, Efsane, Hasat...
 			HataKalkani.calistir("eşya katılımı (" + p.getScoreboardName() + ")",
@@ -54,6 +56,8 @@ public final class Katilim {
 					() -> com.kuzencraft.sampiyonlar.stat.EsyaPasifleriDovuscu.katilim(p, olen, (int) once, kaynak.getEntity() == p)); // Katliam, Issızlık
 			HataKalkani.calistir("eşya katılımı (nişancı) (" + p.getScoreboardName() + ")",
 					() -> com.kuzencraft.sampiyonlar.stat.EsyaPasifleriNisanci.katilim(p, olen, (int) once, kaynak.getEntity() == p)); // Akış, Yücelik, Sabotaj, Vergi
+			if (sampiyonMu(olen)) HataKalkani.calistir("rol görevi katılımı (" + p.getScoreboardName() + ")",
+					() -> com.kuzencraft.sampiyonlar.mac.RolGorevi.katilim(p));
 		}
 		// Eski kayıtları ara sıra temizle
 		if (SON_HASAR.size() > 512) SON_HASAR.values().removeIf(m -> m.values().stream().allMatch(t -> simdi - t > PENCERE));

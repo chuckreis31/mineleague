@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.duman_ninja": "Akali",
+	"sampiyonlar.sampiyon.duman_ninja.rol": "Suikastçı · Enerji",
+	"sampiyonlar.sampiyon.duman_ninja.yetenek.0": "Beş Nokta Saldırısı",
+	"sampiyonlar.sampiyon.duman_ninja.yetenek.1": "Alacakaranlık Perdesi",
+	"sampiyonlar.sampiyon.duman_ninja.yetenek.2": "Çevik Silah",
+	"sampiyonlar.sampiyon.duman_ninja.yetenek.3": "Kusursuz İnfaz",
+	"sampiyonlar.sampiyon.duman_ninja.yetenek.0.aciklama": "Önündeki koniye beş kunai savurursun: 45-145 (+%%65 SG) (+%%60 YG) büyü hasarı. Koninin ucundakiler 0,5 sn %%50 yavaşlar. 110-70 enerji. (1,5 sn)",
+	"sampiyonlar.sampiyon.duman_ninja.yetenek.1.aciklama": "Önüne duman bombası atarsın: 5-7 sn süren, büyüyen bir duman alanı. İçindeyken görünmezsin; saldırı ve yetenekler seni kısa süre açığa çıkarır, kuleler görür. 100 enerji kazanırsın, azami enerjin +100 olur, 2 sn'de azalan %%30-50 hız. (20-16 sn)",
+	"sampiyonlar.sampiyon.duman_ninja.yetenek.2.aciklama": "Shuriken fırlatıp geriye takla atarsın: 21-105 (+%%30 SG) (+%%33 YG) büyü. Vurduğu düşman ya da duman alanı 3 sn işaretlenir. Tekrar bas: işarete atılıp 49-245 (+%%70 SG) (+%%77 YG) büyü hasarı verirsin. 30 enerji. (16-10 sn)",
+	"sampiyonlar.sampiyon.duman_ninja.yetenek.3.aciklama": "Nişangahtaki rakip şampiyonun içinden geçerek atılırsın: yoldakilere 110-330 (+%%50 bonus SG) (+%%30 YG) büyü. 2,5 sn sonra 10 sn içinde tekrar bas: bakış yönüne atılıp yoldakilere eksik canlarına göre 70-210'dan 210-630'a (+%%30-90 YG) büyü hasarı verirsin. (120-60 sn)",
+	"sampiyonlar.sampiyon.duman_ninja.pasif": "Suikastçının Damgası",
+	"sampiyonlar.sampiyon.duman_ninja.pasif.aciklama": "Yeteneğinle hasar verdiğin şampiyonun çevresinde yalnız senin gördüğün bir halka belirir (4 sn). Halkanın içinde merkezden uzaklaşırken %%30-60 hız kazanırsın. Halkadan çıkınca 4 sn içindeki sonraki vuruşun iki kat menzilli olur ve 35-182 (seviyeye göre) (+%%60 bonus SG) (+%%55 YG) ek büyü hasarı verir; 2 sn rakip şampiyona bakarken hız kazanırsın."
+}

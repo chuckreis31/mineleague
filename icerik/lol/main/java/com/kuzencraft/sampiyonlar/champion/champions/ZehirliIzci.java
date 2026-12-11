@@ -30,7 +30,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Zehirli İzci (Zehirli İzci esinli): mantar şapkalı, çift tüylü küçük orman izcisi; sırtında üfleme borusu, belinde mantar torbası.
+ * Zehirli İzci (Teemo esinli): mantar şapkalı, çift tüylü küçük orman izcisi; sırtında üfleme borusu, belinde mantar torbası.
  * <ul>
  *   <li>Pasif – Gerilla Savaşı: 1,5 sn kıpırdamazsan (çalıdaysan yürürken de) görünmez olursun; görünmezlikten çıkınca
  *       5 sn saldırı hızı kazanırsın. Normal vuruş görünmezliği bozar.</li>
@@ -58,7 +58,7 @@ public class ZehirliIzci extends Champion {
 	static final String ZEHIR_AD = "zi_zehir", MANTAR_AD = "zi_mantar", TUZAK_TURU = "zi_mantar";
 
 	public ZehirliIzci() {
-		super("zehirli_izci", "Zehirli İzci");
+		super("zehirli_izci", "Teemo");
 		GizliTuzak.kaydet();
 	}
 
@@ -79,7 +79,7 @@ public class ZehirliIzci extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Göz Yakan Dart", "Tabanları Yağla", "Zehir Uçları", "Kurbağa Mantarı Tuzağı"};
+		return new String[] {"Kör Eden Dart", "Çevik Adımlar", "Zehirli Atış", "Zehirli Tuzak"};
 	}
 
 	@Override
@@ -89,7 +89,7 @@ public class ZehirliIzci extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Çalılık Pususu",
+		return new String[] {"Gerilla Savaşı",
 				"1,5 sn kıpırdamazsan görünmez olursun (çalıdaysan yürürken de). Görünmezlikten çıkınca 5 sn %20-80 saldırı hızı "
 						+ "kazanırsın. Normal vuruş görünmezliği bozar."};
 	}

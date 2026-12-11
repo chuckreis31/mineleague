@@ -4,10 +4,13 @@ import com.kuzencraft.sampiyonlar.Sampiyonlar;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
 
 /**
  * Şampiyon kaydı. Liste dosyası yok (paralel dallar çakışmasın diye): {@code champion/champions/} paketindeki her somut
@@ -15,8 +18,12 @@ import java.util.Map;
  * Yeni şampiyon = o pakette {@code @KayitSirasi(n)} taşıyan yeni sınıf; başka dosyaya dokunulmaz.
  */
 public final class ChampionRegistry {
+	public record Dinleyici(Champion sampiyon, String etiket) {}
+
 	private static final String PAKET = "com.kuzencraft.sampiyonlar.champion.champions";
 	private static final Map<String, Champion> SAMPIYONLAR = new LinkedHashMap<>();
+	private static final List<Dinleyici> HERHANGI_HASAR = new ArrayList<>();
+	private static final List<Dinleyici> OLDU = new ArrayList<>();
 
 	private ChampionRegistry() {}
 
@@ -38,6 +45,7 @@ public final class ChampionRegistry {
 			kaydet(c);
 		}
 		if (SAMPIYONLAR.isEmpty()) throw new IllegalStateException("Hiç şampiyon bulunamadı (" + PAKET + ")");
+		dinleyicileriYenile();
 	}
 
 	private static int sira(Champion c) {
@@ -65,10 +73,12 @@ public final class ChampionRegistry {
 	/** Yalnız testler için: sahte şampiyon ekler (SaglamlikTest); {@link #testKaldir} ile çıkarılmalı. */
 	public static void testKaydet(Champion c) {
 		kaydet(c);
+		dinleyicileriYenile();
 	}
 
 	public static void testKaldir(String id) {
 		SAMPIYONLAR.remove(id);
+		dinleyicileriYenile();
 	}
 
 	public static Champion get(String id) {
@@ -77,5 +87,38 @@ public final class ChampionRegistry {
 
 	public static Collection<Champion> all() {
 		return SAMPIYONLAR.values();
+	}
+
+	/** {@link Champion#herhangiHasar} metodunu ezen şampiyonlar (önceden hesaplı {@code HataKalkani} etiketiyle). */
+	public static List<Dinleyici> herhangiHasarDinleyicileri() {
+		return Collections.unmodifiableList(HERHANGI_HASAR);
+	}
+
+	/** {@link Champion#oldu} metodunu ezen şampiyonlar (önceden hesaplı {@code HataKalkani} etiketiyle). */
+	public static List<Dinleyici> olduDinleyicileri() {
+		return Collections.unmodifiableList(OLDU);
+	}
+
+	private static void dinleyicileriYenile() {
+		try {
+			Champion.class.getMethod("herhangiHasar", LivingEntity.class, DamageSource.class, float.class);
+			Champion.class.getMethod("oldu", LivingEntity.class, DamageSource.class);
+		} catch (NoSuchMethodException e) {
+			throw new IllegalStateException("Champion dinleyici imzaları değişti", e);
+		}
+		HERHANGI_HASAR.clear();
+		OLDU.clear();
+		for (Champion c : SAMPIYONLAR.values()) {
+			try {
+				if (c.getClass().getMethod("herhangiHasar", LivingEntity.class, DamageSource.class, float.class).getDeclaringClass() != Champion.class) {
+					HERHANGI_HASAR.add(new Dinleyici(c, c.id() + ".herhangiHasar"));
+				}
+				if (c.getClass().getMethod("oldu", LivingEntity.class, DamageSource.class).getDeclaringClass() != Champion.class) {
+					OLDU.add(new Dinleyici(c, c.id() + ".oldu"));
+				}
+			} catch (NoSuchMethodException e) {
+				throw new IllegalStateException("Şampiyon dinleyicisi denetlenemedi: " + c.id(), e);
+			}
+		}
 	}
 }

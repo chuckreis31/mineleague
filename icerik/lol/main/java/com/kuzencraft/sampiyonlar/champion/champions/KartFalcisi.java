@@ -8,6 +8,7 @@ import com.kuzencraft.sampiyonlar.champion.Kanal;
 import com.kuzencraft.sampiyonlar.champion.KayitSirasi;
 import com.kuzencraft.sampiyonlar.champion.KitleKontrol;
 import com.kuzencraft.sampiyonlar.champion.Mermi;
+import com.kuzencraft.sampiyonlar.champion.ModelAnimasyon;
 import com.kuzencraft.sampiyonlar.champion.Nisan;
 import com.kuzencraft.sampiyonlar.champion.PlayerState;
 import com.kuzencraft.sampiyonlar.champion.StilAraligi;
@@ -25,7 +26,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Kart Falcısı (Kart Falcısı esinli): kartlarla savaşan, haritanın öbür ucuna geçebilen gezgin falcı. Parti 17.
+ * Kart Falcısı (Twisted Fate esinli): kartlarla savaşan, haritanın öbür ucuna geçebilen gezgin falcı. Parti 17.
  * <ul>
  *   <li>Pasif – Şans Parası: rakip şampiyonu öldürünce 1-6 ek altın (kritik şansıyla bir zar daha).</li>
  *   <li>1 – Yelpaze Kartlar: yelpaze biçiminde üç delen kart.</li>
@@ -52,13 +53,15 @@ public class KartFalcisi extends Champion {
 	public static final int STIL_KF_DESTE = 17309;     // Hızlı El güçlü vuruşu (mermi)
 
 	private static final int YELPAZE = 0, RENK = 1, EL = 2, YOL = 3;
+	/** 3B model özel klipleri ({@code ModelAnimasyon.OZEL + n}; istemcide KartFalcisiModeli): kart seçimi, ışınlanma kanalı. */
+	public static final int ANIM_KART_SEC = 0, ANIM_ISINLANMA = 1;
 	/** Kart türleri: {@link #RENK} döngüsünün sırası. */
 	public static final int MAVI = 0, KIRMIZI = 1, ALTIN = 2;
 	private static final int[] KART_STIL = {STIL_KF_MAVI, STIL_KF_KIRMIZI, STIL_KF_ALTIN};
 	private static final String[] KART_AD = {"mavi", "kirmizi", "altin"};
 
 	public KartFalcisi() {
-		super("kart_falcisi", "Kart Falcısı");
+		super("kart_falcisi", "Twisted Fate");
 	}
 
 	static final class Veri {
@@ -72,7 +75,6 @@ public class KartFalcisi extends Champion {
 		int yuk;
 		boolean rAcik;
 		long rBas, rBitis;
-		long botKilit;
 	}
 
 	@Override
@@ -81,8 +83,13 @@ public class KartFalcisi extends Champion {
 	}
 
 	@Override
+	public com.kuzencraft.sampiyonlar.mac.BotKurali botKurali() {
+		return new KartFalcisiBotu();
+	}
+
+	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Yelpaze Kartlar", "Üç Renk", "Hızlı El", "Yol Falı"};
+		return new String[] {"Koz: Ölüm", "Bir Kart Seç", "Şans Destesi", "Kader"};
 	}
 
 	@Override
@@ -92,7 +99,7 @@ public class KartFalcisi extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Şans Parası", "Rakip bir şampiyonu öldürünce zar atarsın: 1-6 ek altın. Kritik şansın kadar olasılıkla bir zar daha."};
+		return new String[] {"Hileli Zar", "Rakip bir şampiyonu öldürünce zar atarsın: 1-6 ek altın. Kritik şansın kadar olasılıkla bir zar daha."};
 	}
 
 	@Override
@@ -226,7 +233,6 @@ public class KartFalcisi extends Champion {
 		v.wBas = simdi;
 		v.kart = -1;
 		v.sonGosterilen = -1;
-		v.botKilit = simdi + 20 + oyuncu.getRandom().nextInt(30);
 		level.playSound(null, oyuncu.getX(), oyuncu.getY(), oyuncu.getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 1.0F);
 		return true;
 	}
@@ -237,6 +243,7 @@ public class KartFalcisi extends Champion {
 		v.wDurum = 2;
 		v.kart = kart;
 		v.kartBitis = simdi + durum.tick(RENK, "kartSure");
+		ModelAnimasyon.yayinla(oyuncu, ModelAnimasyon.OZEL + ANIM_KART_SEC, 0); // 3B model: kartı kaldırıp gösterir
 		durum.sayaclar[RENK] = bekleme(RENK, durum); // LoL: bekleme kart seçilince başlar
 		durum.maksSayaclar[RENK] = durum.sayaclar[RENK];
 		durum.statlar.sonrakiSaldiri = 0;
@@ -351,8 +358,10 @@ public class KartFalcisi extends Champion {
 			Vec3 nokta = UzakIsinlanma.nokta(oyuncu, YOL, durum.blok(YOL, "menzil"));
 			if (nokta == null) return false;
 			v.rAcik = false;
+			ModelAnimasyon.yayinla(oyuncu, ModelAnimasyon.OZEL + ANIM_ISINLANMA, durum.tick(YOL, "kanal")); // 3B model: kanal boyunca dönüş
 			UzakIsinlanma.baslat(oyuncu, nokta, durum.tick(YOL, "kanal"), STIL_KF_KAPI, STIL_KF_KANAL,
-					() -> GorselEfekt.patlama(level, STIL_KF_PATLAMA, oyuncu.position().add(0, 1, 0), 1.6, 10), null);
+					() -> GorselEfekt.patlama(level, STIL_KF_PATLAMA, oyuncu.position().add(0, 1, 0), 1.6, 10),
+					() -> ModelAnimasyon.dur(oyuncu, ModelAnimasyon.OZEL + ANIM_ISINLANMA));
 			return false;
 		}
 		int sure = durum.tick(YOL, "sure");
@@ -380,8 +389,8 @@ public class KartFalcisi extends Champion {
 				v.sonGosterilen = k;
 				kartGorseli(oyuncu, v, KART_STIL[k], durum.tick(RENK, "dongu") + 2);
 			}
-			// 6 sn'de seçilmezse o anki kart seçilir; bot rastgele bir anda seçer
-			if (simdi - v.wBas >= durum.tick(RENK, "secimSure") || oyuncu instanceof com.kuzencraft.sampiyonlar.mac.Bot && simdi >= v.botKilit) {
+			// 6 sn'de seçilmezse o anki kart seçilir (bot duruma göre kendi basar: mac/BotOzel.kartTick)
+			if (simdi - v.wBas >= durum.tick(RENK, "secimSure")) {
 				kartSec(oyuncu, durum, v, k);
 			}
 		} else if (v.wDurum == 2 && simdi > v.kartBitis) {
@@ -432,6 +441,12 @@ public class KartFalcisi extends Champion {
 	public static int wDurum(PlayerState durum) {
 		Veri v = durum.veri();
 		return v.wDurum;
+	}
+
+	/** Dönen kartlarda şu an görünen kart (kartlar dönmüyorsa -1). Botlar istediği kart gelince basar. */
+	public static int donenKartSimdi(ServerPlayer oyuncu, PlayerState durum) {
+		Veri v = durum.veri();
+		return v.wDurum == 1 ? donenKart(durum, v, oyuncu.level().getGameTime()) : -1;
 	}
 
 	public static int seciliKart(PlayerState durum) {

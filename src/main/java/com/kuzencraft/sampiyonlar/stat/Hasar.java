@@ -28,6 +28,13 @@ public final class Hasar {
 	private static int otomatikDerinlik;
 	/** Yetenek olmayan ek hasarlar (eşya pasifleri, yanmalar, ejderha ruhu): "yetenek isabeti" etkilerini tetiklemez. */
 	private static int procDerinlik;
+	private static LivingEntity sonKayipHedef;
+	private static float sonKayip = -1;
+
+	/** {@code OlumOzetiMixin}, {@code ALLOW_DEATH} canı doldurmadan hemen önce gerçek kaybı (can + kalkan) bildirir. */
+	public static void gercekKayipBildir(LivingEntity hedef, float kayip) {
+		if (sonKayipHedef == hedef && sonKayip < 0) sonKayip = Math.max(0, kayip);
+	}
 
 	private Hasar() {}
 
@@ -158,11 +165,11 @@ public final class Hasar {
 		PlayerState ks = AbilityManager.durum(kaynak);
 		if (ks != null) miktar *= Ayarlar.get().hasar(ks.sampiyon.id(), hedef instanceof Player);
 		// Baron Eli: güçlü yakın/büyücü minyonlar şampiyonlardan %50-70 az hasar alır
-		if (hedef instanceof com.kuzencraft.sampiyonlar.mac.Minyon m) miktar *= com.kuzencraft.sampiyonlar.mac.BaronEliMinyon.sampiyonCarpani(m);
+		if (tur != Tur.GERCEK && hedef instanceof com.kuzencraft.sampiyonlar.mac.Minyon m) miktar *= com.kuzencraft.sampiyonlar.mac.BaronEliMinyon.sampiyonCarpani(m);
 		// Kimya ruhu: canı %50'nin altındaki sahip %13 fazla vurur / %13 az alır
-		miktar *= com.kuzencraft.sampiyonlar.mac.EjderRuhu.kimyaCarpani(kaynak, hedef);
+		if (tur != Tur.GERCEK) miktar *= com.kuzencraft.sampiyonlar.mac.EjderRuhu.kimyaCarpani(kaynak, hedef);
 		// Bitkinlik: bu şampiyonun verdiği hasar azalır
-		if (ks != null && ks.statlar != null) miktar *= 1 - Math.min(0.9, ks.statlar.bonus("hasarCikisAzaltma"));
+		if (tur != Tur.GERCEK && ks != null && ks.statlar != null) miktar *= 1 - Math.min(0.9, ks.statlar.bonus("hasarCikisAzaltma"));
 		// Eşya pasifleri: Izdırap (savaşta +%6'ya kadar), Kor Çiçeği (düşük canlıya büyü/gerçek ×1.2)
 		miktar *= EsyaPasifleri.cikisCarpani(kaynak, hedef, tur);
 		// Rünler: Seri Saldırı açıklığı, Öldürücü Darbe, Dev Avcısı, Son Direniş, İlk Darbe, Buzul bölgesi
@@ -170,7 +177,7 @@ public final class Hasar {
 		// Orman yavrusu: epik olmayan canavarlara %10 fazla (gerçek hasar hariç)
 		miktar *= com.kuzencraft.sampiyonlar.mac.OrmanYavrusu.cikisCarpani(kaynak, hedef, tur);
 		Statlar hs = statlar(hedef);
-		if (hs != null) miktar = tumSabitAzalt(miktar, hs);
+		if (tur != Tur.GERCEK && hs != null) miktar = tumSabitAzalt(miktar, hs);
 		// Büyü delme: önce yüzde (Delici Asa), sonra sabit (Büyücü Çizmeleri); direnci sıfırın altına indirmez
 		double delme = ks != null && ks.statlar != null ? ks.statlar.bonus("buyuDelme") : 0;
 		double yuzde = ks != null && ks.statlar != null ? Math.min(1, ks.statlar.bonus("yuzdeBuyuDelme")) : 0;
@@ -181,7 +188,7 @@ public final class Hasar {
 		if (hs != null) {
 			if (tur == Tur.FIZIKSEL) miktar = sabitAzalt(azalt(miktar, delmeli(hs.zirh(), zDelme, olum)), hs);
 			else if (tur == Tur.BUYU) miktar = azalt(miktar, delmeli(hs.buyuDirenci(), yuzde, delme));
-			miktar *= 1 - Math.min(0.9, hs.bonus("hasarAzaltma"));
+			if (tur != Tur.GERCEK) miktar *= 1 - Math.min(0.9, hs.bonus("hasarAzaltma"));
 		} else if (hedef instanceof LolBirimi b) {
 			miktar = direncle(miktar, tur, delmeli(b.zirh() - asinma(hedef), zDelme, olum), delmeli(b.buyuDirenci() - asinma(hedef), yuzde, delme));
 		} else if (hedef instanceof Yapi y) {
@@ -211,34 +218,32 @@ public final class Hasar {
 		son *= (float) EsyaPasifleriBuyucu.carpan(kaynak, hedef, miktar, tur, otomatik, procDerinlik > 0); // Savunmasız, Uzak Atış, Boşluk, Somut Mana; Ruh Emme, Ebedilik
 		son *= (float) EsyaPasifleriDovuscu.cikisCarpani(kaynak, hedef, tur, otomatik, procDerinlik > 0); // Odak (Ejder Mızrağı), Bozgun (Derinlik Maskesi)
 		// Baron Eli: güçlü yakın/büyücü minyon alan/süreli/ek hasardan %15 az alır
-		if (hedef instanceof com.kuzencraft.sampiyonlar.mac.Minyon m) son *= (float) com.kuzencraft.sampiyonlar.mac.BaronEliMinyon.alanCarpani(m, otomatik && procDerinlik == 0);
+		if (tur != Tur.GERCEK && hedef instanceof com.kuzencraft.sampiyonlar.mac.Minyon m) son *= (float) com.kuzencraft.sampiyonlar.mac.BaronEliMinyon.alanCarpani(m, otomatik && procDerinlik == 0);
 		Statlar hs0 = statlar(hedef);
 		// Çelik Çizmeler: gelen normal vuruş hasarı azalır; Sağlam Kaya (Bekçi Zırhı) sabit azaltır
-		if (otomatik && hs0 != null) {
+		if (tur != Tur.GERCEK && otomatik && hs0 != null) {
 			son *= (float) (1 - Math.min(0.9, hs0.bonus("otomatikAzaltma")));
 			son = (float) EsyaPasifleri.gelenVurus(hedef, son);
 		}
-		son = (float) Runler.gelenHasar(hedef, kaynak, son); // Kemik Zırh (azaltma, kalkanlardan önce)
+		if (tur != Tur.GERCEK) son = (float) Runler.gelenHasar(hedef, kaynak, son); // Kemik Zırh (azaltma, kalkanlardan önce)
 		// Yönlü kalkan (Koca Yürek'in Kırılmaz'ı): önden gelen hasar azalır, ilki yok olur
-		son = (float) com.kuzencraft.sampiyonlar.champion.YonluKalkan.uygula(hedef, kaynak, son);
-		// Rünik Kalkan: büyü hasarını önce büyü kalkanı emer
-		float kalkansiz = son;
-		if (tur == Tur.BUYU) son = (float) EsyaPasifleri.buyuKalkaniEmer(hedef, son);
-		// Büyü kalkanı (Kara Melek'in Kara Kalkanı): büyü hasarını emer
-		if (tur == Tur.BUYU) son = (float) com.kuzencraft.sampiyonlar.champion.BuyuKalkani.emer(hedef, son);
-		if (tur == Tur.BUYU) son = (float) EsyaPasifleriFiziksel.buyuHayatCizgisi(hedef, son); // Büyü Yutan / Kara Ağız
+		if (tur != Tur.GERCEK) son = (float) com.kuzencraft.sampiyonlar.champion.YonluKalkan.uygula(hedef, kaynak, son);
 		int ozetYuva = otomatik ? com.kuzencraft.sampiyonlar.network.OlumOzetiPayload.OTOMATIK
 				: procDerinlik > 0 ? com.kuzencraft.sampiyonlar.network.OlumOzetiPayload.EK : com.kuzencraft.sampiyonlar.mac.OlumOzeti.YETENEK;
 		if (gecersiz(son, "Hasar.ver (hat sonu)")) return 0; // çarpanlardan biri NaN ürettiyse
-		com.kuzencraft.sampiyonlar.mac.OlumOzeti.emildi(hedef, kaynak, kalkansiz - Math.max(0, son), tur, ozetYuva); // ölüm özeti: kalkan
+		son = EsyaPasifleriDestek.gelenHasarAzalt(kaynak, hedef, son); // Dağın Kutsaması, Hayalperest Mavi Baloncuk
+		son = (float) com.kuzencraft.sampiyonlar.champion.KaymaKalkani.uygula(kaynak, hedef, son, tur); // Kayma kalkanı (Parti 22, Hiçlik Kayması)
+		son = kalkanVeEsikUygula(kaynak, hedef, son, tur, ozetYuva);
 		if (son <= 0) return 0;
-		son = (float) EsyaPasifleriFiziksel.aciyiErtele(hedef, son, tur); // Ölüm Dansı: bir kısmı 3 sn'ye yayılır
-		EsyaPasifleri.hayatCizgisi(hedef, son); // can %30'un altına inecekse önce kalkan
-		com.kuzencraft.sampiyonlar.champion.CanEsigi.uygula(hedef, son); // Mana Bariyeri gibi eşik pasifleri
 		float once = hedef.getHealth() + hedef.getAbsorptionAmount();
 		if (otomatik) otomatikDerinlik++;
 		else yetenekDerinlik++;
 		int ozetOnce = com.kuzencraft.sampiyonlar.mac.OlumOzeti.baslat(tur, ozetYuva); // ölüm özeti: tür ve yuva
+		LivingEntity oncekiKayipHedef = sonKayipHedef;
+		float oncekiKayip = sonKayip;
+		sonKayipHedef = hedef;
+		sonKayip = -1;
+		float yakalanan;
 		try {
 			// LoL'de hasar bekleme süresi yok: art arda gelen hasarlar yutulmasın
 			hedef.damageCooldownTime = 0;
@@ -246,11 +251,15 @@ public final class Hasar {
 					? kaynak.damageSources().playerAttack(kaynak)
 					: kaynak.damageSources().indirectMagic(kaynak, kaynak), son);
 		} finally {
+			yakalanan = sonKayip;
+			sonKayipHedef = oncekiKayipHedef;
+			sonKayip = oncekiKayip;
 			com.kuzencraft.sampiyonlar.mac.OlumOzeti.bitir(ozetOnce);
 			if (otomatik) otomatikDerinlik--;
 			else yetenekDerinlik--;
 		}
-		float kayip = Math.max(0, once - (hedef.getHealth() + hedef.getAbsorptionAmount()));
+		float kayip = yakalanan >= 0 ? yakalanan : Math.max(0, once - (hedef.getHealth() + hedef.getAbsorptionAmount()));
+		SavasSayilari.hasar(kaynak, hedef, kayip, tur); // Ar-Ge 23 A4: uçan savaş sayısı (veren + alan)
 		canCal(kaynak, hedef, kayip, otomatik);
 		com.kuzencraft.sampiyonlar.mac.MacSonu.hasar(kaynak, hedef, kayip); // maç sonu: verilen / alınan hasar
 		EsyaPasifleri.hasarVerildi(kaynak, hedef, kayip, tur, otomatik, procDerinlik > 0);
@@ -265,7 +274,29 @@ public final class Hasar {
 			if (lanet > 0) procHasar(kaynak, hedef, miktar * lanet, Tur.GERCEK);
 		}
 		if (kayip > 0) com.kuzencraft.sampiyonlar.mac.OrmanYavrusu.hasarVerdi(kaynak, hedef, procDerinlik > 0); // Kor Yavrusu
+		if (hedef instanceof com.kuzencraft.sampiyonlar.mac.Minyon m && m.isAlive()) {
+			com.kuzencraft.sampiyonlar.mac.DestekGorevi.minyonHasar(kaynak, m, otomatik && procDerinlik == 0); // Dünya Atlası infazı
+		}
 		return kayip;
+	}
+
+	/** Büyü kalkanı emilimi, ölüm özeti kalkan kaydı, Ölüm Dansı ertelemesi ve can eşiği pasiflerini uygular. */
+	private static float kalkanVeEsikUygula(LivingEntity kaynak, LivingEntity hedef, float son, Tur tur, int ozetYuva) {
+		if (son <= 0) return 0;
+		if (tur == Tur.BUYU) {
+			float kalkansiz = son;
+			son = (float) EsyaPasifleri.buyuKalkaniEmer(hedef, son);
+			son = (float) com.kuzencraft.sampiyonlar.champion.BuyuKalkani.emer(hedef, son);
+			son = (float) EsyaPasifleriFiziksel.buyuHayatCizgisi(hedef, son);
+			if (gecersiz(son, "Hasar (kalkan sonrası)")) return 0;
+			com.kuzencraft.sampiyonlar.mac.OlumOzeti.emildi(hedef, kaynak, kalkansiz - Math.max(0, son), tur, ozetYuva);
+		}
+		if (son <= 0) return 0;
+		son = (float) EsyaPasifleriFiziksel.aciyiErtele(hedef, son, tur);
+		EsyaPasifleri.hayatCizgisi(hedef, son);
+		EsyaPasifleriDestek.kalkanTetikle(kaynak, hedef, tur);
+		com.kuzencraft.sampiyonlar.champion.CanEsigi.uygula(hedef, son);
+		return son;
 	}
 
 	/**
@@ -332,13 +363,14 @@ public final class Hasar {
 		// Ruh Sığınağı (Denge Bekçisi): içindeki dostlara gelen normal vuruşlar boşa gider (kuleler hariç)
 		if (!(kaynak instanceof Yapi) && com.kuzencraft.sampiyonlar.champion.VurusEngeli.engellendi(kaynak, hedef)) return 0;
 		// Orman yavrusu: epik olmayan canavarlardan %50 hasar
-		miktar *= com.kuzencraft.sampiyonlar.mac.OrmanYavrusu.girisCarpani(kaynak, hedef);
+		if (tur != Tur.GERCEK) miktar *= com.kuzencraft.sampiyonlar.mac.OrmanYavrusu.girisCarpani(kaynak, hedef);
 		miktar *= EsyaPasifleriBuyucu.gelenCarpan(hedef); // Savunmasız (Hükümdar Fermanı): her kaynaktan
+		miktar *= EsyaPasifleriDestek.gelenCarpan(hedef); // Kan Şarkısı zayıflığı
 		miktar = EsyaPasifleriTank.yonlendir(kaynak, hedef, miktar, tur); // Şövalye Andı
 		// Baron Eli: güçlü yakın minyon minyonlardan %85 az hasar alır
-		if (hedef instanceof com.kuzencraft.sampiyonlar.mac.Minyon m) miktar *= com.kuzencraft.sampiyonlar.mac.BaronEliMinyon.minyonCarpani(m, kaynak);
+		if (tur != Tur.GERCEK && hedef instanceof com.kuzencraft.sampiyonlar.mac.Minyon m) miktar *= com.kuzencraft.sampiyonlar.mac.BaronEliMinyon.minyonCarpani(m, kaynak);
 		Statlar hs = statlar(hedef);
-		if (hs != null) miktar = tumSabitAzalt(miktar, hs);
+		if (tur != Tur.GERCEK && hs != null) miktar = tumSabitAzalt(miktar, hs);
 		if (tur == Tur.GERCEK) {
 			if (hs == null && !(hedef instanceof LolBirimi) && !(hedef instanceof Yapi)) miktar /= VANILLA_OLCEK;
 		} else if (hs != null) {
@@ -351,42 +383,43 @@ public final class Hasar {
 		} else if (!(hedef instanceof Yapi)) {
 			miktar /= VANILLA_OLCEK;
 		}
-		miktar = com.kuzencraft.sampiyonlar.champion.YonluKalkan.uygula(hedef, kaynak, miktar); // kuleye işlemez
+		if (tur != Tur.GERCEK) miktar = com.kuzencraft.sampiyonlar.champion.YonluKalkan.uygula(hedef, kaynak, miktar); // kuleye işlemez
+		miktar = com.kuzencraft.sampiyonlar.champion.KaymaKalkani.uygula(kaynak, hedef, miktar, tur); // Kayma kalkanı: minyon vuruşu harcamaz
 		if (gecersiz(miktar, "Hasar.birimden (hat sonu)")) return 0; // çarpanlardan biri NaN ürettiyse
 		if (miktar <= 0) return 0;
 		if (hs != null) {
-			// Birimlerin vuruşları normal vuruş sayılır (Sağlam Kaya); kurbağanın büyü vuruşunu Rünik Kalkan emer
-			if (tur != Tur.BUYU) miktar = EsyaPasifleri.gelenVurus(hedef, miktar);
-			else {
-				double kalkansiz = miktar;
-				miktar = com.kuzencraft.sampiyonlar.champion.BuyuKalkani.emer(hedef, EsyaPasifleri.buyuKalkaniEmer(hedef, miktar));
-				miktar = EsyaPasifleriFiziksel.buyuHayatCizgisi(hedef, miktar); // Büyü Yutan / Kara Ağız
-				com.kuzencraft.sampiyonlar.mac.OlumOzeti.emildi(hedef, kaynak, (float) (kalkansiz - Math.max(0, miktar)), tur,
-						com.kuzencraft.sampiyonlar.network.OlumOzetiPayload.OTOMATIK); // ölüm özeti: kalkan
-			}
+			// Birimlerin vuruşları normal vuruş sayılır (Sağlam Kaya); büyü/erteleme/eşik pasifleri ortak yardımcıdan
+			if (tur == Tur.FIZIKSEL) miktar = EsyaPasifleri.gelenVurus(hedef, miktar);
+			miktar = kalkanVeEsikUygula(kaynak, hedef, (float) miktar, tur, com.kuzencraft.sampiyonlar.network.OlumOzetiPayload.OTOMATIK);
 			if (miktar <= 0) return 0;
-			miktar = EsyaPasifleriFiziksel.aciyiErtele(hedef, miktar, tur); // Ölüm Dansı
-			EsyaPasifleri.hayatCizgisi(hedef, miktar);
-			com.kuzencraft.sampiyonlar.champion.CanEsigi.uygula(hedef, miktar);
 		}
 		float once = hedef.getHealth() + hedef.getAbsorptionAmount();
 		otomatikDerinlik++;
 		int ozetOnce = com.kuzencraft.sampiyonlar.mac.OlumOzeti.baslat(tur, com.kuzencraft.sampiyonlar.network.OlumOzetiPayload.OTOMATIK);
+		LivingEntity oncekiKayipHedef = sonKayipHedef;
+		float oncekiKayip = sonKayip;
+		sonKayipHedef = hedef;
+		sonKayip = -1;
+		float yakalanan;
 		try {
 			hedef.damageCooldownTime = 0;
 			hedef.hurtServer((net.minecraft.server.level.ServerLevel) kaynak.level(), kaynak.damageSources().mobAttack(kaynak), (float) miktar);
 		} finally {
+			yakalanan = sonKayip;
+			sonKayipHedef = oncekiKayipHedef;
+			sonKayip = oncekiKayip;
 			com.kuzencraft.sampiyonlar.mac.OlumOzeti.bitir(ozetOnce);
 			otomatikDerinlik--;
 		}
-		float kayip = Math.max(0, once - (hedef.getHealth() + hedef.getAbsorptionAmount()));
+		float kayip = yakalanan >= 0 ? yakalanan : Math.max(0, once - (hedef.getHealth() + hedef.getAbsorptionAmount()));
+		SavasSayilari.hasar(kaynak, hedef, kayip, tur); // Ar-Ge 23 A4: uçan savaş sayısı (alan oyuncu)
 		if (hedef instanceof ServerPlayer hp) EsyaPasifleri.hasarAlindi(hp, kaynak, kayip, tur, true);
 		com.kuzencraft.sampiyonlar.mac.MacSonu.alinan(hedef, kayip); // maç sonu: alınan hasar
 		if (hedef instanceof ServerPlayer hp) Runler.hasarAlindi(hp, kaynak, kayip, tur, true);
 		return kayip;
 	}
 
-	static { com.kuzencraft.sampiyonlar.mac.MacDurumu.kanca("Hasar.gecersizSayisi", () -> gecersizSayisi = 0); } // sıfırlama defteri
+	static { com.kuzencraft.sampiyonlar.mac.MacDurumu.kanca("Hasar.gecersizSayisi", () -> { gecersizSayisi = 0; sonKayipHedef = null; sonKayip = -1; }); } // sıfırlama defteri
 
 	/**
 	 * Kendine gelen süreli gerçek hasar (Ölüm Dansı'nın ertelediği hasar): bizim hattımızdan (Minecraft ölçeğiyle

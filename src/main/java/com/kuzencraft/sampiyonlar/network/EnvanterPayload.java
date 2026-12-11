@@ -17,8 +17,14 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
  */
 public record EnvanterPayload(boolean mac, int altin, List<String> esyalar, List<Integer> adetler, boolean dukkanda,
 		String totem, int totemSarj, int totemDolum, List<Integer> beklemeler, List<Integer> toplamBeklemeler, boolean geriAlinabilir,
-		Yavru yavru, String hedef) implements CustomPacketPayload {
-	public static final EnvanterPayload BOS = new EnvanterPayload(false, 0, List.of(), List.of(), false, "", 0, 0, List.of(), List.of(), false, Yavru.YOK, "");
+		Yavru yavru, String hedef, String rolTamam) implements CustomPacketPayload {
+	public static final EnvanterPayload BOS = new EnvanterPayload(false, 0, List.of(), List.of(), false, "", 0, 0, List.of(), List.of(), false, Yavru.YOK, "", "");
+
+	public EnvanterPayload(boolean mac, int altin, List<String> esyalar, List<Integer> adetler, boolean dukkanda,
+			String totem, int totemSarj, int totemDolum, List<Integer> beklemeler, List<Integer> toplamBeklemeler, boolean geriAlinabilir,
+			Yavru yavru, String hedef) {
+		this(mac, altin, esyalar, adetler, dukkanda, totem, totemSarj, totemDolum, beklemeler, toplamBeklemeler, geriAlinabilir, yavru, hedef, "");
+	}
 
 	/** Orman yavrusu: ödül sayısı (yavru yoksa -1) ve son evrimde tüketildi mi. */
 	public record Yavru(int odul, boolean tuketildi) {
@@ -43,6 +49,7 @@ public record EnvanterPayload(boolean mac, int altin, List<String> esyalar, List
 			ByteBufCodecs.BOOL, EnvanterPayload::geriAlinabilir,
 			Yavru.CODEC, EnvanterPayload::yavru,
 			ByteBufCodecs.STRING_UTF8, EnvanterPayload::hedef,
+			ByteBufCodecs.STRING_UTF8, EnvanterPayload::rolTamam,
 			EnvanterPayload::new);
 
 	@Override

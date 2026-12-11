@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.peri_cadisi": "Fae Witch",
+	"sampiyonlar.sampiyon.peri_cadisi": "Lulu",
 	"sampiyonlar.sampiyon.peri_cadisi.rol": "Support · Mage",
-	"sampiyonlar.sampiyon.peri_cadisi.yetenek.0": "Fairy Dust Bolt",
+	"sampiyonlar.sampiyon.peri_cadisi.yetenek.0": "Glitterlance",
 	"sampiyonlar.sampiyon.peri_cadisi.yetenek.0.aciklama": "You and Glimmer each throw a piercing lance where you aim: 60-200 (+50%% AP) magic, 80%% slow (decays over 2 s). The second lance hits the same target for 50%%. (7 s)",
-	"sampiyonlar.sampiyon.peri_cadisi.yetenek.1": "Fickle Jinx",
+	"sampiyonlar.sampiyon.peri_cadisi.yetenek.1": "Whimsy",
 	"sampiyonlar.sampiyon.peri_cadisi.yetenek.1.aciklama": "Enemy: turned into a harmless critter for 1.2-2 s (no abilities or attacks, slow). Ally/yourself: 20-30%% attack speed and 25%% (+5%% per 100 AP) move speed for 3-4 s. If you are not looking at anyone, it is cast on you. (18 s)",
-	"sampiyonlar.sampiyon.peri_cadisi.yetenek.2": "Guiding Sprite",
+	"sampiyonlar.sampiyon.peri_cadisi.yetenek.2": "Help, Glimmer!",
 	"sampiyonlar.sampiyon.peri_cadisi.yetenek.2.aciklama": "Ally/yourself: a 70-230 (+50%% AP) shield (2.5 s), and Glimmer goes with them for 6.25 s. Enemy: the same amount of magic damage, and Glimmer follows it for 4 s (lances are thrown from there). (10-8 s)",
-	"sampiyonlar.sampiyon.peri_cadisi.yetenek.3": "Giant Bloom",
+	"sampiyonlar.sampiyon.peri_cadisi.yetenek.3": "Wild Growth",
 	"sampiyonlar.sampiyon.peri_cadisi.yetenek.3.aciklama": "Enlarge an ally or yourself for 7 s: +275-575 (+55%% AP) health, 40%% size; nearby enemies are knocked up for 1 s, then slowed by 30-60%% around them. (120-80 s)",
-	"sampiyonlar.sampiyon.peri_cadisi.pasif": "Sprite Sparks",
+	"sampiyonlar.sampiyon.peri_cadisi.pasif": "Faerie Companion",
 	"sampiyonlar.sampiyon.peri_cadisi.pasif.aciklama": "Your faerie Glimmer flies beside you. Whenever its carrier (you, or an ally via Guiding Sprite) basic attacks, Glimmer fires 3 small bolts at the target: 5-39 (+5%% AP) magic each. They hit the first enemy in their path."
 }

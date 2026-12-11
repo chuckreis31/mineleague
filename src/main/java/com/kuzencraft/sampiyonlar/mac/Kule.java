@@ -426,7 +426,7 @@ public class Kule extends VadiYapisi {
 	private boolean dusman(LivingEntity e) {
 		if (e == null || !e.isAlive() || e.isSpectator() || e.getTeam() == null || takim().equals(e.getTeam().getName())) return false;
 		if (e instanceof ServerPlayer p) return Mac.katilimciMi(p) && !Mac.oluMu(p) && !p.isCreative();
-		return e instanceof Minyon;
+		return e instanceof Minyon || e instanceof com.kuzencraft.sampiyonlar.champion.YerlesikBirim; // taret / bitki minyondan sonra
 	}
 
 	/** Seçim önceliği (küçük = önce). */
@@ -438,7 +438,8 @@ public class Kule extends VadiYapisi {
 				case BUYUCU -> 3;
 			};
 		}
-		return 4;
+		if (e instanceof com.kuzencraft.sampiyonlar.champion.YerlesikBirim) return 4; // taret / bitki: minyonlardan sonra, şampiyondan önce
+		return 5;
 	}
 
 	// --- Devre dışı (Fırtına Getiren gibi yetenekler; ortak giriş champion/KuleKapatma) ----------------------------
@@ -454,7 +455,7 @@ public class Kule extends VadiYapisi {
 	}
 
 	public boolean devreDisiMi() {
-		return level().getGameTime() < devreDisiBitis;
+		return kulelerKapali || level().getGameTime() < devreDisiBitis;
 	}
 
 	/** Kalan devre dışı süresi (tick; 0 = çalışıyor). */
@@ -483,6 +484,8 @@ public class Kule extends VadiYapisi {
 	/** Uyarı gönderilen (kilitlenilen) şampiyon; testler için toplam kilitlenme uyarısı sayısı. */
 	private ServerPlayer uyarilan;
 	public static int uyariSayisi;
+	/** Antrenman aracı: true iken bütün kuleler devre dışı kalır (hedef tutmaz, ateş etmez). */
+	public static boolean kulelerKapali;
 
 	/**
 	 * Hedef uyarısı (LoL): kule bir şampiyona kilitlendiği an yalnız o oyuncuya uyarı gider (ses + ekran kenarı + kırmızı
@@ -575,6 +578,7 @@ public class Kule extends VadiYapisi {
 					: y.getAsJsonObject("minyonaHasar").get(m.tur().id).getAsDouble();
 			return m.getMaxHealth() * oran;
 		}
+		if (e instanceof com.kuzencraft.sampiyonlar.champion.YerlesikBirim) return sg(sn); // ısınmasız
 		double isinma = Math.min(y.get("isinmaEnFazla").getAsDouble(), isinmaYuku * y.get("isinma").getAsDouble());
 		return sg(sn) * (1 + isinma);
 	}
@@ -584,6 +588,8 @@ public class Kule extends VadiYapisi {
 		double miktar = hasar(e, simdi / 20.0);
 		if (e instanceof Minyon) {
 			Hasar.birimden(this, e, miktar, true);
+		} else if (e instanceof com.kuzencraft.sampiyonlar.champion.YerlesikBirim) {
+			Hasar.birimden(this, e, miktar, false); // ısınma yükü şampiyon vuruşunda artar
 		} else {
 			Hasar.birimden(this, e, miktar, false);
 			isinmaYuku++;
@@ -592,5 +598,5 @@ public class Kule extends VadiYapisi {
 		level.playSound(null, e.getX(), e.getY(), e.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.4F, 1.6F);
 	}
 
-	static { MacDurumu.kanca("Kule.uyariSayisi", () -> uyariSayisi = 0); } // sıfırlama defteri
+	static { MacDurumu.kanca("Kule.uyariSayisi", () -> uyariSayisi = 0); MacDurumu.kanca("Kule.kulelerKapali", () -> kulelerKapali = false); MacDurumu.kaydet("Kule.antrenman", MacDurumu.DUNYA, null, b -> kulelerKapali = false, b -> kulelerKapali = false); } // sıfırlama defteri
 }

@@ -1,6 +1,7 @@
 {
 	"sampiyonlar.seviye.atladi": "Seviye %s!  Yetenek puanı: %s  (Ctrl + 1/2/3/4 ile geliştir)",
 	"sampiyonlar.seviye.en_ust": "Bu yetenek zaten en üst derecede.",
+	"sampiyonlar.seviye.odunc": "Ödünç alınan yeteneklerin derecesi artırılamaz.",
 	"sampiyonlar.seviye.puan_yok": "Yetenek puanın yok.",
 	"sampiyonlar.seviye.ulti": "Ulti 6, 11 ve 16. seviyede geliştirilebilir.",
 	"sampiyonlar.seviye.yuksek_seviye": "Bu dereceyi açmak için daha yüksek seviye gerekli."

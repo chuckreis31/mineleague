@@ -23,9 +23,9 @@ import net.minecraft.server.MinecraftServer;
 
 /**
  * Şampiyon seçimi sırası ve rol (21 Kasım geri bildirimi G5): lobide rol çubuğu (gerçek tıklama; botlar boşalan role geçer,
- * satırlarda roller), seçim ekranındaki rol düğmeleri yalnız filtre (Hepsi / rol; oyuncunun rolü değişmez), botlar takımındaki
- * insan kilitlemeden seçmez (insansız takımın botları seçer), süre dolunca insana ön seçimi kilitlenir ve botlara ek süre kalır;
- * insan erken kilitlerse botlar hemen ardından seçer.
+ * satırlarda roller), seçim ekranındaki rol düğmeleri yalnız filtre (Hepsi / rol; oyuncunun rolü değişmez); sıralı seçimde
+ * (Ar-Ge 23 A12) ilk sıradaki insan kilitlemeden kimse seçmez, tur süresi dolunca insana ön seçimi kilitlenir ve botlar kendi
+ * turlarında seçer; insan erken kilitlerse botlar sırayla ve hemen seçer.
  */
 @Katman(Katman.HIZLI)
 public class SecimSirasiTest extends TestTabani {
@@ -114,27 +114,29 @@ public class SecimSirasiTest extends TestTabani {
 			int geri = c.computeOnClient(SecimEkrani::gosterilenler).size();
 			kontrol("secili role yine tiklamak filtreyi kaldirir", geri, geri == toplam);
 
-			// --- Botlar insanı bekler: mavi (insanlı) botlar seçmez, kırmızı (insansız) botlar seçer ---
+			// --- Sıralı seçim (Ar-Ge 23 A12): insan mavinin ilk seçicisi; o kilitlemeden kimse (iki takımın botları) seçmez ---
 			// Off-role ön seçim: Üst oyuncusu bir destek şampiyonu ister (serbest)
 			String istenen = s.computeOnServer(sv -> offRole("ust"));
 			s.runOnServer(sv -> Mac.onSecimYap(oyuncu(sv), istenen));
-			int t = bekle(200, sv -> kilitliSayisi(sv, Takimlar.KIRMIZI) == 5);
-			String durum = s.computeOnServer(sv -> "mavi bot kilitli=" + kilitliSayisi(sv, Takimlar.MAVI) + " kirmizi=" + kilitliSayisi(sv, Takimlar.KIRMIZI));
-			kontrol("insan secmeden mavi botlar bekler, kirmizi botlar secer", durum + " t=" + t,
-					t >= 0 && durum.equals("mavi bot kilitli=0 kirmizi=5"));
+			c.waitTicks(20 * 5);
+			String durum = s.computeOnServer(sv -> "mavi bot kilitli=" + kilitliSayisi(sv, Takimlar.MAVI) + " kirmizi=" + kilitliSayisi(sv, Takimlar.KIRMIZI)
+					+ " sirada=" + Mac.siradaMi(oyuncu(sv)));
+			kontrol("insan (ilk sira) secmeden iki takimin botlari da bekler", durum, durum.equals("mavi bot kilitli=0 kirmizi=0 sirada=true"));
 			c.takeScreenshot(ekranOnEki + "secim-bot-bekliyor");
 
-			// --- Süre doluyor, insan kilitlemedi: ön seçimi kilitlenir, botlara ek süre ---
-			s.runOnServer(sv -> Mac.secimSayaci(1));
+			// --- Tur süresi doluyor, insan kilitlemedi: ön seçimi kilitlenir, sıra sonraki turlara geçer ---
+			s.runOnServer(sv -> Mac.turSayaci(1));
 			c.waitTicks(3);
-			String ek = s.computeOnServer(sv -> Mac.botSuresinde() + " " + Mac.istatistik(oyuncu(sv)).kilitli + " "
-					+ oyuncu(sv).getAttached(Sampiyonlar.SECILI_SAMPIYON));
-			kontrol("sure dolunca insana on secimi kilitlenir, botlara ek sure", ek, ek.equals("true true " + istenen));
-			int b = bekle(20 * 12, sv -> kilitliSayisi(sv, Takimlar.MAVI) == 4);
-			String botlar = s.computeOnServer(sv -> takimSampiyonlari(sv, Takimlar.MAVI));
-			kontrol("ek surede mavi botlar secti, insanin sampiyonunu almadi", botlar + " t=" + b, b >= 0 && !botlar.contains(istenen));
-			int o = bekle(20 * 12, sv -> Mac.asama() == Mac.Asama.OYUN);
-			kontrol("ek sureden sonra mac basladi", o, o >= 0);
+			String ek = s.computeOnServer(sv -> Mac.istatistik(oyuncu(sv)).kilitli + " " + oyuncu(sv).getAttached(Sampiyonlar.SECILI_SAMPIYON)
+					+ " tur=" + Mac.tur());
+			kontrol("tur suresi dolunca insana on secimi kilitlenir, sira sonraki tura gecer", ek, ek.equals("true " + istenen + " tur=1"));
+			int b = bekle(20 * 40, sv -> kilitliSayisi(sv, Takimlar.MAVI) == 4 && kilitliSayisi(sv, Takimlar.KIRMIZI) == 5);
+			String botlar = s.computeOnServer(sv -> takimSampiyonlari(sv, Takimlar.MAVI) + " | " + takimSampiyonlari(sv, Takimlar.KIRMIZI));
+			kontrol("botlar kendi turlarinda secti, insanin sampiyonunu almadi", botlar + " t=" + b, b >= 0 && !botlar.contains(istenen));
+			boolean son = bekle(10, sv -> Mac.sonlandirmada()) >= 0;
+			s.runOnServer(sv -> Mac.secimSayaci(1)); // son hazırlığı (takas) bekleme
+			int o = bekle(20 * 5, sv -> Mac.asama() == Mac.Asama.OYUN);
+			kontrol("turlar bitti: son hazirlik, sonra mac basladi", son + " t=" + o, son && o >= 0);
 			s.runOnServer(Mac::iptal);
 			c.waitTicks(5);
 			c.runOnClient(mc -> mc.gui.setScreen(null));
@@ -147,10 +149,10 @@ public class SecimSirasiTest extends TestTabani {
 			yasakBitir();
 			String kilit = s.computeOnServer(sv -> offRole("ust"));
 			s.runOnServer(sv -> ModNetworking.sec(oyuncu(sv), kilit));
-			int k = bekle(20 * 8, sv -> kilitliSayisi(sv, Takimlar.MAVI) == 4);
-			String erken = s.computeOnServer(sv -> Mac.botSuresinde() + " " + Mac.asama() + " " + takimSampiyonlari(sv, Takimlar.MAVI));
-			kontrol("insan kilitleyince mavi botlar sure dolmadan secer", erken + " t=" + k,
-					hata == null && k >= 0 && erken.startsWith("false SECIM") && !erken.contains(kilit));
+			int k = bekle(20 * 30, sv -> kilitliSayisi(sv, Takimlar.MAVI) == 4);
+			String erken = s.computeOnServer(sv -> Mac.asama() + " " + takimSampiyonlari(sv, Takimlar.MAVI));
+			kontrol("insan kilitleyince botlar sirayla, tur suresi dolmadan secer", erken + " t=" + k,
+					hata == null && k >= 0 && erken.startsWith("SECIM") && !erken.contains(kilit));
 
 			s.runOnServer(Mac::iptal);
 			c.waitTicks(5);

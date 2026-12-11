@@ -27,10 +27,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * 8. parti: Buz Okçusu (Buz Okçusu), Alev Lordu (Alev Lordu), Derin Dalgıç (Derin Dalgıç). Hedefler antrenman kuklası (1000 can, 0 zırh /
+ * 8. parti: Buz Okçusu (Ashe), Alev Lordu (Brand), Derin Dalgıç (Nautilus). Hedefler antrenman kuklası (1000 can, 0 zırh /
  * büyü direnci, şampiyon sayılır). Oyuncu mavi takımda, (0.5, -60, 0.5)'te güneye (+Z) bakar; seviye 18 kum havuzu
  * (dereceler en üstte, eşya yok: YG 0, bonus SG 0, kritik 0). 1 blok = 56 LoL birimi.
- * SG (18. seviye): Buz Okçusu 59 + 3×17 = 110; Derin Dalgıç 58 + 3,3×17 = 114,1. Derin Dalgıç can 646 + 100×17 = 2346.
+ * SG (18. seviye): Ashe 59 + 3×17 = 110; Nautilus 58 + 3,3×17 = 114,1. Nautilus can 646 + 100×17 = 2346.
  */
 public class Parti8Test extends TestTabani {
 

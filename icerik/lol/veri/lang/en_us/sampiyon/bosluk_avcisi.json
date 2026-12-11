@@ -1,0 +1,22 @@
+{
+	"sampiyonlar.evrim.bosluk_avcisi.0": "Evolved Reaper Claws",
+	"sampiyonlar.evrim.bosluk_avcisi.0.aciklama": "Attack and Rending Claw range +50 units; Rending Claw on an isolated target refunds 45%% of its cooldown.",
+	"sampiyonlar.evrim.bosluk_avcisi.1": "Evolved Spike Racks",
+	"sampiyonlar.evrim.bosluk_avcisi.1.aciklama": "Spine Shot fires three spines in a cone; targets hit are slowed by 40%% (60%% if isolated) for 2 s and champions are revealed for 2.25 s.",
+	"sampiyonlar.evrim.bosluk_avcisi.2": "Evolved Wings",
+	"sampiyonlar.evrim.bosluk_avcisi.2.aciklama": "Hunting Pounce's range becomes 1000; its cooldown resets on a champion takedown.",
+	"sampiyonlar.evrim.bosluk_avcisi.3": "Evolved Adaptive Cloaking",
+	"sampiyonlar.evrim.bosluk_avcisi.3.aciklama": "Shadow Guise's invisibility lasts 2 s and it can be used three times in total within its window.",
+	"sampiyonlar.sampiyon.bosluk_avcisi": "Kha'Zix",
+	"sampiyonlar.sampiyon.bosluk_avcisi.pasif": "Unseen Threat",
+	"sampiyonlar.sampiyon.bosluk_avcisi.pasif.aciklama": "When the enemy loses sight of you (or with Shadow Guise), your next attack on an enemy champion deals 22-141 (+50%% bonus AD) bonus magic damage and slows by 25%% for 2 s.",
+	"sampiyonlar.sampiyon.bosluk_avcisi.rol": "Jungle · Assassin",
+	"sampiyonlar.sampiyon.bosluk_avcisi.yetenek.0": "Taste Their Fear",
+	"sampiyonlar.sampiyon.bosluk_avcisi.yetenek.0.aciklama": "Claw a nearby target: 80-180 (+105%% bonus AD) physical. If the target has no allies nearby (isolated), damage ×2.1. Evolution: attack and claw range increase, hitting an isolated target refunds 45%% of the cooldown. (4 s)",
+	"sampiyonlar.sampiyon.bosluk_avcisi.yetenek.1": "Void Spike",
+	"sampiyonlar.sampiyon.bosluk_avcisi.yetenek.1.aciklama": "Fire a spine that bursts on the first unit hit: 75-195 (+100%% bonus AD) physical. If you are inside the burst you heal 55-135 (+50%% AP). Evolution: three spines in a cone, 40%% slow (60%% if isolated), champions hit are revealed for 2.25 s. (9 s)",
+	"sampiyonlar.sampiyon.bosluk_avcisi.yetenek.2": "Leap",
+	"sampiyonlar.sampiyon.bosluk_avcisi.yetenek.2.aciklama": "Leap to a location; on landing deal 65-205 (+40%% bonus AD) physical around you. Evolution: range becomes 1000, cooldown resets on a champion takedown. (20-12 s)",
+	"sampiyonlar.sampiyon.bosluk_avcisi.yetenek.3": "Void Assault",
+	"sampiyonlar.sampiyon.bosluk_avcisi.yetenek.3.aciklama": "Become invisible for 1.25 s and gain 40%% move speed; Ambush Instinct is primed. Can be used once more within 12 s. At level 6/11/16 (each rank) you may evolve one ability (Y). Evolution: invisibility lasts 2 s, three uses in total. (100-70 s)"
+}

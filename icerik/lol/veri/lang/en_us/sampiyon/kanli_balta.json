@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.kanli_balta": "Blood Axe",
+	"sampiyonlar.sampiyon.kanli_balta": "Darius",
 	"sampiyonlar.sampiyon.kanli_balta.rol": "Fighter · Top lane",
-	"sampiyonlar.sampiyon.kanli_balta.yetenek.0": "Reaping Circle",
+	"sampiyonlar.sampiyon.kanli_balta.yetenek.0": "Decimate",
 	"sampiyonlar.sampiyon.kanli_balta.yetenek.0.aciklama": "After 0.75 s you swing your axe around you: enemies in the outer ring take 50-170 (+100-140%% AD) physical and bleed, the inner ring takes 35%%. Heal 17%% of your missing health for each champion hit by the blade (up to 3). (9-4 s)",
-	"sampiyonlar.sampiyon.kanli_balta.yetenek.1": "Hobbling Chop",
+	"sampiyonlar.sampiyon.kanli_balta.yetenek.1": "Crippling Strike",
 	"sampiyonlar.sampiyon.kanli_balta.yetenek.1.aciklama": "Your next basic attack (4 s) gains +25 range, hits for 140-160%% AD and slows by 90%% for 1 s; resets your attack timer. On a kill the cooldown is halved and the mana is refunded. (5 s)",
-	"sampiyonlar.sampiyon.kanli_balta.yetenek.2": "Axe Hook",
+	"sampiyonlar.sampiyon.kanli_balta.yetenek.2": "Apprehend",
 	"sampiyonlar.sampiyon.kanli_balta.yetenek.2.aciklama": "Passive: 20-40%% armor penetration. Active: after 0.25 s, pull enemies in a 50° cone in front of you; they are slowed by 40%% for 1 s. (26-16 s)",
-	"sampiyonlar.sampiyon.kanli_balta.yetenek.3": "Last Swing",
+	"sampiyonlar.sampiyon.kanli_balta.yetenek.3": "Noxian Guillotine",
 	"sampiyonlar.sampiyon.kanli_balta.yetenek.3.aciklama": "Leap at an enemy champion and bring down your axe: 125-375 (+75%% bonus AD) true damage, +20%% per bleed stack. On a kill the cooldown resets: you can cast it again within 20 s (permanent at rank 3); nearby minions and monsters are feared for 3 s and slowed up to 99%%. (120-80 s)",
-	"sampiyonlar.sampiyon.kanli_balta.pasif": "Seeping Gash",
+	"sampiyonlar.sampiyon.kanli_balta.pasif": "Hemorrhage",
 	"sampiyonlar.sampiyon.kanli_balta.pasif.aciklama": "Your hits and damaging abilities make the target bleed for 5 s (up to 5 stacks): every 1.25 s, 3.25-7.5 (+7.5%% bonus AD) physical per stack. Bringing a champion to 5 stacks grants Blood Heat: +30-230 AD for 5 s and every hit applies 5 stacks at once.",
-	"sampiyonlar.mesaj.kanli_balta.nox_kudreti": "Blood Heat!"
+	"sampiyonlar.mesaj.kanli_balta.nox_kudreti": "Noxian Might!"
 }

@@ -12,11 +12,16 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 /**
  * Sunucu → istemci (maçta, yarım saniyede bir): minimap birimleri. Dostlar her zaman, düşmanlar yalnızca takımın görüş
  * alanındaysa gelir. {@code doku}: minimap zemini — {@link #DOKU_YOK}, {@link #DOKU_INDIRILEN} (hazır Vadi haritası, VadiHaritasi;
- * dokusu minimap.png) ya da {@link #DOKU_URETILEN} (modun kurduğu harita, {@code VadiUretici}).
+ * dokusu minimap.png) ya da {@link #DOKU_URETILEN} (modun kurduğu harita, {@code VadiUretici}). {@code harita}: hazır haritanın
+ * kimliği ({@code HaritaTanimi.al}; "" = varsayılan harita), yalnız {@link #DOKU_INDIRILEN}'de tele yazılır (Ar-Ge 26 §2).
  */
-public record MinimapPayload(byte doku, List<Birim> birimler) implements CustomPacketPayload {
+public record MinimapPayload(byte doku, String harita, List<Birim> birimler) implements CustomPacketPayload {
 	public static final Type<MinimapPayload> TYPE = new Type<>(Sampiyonlar.id("minimap"));
 	public static final MinimapPayload BOS = new MinimapPayload((byte) 0, List.of());
+
+	public MinimapPayload(byte doku, List<Birim> birimler) {
+		this(doku, "", birimler);
+	}
 
 	public static final byte DOKU_YOK = 0, DOKU_INDIRILEN = 1, DOKU_URETILEN = 2;
 
@@ -57,6 +62,7 @@ public record MinimapPayload(byte doku, List<Birim> birimler) implements CustomP
 
 	private static void yaz(ByteBuf b, MinimapPayload p) {
 		b.writeByte(p.doku);
+		if (p.doku == DOKU_INDIRILEN) ByteBufCodecs.STRING_UTF8.encode(b, p.harita);
 		VarInt.write(b, p.birimler.size());
 		for (Birim u : p.birimler) {
 			b.writeByte(u.tur << 1 | u.takim & 1);
@@ -75,6 +81,7 @@ public record MinimapPayload(byte doku, List<Birim> birimler) implements CustomP
 
 	private static MinimapPayload oku(ByteBuf b) {
 		byte doku = b.readByte();
+		String harita = doku == DOKU_INDIRILEN ? ByteBufCodecs.STRING_UTF8.decode(b) : "";
 		int n = VarInt.read(b);
 		List<Birim> l = new ArrayList<>(n);
 		for (int i = 0; i < n; i++) {
@@ -89,7 +96,7 @@ public record MinimapPayload(byte doku, List<Birim> birimler) implements CustomP
 			int dogma = tur == SAMPIYON && ulti == -3 ? VarInt.read(b) : 0;
 			l.add(new Birim(tur, takim, id, x, z, sampiyon, can, ulti, rol, dogma));
 		}
-		return new MinimapPayload(doku, l);
+		return new MinimapPayload(doku, harita, l);
 	}
 
 	private static int zigzag(int v) {

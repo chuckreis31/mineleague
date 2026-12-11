@@ -42,17 +42,23 @@ public final class ModelKaydi {
 	/** Görünüş bayraklarının birleşik maskesi ({@link ModelKurucu#gizle}; önizleme bu bitleri açıp çeker); 0 = yok. */
 	public int bayrakMaskesi;
 
+	/** İkinci biçimler ({@link ModelKurucu#bicim}) ve açan bayrakları; yoksa null. */
+	@Nullable ModelKaydi[] bicimler;
+	int @Nullable [] bicimBayraklari;
+	/** İkinci biçimse eki (önizleme adı); ilk biçimde null. */
+	public @Nullable String bicimEki;
+
 	/** İnsan türünde sürekli poz ({@link ModelKurucu#insanPozu}); null = vanilya pozu. Kurulurken bir kez yazılır. */
 	@Nullable InsanPozu insanPozu;
 
 	private @Nullable RenderType kesik, saydam;
 	private @Nullable ItemStack silahEsyasi, yanSilahEsyasi;
 
-	ModelKaydi(String sampiyon, Tur tur, @Nullable EkModel ek, @Nullable VarlikModeli govde, float boy, @Nullable String silah,
+	ModelKaydi(String sampiyon, String dokuAdi, Tur tur, @Nullable EkModel ek, @Nullable VarlikModeli govde, float boy, @Nullable String silah,
 			@Nullable String yanSilah, Baglama[] baglamalar, Model.@Nullable Simple[] birinciSahisKolu) {
 		this.sampiyon = sampiyon;
 		this.tur = tur;
-		this.doku = Sampiyonlar.id("textures/model/" + sampiyon + ".png");
+		this.doku = Sampiyonlar.id("textures/model/" + dokuAdi + ".png");
 		this.ek = ek;
 		this.govde = govde;
 		this.boy = boy;
@@ -60,6 +66,23 @@ public final class ModelKaydi {
 		this.yanSilah = yanSilah;
 		this.baglamalar = baglamalar;
 		this.birinciSahisKolu = birinciSahisKolu;
+	}
+
+	/** Varlığın görünüş bayraklarına göre çizilecek biçim (dönüşümlü şampiyonun ikinci formu); yoksa kendisi. */
+	public ModelKaydi bicim(int bayraklar) {
+		if (bicimler == null) return this;
+		for (int i = 0; i < bicimler.length; i++) if ((bayraklar & (1 << bicimBayraklari[i])) != 0) return bicimler[i];
+		return this;
+	}
+
+	/** İkinci biçimler (önizleme, doku denetimi); yoksa boş. */
+	public java.util.List<ModelKaydi> bicimler() {
+		return bicimler == null ? java.util.List.of() : java.util.List.of(bicimler);
+	}
+
+	/** {@link #bicimler}'in sıradaki bayrağı. */
+	public int bicimBayragi(int sira) {
+		return bicimBayraklari[sira];
 	}
 
 	/** Oyuncu modeli (ve zırhı) gizlenip yerine {@link #govde} mi çiziliyor? */

@@ -1,0 +1,246 @@
+{
+  "roller": [
+    "orta",
+    "ust"
+  ],
+  "kaynak": "ENERJI",
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/DumanNinjaModeli), saniye. Düz vuruş (sag_kama, sol_kama) saldırı aralığına gerilir; kama_savurus güçlü pasif vuruşu; bes_bicak Q, duman_bombasi W, geri_takla E, atilis R.",
+  "mcKlipSuresi": {
+    "sag_kama": 0.4,
+    "sol_kama": 0.4,
+    "kama_savurus": 0.45,
+    "bes_bicak": 0.35,
+    "duman_bombasi": 0.4,
+    "geri_takla": 0.45,
+    "atilis": 0.5
+  },
+  "can": [
+    600,
+    119
+  ],
+  "canYenileme": [
+    9,
+    0.9
+  ],
+  "mana": [
+    200,
+    0
+  ],
+  "manaYenileme": [
+    50,
+    0
+  ],
+  "zirh": [
+    23,
+    4.7
+  ],
+  "buyuDirenci": [
+    37,
+    2.05
+  ],
+  "saldiriGucu": [
+    62,
+    3.3
+  ],
+  "saldiriHizi": 0.625,
+  "saldiriHiziOrani": 0.625,
+  "saldiriHiziArtisi": 3.2,
+  "menzil": 125,
+  "hareketHizi": 345,
+  "pasif": {
+    "halkaYaricap": 500,
+    "halkaSure": 4,
+    "kamaSure": 4,
+    "hizSure": 2,
+    "hiz": [
+      0.3,
+      0.4,
+      0.5,
+      0.6
+    ],
+    "hizEsikleri": [
+      1,
+      6,
+      11,
+      16
+    ],
+    "hasar": [
+      35,
+      38,
+      41,
+      44,
+      47,
+      50,
+      53,
+      62,
+      71,
+      80,
+      89,
+      98,
+      107,
+      122,
+      137,
+      152,
+      167,
+      182
+    ],
+    "bonusAdOrani": 0.6,
+    "apOrani": 0.55,
+    "mcYakinMesafe": 1000
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        110,
+        100,
+        90,
+        80,
+        70
+      ],
+      "bekleme": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ],
+      "menzil": 500,
+      "yarimAci": 20,
+      "uc": 120,
+      "hasar": [
+        45,
+        70,
+        95,
+        120,
+        145
+      ],
+      "adOrani": 0.65,
+      "apOrani": 0.6,
+      "yavas": 0.5,
+      "yavasSure": 0.5
+    },
+    {
+      "ad": "W",
+      "bekleme": [
+        20,
+        19,
+        18,
+        17,
+        16
+      ],
+      "mesafe": 250,
+      "yaricap": 350,
+      "mcYaricapSon": 587.5,
+      "buyume": 5,
+      "sure": [
+        5,
+        5.5,
+        6,
+        6.5,
+        7
+      ],
+      "enerji": 100,
+      "enerjiSure": 0.4,
+      "maksEnerji": 100,
+      "hiz": [
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5
+      ],
+      "hizSure": 2,
+      "kilit": [
+        1.0,
+        0.9,
+        0.825,
+        0.725,
+        0.625
+      ],
+      "kilitEsikleri": [
+        1,
+        7,
+        10,
+        13,
+        16
+      ],
+      "mcHasarAciga": 0.5
+    },
+    {
+      "ad": "E",
+      "mana": [
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "bekleme": [
+        16,
+        14.5,
+        13,
+        11.5,
+        10
+      ],
+      "menzil": 825,
+      "genislik": 120,
+      "hiz": 1800,
+      "geri": 400,
+      "mcGeriHiz": 1600,
+      "isaretSure": 3,
+      "atilmaHiz": 1500,
+      "hasar": [
+        21,
+        42,
+        63,
+        84,
+        105
+      ],
+      "adOrani": 0.3,
+      "apOrani": 0.33,
+      "ikinciHasar": [
+        49,
+        98,
+        147,
+        196,
+        245
+      ],
+      "ikinciAdOrani": 0.7,
+      "ikinciApOrani": 0.77
+    },
+    {
+      "ad": "R",
+      "bekleme": [
+        120,
+        90,
+        60
+      ],
+      "menzil": 675,
+      "atilma": 750,
+      "enAzDevam": 150,
+      "enCokAtilma": 900,
+      "hiz": 1500,
+      "genislik": 110,
+      "hasar": [
+        110,
+        220,
+        330
+      ],
+      "bonusAdOrani": 0.5,
+      "apOrani": 0.3,
+      "tekrarBekleme": 2.5,
+      "tekrarSure": 10,
+      "ikinciAtilma": 800,
+      "ikinciHiz": 3000,
+      "ikinciHasar": [
+        70,
+        140,
+        210
+      ],
+      "ikinciApOrani": 0.3,
+      "infazEsigi": 0.3,
+      "enCokArtis": 2.0
+    }
+  ]
+}

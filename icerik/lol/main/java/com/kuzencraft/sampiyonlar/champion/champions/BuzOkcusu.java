@@ -32,7 +32,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Buz Okçusu (Buz Okçusu esinli): buzdan oklarla düşmanı yavaşlatan, şahiniyle haritayı gözetleyen kuzey okçusu.
+ * Buz Okçusu (Ashe esinli): buzdan oklarla düşmanı yavaşlatan, şahiniyle haritayı gözetleyen kuzey okçusu.
  * <ul>
  *   <li>Pasif – Buz Atışı: normal vuruşlar ve yetenekler 2 sn %20-30 yavaşlatır (kritikte iki kat, 1 sn'de normale iner).
  *       Kritik ek hasar vermez; bunun yerine her vuruş kritik şansı kadar (%0-100 SG) ek fiziksel hasar verir.</li>
@@ -62,7 +62,7 @@ public class BuzOkcusu extends Champion {
 	private static final int ODAK = 0, YAGMUR = 1, SAHIN = 2, KRISTAL = 3;
 
 	public BuzOkcusu() {
-		super("buz_okcusu", "Buz Okçusu");
+		super("buz_okcusu", "Ashe");
 	}
 
 	/** Uçan şahin (görüş kaynağı). */
@@ -96,7 +96,7 @@ public class BuzOkcusu extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Ok Seli", "Buz Yelpazesi", "Gök Gözcüsü", "Buzul Kuyrukluyıldızı"};
+		return new String[] {"Korucu Odağı", "Ok Yağmuru", "Şahin Atışı", "Büyülü Kristal Ok"};
 	}
 
 	@Override
@@ -106,7 +106,7 @@ public class BuzOkcusu extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Dondurucu Ayaz",
+		return new String[] {"Buz Atışı",
 				"Normal vuruşların ve yeteneklerin 2 sn %20-30 yavaşlatır; kritik vuruşta yavaşlatma iki katına çıkar ve 1 sn'de "
 						+ "normale iner. Kritik vuruşların ek hasar vermez; onun yerine her vuruş kritik şansın kadar (%0-100 SG) ek fiziksel hasar verir."};
 	}

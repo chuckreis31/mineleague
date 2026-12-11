@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.derin_dalgic": "Deep Diver",
+	"sampiyonlar.sampiyon.derin_dalgic": "Nautilus",
 	"sampiyonlar.sampiyon.derin_dalgic.rol": "Tank · Vanguard",
-	"sampiyonlar.sampiyon.derin_dalgic.yetenek.0": "Anchor Fling",
-	"sampiyonlar.sampiyon.derin_dalgic.yetenek.1": "Pressure Hull",
-	"sampiyonlar.sampiyon.derin_dalgic.yetenek.2": "Tidal Rings",
-	"sampiyonlar.sampiyon.derin_dalgic.yetenek.3": "Seafloor Eruption",
+	"sampiyonlar.sampiyon.derin_dalgic.yetenek.0": "Dredge Line",
+	"sampiyonlar.sampiyon.derin_dalgic.yetenek.1": "Titan's Wrath",
+	"sampiyonlar.sampiyon.derin_dalgic.yetenek.2": "Riptide",
+	"sampiyonlar.sampiyon.derin_dalgic.yetenek.3": "Depth Charge",
 	"sampiyonlar.sampiyon.derin_dalgic.yetenek.0.aciklama": "Hurl an anchor ahead (you can't move while it flies). Enemy hit: 85-245 (+90%% AP) magic, 1 s stun, and you pull each other together. Wall hit: you pull yourself to the wall and get half the cooldown and mana back. (14-10 s)",
 	"sampiyonlar.sampiyon.derin_dalgic.yetenek.1.aciklama": "Gain a 50-90 (+8-12%% max health) shield for 6 s. While it holds, your attacks deal 15-35 (+20%% AP) magic to the target and those around it, once more after 1.25 s. (12 s)",
 	"sampiyonlar.sampiyon.derin_dalgic.yetenek.2.aciklama": "Three rings of waves burst around you: the first wave deals 55-195 (+50%% AP), later ones half as much magic. Enemies hit are slowed by 30-50%% (decaying over 1.5 s). (7-5 s)",
 	"sampiyonlar.sampiyon.derin_dalgic.yetenek.3.aciklama": "Send an accelerating shockwave underground at the enemy under your crosshair. Those in its path take 125-225 (+40%% AP) magic and are knocked up; the target takes 150-400 (+80%% AP) magic, is knocked up and stunned for 1-2 s in total. (120-80 s)",
-	"sampiyonlar.sampiyon.derin_dalgic.pasif": "Kelp Snare",
+	"sampiyonlar.sampiyon.derin_dalgic.pasif": "Staggering Blow",
 	"sampiyonlar.sampiyon.derin_dalgic.pasif.aciklama": "Your first basic attack against a target deals 14-128 bonus physical damage and roots it for 0.75-1.5 s (once per target every 6 s)."
 }

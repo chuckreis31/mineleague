@@ -75,6 +75,13 @@ tasks.named("runClientGameTest") {
 	if (project.hasProperty("vadiUret")) {
 		jvmArgs("-Dsampiyonlar.vadiUret=true", "-Dsampiyonlar.harita=uret") // diğer testler harita varken atlanır
 	}
+	// Gri kutu (Ar-Ge 21 Adım 2 aracı, Ironvale'den kopya; Ar-Ge 26 ARAM): araclar/gri_kutu.py'nin sütunlarını Vadi boyutuna kurar,
+	// bölge dosyalarını haritalar/aram'a kopyalar (sonra araclar/harita_paketle.py --harita=aram):
+	//   gradlew runClientGameTest -Ptest=GriKutuInsaTest -PgriKutu=build/gri_kutu/aram_sr
+	if (project.hasProperty("griKutu")) {
+		jvmArgs("-Dsampiyonlar.griKutu=" + file(project.property("griKutu")).absolutePath, "-Dsampiyonlar.harita=grikutu",
+				"-Dsampiyonlar.griKutuCikti=" + file(project.findProperty("griKutuCikti") ?: "haritalar/aram").absolutePath)
+	}
 	if (project.hasProperty("haritaBekle")) {
 		jvmArgs("-Dsampiyonlar.haritaBekle=" + project.property("haritaBekle"))
 	}
@@ -429,13 +436,14 @@ tasks.register("yayin", Sync) {
 	into(layout.buildDirectory.dir("yayin"))
 }
 
-// Herkese açık jar, sunucu jar'ının aynısı; yalnız Riot şampiyon adlarını içeren arama takma adları dosyası çıkarılır
+// Herkese açık jar, sunucu jar'ının aynısı; yalnız Riot şampiyon/eşya adlarını içeren arama takma adları dosyaları çıkarılır
 // (Fable F9, 21 Kasım 2026: arama yayında özgün adlarla çalışır; arkadaş sunucusuna kurulan build/libs jar'ında kalır).
 tasks.register("yayinJar", Zip) {
 	group = "yayin"
 	dependsOn("jar")
 	from(zipTree(tasks.named("jar").flatMap { it.archiveFile })) {
 		exclude("assets/sampiyonlar/arama_takma_adlari.json")
+		exclude("assets/sampiyonlar/arama_esya_takma_adlari.json") // LoL eşya adları (dükkân araması), aynı kural
 	}
 	archiveExtension = "jar"
 	archiveFileName = "yayin-ara.jar"

@@ -30,7 +30,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Ak Melek (Ak Melek esinli): savaştıkça kanatları açılan, seviyeyle göğe yükselen adalet meleği. Orta ve üst koridorda oynanır.
+ * Ak Melek (Kayle esinli): savaştıkça kanatları açılan, seviyeyle göğe yükselen adalet meleği. Orta ve üst koridorda oynanır.
  * <ul>
  *   <li>Pasif – İlahi Yükseliş: her vuruş bir Gayret yığını (5 sn, en çok 5; yığın başı %6 saldırı hızı; 5 yığında %10 hız).
  *       6. seviyede menzil 525'e çıkar (uzak saldırı), 11. seviyede 5 yığındayken vuruşlar ileri alev dalgası atar,
@@ -65,7 +65,7 @@ public class AkMelek extends Champion {
 	private static final int ISIK = 0, LUTUF = 1, KILIC = 2, YARGI = 3;
 
 	public AkMelek() {
-		super("ak_melek", "Ak Melek");
+		super("ak_melek", "Kayle");
 	}
 
 	static final class Yargi {
@@ -93,7 +93,7 @@ public class AkMelek extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Gökte Dövülmüş Kılıç", "Lütuf Kanatları", "Kutsal Közler", "Kılıçlar Sığınağı"};
+		return new String[] {"Işık Patlaması", "Göksel Lütuf", "Yıldız Ateşi Kılıcı", "İlahi Yargı"};
 	}
 
 	@Override
@@ -103,7 +103,7 @@ public class AkMelek extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Yükselen Şevk",
+		return new String[] {"İlahi Yükseliş",
 				"Her vuruş 5 sn'lik bir Gayret yığını verir (en çok 5): yığın başına %6 saldırı hızı, 5 yığında %10 hareket hızı. "
 						+ "6. seviye: menzil 525 (uzak saldırı). 11. seviye: 5 yığındayken vuruşların ileri 20-41 (+%10 bonus SG +%25 YG) "
 						+ "büyü hasarlı alev dalgası atar. 16. seviye: menzil 625 ve Gayret hep dolu."};
@@ -365,6 +365,7 @@ public class AkMelek extends Champion {
 
 	/** Nişangahtaki dost; yoksa menzildeki canı en düşük dost şampiyon (kendin hariç); yoksa null. */
 	private static LivingEntity dostSec(ServerPlayer oyuncu, double menzil) {
+		if (Hedefleme.kendineAtis()) return null;
 		LivingEntity d = Hedefleme.nisanAlinanDost(oyuncu, menzil + 1.2);
 		if (d != null) return d;
 		LivingEntity en = null;

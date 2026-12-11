@@ -1,0 +1,20 @@
+{
+	"sampiyonlar.mesaj.yeminli_mizrak.gozcu_yok": "Gözcü: şarj yok (sonraki %s sn)",
+	"sampiyonlar.mesaj.yeminli_mizrak.tutuldu": "Ecelin Çağrısı: eğil (Shift) ya da bekle, fırlatılacaksın",
+	"sampiyonlar.mesaj.yeminli_mizrak.uzak": "Ecelin Çağrısı: yeminli dostun uzakta",
+	"sampiyonlar.mesaj.yeminli_mizrak.yemin": "Yemin edildi: %s artık yeminli dostun",
+	"sampiyonlar.mesaj.yeminli_mizrak.yeminli": "%s seninle yemin etti",
+	"sampiyonlar.sampiyon.yeminli_mizrak": "Kalista",
+	"sampiyonlar.sampiyon.yeminli_mizrak.pasif": "Üstün Denge",
+	"sampiyonlar.sampiyon.yeminli_mizrak.pasif.aciklama": "Normal vuruşundan ya da Hayalet Mızrak'tan sonra yürüyorsan o yöne kısa bir atılma yaparsın (yana en uzak, hedefe doğru en kısa). 4 tuşu, yeminli dostun yokken nişandaki dost şampiyonla kalıcı bir yemin bağı kurar.",
+	"sampiyonlar.sampiyon.yeminli_mizrak.rol": "Nişancı · Atılgan",
+	"sampiyonlar.sampiyon.yeminli_mizrak.yetenek.0": "Delici",
+	"sampiyonlar.sampiyon.yeminli_mizrak.yetenek.0.aciklama": "0,25 sn sonra düz bir mızrak fırlatırsın: ilk düşmana 10-270 (+%%105 SG) fiziksel ve bir Ruh Sökümü yükü. Hedefi öldürürse yoluna devam eder ve hedefin yüklerini sonraki düşmana aktarır. (9 sn)",
+	"sampiyonlar.sampiyon.yeminli_mizrak.yetenek.1": "Gözcü",
+	"sampiyonlar.sampiyon.yeminli_mizrak.yetenek.1.aciklama": "Pasif: yemin bağın gerginken sen ve yeminli dostun 4 sn içinde aynı düşmana vurursanız azami canının %%10-18'i kadar büyü (şampiyon olmayana en çok 100-200; aynı hedefe 10 sn'de bir). Etkin: baktığın yöne bir gözcü yollarsın; vardığı yerde 12 sn görüş verir. 2 şarj (90-50 sn).",
+	"sampiyonlar.sampiyon.yeminli_mizrak.yetenek.2": "Ciğerini Sök",
+	"sampiyonlar.sampiyon.yeminli_mizrak.yetenek.2.aciklama": "Normal vuruşların ve Hayalet Mızrak düşmana mızrak saplar (4 sn). Basınca çevrendeki bütün yüklü düşmanlardan mızraklar sökülür: ilk mızrak 5-45 (+%%70 SG) (+%%65 YG), her ek mızrak 7-35 (+%%20-50 SG) (+%%50 YG) fiziksel ve 2 sn %%10-42 yavaşlatma. Bir hedef ölürse bekleme sıfırlanır, 10-30 mana geri gelir. Epik canavarlara yarısı. (10-8 sn)",
+	"sampiyonlar.sampiyon.yeminli_mizrak.yetenek.3": "Ecelin Çağrısı",
+	"sampiyonlar.sampiyon.yeminli_mizrak.yetenek.3.aciklama": "Yeminli dostunu yanına çekip 4 sn'ye kadar tutarsın (hasar almaz, kitle kontrolleri silinir). Tekrar basınca nişanına fırlar (dostun eğilirse kendi baktığı yöne); süre dolarsa senin baktığın yöne. Çarptığı ilk rakip şampiyonda durur ve çevresindekileri 1-2 sn havaya kaldırır. (160-120 sn)",
+	"sampiyonlar.yuk.yeminli_mizrak": "Gözcü: %s"
+}

@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.buz_trolu": "Ice Troll",
+	"sampiyonlar.sampiyon.buz_trolu": "Trundle",
 	"sampiyonlar.sampiyon.buz_trolu.rol": "Jungle · Fighter · Tank",
-	"sampiyonlar.sampiyon.buz_trolu.yetenek.0": "Icy Gnaw",
-	"sampiyonlar.sampiyon.buz_trolu.yetenek.1": "Rime Ground",
-	"sampiyonlar.sampiyon.buz_trolu.yetenek.2": "Frost Obelisk",
-	"sampiyonlar.sampiyon.buz_trolu.yetenek.3": "Glacial Plunder",
+	"sampiyonlar.sampiyon.buz_trolu.yetenek.0": "Chomp",
+	"sampiyonlar.sampiyon.buz_trolu.yetenek.1": "Frozen Domain",
+	"sampiyonlar.sampiyon.buz_trolu.yetenek.2": "Pillar of Ice",
+	"sampiyonlar.sampiyon.buz_trolu.yetenek.3": "Subjugate",
 	"sampiyonlar.sampiyon.buz_trolu.yetenek.0.aciklama": "Your next attack within 7 s reaches a bit further: 10-90 (+15-55%% AD) bonus physical damage and a brief 75%% slow. For 5 s you gain 20-40 attack damage and the target loses 10-20. (3.5 s)",
 	"sampiyonlar.sampiyon.buz_trolu.yetenek.1.aciklama": "Freeze the targeted area for 8 s: while on the ice you gain 30-110%% attack speed, 20-52%% movement speed and 25%% increased healing. (18-14 s)",
 	"sampiyonlar.sampiyon.buz_trolu.yetenek.2.aciklama": "After a quarter second an impassable ice pillar rises at the targeted spot for 6 s: nearby enemies are knocked outward and slowed by 34-50%% near the pillar. (21-15 s)",
 	"sampiyonlar.sampiyon.buz_trolu.yetenek.3.aciklama": "Drain 20-30%% (+2%% per 100 AP) of the targeted champion's maximum health over 4 s (a quarter instantly) and heal that much. Steal 40%% of their armor and magic resist (half instantly); it lasts 4 s longer. (120-80 s)",
-	"sampiyonlar.sampiyon.buz_trolu.pasif": "Carrion Appetite",
+	"sampiyonlar.sampiyon.buz_trolu.pasif": "Troll's Tribute",
 	"sampiyonlar.sampiyon.buz_trolu.pasif.aciklama": "Each enemy unit that dies near you (1400 units) heals you for 1.8-5.94%% of its maximum health."
 }

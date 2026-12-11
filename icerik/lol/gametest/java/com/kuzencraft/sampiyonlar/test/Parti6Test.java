@@ -24,9 +24,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * 6. parti: Kanlı Balta (Kanlı Balta) ve Peri Cadısı (Peri Cadısı). Hedefler antrenman kuklası (1000 can, 0 zırh / büyü direnci).
+ * 6. parti: Kanlı Balta (Darius) ve Peri Cadısı (Lulu). Hedefler antrenman kuklası (1000 can, 0 zırh / büyü direnci).
  * Oyuncu mavi takımda, (0.5, -60, 0.5)'te güneye (+Z) bakar; seviye 18 kum havuzu (dereceler en üstte, eşya yok:
- * YG 0, bonus SG 0). Kanlı Balta SG 149, can 2590; Peri Cadısı SG 91,2. 1 blok = 56 LoL birimi.
+ * YG 0, bonus SG 0). Darius SG 149, can 2590; Lulu SG 91,2. 1 blok = 56 LoL birimi.
  */
 public class Parti6Test extends TestTabani {
 

@@ -34,7 +34,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 
 /**
  * Evrensel hedefli büyü ve yetenekler hedefi oyuncuya seçtirir (22 Kasım geri bildirimi: "Işınlan'a basınca rastgele bir
- * yere uçuyor, Denge Bekçisi ultisi de"). Maçta gerçek tuşla: duvarın ardındaki dost minyona bakarken Işınlanma kendiliğinden
+ * yere uçuyor, Shen ultisi de"). Maçta gerçek tuşla: duvarın ardındaki dost minyona bakarken Işınlanma kendiliğinden
  * başlamaz; Denge Bekçisi ultisi dost seçmez; Fitil Cini ultisi ve Buz Okçusu Şahin'i duvara düşmez. Hepsi seçim açar (dost: portreler; hızlı atışta nişandaki dost ekransız),
  * bekleme harcanmaz. Sonra seçimin bütün yolu: portrede dosta, haritada noktaya gerçek tık, menzil dışı ve sahte paket reddi,
  * Esc'te bedel yok, Kurtuluş, minimapte ulti yolu (piksel), kot farkı ve kaya aşan ulti, botun Işınlanması.

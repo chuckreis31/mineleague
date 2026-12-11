@@ -198,6 +198,14 @@ public final class KimyaBitkileri {
 
 	/** Görüş çiçeği: patlatanın baktığı yöne koni. */
 	private static void cicek(ServerPlayer p, Vec3 m, JsonObject t, int simdi) {
+		cicekEfekti(level, p, m, t, simdi, true);
+	}
+
+	/**
+	 * Ortak keşif/görüş çiçeği koni efekti ({@link KimyaBitkileri} ve {@link VadiBitkileri} kullanır).
+	 * @param hizVer true ise konideki dost şampiyonlar da polen yönünde hızlanır (Kimya bölgesi).
+	 */
+	public static void cicekEfekti(ServerLevel lv, ServerPlayer p, Vec3 m, JsonObject t, int simdi, boolean hizVer) {
 		String takim = Takimlar.takimi(p);
 		Vec3 yon = EjderBolgesi.yatay(p.getLookAngle());
 		double boy = LolVeri.blok(t.get("koniBoy").getAsDouble()), yari = Math.toRadians(t.get("koniAci").getAsDouble()) / 2;
@@ -205,17 +213,19 @@ public final class KimyaBitkileri {
 			for (double a : new double[] {-yari, 0, yari}) {
 				Vec3 d = new Vec3(yon.x * Math.cos(a) - yon.z * Math.sin(a), 0, yon.x * Math.sin(a) + yon.z * Math.cos(a));
 				Vec3 n = m.add(d.scale(boy * i / 16));
-				level.sendParticles(SARI, n.x, n.y + 0.8, n.z, 2, 0.4, 0.3, 0.4, 0);
+				lv.sendParticles(SARI, n.x, n.y + 0.8, n.z, 2, 0.4, 0.3, 0.4, 0);
 			}
 		}
-		level.playSound(null, m.x, m.y, m.z, SoundEvents.AZALEA_LEAVES_BREAK, SoundSource.BLOCKS, 1.2F, 1.4F);
+		lv.playSound(null, m.x, m.y, m.z, SoundEvents.AZALEA_LEAVES_BREAK, SoundSource.BLOCKS, 1.2F, 1.4F);
 		int sampiyonSure = (int) Math.round(t.get("sampiyonAciga").getAsDouble() * 20), digerSure = (int) Math.round(t.get("digerAciga").getAsDouble() * 20);
+		JsonObject kimyaCicek = veri().getAsJsonObject("cicek");
+		int hizSure = (int) Math.round((t.has("hizSure") ? t : kimyaCicek).get("hizSure").getAsDouble() * 20);
 		var kutu = new net.minecraft.world.phys.AABB(m, m).inflate(boy, 8, boy);
-		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, kutu, x -> x.isAlive() && x.getTeam() != null)) {
+		for (LivingEntity e : lv.getEntitiesOfClass(LivingEntity.class, kutu, x -> x.isAlive() && x.getTeam() != null)) {
 			if (!konide(m, yon, boy, yari, e.position())) continue;
 			boolean sampiyon = e instanceof ServerPlayer || e instanceof Kukla;
 			if (takim != null && takim.equals(e.getTeam().getName())) {
-				if (e instanceof ServerPlayer d) POLEN.put(d.getUUID(), new Polen(yon, simdi + (int) Math.round(t.get("hizSure").getAsDouble() * 20)));
+				if (hizVer && e instanceof ServerPlayer d) POLEN.put(d.getUUID(), new Polen(yon, simdi + hizSure));
 				continue;
 			}
 			EkGorus.aciga(takim, e, simdi + (sampiyon ? sampiyonSure : digerSure));

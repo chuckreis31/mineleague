@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.doymaz_canavar": "Doymaz Canavar",
+	"sampiyonlar.sampiyon.doymaz_canavar": "Cho'Gath",
 	"sampiyonlar.sampiyon.doymaz_canavar.rol": "Tank · Büyücü",
-	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.0": "Çatlayan Toprak",
-	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.1": "Açlık Uluması",
-	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.2": "Diken Yaylımı",
-	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.3": "Tek Lokma",
+	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.0": "Yarılma",
+	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.1": "Vahşi Çığlık",
+	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.2": "Keskin Dikenler",
+	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.3": "Ziyafet",
 	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.0.aciklama": "Baktığın yer 0,6 sn sonra yarılır: içindekiler 80-300 (+%%100 YG) büyü alır, 1 sn havaya kalkar, sonra 1,5 sn %%60 yavaşlar. (6 sn)",
 	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.1.aciklama": "Yarım saniye sonra önündeki 60 derecelik koniye çığlık atarsın: 80-280 (+%%70 YG) büyü ve 1,6-2 sn susturma. (11-9 sn)",
 	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.2.aciklama": "6 sn içindeki sonraki 3 vuruşun önündeki çizgiye diken saçar: 30-110 (+%%30 YG) + hedefin azami canının %%2,5-3,9'u (+Tek Lokma yığını başına %%0,5) büyü ve 1,5 sn'de azalan %%30-50 yavaşlatma. (8-4 sn)",
 	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.3.aciklama": "Yanındaki düşmanı yersin: şampiyona 300-650 (+%%50 YG, +bonus canının %%10'u), diğerlerine 1200 gerçek hasar. Öldürürsen kalıcı yığın: +80-160 can, büyürsün, menzilin uzar (minyon/canavardan en çok 6). (80-60 sn)",
-	"sampiyonlar.sampiyon.doymaz_canavar.pasif": "Dipsiz Mide",
+	"sampiyonlar.sampiyon.doymaz_canavar.pasif": "Etobur",
 	"sampiyonlar.sampiyon.doymaz_canavar.pasif.aciklama": "Bir düşmanı öldürünce 18-52 can ve 4,7-9,5 mana kazanırsın (seviyeyle artar).",
-	"sampiyonlar.yuk.doymaz_canavar": "✦ %s Tek Lokma"
+	"sampiyonlar.yuk.doymaz_canavar": "✦ %s Ziyafet"
 }

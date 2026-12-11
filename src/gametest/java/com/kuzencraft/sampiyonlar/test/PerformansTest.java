@@ -254,6 +254,28 @@ public class PerformansTest extends TestTabani {
 			sv.runOnServer(s -> ag.cikar());
 			ag.yaz(this::yaz, 400);
 
+			// --- D: aynı maç + yoğun yerleşik birim (Parti 19: taret / bitki; her botun önünde 4, kendi hedefini seçip vurur) ---
+			int birim = sv.computeOnServer(s -> {
+				ServerLevel vadi = VadiBoyutu.seviye(s);
+				int n = 0;
+				for (FakePlayer b : botlar) {
+					if (!b.isAlive()) continue;
+					for (int k = 0; k < 4; k++) {
+						var t = new com.kuzencraft.sampiyonlar.champion.YerlesikBirim.Tanim("perf_birim").omur(20 * 120).menzil(550).saldiriHizi(1.75)
+								.hasar(20, com.kuzencraft.sampiyonlar.stat.Hasar.Tur.BUYU).can(500).gorus(650);
+						if (com.kuzencraft.sampiyonlar.champion.YerlesikBirim.kur(b, zeminde(vadi, b.position().add(k - 1.5, 0, 1.5)), t) != null) n++;
+					}
+				}
+				return n;
+			});
+			int arama0 = com.kuzencraft.sampiyonlar.champion.YerlesikBirim.hedefAramasi;
+			Olcum birimli = olc(c, sv, sunucu, PENCERE * 2, this::botlariOynat);
+			yaz("D (B + " + birim + " yerlesik birim, " + PENCERE * 2 / 20 + " sn): " + birimli.ozet() + ", hedef aramasi "
+					+ (com.kuzencraft.sampiyonlar.champion.YerlesikBirim.hedefAramasi - arama0));
+			birimli.profilYaz(this::yaz);
+			sv.runOnServer(s -> com.kuzencraft.sampiyonlar.champion.YerlesikBirim.hepsiniTemizle());
+			c.waitTicks(10);
+
 			// --- C: aynı maç, sahte oyuncular oyuncu listesinden çıkınca (oyuncu başına maliyet farkı) ---
 			sv.runOnServer(s -> s.getPlayerList().getPlayers().removeAll(botlar));
 			c.waitTicks(40);
@@ -269,6 +291,7 @@ public class PerformansTest extends TestTabani {
 			c.waitTicks(20);
 
 			kontrol("10 oyunculu mac p95 MSPT < " + P95_ESIK + " ms", mac.p95, mac.p95 < P95_ESIK);
+			kontrol("10 oyunculu mac + " + birim + " yerlesik birim p95 MSPT < " + P95_ESIK + " ms", birimli.p95, birimli.p95 < P95_ESIK);
 		}
 		try {
 			Path dosya = Path.of("performans.txt").toAbsolutePath();

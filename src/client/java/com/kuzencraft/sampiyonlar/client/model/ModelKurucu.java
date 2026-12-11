@@ -31,9 +31,39 @@ public final class ModelKurucu {
 	private Model.@Nullable Simple[] kol;
 	private @Nullable InsanPozu insanPozu;
 	private final java.util.List<Object[]> gorunusler = new java.util.ArrayList<>();
+	/** Doku adı: {@code textures/model/<dokuAdi>.png} (ikinci biçimde {@code <id>_<ek>}). */
+	private final String dokuAdi;
+	private final java.util.List<ModelKaydi> bicimler = new java.util.ArrayList<>();
+	private final java.util.List<Integer> bicimBayraklari = new java.util.ArrayList<>();
 
 	ModelKurucu(String sampiyon) {
+		this(sampiyon, sampiyon);
+	}
+
+	private ModelKurucu(String sampiyon, String dokuAdi) {
 		this.sampiyon = sampiyon;
+		this.dokuAdi = dokuAdi;
+	}
+
+	// --- İkinci biçim (dönüşümlü şampiyon, Parti 21) --------------------------------------------------------------------
+
+	/**
+	 * Görünüş bayrağı açıkken bu modelin yerine <b>bütünüyle başka bir model</b> çizilir: dönüşümlü şampiyonun ikinci formu
+	 * (insan ↔ puma, insan ↔ örümcek: türü de değişebilir; çekiç ↔ top: aynı ek parçalar, başka silah). {@code kur} ikinci
+	 * biçimi ayrı bir kurucuya anlatır (türü, silahı, klipleri kendine). Sunucu tarafı {@code champion/Donusum}
+	 * ({@code Tanim.bayrak}); parça gösterip gizlemek yetiyorsa {@link #goster} / {@link #gizle} yeter.
+	 * @param ek doku eki: ikinci biçimin dokusu {@code textures/model/<id>_<ek>.png} ({@code araclar/model/<id>.py} üretir);
+	 *           null = ilk biçimin dokusu (aynı ek parçalar)
+	 */
+	public ModelKurucu bicim(int bayrak, @Nullable String ek, java.util.function.Consumer<ModelKurucu> kur) {
+		if (bayrak < 0 || bayrak > 30) throw new IllegalArgumentException(sampiyon + " modeli: biçim bayrağı 0-30 olmalı");
+		ModelKurucu b = new ModelKurucu(sampiyon, ek == null ? dokuAdi : sampiyon + "_" + ek);
+		kur.accept(b);
+		ModelKaydi k = b.bitir();
+		k.bicimEki = ek == null ? "b" + bayrak : ek;
+		bicimler.add(k);
+		bicimBayraklari.add(bayrak);
+		return this;
 	}
 
 	// --- Model türü ----------------------------------------------------------------------------------------------------
@@ -197,7 +227,11 @@ public final class ModelKurucu {
 			for (int j = 0; j < baglamalar[i].klipSayisi(); j++) kemikleriDogrula(baglamalar[i].klip(j));
 		}
 		if (insanPozu != null && govde != null) throw new IllegalStateException(sampiyon + " modeli: insanPozu yalnız insan türünde");
-		ModelKaydi kayit = new ModelKaydi(sampiyon, tur, ek, govde, boy, silah, yanSilah, baglamalar, govde == null ? null : kol);
+		ModelKaydi kayit = new ModelKaydi(sampiyon, dokuAdi, tur, ek, govde, boy, silah, yanSilah, baglamalar, govde == null ? null : kol);
+		if (!bicimler.isEmpty()) {
+			kayit.bicimler = bicimler.toArray(new ModelKaydi[0]);
+			kayit.bicimBayraklari = bicimBayraklari.stream().mapToInt(Integer::intValue).toArray();
+		}
 		kayit.insanPozu = insanPozu;
 		if (!gorunusler.isEmpty()) {
 			if (ek == null && govde == null) throw new IllegalStateException(sampiyon + " modeli: görünüş bayrağı için ek / tam / minik model gerekir");

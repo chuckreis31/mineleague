@@ -21,7 +21,7 @@ Genel gözlemler:
 
 ---
 
-## Kara Büyücü (Kara Büyücü, 0045) — mor / siyah / altın
+## Kara Büyücü (Veigar, 0045) — mor / siyah / altın
 
 | Yetenek | Videoda | Bizde yapılacak |
 |---|---|---|
@@ -30,7 +30,7 @@ Genel gözlemler:
 | **C Olay Ufku** | Önce **ince, kıvrılan mor bir halka**, kalınlaşıp **koyu mor duman halkası** olur. Kafes: yerde **kalın parlayan mor bant**, kenarda **6 koyu mor, hafif kıvrık diken/sütun**, her birinin **ucunda küçük turuncu-altın ışık**. | Gecikmede Yer (dönen ince halka) → kafes: Yer (kalın parlak bant) + Duvar (alçak, yarı saydam mor) + 6 diken (dikey dokulu şerit) + uçlarda turuncu Küre |
 | **V İlkel Patlama** | Atışta **büyük mor patlama + beyaz şimşekler**. Mermi: Z'den **büyük, siyah çekirdek + beyaz-mor parlak hale**, etrafında **çıtırdayan elektrik arkları**, arkasında ince koyu çizgi. Çarpma: **mavi-mor şok kubbesi**, koyu zerreler saçılır. | Büyük Küre (siyah merkez, beyaz-mor hale) + titreyen Işın parçaları (şimşek) + İz → çarpmada büyük Patlama + Yer şok halkası |
 
-## Işık Büyücüsü (Işık Büyücüsü, 0099) — beyaz / altın / gökkuşağı
+## Işık Büyücüsü (Lux, 0099) — beyaz / altın / gökkuşağı
 
 | Yetenek | Videoda | Bizde yapılacak |
 |---|---|---|
@@ -39,7 +39,7 @@ Genel gözlemler:
 | **C Işık Kıvılcımı** | Mermi: küçük beyaz-mavi yıldız. Alan: yerde **ince parlak mavi çember** + içinde **yumuşak, dönen beyaz ışık**. Patlama: **pembe-eflatun ve beyaz yıldız patlaması**, sivri ışınlar çemberi doldurur. | Küçük Küre → Yer: ince mavi çember + dönen beyaz ışık dokusu → Patlama: pembe-beyaz yıldız sprite'ı (çember boyunda) |
 | **V Son Kıvılcım** | Şarj: asada **beyaz halka** + yol boyunca **ince altın hedef çizgisi**, sonra ince gökkuşağı çizgiler. Ateş: **çok kalın ışın — beyaz çekirdek, bir kenarı sarı-turuncu, diğer kenarı camgöbeği**. Hızla söner, yerde hafif parıltı kalır. | Şarjda: asa ucunda büyüyen Küre + ince altın Işın (uyarı) → kalın Işın (beyaz çekirdek + iki renkli kenar dokusu), 0,4 sn'de genişleyip daralır → Yer: hafif iz |
 
-## Güneş Muhafızı (Güneş Muhafızı, 0089) — altın / turuncu / mavi
+## Güneş Muhafızı (Leona, 0089) — altın / turuncu / mavi
 
 | Yetenek | Videoda | Bizde yapılacak |
 |---|---|---|
@@ -47,7 +47,7 @@ Genel gözlemler:
 | **C Zirve Kılıcı** | **İnce altın kılıç çizgisi** uçar, hedefte flaş, atılırken altın parıltı. | İnce altın Işın parçası (uçan kılıç) + İz → çarpmada altın Patlama |
 | **V Güneş Patlaması** | Gökten **geniş altın-beyaz ışık sütunu**, çarpmada yerde **mavi-mor şok halkası**, sonra soluk mavi daire (yavaşlatma alanı). | Uyarı Yer (altın halka) → Sütun (geniş, altın-beyaz) + Yer şok halkası (mavi-mor, dışa genişler) → soluk mavi Yer |
 
-## Gece Avcısı (Gece Avcısı, 0067) — koyu mor / kırmızı / beyaz
+## Gece Avcısı (Vayne, 0067) — koyu mor / kırmızı / beyaz
 
 | Yetenek | Videoda | Bizde yapılacak |
 |---|---|---|
@@ -55,7 +55,7 @@ Genel gözlemler:
 | **C Kınama** | **Kırmızı-kızıl ok**, kızıl iz; çarpmada beyaz yıldız flaşı; duvara çivilenince **dikey beyaz diken** + hedefin altında pembe-mor halka. | Kızıl ince Işın parçası (ok) + kızıl İz → beyaz Patlama → duvarda dikey beyaz şerit + Yer pembe halka |
 | **V Son Saat** | Etrafında **koyu mor aura, kanat gibi gölge**. | Kahramanın arkasında yarı saydam mor kanat dokusu (Duvar, iki parça) + mor hale |
 
-## Kral Muhafızı (Kral Muhafızı, 0086) — altın / mavi
+## Kral Muhafızı (Garen, 0086) — altın / mavi
 
 | Yetenek | Videoda | Bizde yapılacak |
 |---|---|---|
@@ -63,7 +63,7 @@ Genel gözlemler:
 | **C Yargı** | Etrafında dönen **altın-turuncu hilal** (kılıç savurma izi). | Kahramanın etrafında dönen yatay hilal dokusu (Yer'in dikey açılı hâli), 2 tur/sn |
 | **V Kralın Adaleti** | Gökten **dev altın kılıç ışığı**, yerde **altın çatlaklar** dışa yayılır. | Sütun (kılıç biçimli doku) + Yer: altın çatlak dokusu (büyüyüp solar) |
 
-## Rüzgar Kılıcı (Rüzgar Kılıcı, 0157) — beyaz / camgöbeği / altın
+## Rüzgar Kılıcı (Yasuo, 0157) — beyaz / camgöbeği / altın
 
 | Yetenek | Videoda | Bizde yapılacak |
 |---|---|---|
@@ -71,7 +71,7 @@ Genel gözlemler:
 | **X Rüzgar Duvarı** | **Uzun, kıvrık, saydam beyaz-camgöbeği rüzgar perdesi**, altında **altın çizgi**, içinde akan çizgiler. | Duvar (kıvrık şerit, akan rüzgar dokusu, yarı saydam) + altta altın Işın çizgisi |
 | **V Son Nefes** | Havadaki hedeflerin etrafında **mavi-beyaz rüzgar baloncukları**, sonra çok sayıda kesik. | Hedef başına saydam Küre (rüzgar) + çapraz beyaz Işın kesikleri (hızlı, çoklu) |
 
-## Kaşif (Kaşif, 0081) — altın / camgöbeği / mor
+## Kaşif (Ezreal, 0081) — altın / camgöbeği / mor
 
 | Yetenek | Videoda | Bizde yapılacak |
 |---|---|---|
@@ -79,7 +79,7 @@ Genel gözlemler:
 | **X Büyü Akışı** | Altın küre; işaretli hedefin etrafında **sarı-yeşil halka**. | Altın Küre → hedefte Yer halka (sarı-yeşil, süre boyunca) |
 | **V Gizemli Ok** | **Dev altın hilal dalga**, arkasında altın kıvılcımlar. | Geniş hilal dokulu Duvar (yatay, harekete dik) + altın parçacık izi |
 
-**İncelenmedi:** Güneş Muhafızı Q, Rüzgar Kılıcı E, Kaşif E, Gece Avcısı W (pasif) — basit efektler, motor hazır olunca bakılabilir.
+**İncelenmedi:** Leona Q, Yasuo E, Ezreal E, Vayne W (pasif) — basit efektler, motor hazır olunca bakılabilir.
 
 ## Parti 8 — Buz Okçusu, Alev Lordu, Derin Dalgıç
 

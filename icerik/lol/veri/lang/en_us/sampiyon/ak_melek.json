@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.ak_melek": "Radiant Angel",
+	"sampiyonlar.sampiyon.ak_melek": "Kayle",
 	"sampiyonlar.sampiyon.ak_melek.rol": "Mage · Fighter (Mid · Top)",
-	"sampiyonlar.sampiyon.ak_melek.yetenek.0": "Skyforged Blade",
-	"sampiyonlar.sampiyon.ak_melek.yetenek.1": "Grace Wings",
-	"sampiyonlar.sampiyon.ak_melek.yetenek.2": "Sacred Cinders",
-	"sampiyonlar.sampiyon.ak_melek.yetenek.3": "Sanctuary of Blades",
+	"sampiyonlar.sampiyon.ak_melek.yetenek.0": "Radiant Blast",
+	"sampiyonlar.sampiyon.ak_melek.yetenek.1": "Celestial Blessing",
+	"sampiyonlar.sampiyon.ak_melek.yetenek.2": "Starfire Spellblade",
+	"sampiyonlar.sampiyon.ak_melek.yetenek.3": "Divine Judgment",
 	"sampiyonlar.sampiyon.ak_melek.yetenek.0.aciklama": "Fire a sword of light ahead: it bursts on the first enemy hit and every enemy in the burst takes 60-180 (+60%% bonus AD +50%% AP) magic, is slowed by 25-45%% for 2 s and loses 15%% armor and magic resist for 4 s. (10-8 s)",
 	"sampiyonlar.sampiyon.ak_melek.yetenek.1.aciklama": "Heal the ally under your crosshair (or the lowest-health ally nearby) and yourself for 55-155 (+25%% AP); both of you gain 24-40%% (+8%% per 100 AP) move speed for 2 s. (15 s)",
 	"sampiyonlar.sampiyon.ak_melek.yetenek.2.aciklama": "Your attacks deal 15-35 (+10%% bonus AD +20%% AP) bonus magic. Active: your next attack within 6 s deals 8-10%% (+1.5%% per 100 AP) of the target's missing health as magic damage (max 400 to monsters); before level 6 it has 525 range. (8-6 s)",
 	"sampiyonlar.sampiyon.ak_melek.yetenek.3.aciklama": "Make the ally under your crosshair (or yourself) invulnerable for 2.5 s; then swords rain down around them: 200-400 (+100%% bonus AD +70%% AP) magic. (140-80 s)",
-	"sampiyonlar.sampiyon.ak_melek.pasif": "Rising Fervor",
+	"sampiyonlar.sampiyon.ak_melek.pasif": "Divine Ascent",
 	"sampiyonlar.sampiyon.ak_melek.pasif.aciklama": "Each attack grants a 5 s Zeal stack (max 5): 6%% attack speed per stack, 10%% move speed at 5 stacks. Level 6: 525 range (ranged attacks). Level 11: at 5 stacks your attacks send a flame wave forward for 20-41 (+10%% bonus AD +25%% AP) magic damage. Level 16: 625 range and Zeal is always full."
 }

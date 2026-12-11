@@ -34,4 +34,13 @@ public class MouseHandlerMixin {
 			ci.cancel();
 		}
 	}
+
+	@Inject(method = "onButton", at = @At("HEAD"), cancellable = true)
+	private void sampiyonlar$tabTik(long pencere, net.minecraft.client.input.MouseButtonInfo tus, int eylem, CallbackInfo ci) {
+		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+		if (eylem == 1 && pencere != 0L && pencere == mc.getWindow().handle()
+				&& com.kuzencraft.sampiyonlar.client.TabEkrani.tik(mc, tus.button())) {
+			ci.cancel();
+		}
+	}
 }

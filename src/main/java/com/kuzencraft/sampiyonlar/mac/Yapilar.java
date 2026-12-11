@@ -236,6 +236,7 @@ public final class Yapilar {
 				VadiYapisi y = dogur(server, b.nokta(), b.canOrani());
 				if (y != null) Takimlar.duyurGoreli(server, y.takim(), dost -> Component.translatable(dost ? "sampiyonlar.yapi.dogdu.dost" : "sampiyonlar.yapi.dogdu.rakip",
 						Component.translatable("sampiyonlar.yapi." + y.tur().id)).withStyle(dost ? ChatFormatting.BLUE : ChatFormatting.RED));
+				if (y != null && y.tur() == VadiYapisi.Tur.INHIBITOR) Duyurular.spiker(server, y.takim(), "inhib_dogdu");
 			}
 		}
 	}
@@ -282,7 +283,7 @@ public final class Yapilar {
 		Takimlar.duyurGoreli(server, y.takim(), dost -> Component.translatable(dost ? "sampiyonlar.yapi.yikildi.dost" : "sampiyonlar.yapi.yikildi.rakip",
 				Component.translatable("sampiyonlar.yapi." + y.tur().id), yer)
 				.withStyle(dost ? ChatFormatting.RED : ChatFormatting.GOLD, ChatFormatting.BOLD));
-		Duyurular.yapi(server, rakip, olduren, y.tur().id);
+		Duyurular.yapi(server, rakip, olduren, y.tur().id, !ilkKuleYikildi && y.tur() != VadiYapisi.Tur.INHIBITOR);
 		VadiNoktalari.YapiNoktasi n = new VadiNoktalari.YapiNoktasi(y.takim(), y.koridor, y.tur().id, y.getX(), y.getZ());
 		if (y.tur() == VadiYapisi.Tur.INHIBITOR) {
 			JsonObject i = v.getAsJsonObject("inhibitor");
@@ -297,6 +298,9 @@ public final class Yapilar {
 		for (ServerPlayer p : Mac.katilimcilar(server)) {
 			if (rakip.equals(Takimlar.takimi(p))) altinVer(p, kuresel);
 		}
+		if (olduren != null) RolGorevi.yapiPuan(olduren);
+		String hedefTur = HedefOdulu.yapiTuru(y.tur());
+		if (hedefTur != null) HedefOdulu.odulVer(server, rakip, hedefTur);
 		if (!ilkKuleYikildi) {
 			ilkKuleYikildi = true;
 			double r = LolVeri.blok(v.get("yerelAltinMenzili").getAsDouble());

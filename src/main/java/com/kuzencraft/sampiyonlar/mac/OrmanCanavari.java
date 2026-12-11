@@ -143,8 +143,19 @@ public class OrmanCanavari extends PathfinderMob implements LolBirimi {
 		if (hedef == null || !uygun(hedef)) hedef = p;
 	}
 
-	private double tasma() {
+	/** Tasma yarıçapı (blok; json {@code orman.tasma}). Sabır çubuğu ve çekme sınırı halkası da bunu gösterir (A9). */
+	public double tasma() {
 		return LolVeri.blok(LolVeri.orman().get("tasma").getAsDouble());
+	}
+
+	/** Kampındaki yeri (geri döndüğü nokta). */
+	public Vec3 ev() {
+		return ev;
+	}
+
+	/** Kampına yatay uzaklığı (blok); tasmayı aşınca hedefini bırakıp döner. */
+	public double evdenUzak() {
+		return Math.sqrt(Math.pow(getX() - ev.x, 2) + Math.pow(getZ() - ev.z, 2));
 	}
 
 	private static boolean uygun(ServerPlayer p) {

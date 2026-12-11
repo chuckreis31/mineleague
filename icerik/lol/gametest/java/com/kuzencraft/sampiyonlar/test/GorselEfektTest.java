@@ -131,6 +131,7 @@ public class GorselEfektTest extends TestTabani {
 			parti12Gorselleri(context);
 			parti15Gorselleri(context);
 			parti11Gorselleri(context);
+			parti22Gorselleri(context);
 			skinVeElGorselleri(context);
 			epikGorselleri(context);
 
@@ -155,7 +156,9 @@ public class GorselEfektTest extends TestTabani {
 				"korsan_kralice", "minik_topcu", "cifte_tabanca",
 				"buhar_golemi", "demir_boynuz", "sis_nisancisi", "nehir_oburu",
 				"denge_bekcisi", "olumsuz_komutan", "kucuk_cekic",
-				"dort_kursun", "sacma_haydut", "kart_falcisi"}) {
+				"dort_kursun", "sacma_haydut", "kart_falcisi", "ruzgar_perisi", "mantra_bilgesi", "yeminli_mizrak",
+				"diken_bahcivan", "disli_profesor", "fener_ustasi",
+				"bosluk_avcisi", "bosluk_gezgini", "demir_mucit", "bosluk_kahini"}) {
 			hazirla(ad, 0);
 			context.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
 			c.waitTicks(4);
@@ -1351,6 +1354,35 @@ public class GorselEfektTest extends TestTabani {
 		ekran(context, "gorsel-ct-r-kiyim-f5");
 		f5(context, false);
 		c.waitTicks(50);
+		kuklaTemizle();
+	}
+
+	/** Parti 22: Hiçlik Kâhini (geçitler + dalga, haşereler F5, kehanet, pençe ışını + alan F5, Hiçlik Geçişi F5). */
+	private void parti22Gorselleri(ClientGameTestContext context) {
+		c.waitTicks(40);
+		hazirla("bosluk_kahini", 0);
+		kukla(0, 8);
+		kukla(2, 5);
+		yetenek(0);
+		c.waitTicks(4);
+		ekran(context, "gorsel-bk-q-gecit");
+		c.waitTicks(6);
+		ekran(context, "gorsel-bk-q-dalga");
+		yetenek(2);
+		c.waitTicks(10);
+		ekran(context, "gorsel-bk-e-kehanet");
+		f5(context, true);
+		yetenek(1);
+		c.waitTicks(25);
+		ekran(context, "gorsel-bk-w-haseler-f5");
+		f5(context, false);
+		hazirla("bosluk_kahini", 0);
+		f5(context, true);
+		yetenek(3);
+		c.waitTicks(20);
+		ekran(context, "gorsel-bk-r-pence-f5");
+		f5(context, false);
+		c.waitTicks(60);
 		kuklaTemizle();
 	}
 

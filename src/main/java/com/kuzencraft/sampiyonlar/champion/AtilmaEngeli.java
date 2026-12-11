@@ -10,7 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * Atılma kesme (LoL Küçük Çekiç W "atılmaları durdurur": knockdown), yere bağlama (LoL "grounded") ve hareket yeteneği kapısı
+ * Atılma kesme (LoL Poppy W "atılmaları durdurur": knockdown), yere bağlama (LoL "grounded") ve hareket yeteneği kapısı
  * (LoL: köklü ya da yere bağlı birim "movement spell" kullanamaz).
  * <p>Birimin <b>kendi</b> atılması ({@link Hareket#atil}) her tick buraya sorar ({@link #durdurulsunMu}); bir engel true
  * dönerse atılma hemen biter ({@code varinca} çalışmaz, {@link Hareket#kesilince} çalışır). Zorla yer değiştirme
@@ -27,11 +27,11 @@ import net.minecraft.world.entity.LivingEntity;
  *       harcanmaz, oyuncuya sebebi söylenir.</li>
  *   <li>Emniyet: yetenek tuşu işlenirken ({@link #kullanimda}) köklü/yere bağlı kullanıcının kendi atılması ya da
  *       ışınlanması {@link Hareket}'te başlamaz ({@link #baslatabilir}); bildirmeyi unutan şampiyon uyarı loglar.
- *       LoL'de köklüyken de çalışan yer değiştirme (ör. Kurt Avcı Q'nun normal basışı: "Kurt Avcı can only use the normal
+ *       LoL'de köklüyken de çalışan yer değiştirme (ör. Kurt Avcı Q'nun normal basışı: "Warwick can only use the normal
  *       cast") {@link #kokeRagmen} içinde başlatılır.</li>
  * </ol>
- * Yetenek tuşu dışında başlayan atılma (isabette atılma, kanal sonu, gecikmeli iş) kapıya takılmaz: wiki Lanetli Mumya "Immobilizing
- * effects will not prevent Lanetli Mumya from commencing the dash", Sancak Prensi "will still pull Sancak Prensi to Demacian Standard
+ * Yetenek tuşu dışında başlayan atılma (isabette atılma, kanal sonu, gecikmeli iş) kapıya takılmaz: wiki Amumu "Immobilizing
+ * effects will not prevent Amumu from commencing the dash", Jarvan IV "will still pull Jarvan IV to Demacian Standard
  * even if he is immobilized or grounded".
  * <p>Yeni bir atılma kesici: {@code AtilmaEngeli.ENGELLER.add(atilan -> ...)} (true = durdurdum; etkisini kendisi uygular).
  */
@@ -54,7 +54,7 @@ public final class AtilmaEngeli {
 	public static int emniyetEngeli;
 
 	/**
-	 * Atılan birim bu tick durdurulsun mu? Engeller her durumda sorulur (kendi etkilerini — hasar — uygularlar: wiki Küçük Çekiç
+	 * Atılan birim bu tick durdurulsun mu? Engeller her durumda sorulur (kendi etkilerini — hasar — uygularlar: wiki Poppy
 	 * "still trigger the aura and take the damage"); durdurulamaz birim yine de durmaz (wiki Dash: knockdown kitle kontrole
 	 * bağışık birimi durdurmaz). Kök ve yere bağlılık süren atılmayı durdurmaz (yalnız başlatmayı: {@link #hareketEngeli}).
 	 */
@@ -118,7 +118,7 @@ public final class AtilmaEngeli {
 
 	/** Yere bağlar: süre boyunca atılma/ışınlanma yeteneği kullanılamaz (süren atılma sürer). Sebat kısaltır. */
 	public static void yereBagla(LivingEntity e, int tick) {
-		if (!e.isAlive() || KitleKontrol.bagisikMi(e)) return;
+		if (!e.isAlive() || KitleKontrol.kkEngellendi(e)) return;
 		tick = KitleKontrol.sebatli(e, tick);
 		YERE_BAGLI.merge(e.getUUID(), e.level().getGameTime() + tick, Math::max);
 		if (e instanceof ServerPlayer p) p.sendOverlayMessage(Component.translatable("sampiyonlar.kk.yere_bagli"));

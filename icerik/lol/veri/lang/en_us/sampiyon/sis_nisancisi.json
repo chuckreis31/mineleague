@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.sis_nisancisi": "Mist Gunner",
+	"sampiyonlar.sampiyon.sis_nisancisi": "Senna",
 	"sampiyonlar.sampiyon.sis_nisancisi.rol": "Support · Marksman",
-	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.0": "Dusk Ray",
-	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.1": "Clinging Fog",
-	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.2": "Veil of Haze",
-	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.3": "Worldspan Ray",
+	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.0": "Piercing Darkness",
+	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.1": "Last Embrace",
+	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.2": "Curse of the Black Mist",
+	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.3": "Dawning Shadow",
 	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.0.aciklama": "After 0.4 s, fire a piercing dark beam where you look: enemies take 30-130 (+60%% bonus AD) physical and are slowed by 15%% for 1-2 s; you and allies hit heal 40-120 (+40%% bonus AD) (+35%% AP). Each of your attacks shortens the cooldown by 1 s. (15 s)",
 	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.1.aciklama": "Throw black mist: the first enemy hit takes 70-230 (+90%% bonus AD) physical; 1 s later it and nearby enemies are rooted for 1.25-2.25 s. (11 s)",
 	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.2.aciklama": "After 1 s, mist surrounds you: you are camouflaged for 6-8 s (nearby enemies reveal you), and so are allied champions entering it; camouflaged units gain 20%% move speed. Attacking reveals you briefly. (26-20 s)",
 	"sampiyonlar.sampiyon.sis_nisancisi.yetenek.3.aciklama": "After 1 s, fire a map-crossing beam: enemy champions take 250-550 (+115%% bonus AD) (+70%% AP) physical and are revealed for 3 s; you and allied champions in a wide band gain a 120-200 (+50%% AP) (+1.5 per Mist) shield for 3 s. (140-100 s)",
-	"sampiyonlar.sampiyon.sis_nisancisi.pasif": "Mist Harvest",
+	"sampiyonlar.sampiyon.sis_nisancisi.pasif": "Absolution",
 	"sampiyonlar.sampiyon.sis_nisancisi.pasif.aciklama": "Hitting an enemy champion marks it for 4 s; your next hit consumes the mark for 1-10%% of its current health as bonus physical and 1 Mist. Dead enemies leave Mist wraiths (champions always, minions sometimes); walk over them to collect. +0.75 AD per Mist, +20 range and +10%% crit every 20 Mist. Your attacks deal +20%% AD bonus physical and steal 10-20%% of the target's move speed for 0.5 s.",
 	"sampiyonlar.yuk.sis_nisancisi": "☁ %s Mist"
 }

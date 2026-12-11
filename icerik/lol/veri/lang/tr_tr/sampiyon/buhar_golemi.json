@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.buhar_golemi": "Buhar Golemi",
+	"sampiyonlar.sampiyon.buhar_golemi": "Blitzcrank",
 	"sampiyonlar.sampiyon.buhar_golemi.rol": "Destek · Tutucu",
-	"sampiyonlar.sampiyon.buhar_golemi.yetenek.0": "Piston Pençesi",
-	"sampiyonlar.sampiyon.buhar_golemi.yetenek.1": "Buhar Hücumu",
-	"sampiyonlar.sampiyon.buhar_golemi.yetenek.2": "Çekiç Yumruk",
-	"sampiyonlar.sampiyon.buhar_golemi.yetenek.3": "Galvanik Patlama",
+	"sampiyonlar.sampiyon.buhar_golemi.yetenek.0": "Roket Kancası",
+	"sampiyonlar.sampiyon.buhar_golemi.yetenek.1": "Aşırı Yük",
+	"sampiyonlar.sampiyon.buhar_golemi.yetenek.2": "Güç Yumruğu",
+	"sampiyonlar.sampiyon.buhar_golemi.yetenek.3": "Statik Alan",
 	"sampiyonlar.sampiyon.buhar_golemi.yetenek.0.aciklama": "Kanca fırlatırsın: ilk düşman 110-310 (+%%120 YG) büyü alır, önüne çekilir ve 0,65 sn sersemler. (20-16 sn)",
 	"sampiyonlar.sampiyon.buhar_golemi.yetenek.1.aciklama": "5 sn %%30-70 saldırı hızı; %%60-80 hareket hızı 2,9 sn'de %%10'a iner. Bitince 1,5 sn %%30 yavaşlarsın. (15 sn)",
 	"sampiyonlar.sampiyon.buhar_golemi.yetenek.2.aciklama": "5 sn içindeki sonraki vuruşun +%%100 SG (+%%25 YG) fiziksel verir ve hedefi 1 sn havaya kaldırır; saldırı süresi sıfırlanır. (7-5 sn)",
 	"sampiyonlar.sampiyon.buhar_golemi.yetenek.3.aciklama": "Çevrendeki düşmanlar 275-525 (+%%100 YG) büyü alır, 0,5 sn susturulur ve kalkanları kırılır. Beklemede değilken vuruşların hedefe 1 sn sonra patlayan işaret koyar: 50-150 (+%%30-50 YG) (+azami mananın %%2'si) büyü. (60-20 sn)",
-	"sampiyonlar.sampiyon.buhar_golemi.pasif": "Acil Durum Valfi",
+	"sampiyonlar.sampiyon.buhar_golemi.pasif": "Mana Bariyeri",
 	"sampiyonlar.sampiyon.buhar_golemi.pasif.aciklama": "Bir hasar canını %%30'un altına indirecekse önce azami mananın %%35'i kadar kalkan kazanırsın (10 sn). 90 sn'de bir."
 }

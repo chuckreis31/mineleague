@@ -91,6 +91,11 @@ public final class EsyaPasifleriTank {
 		SAGANAKLAR.clear();
 	}
 
+	/** Şampiyon değişti / bırakıldı: ondan kaynaklanan bekleyen Sağanak patlamalarını siler. */
+	static void oyuncuTemizle(UUID oyuncu) {
+		SAGANAKLAR.removeIf(s -> s.kaynak.equals(oyuncu));
+	}
+
 	private static boolean sampiyon(LivingEntity e) {
 		return e instanceof ServerPlayer && Hasar.statlar(e) != null || e instanceof Kukla;
 	}
@@ -305,7 +310,7 @@ public final class EsyaPasifleriTank {
 		Statlar st = Hasar.statlar(sahip);
 		if (st == null) return;
 		long simdi = sahip.level().getGameTime();
-		int sure = (int) Math.round(x.tick("sure") * (st.veri.yakin() ? 1 : x.d("uzakSureCarpani")));
+		int sure = (int) Math.round(x.tick("sure") * (st.yakin() ? 1 : x.d("uzakSureCarpani")));
 		durum(sahip).senlikBitis = simdi + sure;
 		st.geciciEkle("hareketDuz", "senlikHiz", x.d("hareketDuz"), sure, simdi);
 		sahip.level().playSound(null, sahip.getX(), sahip.getY(), sahip.getZ(), SoundEvents.NOTE_BLOCK_FLUTE.value(), SoundSource.PLAYERS, 0.8F, 1.4F);
@@ -415,7 +420,7 @@ public final class EsyaPasifleriTank {
 
 	private static void senlikAura(ServerPlayer p, Statlar st, Durum d, Pasif x, long simdi) {
 		if (simdi >= d.senlikBitis || simdi % 10 != 0) return;
-		double hiz = st.veri.yakin() ? x.d("saldiriHiziYakin") : x.d("saldiriHiziUzak");
+		double hiz = st.yakin() ? x.d("saldiriHiziYakin") : x.d("saldiriHiziUzak");
 		int sure = x.tick("auraSure") + 10; // sonraki tazelemeye dek sürsün
 		for (LivingEntity e : KitleKontrol.alandakiDostlar(p, p.position(), LolVeri.blok(x.d("yaricap")), 4)) {
 			Statlar es = Hasar.statlar(e);

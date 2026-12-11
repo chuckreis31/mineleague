@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.mantra_bilgesi": "Karma",
+	"sampiyonlar.sampiyon.mantra_bilgesi.pasif": "Gathering Fire",
+	"sampiyonlar.sampiyon.mantra_bilgesi.pasif.aciklama": "Each enemy champion hit by your damaging abilities reduces the cooldown of Word of Power by 4 s.",
+	"sampiyonlar.sampiyon.mantra_bilgesi.rol": "Support · Enchanter",
+	"sampiyonlar.sampiyon.mantra_bilgesi.yetenek.0": "Inner Flame",
+	"sampiyonlar.sampiyon.mantra_bilgesi.yetenek.0.aciklama": "Throw a flame orb that explodes on the first enemy hit: 60-260 (+70%% AP) magic around it and a 40%% slow for 1.5 s. Empowered: +40-220 (+30%% AP) damage; where the orb stops it leaves a field that slows by 50%% for 1.5 s and then bursts for 40-310 (+50%% AP) magic. (9-5 s)",
+	"sampiyonlar.sampiyon.mantra_bilgesi.yetenek.1": "Focused Resolve",
+	"sampiyonlar.sampiyon.mantra_bilgesi.yetenek.1.aciklama": "Deal 40-140 (+45%% AP) magic to an enemy and tether them for 2 s. If the tether holds (they do not get too far), deal the damage again and root for 1.6-2 s. Empowered: root +0.5-1.25 s; at the start and when the tether holds you heal for 17%% (+1%% per 100 AP) of your missing health. (12 s)",
+	"sampiyonlar.sampiyon.mantra_bilgesi.yetenek.2": "Inspire",
+	"sampiyonlar.sampiyon.mantra_bilgesi.yetenek.2.aciklama": "Shield an ally or yourself for 80-280 (+60%% AP) for 2.5 s and grant 40%% movement speed for 2 s. Empowered: shield +45-165 (+45%% AP); allied champions around the target also get a 45-165 (+45%% AP) shield and 15%% speed. (10-8 s)",
+	"sampiyonlar.sampiyon.mantra_bilgesi.yetenek.3": "Mantra",
+	"sampiyonlar.sampiyon.mantra_bilgesi.yetenek.3.aciklama": "Your next basic ability within 8 s is empowered. Available at level 1, ranks up at 1/6/11/16. (40-34 s)"
+}

@@ -64,7 +64,17 @@
         "kasa": "vault",
         "kapi": "gate",
         "kose1": "from",
-        "kose2": "to"
+        "kose2": "to",
+        "antrenman": "practice",
+        "tazele": "refill",
+        "altin": "gold",
+        "seviye": "level",
+        "minyon": "minions",
+        "kule": "turrets",
+        "sure": "time",
+        "miktar": "amount",
+        "deger": "value",
+        "saniye": "seconds"
       },
       "yollar": {
         "sampiyon takim cik": "none"
@@ -98,6 +108,7 @@
     "vadi baslat",
     "vadi baslat hemen",
     "vadi bitir [mavi|kirmizi]",
+    "vadi harita [kimlik]",
     "vadi kur onay",
     "vadi kur ozgun onay",
     "vadi onar",
@@ -119,6 +130,15 @@
     "sampiyon sifirla",
     "sampiyon ayar",
     "sampiyon ayar yenile",
+    "sampiyon antrenman",
+    "sampiyon antrenman sifirla",
+    "sampiyon antrenman tazele",
+    "sampiyon antrenman altin [miktar]",
+    "sampiyon antrenman seviye <deger>",
+    "sampiyon antrenman kukla dusman|dost|temizle",
+    "sampiyon antrenman minyon ac|kapat",
+    "sampiyon antrenman kule ac|kapat",
+    "sampiyon antrenman sure <saniye>",
     "mineleague veri sunucu ac|kapat"
   ]
 }

@@ -70,7 +70,7 @@ public final class VurusHissi implements HudElement {
 					mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_ATTACK_CRIT, 1.0F, 0.7F));
 				}
 			}
-			case VurusPayload.MENZIL_DISI -> mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_ATTACK_NODAMAGE, 0.9F, 0.9F));
+			case VurusPayload.MENZIL_DISI -> mc.getSoundManager().play(SimpleSoundInstance.forUI(com.kuzencraft.sampiyonlar.mac.ModSesleri.MENZIL_DISI, 1.0F, 0.8F));
 			case VurusPayload.KORUNUYOR -> mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.SHIELD_BLOCK.value(), 0.8F, 0.6F));
 			default -> {}
 		}
@@ -132,6 +132,10 @@ public final class VurusHissi implements HudElement {
 	 * Duvarın arkasındaki diğer canlılar seçilmez.
 	 */
 	public static LivingEntity nisandaki(LocalPlayer p, double menzil) {
+		return nisandaki(p, menzil, false);
+	}
+
+	public static LivingEntity nisandaki(LocalPlayer p, double menzil, boolean yalnizSampiyon) {
 		Vec3 goz = p.getEyePosition(), bakis = p.getLookAngle(), son = goz.add(bakis.scale(menzil));
 		BlockHitResult blok = p.level().clip(new ClipContext(goz, son, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
 		boolean blokVar = blok.getType() == HitResult.Type.BLOCK;
@@ -140,7 +144,8 @@ public final class VurusHissi implements HudElement {
 		double enIyi = Double.MAX_VALUE;
 		AABB alan = p.getBoundingBox().expandTowards(bakis.scale(menzil)).inflate(3);
 		for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, alan,
-				x -> x != p && x.isAlive() && !x.isSpectator() && !p.isAlliedTo(x))) {
+				x -> x != p && x.isAlive() && !x.isSpectator() && !p.isAlliedTo(x)
+						&& (!yalnizSampiyon || SampiyonlarClient.istemciSampiyonMu(x)))) {
 			AABB k = e.getBoundingBox();
 			boolean yapi = e instanceof Yapi;
 			double uz;
@@ -163,10 +168,16 @@ public final class VurusHissi implements HudElement {
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, DeltaTracker delta) {
-		int sonuc = gosterilen;
-		if (sonuc < 0) return;
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return;
+		int cx = g.guiWidth() / 2, cy = g.guiHeight() / 2;
+		if (SampiyonlarClient.yalnizSampiyonEtkin() && mc.gui.screen() == null && !mc.player.isSpectator()) {
+			// Yalnız şampiyonları hedefle açık: nişangâh çevresinde ince altın/kırmızı çerçeve
+			g.outline(cx - 7, cy - 7, 15, 15, 0xE0FF9830);
+			g.outline(cx - 8, cy - 8, 17, 17, 0xA0FF4030);
+		}
+		int sonuc = gosterilen;
+		if (sonuc < 0) return;
 		boolean bos = sonuc == VurusPayload.MENZIL_DISI || sonuc == VurusPayload.KORUNUYOR;
 		long gecen = Util.getMillis() - zaman;
 		long sure = bos ? BOS_MS : ISABET_MS;
@@ -177,7 +188,6 @@ public final class VurusHissi implements HudElement {
 		float t = gecen / (float) sure;
 		float alfa = bos ? (t < 0.6F ? 1 : 1 - (t - 0.6F) / 0.4F) : 1 - t * t;
 		int a = Math.max(0, Math.min(255, (int) (alfa * 255))) << 24;
-		int cx = g.guiWidth() / 2, cy = g.guiHeight() / 2;
 		switch (sonuc) {
 			case VurusPayload.ISABET -> isaret(g, cx, cy, 3 + t * 2, 4, a | 0xFFFFFF);
 			case VurusPayload.KRITIK -> isaret(g, cx, cy, 3 + t * 3, 6, a | 0xFFC83C);

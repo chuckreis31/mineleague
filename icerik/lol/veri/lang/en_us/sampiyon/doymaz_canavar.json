@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.yuk.doymaz_canavar": "✦ %s Single Gulp",
-	"sampiyonlar.sampiyon.doymaz_canavar": "Insatiable",
+	"sampiyonlar.yuk.doymaz_canavar": "✦ %s Feast",
+	"sampiyonlar.sampiyon.doymaz_canavar": "Cho'Gath",
 	"sampiyonlar.sampiyon.doymaz_canavar.rol": "Tank · Mage",
-	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.0": "Bursting Earth",
-	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.1": "Hungry Howl",
-	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.2": "Quill Volley",
-	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.3": "Single Gulp",
+	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.0": "Rupture",
+	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.1": "Feral Scream",
+	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.2": "Vorpal Spikes",
+	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.3": "Feast",
 	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.0.aciklama": "The ground where you look ruptures after 0.6 s: enemies inside take 80-300 (+100%% AP) magic, are knocked up for 1 s, then slowed by 60%% for 1.5 s. (6 s)",
 	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.1.aciklama": "After half a second, scream in a 60-degree cone ahead: 80-280 (+70%% AP) magic and a 1.6-2 s silence. (11-9 s)",
 	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.2.aciklama": "Your next 3 attacks within 6 s shoot spikes along a line ahead: 30-110 (+30%% AP) + 2.5-3.9%% of the target's max health (+0.5%% per Single Gulp stack) magic and a 30-50%% slow decaying over 1.5 s. (8-4 s)",
 	"sampiyonlar.sampiyon.doymaz_canavar.yetenek.3.aciklama": "Devour a nearby enemy: 300-650 (+50%% AP, +10%% of your bonus health) true damage to champions, 1200 to others. If it dies you gain a permanent stack: +80-160 health, you grow and your range increases (at most 6 from minions/monsters). (80-60 s)",
-	"sampiyonlar.sampiyon.doymaz_canavar.pasif": "Bottomless Gut",
+	"sampiyonlar.sampiyon.doymaz_canavar.pasif": "Carnivore",
 	"sampiyonlar.sampiyon.doymaz_canavar.pasif.aciklama": "Killing an enemy restores 18-52 health and 4.7-9.5 mana (grows with level)."
 }

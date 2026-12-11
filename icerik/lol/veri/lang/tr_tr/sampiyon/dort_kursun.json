@@ -1,16 +1,16 @@
 {
-	"sampiyonlar.mesaj.dort_kursun.tuzak_yok": "Sahne Kapanı: tuzak yok (sonraki %s sn)",
-	"sampiyonlar.sampiyon.dort_kursun": "Dört Kurşun",
-	"sampiyonlar.sampiyon.dort_kursun.pasif": "Kusursuz Dörtlü",
+	"sampiyonlar.mesaj.dort_kursun.tuzak_yok": "Esaret Çiçeği: tuzak yok (sonraki %s sn)",
+	"sampiyonlar.sampiyon.dort_kursun": "Jhin",
+	"sampiyonlar.sampiyon.dort_kursun.pasif": "Suflör",
 	"sampiyonlar.sampiyon.dort_kursun.pasif.aciklama": "Silahında 4 kurşun var; hepsi bitince 2,5 sn doldurursun (bu sırada normal vuruş yok), 10 sn vuruş yapmazsan da dolar. 4. kurşun her zaman kritik vurur ve hedefin eksik canının %%15-25'i kadar ek fiziksel verir. Saldırı hızın yalnız seviyeyle artar: SG'n %%4-44 (seviyeye göre) artar, her %%1 kritik şansı +%%0,35, her %%1 bonus saldırı hızı +%%0,3 ekler. Kritik vurunca 2 sn %%14 hız.",
 	"sampiyonlar.sampiyon.dort_kursun.rol": "Nişancı · Topçu",
-	"sampiyonlar.sampiyon.dort_kursun.yetenek.0": "Zıplayan Fişek",
+	"sampiyonlar.sampiyon.dort_kursun.yetenek.0": "İlham Ateşi",
 	"sampiyonlar.sampiyon.dort_kursun.yetenek.0.aciklama": "Nişangahtaki düşmana fişek atarsın; en çok 3 kez yakındaki başka düşmana seker: her birine 44-144 (+%%44-74 SG) (+%%60 YG) fiziksel. Vurulup ölen her hedef sonraki sekmeleri %%35 güçlendirir. (7-5 sn)",
-	"sampiyonlar.sampiyon.dort_kursun.yetenek.1": "Uzak Hüküm",
+	"sampiyonlar.sampiyon.dort_kursun.yetenek.1": "Trajedi",
 	"sampiyonlar.sampiyon.dort_kursun.yetenek.1.aciklama": "0,75 sn nişan alıp çok uzun bir çizgi atarsın: yoldakilere 70-210 (+%%50 SG) fiziksel (minyonlara %%75), ilk şampiyonda durur. Son 4 sn'de senden ya da dostundan hasar yemiş (ya da tuzağa basmış) şampiyon 1,25-2,25 sn köklenir. (12 sn)",
-	"sampiyonlar.sampiyon.dort_kursun.yetenek.2": "Sahne Kapanı",
+	"sampiyonlar.sampiyon.dort_kursun.yetenek.2": "Esaret Çiçeği",
 	"sampiyonlar.sampiyon.dort_kursun.yetenek.2.aciklama": "Nişan yerine görünmez bir çiçek tuzağı kurarsın (2 yük, yük 24-14 sn). Basan düşmanın çevresindekiler 2 sn %%35 yavaşlar ve açığa çıkar, sonra tuzak patlar: 20-260 (+%%120 SG) (+%%100 YG) büyü. Rakip şampiyonu öldürünce yerinde bedava tuzak açar. (2 sn)",
-	"sampiyonlar.sampiyon.dort_kursun.yetenek.3": "Büyük Final",
+	"sampiyonlar.sampiyon.dort_kursun.yetenek.3": "Son Perde",
 	"sampiyonlar.sampiyon.dort_kursun.yetenek.3.aciklama": "10 sn yerinde durup silahını kurarsın; tekrar basınca baktığın yöne (ilk yönün ±30°'si) dev kurşun atarsın, en çok 4 kez. Her kurşun ilk şampiyonda durur: 64-192 (+%%25 SG), hedefin eksik canına göre 4 katına kadar; 4. kurşun iki kat. %%80 yavaşlatır, 2 sn açığa çıkarır. Bekleme kanal bitince başlar. (120-90 sn)",
 	"sampiyonlar.yuk.dort_kursun": "• %s kurşun"
 }

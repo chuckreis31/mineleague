@@ -29,7 +29,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Kara Melek (Kara Melek esinli): kırık kanatlı, düşmanlarını gölge zincirlerle bağlayan, dostlarını kara bir kalkanla koruyan
+ * Kara Melek (Morgana esinli): kırık kanatlı, düşmanlarını gölge zincirlerle bağlayan, dostlarını kara bir kalkanla koruyan
  * düşmüş melek.
  * <ul>
  *   <li>Pasif – Ruh Emme: şampiyonlara ve büyük canavarlara verdiği yetenek hasarının %18'i kadar iyileşir; her seferinde
@@ -47,7 +47,7 @@ import net.minecraft.world.phys.Vec3;
 @StilAraligi(2300)
 public class KaraMelek extends Champion {
 	// Görsel stiller (2300-2399; çizimleri istemcide client/efekt/stil/KaraMelekEfektleri)
-	// Kara Melek (Kara Melek esinli; gece moru, ruh yeşili)
+	// Kara Melek (Morgana esinli; gece moru, ruh yeşili)
 	public static final int STIL_KR_BAG = 2301;         // Karanlık Bağ: zincirli mor küre (mermi)
 	public static final int STIL_KR_KOK = 2302;         // köklenen: ayakta dönen mor zincir halkaları (varlık)
 	public static final int STIL_KR_HAVUZ = 2303;       // Işkence Gölgesi: yerde kaynayan mor-siyah havuz (yer)
@@ -65,7 +65,7 @@ public class KaraMelek extends Champion {
 	public static final int BAYRAK_KANAT = 0;
 
 	public KaraMelek() {
-		super("kara_melek", "Kara Melek");
+		super("kara_melek", "Morgana");
 	}
 
 	static final class Zincir {
@@ -90,7 +90,7 @@ public class KaraMelek extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Gece Kelepçesi", "Izdırap Bataklığı", "Kuzgun Örtüsü", "Eziyet Zincirleri"};
+		return new String[] {"Karanlık Bağ", "Işkence Gölgesi", "Kara Kalkan", "Ruh Prangaları"};
 	}
 
 	@Override
@@ -100,7 +100,7 @@ public class KaraMelek extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Gölge Susuzluğu",
+		return new String[] {"Ruh Emme",
 				"Şampiyonlara ve büyük canavarlara verdiğin yetenek hasarının %18'i kadar iyileşirsin; her seferinde Işkence "
 						+ "Gölgesi'nin kalan beklemesi toplamın %5'i kadar azalır."};
 	}

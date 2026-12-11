@@ -11,6 +11,7 @@ import com.kuzencraft.sampiyonlar.mac.DukkanKurali;
 import com.kuzencraft.sampiyonlar.mac.Mac;
 import com.kuzencraft.sampiyonlar.mac.Minyon;
 import com.kuzencraft.sampiyonlar.mac.Minyonlar;
+import com.kuzencraft.sampiyonlar.mac.UsKorumasi;
 import com.kuzencraft.sampiyonlar.mac.VadiNoktalari;
 import com.kuzencraft.sampiyonlar.network.ModNetworking;
 import com.kuzencraft.sampiyonlar.stat.EsyaPasifleri;
@@ -60,6 +61,7 @@ public class EsyaTankTest extends TestTabani {
 			dunyaHazirla(dunya);
 			Minyonlar.dalgalarKapali = true;
 			Dukkan.pasifAltinKapali = true;
+			UsKorumasi.kapali = true;
 			s.runOnServer(sv -> {
 				VadiNoktalari n = new VadiNoktalari();
 				n.mavi = new VadiNoktalari.Us(0.5, -60, 0.5, -45);
@@ -96,6 +98,7 @@ public class EsyaTankTest extends TestTabani {
 			temizle();
 			Minyonlar.dalgalarKapali = false;
 			Dukkan.pasifAltinKapali = false;
+			UsKorumasi.kapali = false;
 			s.runCommand("execute as @p run vadi ayril");
 			s.runCommand("gamemode creative @p");
 		}

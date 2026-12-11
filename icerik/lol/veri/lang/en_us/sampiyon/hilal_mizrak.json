@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.hilal_mizrak": "Crescent Spear",
+	"sampiyonlar.sampiyon.hilal_mizrak": "Xin Zhao",
 	"sampiyonlar.sampiyon.hilal_mizrak.rol": "Jungle · Fighter · Diver",
-	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.0": "Moonrise Combo",
-	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.1": "Fourfold Lunge",
-	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.2": "Banner Leap",
-	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.3": "Lunar Ring",
+	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.0": "Three Talon Strike",
+	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.1": "Wind Becomes Lightning",
+	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.2": "Audacious Charge",
+	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.3": "Crescent Guard",
 	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.0.aciklama": "Your next 3 attacks deal +15-75 (+45%% bonus AD) physical damage; each one shortens your other cooldowns by 1 s. The 3rd attack knocks the target up for 0.75 s. (7-5 s)",
 	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.1.aciklama": "Slash 4 times in front of you (30-70 +30%% AD total), then thrust your spear: 50-190 (+90%% AD) (+65%% AP) physical and a 50%% slow for 1.5 s. The farthest champion hit is Marked for Duel. (12-8 s)",
 	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.2.aciklama": "Charge at the enemy under your crosshair (from much farther if it is Marked for Duel): enemies around take 50-150 (+120%% AP) magic damage and are slowed by 30%% for 0.5 s. Gain 38-70%% attack speed for 5 s. (11 s)",
 	"sampiyonlar.sampiyon.hilal_mizrak.yetenek.3.aciklama": "Sweep your spear around you: 75-275 (+100%% bonus AD) (+110%% AP) + 15%% of their current health as physical damage. Enemies not Marked for Duel are knocked back and stunned for 0.75 s. For 4 s you take no damage from champions outside the circle. (120-100 s)",
-	"sampiyonlar.sampiyon.hilal_mizrak.pasif": "Spear Rhythm",
+	"sampiyonlar.sampiyon.hilal_mizrak.pasif": "Determination",
 	"sampiyonlar.sampiyon.hilal_mizrak.pasif.aciklama": "Every 3rd attack deals 15-60%% AD (+5-20%% AP) bonus physical damage and heals you for 2-5%% of your max health (+40-70%% AP). The last champion you hit with an attack or Banner Leap is Marked for Duel for 3 s."
 }

@@ -119,6 +119,11 @@ public final class Sesler {
 		kisisel(p, BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ses), kaynak, duzey, perde);
 	}
 
+	/** Yalnız bu oyuncunun duyduğu arayüz sesi ({@link ModSesleri}; "Arayüz" ses kaydırıcısıyla kısılır). */
+	public static void arayuz(ServerPlayer p, SoundEvent ses, float duzey, float perde) {
+		kisisel(p, ses, SoundSource.UI, duzey, perde);
+	}
+
 	// --- Minyon sesleri ----------------------------------------------------------------------------------------
 
 	/** json'daki minyon sesinin ("vurus", "atis", "aci", "olum") düzeyi. */

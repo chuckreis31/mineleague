@@ -367,15 +367,17 @@ public class BuyuTest extends TestTabani {
 				float h0 = f.getHealth();
 				f.heal(100);
 				double iyilesen = f.getHealth() - h0;
+				double cikisOnce = Hasar.sonMiktar(f, p, 100, Hasar.Tur.FIZIKSEL);
 				SihirdarBuyuleri.bitkinlikUygula(p, f);
-				double cikis = Hasar.sonMiktar(f, p, 100, Hasar.Tur.GERCEK);
-				double[] r = {fs.bonus("iyilesmeAzaltma"), iyilesen, fs.bonus("hasarCikisAzaltma"), cikis};
+				double cikis = Hasar.sonMiktar(f, p, 100, Hasar.Tur.FIZIKSEL);
+				double gercek = Hasar.sonMiktar(f, p, 100, Hasar.Tur.GERCEK);
+				double[] r = {fs.bonus("iyilesmeAzaltma"), iyilesen, fs.bonus("hasarCikisAzaltma"), cikis / cikisOnce, gercek};
 				AbilityManager.sampiyonSec(f, null);
 				kadroya(f, null);
 				return r;
 			});
 			kontrol("tutusturma: %40 iyilesme azaltma (100 → 60)", sahte[1], Math.abs(sahte[0] - 0.4) < 0.001 && Math.abs(sahte[1] - 60) < 0.5);
-			kontrol("bitkinlik: verdigi hasar %35 az (100 → 65)", sahte[3], Math.abs(sahte[2] - 0.35) < 0.001 && Math.abs(sahte[3] - 65) < 0.01);
+			kontrol("bitkinlik: verdigi fiziksel hasar %35 az, gercek 100 kaldi", sahte[3], Math.abs(sahte[2] - 0.35) < 0.001 && Math.abs(sahte[3] - 0.65) < 0.01 && Math.abs(sahte[4] - 100) < 0.01);
 			double[] formul = s.computeOnServer(sv -> new double[] {SihirdarBuyuleri.tutusturmaHasari(1), SihirdarBuyuleri.tutusturmaHasari(5),
 					SihirdarBuyuleri.tutusturmaHasari(6), SihirdarBuyuleri.tutusturmaHasari(18), SihirdarBuyuleri.iyilestirmeMiktari(18),
 					SihirdarBuyuleri.bariyerMiktari(20)});

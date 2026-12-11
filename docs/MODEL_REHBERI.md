@@ -247,6 +247,23 @@ k.goster("ikinci_bicim", Sinif.BAYRAK_BICIM);         // bayrak açıkken görü
   (biri gizlerse gizli): Küçük Çekiç'te klip %13'ten fırlatmaya kadar, bayrak kalkan yerde kaldıkça.
 - Önizleme: model bayrak kullanıyorsa ModelTest hepsini açıp çapraz ve arkadan çeker (`14-bayrak-*`, sayfada "görünüş bayrağı açık").
 
+### Form başına ayrı model (dönüşümlü şampiyon, Parti 21)
+
+Parça göstermek / gizlemek yetmiyorsa (insan ↔ puma, insan ↔ örümcek: tür değişir; çekiç ↔ top: başka silah ve klip)
+ikinci biçim bütünüyle ayrı bir tanımdır; sunucu tarafı `champion/Donusum` (`Tanim.bayrak`):
+
+```java
+m.ek(insan(), InsanParcalari::herKare);                  // ilk biçim (her zamanki gibi)
+m.bicim(VahsiCadi.BAYRAK_PUMA, "puma", b -> {             // bayrak açıkken bu kurucu: kendi türü, silahı, klipleri
+	b.tam(puma(), Puma::new).boy(1.35F).birinciSahisKolu(pumaKolu());
+	b.duzVurus(Klipler.PENCE).sirayla(Klipler.SOL_PENCE);
+});
+```
+- Doku `textures/model/<id>_<ek>.png` (`ek` null = ilk biçimin dokusu: Çekiç Mucit'in topu aynı zırhla); betik ikisini de
+  üretir (`kaydet(img, "<id>_<ek>")`). `ModelTest` / `model_onizleme.py <id>` ikinci biçimi ayrı sayfa çeker
+  (`build/model-onizleme/<id>_<ek>.png`); `ModelAltyapiTest` ikinci biçimin dokusunu da denetler.
+- Biçim değişince oynayan klip kesilir (eski modelin kemikleri yeni modelde yok); R'nin klibi değişimden önceki biçimde başlar.
+
 ## Animasyon
 
 Sunucu yalnız **tetikleyiciyi** yayınlar (`champion/ModelAnimasyon`): düz vuruş, yetenek yuvası, geri çağırma. Hangi klibin

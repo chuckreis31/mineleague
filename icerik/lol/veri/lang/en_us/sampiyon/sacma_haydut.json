@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.sacma_haydut": "Buckshot Outlaw",
-	"sampiyonlar.sampiyon.sacma_haydut.pasif": "Double Shell",
+	"sampiyonlar.sampiyon.sacma_haydut": "Graves",
+	"sampiyonlar.sampiyon.sacma_haydut.pasif": "New Destiny",
 	"sampiyonlar.sampiyon.sacma_haydut.pasif.aciklama": "Your basic attack fires a cone of 4 pellets: the first pellet to hit a target deals 70-100%% AD, further ones 23-33%% AD (25%% less to structures). On a crit it fires 6 pellets in a wider cone, each dealing 50%% more. After 2 shells you must reload (2 s, shorter with attack speed; no basic attacks meanwhile); with one shell left you also reload after 2 s without attacking. Minions hit by several pellets are knocked back.",
 	"sampiyonlar.sampiyon.sacma_haydut.rol": "Jungle · Ranged Fighter",
-	"sampiyonlar.sampiyon.sacma_haydut.yetenek.0": "Powder Trail",
+	"sampiyonlar.sampiyon.sacma_haydut.yetenek.0": "End of the Line",
 	"sampiyonlar.sampiyon.sacma_haydut.yetenek.0.aciklama": "After 0.25 s fire a powder round: 50-150 (+55%% bonus AD) physical to enemies in its path. Where it stops it explodes in a perpendicular strip 2 s later (at once if it hits a wall): 80-260 (+45-105%% bonus AD) physical. (13-6 s)",
-	"sampiyonlar.sampiyon.sacma_haydut.yetenek.1": "Soot Cloud",
+	"sampiyonlar.sampiyon.sacma_haydut.yetenek.1": "Smoke Screen",
 	"sampiyonlar.sampiyon.sacma_haydut.yetenek.1.aciklama": "Throw a soot canister where you aim: 60-260 (+60%% AP) magic and a 50%% slow for 0.5 s; smoke stays for 4 s and enemies inside can only see nearby. (26-18 s)",
-	"sampiyonlar.sampiyon.sacma_haydut.yetenek.2": "Side Slide",
+	"sampiyonlar.sampiyon.sacma_haydut.yetenek.2": "Quickdraw",
 	"sampiyonlar.sampiyon.sacma_haydut.yetenek.2.aciklama": "Dash a short distance toward where you walk (or look), reload one shell and reset your attack timer. Gain a Hardened stack for 4 s: 7-19 armor and half as much magic resist per stack (up to 8); 2 stacks if an enemy champion is ahead. Every pellet hit lowers the cooldown by 0.5 s. (16-12 s)",
-	"sampiyonlar.sampiyon.sacma_haydut.yetenek.3": "Last Shell",
+	"sampiyonlar.sampiyon.sacma_haydut.yetenek.3": "Collateral Damage",
 	"sampiyonlar.sampiyon.sacma_haydut.yetenek.3.aciklama": "After 0.25 s fire an explosive shell: 275-575 (+150%% bonus AD) physical to enemies in its path. At the first champion or at max range it explodes in a cone behind: 200-440 (+120%% bonus AD) physical. You recoil backwards. (100-60 s)",
 	"sampiyonlar.yuk.sacma_haydut": "• %s shells"
 }

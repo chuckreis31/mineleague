@@ -63,7 +63,7 @@ public class BitkiTest extends TestTabani {
 			// --- Yerler: 2 kamp → 2 iç + 4 dış patlangaç; 2 nehir yarısı x 2 bal meyvesi yeri ---
 			int[] say = s.computeOnServer(sv -> {
 				int p = 0, b = 0;
-				for (var x : VadiBitkileri.bitkiler()) if (x.tur == VadiBitkileri.Tur.PATLANGAC) p++; else b++;
+				for (var x : VadiBitkileri.bitkiler()) if (x.tur == VadiBitkileri.Tur.PATLANGAC) p++; else if (x.tur == VadiBitkileri.Tur.BAL) b++;
 				return new int[] {p, b};
 			});
 			kontrol("yerler: 6 patlangac + 4 bal meyvesi yeri", say[0] * 10 + say[1], say[0] == 6 && say[1] == 4);
@@ -91,7 +91,7 @@ public class BitkiTest extends TestTabani {
 			kontrol("ic patlangac 1:15 oncesi yok, 1:26'da 2", erken * 10 + ic, erken == 0 && ic == 2);
 			kontrol("dis patlangac 9:31'de (6 hepsi), 6:31'de yok", disErken * 10 + hepsi, disErken == 2 && hepsi == 6);
 			kontrol("bal meyvesi 6:00 oncesi yok, 6:31'de nehrin her yarisinda 1", balErken * 10 + bal, balErken == 0 && bal == 2);
-			kontrol("olgun bitkilerin bloklari dikili (6 + 2)", blok, blok == 8);
+			kontrol("olgun bitkilerin bloklari dikili (6 + 2 + 6)", blok, blok == 14);
 
 			// --- Patlangaç: patlatan ve rakip kukla savrulur ---
 			BlockPos py = s.computeOnServer(sv -> VadiBitkileri.bitkiler().stream().filter(b -> b.tur == VadiBitkileri.Tur.PATLANGAC && b.ic)

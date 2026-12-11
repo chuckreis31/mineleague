@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.yikik_kral": "Viego",
+	"sampiyonlar.sampiyon.yikik_kral.rol": "Suikastçı · Dövüşçü",
+	"sampiyonlar.sampiyon.yikik_kral.yetenek.0": "Mahvolmuş Kralın Kılıcı",
+	"sampiyonlar.sampiyon.yikik_kral.yetenek.1": "Hortlağın Dişleri",
+	"sampiyonlar.sampiyon.yikik_kral.yetenek.2": "Ecel Yolu",
+	"sampiyonlar.sampiyon.yikik_kral.yetenek.3": "Kederli Yürek",
+	"sampiyonlar.sampiyon.yikik_kral.yetenek.0.aciklama": "Kılıcını öne saplarsın (11 blok): 25-85 (+%%70 SG) fiziksel, kritik şansına göre +%%60'a kadar. Pasif: vuruşların hedefin mevcut canının %%2-6'sı kadar ek fiziksel verir; yetenekle vurduğun hedefe 4 sn içindeki ilk vuruşun ikinci kez iner: %%20 SG (+%%15 YG) fiziksel ve verdiği hasarın %%100-150'si kadar iyileşme. (5-3 sn)",
+	"sampiyonlar.sampiyon.yikik_kral.yetenek.1.aciklama": "Basılı tut: 1 sn içinde menzil ve sersemletme büyür (en çok 3 sn tutulur). Bırakınca 5 blok atılır ve sis topu atarsın (9-16 blok): ilk düşmana 80-300 (+%%100 YG) büyü ve 0,25-1,25 sn sersemletme. (8 sn)",
+	"sampiyonlar.sampiyon.yikik_kral.yetenek.2.aciklama": "Öne bir hayalet salarsın (14 blok): geçtiği yerde ve çarptığı duvarın çevresinde 8 sn sis kalır. Siste %%30-50 saldırı hızı kazanırsın; saldırmadıkça ve yetenek kullanmadıkça %%25-35 (+%%4/100 YG) hareket hızı ve kamuflaj. (14-6 sn)",
+	"sampiyonlar.sampiyon.yikik_kral.yetenek.3.aciklama": "Bedeni bırakıp seçtiğin yere ışınlanırsın (9 blok): 5 blok çevrendeki en yaralı rakip şampiyona eksik canının %%12-20'si (+%%5/100 bonus SG) fiziksel ve kısa yavaşlatma; çevredekilere %%120 SG fiziksel (kritik şansına göre +%%70'e kadar) ve itme. (120-80 sn)",
+	"sampiyonlar.sampiyon.yikik_kral.pasif": "Kralın Hükmü",
+	"sampiyonlar.sampiyon.yikik_kral.pasif.aciklama": "3 sn içinde hasar verdiğin rakip şampiyon ölünce yerinde 8 sn bir hortlak kalır. Hortlağa normal vuruşla saldırınca 1 sn onu sararsın (hedef alınamazsın), yerine geçer, iyileşir ve 10 sn o şampiyonu ele geçirirsin: onun biçimi, normal vuruşu, temel yetenekleri ve eşyaları senindir (mana harcamaz). Ulti yuvasında Kederli Yürek bedelsiz durur; kullanınca ele geçirme biter. Rakip şampiyonlara doğru %%10 hızlı koşarsın.",
+	"sampiyonlar.odunc.yikik_kral": "Ele Geçirme"
+}

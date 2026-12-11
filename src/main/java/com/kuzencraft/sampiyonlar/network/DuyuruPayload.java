@@ -10,13 +10,13 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
  * Sunucu → herkes: maç duyurusu (LoL duyurucusu gibi; {@code mac.Duyurular}). İstemci ekranın üst ortasında kısa süreli
  * büyük başlık + öldüren/ölen portreleri gösterir ve vanilla seslerden kısa bir işaret çalar ({@code client.DuyuruHud}).
  *
- * @param tur      oldurme, idam, ilk_kan, coklu, seri, kapatma, ace, yapi, epik
+ * @param tur      oldurme, idam, ilk_kan, coklu, seri, kapatma, ace, yapi, epik; spiker = başlıksız yalnız ses (ek = satır)
  * @param takim    duyurudan kazançlı çıkan takım (renk göreli: bakanın takımıysa mavi, değilse kırmızı)
  * @param olduren  öldürenin adı (yoksa boş)
  * @param oldurenSampiyon öldürenin şampiyon kimliği (portre; yoksa boş)
  * @param kurban   ölenin adı (yoksa boş)
  * @param kurbanSampiyon ölenin şampiyon kimliği (portre; yoksa boş)
- * @param sayi     çoklu öldürmede 2-5, seride seri uzunluğu, kapatmada kapatılan seri
+ * @param sayi     çoklu öldürmede 2-5, seride seri uzunluğu, kapatmada kapatılan seri, yapıda 1 = maçın ilk kulesi
  * @param ek       yapı türü kimliği (yapi) ya da epik kimliği (epik: ejder, kadim, baron)
  * @param sure     başlığın ekranda kalma süresi (tick)
  */

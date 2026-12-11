@@ -30,15 +30,27 @@ public class MinimapHud implements HudElement {
 	 * ({@link com.kuzencraft.sampiyonlar.mac.HaritaTanimi#minimapSiniri}; SR oynanabilir alana kırpık: dış koridorlar kenara
 	 * yakın, LoL minimapi gibi). Üreticinin haritası eski sınırlarda. Tanım yoksa üreticininki (hazır doku zaten çizilmez).
 	 */
-	private static final double[] URETILEN = {-75, -93, 250, 232},
-			HAZIR = java.util.Objects.requireNonNullElse(com.kuzencraft.sampiyonlar.mac.HaritaTanimi.hazir().minimapSiniri(), URETILEN);
-	/** Hazır Vadi haritasının (VadiHaritasi) kabartmalı kuşbakışı dokusu (araclar/minimap.py; yolu tanımda) ve VadiUretici'ninki (… vadi) */
-	private static final Identifier DOKU_HAZIR = Sampiyonlar.id(java.util.Objects.requireNonNullElse(
-			com.kuzencraft.sampiyonlar.mac.HaritaTanimi.hazir().minimapDoku(), "textures/gui/minimap.png"));
+	private static final double[] URETILEN = {-75, -93, 250, 232};
+
+	/** Sunucunun bildirdiği hazır haritanın tanımı ({@link MinimapPayload#harita}; "" = varsayılan, Ar-Ge 26 §2). */
+	private static com.kuzencraft.sampiyonlar.mac.HaritaTanimi hazirHarita() {
+		return com.kuzencraft.sampiyonlar.mac.HaritaTanimi.al(durum.harita().isEmpty() ? null : durum.harita());
+	}
+
+	private static double[] hazirSinir() {
+		return java.util.Objects.requireNonNullElse(hazirHarita().minimapSiniri(), URETILEN);
+	}
+
+	/** Hazır haritanın (VadiHaritasi) kabartmalı kuşbakışı dokusu (araclar/minimap.py; yolu tanımda). */
+	private static Identifier dokuHazir() {
+		return Sampiyonlar.id(java.util.Objects.requireNonNullElse(hazirHarita().minimapDoku(), "textures/gui/minimap.png"));
+	}
+
+	/** VadiUretici'nin haritasının dokusu (… vadi). */
 	private static final Identifier DOKU_URETILEN = Sampiyonlar.id("textures/gui/minimap_vadi.png");
 	private static final int MAVI = 0xFF4A9AFF, KIRMIZI = 0xFFFF4A4A, ALTIN = 0xFFFFD060, KOYU = 0xFF0A0A10;
-	/** Totem gözü: gizli totem sarı, kontrol totemi pembe-kırmızı. */
-	private static final int GIZLI_TOTEM = 0xFFFFE04A, KONTROL_TOTEM = 0xFFFF5AA0;
+	/** Totem gözü: gizli totem sarı, kontrol totemi pembe-kırmızı, uzak görüş totemi mavi. */
+	private static final int GIZLI_TOTEM = 0xFFFFE04A, KONTROL_TOTEM = 0xFFFF5AA0, UZAK_TOTEM = 0xFF4AD0FF;
 
 	/**
 	 * Orman kampları (LoL minimapi): sıradan kamp sarı nokta; Mavi Bekçi / Kızıl Dikenli altın halkalı mavi / kırmızı yuvarlak;
@@ -163,7 +175,8 @@ public class MinimapHud implements HudElement {
 					case MinimapPayload.KULE -> kule(g, px, py, renk, b.can());
 					case MinimapPayload.INHIBITOR -> inhibitor(g, px, py, renk, b.can());
 					case MinimapPayload.NEXUS -> nexus(g, px, py, renk, b.can());
-					case MinimapPayload.TOTEM -> totem(g, px, py, renk, "kontrol".equals(b.sampiyon()) ? KONTROL_TOTEM : GIZLI_TOTEM);
+					case MinimapPayload.TOTEM -> totem(g, px, py, renk, "kontrol".equals(b.sampiyon()) ? KONTROL_TOTEM
+							: "uzak".equals(b.sampiyon()) ? UZAK_TOTEM : GIZLI_TOTEM);
 					default -> {
 						if (b.ulti() == -3) continue; // ölü
 						boolean ben = b.id() == mc.player.getId();
@@ -345,7 +358,7 @@ public class MinimapHud implements HudElement {
 		g.fill(x0 - 2, y0 - 2, x0 + s + 2, y0 + s + 2, 0xFF07070A);
 		g.fill(x0 - 1, y0 - 1, x0 + s + 1, y0 + s + 1, 0xFF6E6248);
 		// Hazır Vadi haritası (VadiHaritasi) ya da modun ürettiği harita (VadiUretici); başka haritada düz zemin
-		if (doku == MinimapPayload.DOKU_INDIRILEN) g.blit(RenderPipelines.GUI_TEXTURED, DOKU_HAZIR, x0, y0, 0, 0, s, s, s, s);
+		if (doku == MinimapPayload.DOKU_INDIRILEN) g.blit(RenderPipelines.GUI_TEXTURED, dokuHazir(), x0, y0, 0, 0, s, s, s, s);
 		else if (doku == MinimapPayload.DOKU_URETILEN) g.blit(RenderPipelines.GUI_TEXTURED, DOKU_URETILEN, x0, y0, 0, 0, s, s, s, s);
 		else g.fill(x0, y0, x0 + s, y0 + s, 0xFF13261A);
 	}
@@ -403,7 +416,7 @@ public class MinimapHud implements HudElement {
 		if (durum.doku() == MinimapPayload.DOKU_INDIRILEN) { // hazır Vadi: sunucudaki Mermi.haritaMenzili ile aynı
 			var y = com.kuzencraft.sampiyonlar.mac.yerlesim.VadiAlani.yerlesim(mc.level);
 			double kx = y == null ? 0 : y.kx(), kz = y == null ? 0 : y.kz();
-			menzil = com.kuzencraft.sampiyonlar.mac.yerlesim.VadiMaskesi.yolBoyu(mc.player.getX() - kx, mc.player.getZ() - kz, duz.x, duz.z, menzil);
+			menzil = com.kuzencraft.sampiyonlar.mac.yerlesim.VadiMaskesi.yolBoyu(hazirHarita(), mc.player.getX() - kx, mc.player.getZ() - kz, duz.x, duz.z, menzil);
 		}
 		for (double t = 0; t <= menzil; t++) {
 			double x = mc.player.getX() + duz.x * t, z = mc.player.getZ() + duz.z * t;
@@ -435,7 +448,7 @@ public class MinimapHud implements HudElement {
 	 * yerleştirildiyse yerleşimin kökeniyle kaydırılır (Ar-Ge 13; dönüş yok, doku aynı yöne bakar).
 	 */
 	private static double[] alan() {
-		double[] a = durum.doku() == MinimapPayload.DOKU_INDIRILEN ? HAZIR : URETILEN;
+		double[] a = durum.doku() == MinimapPayload.DOKU_INDIRILEN ? hazirSinir() : URETILEN;
 		Minecraft mc = Minecraft.getInstance();
 		com.kuzencraft.sampiyonlar.mac.yerlesim.VadiYerlesimi y = com.kuzencraft.sampiyonlar.mac.yerlesim.VadiAlani.yerlesim(mc.level);
 		if (y == null || y.kx() == 0 && y.kz() == 0) return a;

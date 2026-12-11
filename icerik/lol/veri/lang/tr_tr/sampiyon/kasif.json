@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.kasif": "Kaşif",
+	"sampiyonlar.sampiyon.kasif": "Ezreal",
 	"sampiyonlar.sampiyon.kasif.rol": "Nişancı · Büyücü",
-	"sampiyonlar.sampiyon.kasif.yetenek.0": "Pusula Oku",
-	"sampiyonlar.sampiyon.kasif.yetenek.1": "İz Mührü",
-	"sampiyonlar.sampiyon.kasif.yetenek.2": "Harita Atlayışı",
-	"sampiyonlar.sampiyon.kasif.yetenek.3": "Sefer Dalgası",
+	"sampiyonlar.sampiyon.kasif.yetenek.0": "Gizemli Atış",
+	"sampiyonlar.sampiyon.kasif.yetenek.1": "Büyü Akışı",
+	"sampiyonlar.sampiyon.kasif.yetenek.2": "Gizemli Göç",
+	"sampiyonlar.sampiyon.kasif.yetenek.3": "Gizemli Ok",
 	"sampiyonlar.sampiyon.kasif.yetenek.0.aciklama": "Enerji mermisi: 20-120 (+%%130 SG, +%%40 YG) fiziksel. İsabet ederse tüm beklemeler 1,5 sn azalır. (5,5-4,5 sn)",
 	"sampiyonlar.sampiyon.kasif.yetenek.1.aciklama": "Yapışan küre (4 sn). Sonraki isabetin patlatır: 80-300 (+%%100 bonus SG, +%%90 YG) büyü; yetenekle patlatırsan mana geri gelir. (8 sn)",
 	"sampiyonlar.sampiyon.kasif.yetenek.2.aciklama": "8,5 blok ışınlanırsın, en yakın düşmana ok: 80-280 (+%%60 bonus SG, +%%75 YG) büyü. (26-14 sn)",
 	"sampiyonlar.sampiyon.kasif.yetenek.3.aciklama": "1 sn şarj, duvarlardan geçen küresel dalga: 350-750 (+%%100 bonus SG, +%%110 YG) büyü. (120-90 sn)",
-	"sampiyonlar.sampiyon.kasif.pasif": "Macera Kıvılcımı",
+	"sampiyonlar.sampiyon.kasif.pasif": "Yükselen Büyü",
 	"sampiyonlar.sampiyon.kasif.pasif.aciklama": "Her yetenek isabeti saldırı hızını %%10 artırır (en fazla 5 kez, 6 sn). Barın solunda görünür.",
 	"sampiyonlar.yuk.kasif": "⚡ Hız +%%%s"
 }

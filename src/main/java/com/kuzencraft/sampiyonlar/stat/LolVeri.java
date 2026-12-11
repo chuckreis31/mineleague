@@ -42,6 +42,7 @@ public final class LolVeri {
 
 	private static final Map<String, Sampiyon> SAMPIYONLAR = new HashMap<>();
 	private static int[] tpTablosu = new int[0];
+	private static int seviyeTavani;
 	private static double birimBlok = 56;
 	private static JsonObject deneyim = new JsonObject();
 	private static JsonObject minyonlar = new JsonObject();
@@ -70,6 +71,7 @@ public final class LolVeri {
 			JsonArray tp = kok.getAsJsonArray("tpTablosu");
 			tpTablosu = new int[tp.size()];
 			for (int i = 0; i < tp.size(); i++) tpTablosu[i] = tp.get(i).getAsInt();
+			seviyeTavani = kok.get("seviyeTavani").getAsInt();
 			deneyim = kok.has("deneyim") ? kok.getAsJsonObject("deneyim") : new JsonObject();
 			minyonlar = kok.has("minyonlar") ? kok.getAsJsonObject("minyonlar") : new JsonObject();
 			yapilar = kok.has("yapilar") ? kok.getAsJsonObject("yapilar") : new JsonObject();
@@ -110,10 +112,21 @@ public final class LolVeri {
 		return birim / birimBlok;
 	}
 
-	/** {@code seviye}'den bir sonrakine geçmek için gereken TP (18'de 0). */
-	public static int sonrakiTp(int seviye) {
+	/** Olağan seviye sınırı (json {@code seviyeTavani}, LoL 18; Üst rol görevi {@code mac.rolGorevi.ust.seviyeTavani} ile 20). */
+	public static int seviyeTavani() {
 		if (SAMPIYONLAR.isEmpty()) yukle();
-		return seviye >= 18 || seviye < 1 ? 0 : tpTablosu[seviye - 1];
+		return seviyeTavani;
+	}
+
+	/** {@code seviye}'den bir sonrakine geçmek için gereken TP (olağan seviye sınırında 0). */
+	public static int sonrakiTp(int seviye) {
+		return sonrakiTp(seviye, seviyeTavani());
+	}
+
+	/** {@code tavan} seviye sınırıyla bir sonraki seviye için gereken TP (Üst rol görevi tavanı 20). */
+	public static int sonrakiTp(int seviye, int tavan) {
+		if (SAMPIYONLAR.isEmpty()) yukle();
+		return seviye >= tavan || seviye < 1 || seviye - 1 >= tpTablosu.length ? 0 : tpTablosu[seviye - 1];
 	}
 
 	/** {@code deneyim} bloğundan sayı; iç içe değerler noktalı yolla ({@code "minyon.yakin"}). */
@@ -285,14 +298,16 @@ public final class LolVeri {
 	public static final class Sampiyon {
 		public final Kaynak kaynak;
 		private final JsonObject j;
-		private final Yetenek[] yetenekler = new Yetenek[4];
+		/** 0-3 = Q W E R; dönüşümlü şampiyonda 4-6 = ikinci formun Q W E (Parti 21, {@code champion/Donusum}). */
+		private final Yetenek[] yetenekler;
 		public final Yetenek pasif;
 
 		Sampiyon(JsonObject j) {
 			this.j = j;
 			this.kaynak = Kaynak.valueOf(j.get("kaynak").getAsString());
 			JsonArray y = j.getAsJsonArray("yetenekler");
-			for (int i = 0; i < 4 && i < y.size(); i++) yetenekler[i] = new Yetenek(y.get(i).getAsJsonObject());
+			this.yetenekler = new Yetenek[Math.max(4, y.size())];
+			for (int i = 0; i < y.size(); i++) yetenekler[i] = new Yetenek(y.get(i).getAsJsonObject());
 			this.pasif = new Yetenek(j.has("pasif") ? j.getAsJsonObject("pasif") : new JsonObject());
 		}
 
@@ -326,8 +341,18 @@ public final class LolVeri {
 			return j.has(ad);
 		}
 
+		/** Şampiyon kaydındaki dizi (ör. {@code "ultiSeviyeleri"}). */
+		public JsonArray dizi(String ad) {
+			return j.getAsJsonArray(ad);
+		}
+
 		public Yetenek yetenek(int slot) {
 			return yetenekler[slot];
+		}
+
+		/** Yetenek kaydı sayısı (4; dönüşümlüde 7). */
+		public int yetenekSayisi() {
+			return yetenekler.length;
 		}
 
 		/** Yakın dövüş mü (menzil ≤ 250 birim)? */
@@ -366,6 +391,11 @@ public final class LolVeri {
 
 		public double d(String anahtar) {
 			return d(anahtar, 1);
+		}
+
+		/** Alt nesne (ör. bitki vuruş puanları); yoksa null. */
+		public JsonObject nesne(String anahtar) {
+			return j.has(anahtar) && j.get(anahtar).isJsonObject() ? j.getAsJsonObject(anahtar) : null;
 		}
 
 		/** Dizi değeri (ör. kırılma noktaları). */

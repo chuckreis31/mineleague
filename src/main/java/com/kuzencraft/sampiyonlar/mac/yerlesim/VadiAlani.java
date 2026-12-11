@@ -178,7 +178,7 @@ public final class VadiAlani {
 	private static Etkin sunucuEtkin(MinecraftServer s) {
 		SunucuKaydi k = sunucu;
 		if ((k == null || k.sahip != s) && s.isSameThread()) {
-			sunucuAyarla(s, VadiNoktalari.get(s).alanYerlesimi()); // ilk soru: VadiNoktalari'den (gerekirse dosyadan)
+			sunucuAyarla(s, VadiNoktalari.alanYerlesimi(s)); // ilk soru: VadiNoktalari'den (gerekirse dosyadan)
 			k = sunucu;
 		}
 		return k != null && k.sahip == s ? k.etkin : null;

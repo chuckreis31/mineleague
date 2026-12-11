@@ -67,7 +67,8 @@ public final class VadiSiniri {
 	 * bariyersiz kalır. Mantıksal sınır değişmez: maçta kadro maskenin dışına çıkamaz, yabancı giremez ({@link VadiGirisi}).
 	 */
 	public static boolean girisSutunu(int lx, int lz) {
-		for (int[] g : HaritaTanimi.hazir().dogalGirisler()) if (lx >= g[0] && lx <= g[2] && lz >= g[1] && lz <= g[3]) return true;
+		// yerleşim yalnız varsayılan haritayla (Ar-Ge 26 §2)
+		for (int[] g : HaritaTanimi.varsayilan().dogalGirisler()) if (lx >= g[0] && lx <= g[2] && lz >= g[1] && lz <= g[3]) return true;
 		return false;
 	}
 

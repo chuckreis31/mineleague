@@ -48,7 +48,16 @@ public class MacDurumuTest extends TestTabani {
 		Minyonlar.dalgalarKapali = true;
 		Dukkan.pasifAltinKapali = true;
 		EsyaPasifleri.kritikZar = () -> 0.0;
+		// Bulgu (i): istemci tercihleri de defterde (AtisAyari.ornek, DukkanEkrani.tercihler)
+		com.kuzencraft.sampiyonlar.client.AtisAyari.get().hepsiniAyarla(com.kuzencraft.sampiyonlar.client.AtisAyari.Mod.HIZLI);
+		int dukkanSekmesi = com.kuzencraft.sampiyonlar.client.DukkanEkrani.sekme(); // sınıf yüklensin: kancası kaydolsun
+		List<String> kancalar = MacDurumu.kancalar();
+		kontrol("kanca kayitli: AtisAyari.ornek, DukkanEkrani.tercihler", kancalar.size(),
+				kancalar.contains("AtisAyari.ornek") && kancalar.contains("DukkanEkrani.tercihler") && dukkanSekmesi >= 0);
 		MacDurumu.kancalariSifirla();
+		boolean atisVarsayilan = !com.kuzencraft.sampiyonlar.client.AtisAyari.get().hepsiHizliMi()
+				&& com.kuzencraft.sampiyonlar.client.AtisAyari.get().yetenekModu(0) == com.kuzencraft.sampiyonlar.client.AtisAyari.Mod.GOSTERGELI;
+		kontrol("kanca: atis ayari varsayilana (gostergeli) dondu", atisVarsayilan ? 1 : 0, atisVarsayilan);
 		kontrol("kanca: dalgalarKapali geri", Minyonlar.dalgalarKapali ? 1 : 0, !Minyonlar.dalgalarKapali);
 		kontrol("kanca: pasifAltinKapali geri", Dukkan.pasifAltinKapali ? 1 : 0, !Dukkan.pasifAltinKapali);
 		kontrol("kanca: kritikZar rastgele", EsyaPasifleri.kritikZar.getAsDouble(), EsyaPasifleri.kritikZar != null);

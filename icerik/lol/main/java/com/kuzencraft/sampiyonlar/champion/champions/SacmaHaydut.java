@@ -11,6 +11,7 @@ import com.kuzencraft.sampiyonlar.champion.KayitSirasi;
 import com.kuzencraft.sampiyonlar.champion.KitleKontrol;
 import com.kuzencraft.sampiyonlar.champion.Kukla;
 import com.kuzencraft.sampiyonlar.champion.Mermi;
+import com.kuzencraft.sampiyonlar.champion.ModelAnimasyon;
 import com.kuzencraft.sampiyonlar.champion.Nisan;
 import com.kuzencraft.sampiyonlar.champion.PlayerState;
 import com.kuzencraft.sampiyonlar.champion.StilAraligi;
@@ -34,7 +35,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Saçma Haydut (Saçma Haydut esinli): çifte fişekli av tüfeğiyle ormanda dolaşan, yakından çok sert vuran kanun kaçağı. Parti 17.
+ * Saçma Haydut (Graves esinli): çifte fişekli av tüfeğiyle ormanda dolaşan, yakından çok sert vuran kanun kaçağı. Parti 17.
  * <ul>
  *   <li>Pasif – Çifte Fişek: normal vuruş bir koni saçma atar (her hedefe ilk saçma tam, sonrakiler az; kritikte daha çok
  *       saçma); 2 fişekten sonra doldurmak gerekir ({@link Cephane}).</li>
@@ -61,9 +62,11 @@ public class SacmaHaydut extends Champion {
 	public static final int STIL_SH_KONI = 17210;         // Son Fişek koni ışınları (ışın)
 
 	private static final int BARUT = 0, IS = 1, KAYIS = 2, SON = 3;
+	/** 3B model özel klibi ({@code ModelAnimasyon.OZEL + n}; istemcide SacmaHaydutModeli): boşalan tüfeğin dolumu. */
+	public static final int ANIM_DOLUM = 0;
 
 	public SacmaHaydut() {
-		super("sacma_haydut", "Saçma Haydut");
+		super("sacma_haydut", "Graves");
 	}
 
 	static final class Veri {
@@ -80,7 +83,7 @@ public class SacmaHaydut extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Barut İzi", "İs Bulutu", "Yana Kayış", "Son Fişek"};
+		return new String[] {"Yolun Sonu", "Sis Perdesi", "Hızlı Tetik", "Parça Tesiri"};
 	}
 
 	@Override
@@ -90,7 +93,7 @@ public class SacmaHaydut extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Çifte Fişek",
+		return new String[] {"Yeni Kader",
 				"Normal vuruşun 4 saçmalık bir koni atar: bir hedefe ilk saçma %70-100 SG, sonrakiler %23-33 SG verir (yapılara %25 az). "
 						+ "Kritikte 6 saçma daha geniş koniye çıkar, her biri %50 fazla vurur. 2 fişekten sonra doldurursun (2 sn, saldırı hızıyla kısalır; "
 						+ "bu sırada normal vuruş yok); tek fişekle 2 sn vurmazsan da dolar. Birden çok saçma yiyen minyon geri itilir."};
@@ -222,6 +225,13 @@ public class SacmaHaydut extends Champion {
 		}
 		GorselEfekt.patlama(level, STIL_SH_FLAS, bas, kritik ? 1.1 : 0.8, 5);
 		level.playSound(null, oyuncu.getX(), oyuncu.getY(), oyuncu.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.45F, kritik ? 1.2F : 1.5F);
+		// 3B model: şarjör boşaldıysa atış klibinden sonra dolum klibi (kalan dolum süresince)
+		if (v.cephane != null && v.cephane.kalan(level.getGameTime()) <= 0) {
+			Zamanlayici.sonra(oyuncu, 12, () -> {
+				int kalan = v.cephane == null ? 0 : v.cephane.dolumKalan(oyuncu.level().getGameTime());
+				if (kalan > 4) ModelAnimasyon.yayinla(oyuncu, ModelAnimasyon.OZEL + ANIM_DOLUM, kalan);
+			});
+		}
 		return true;
 	}
 

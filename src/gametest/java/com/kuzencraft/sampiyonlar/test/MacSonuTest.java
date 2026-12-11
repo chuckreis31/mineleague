@@ -151,7 +151,7 @@ public class MacSonuTest extends TestTabani {
 				ist.altin = 6420;
 				ist.esyalar.set(0, "minecraft:diamond_sword");
 				ist.esyalar.set(1, "minecraft:iron_chestplate");
-				ist.esyalar.set(6, "minecraft:ender_eye");
+				ist.esyalar.set(com.kuzencraft.sampiyonlar.mac.Totemler.YUVA, "minecraft:ender_eye");
 				Mac.oyunSuresiAyarla(14 * 60 * 20 + 33 * 20);
 			});
 			double sunucuHasar = s.computeOnServer(sv -> Mac.istatistik(oyuncu(sv)).sampiyonHasari);
@@ -170,7 +170,7 @@ public class MacSonuTest extends TestTabani {
 				kontrol("tablo: hasar sunucuyla ayni", sa.hasar(), Math.abs(sa.hasar() - sunucuHasar) <= 1);
 				kontrol("tablo: alinan, iyilestirme, totem", sa.iyilestirme(), sa.alinan() >= 50 && Math.abs(sa.iyilestirme() - 260) <= 1
 						&& sa.totemKoy() == 1 && sa.totemKir() == 1);
-				kontrol("tablo: sampiyon ve esya simgeleri", sa.esyalar().size(), "kasif".equals(sa.sampiyon()) && sa.esyalar().size() == 7
+				kontrol("tablo: sampiyon ve esya simgeleri", sa.esyalar().size(), "kasif".equals(sa.sampiyon()) && sa.esyalar().size() == com.kuzencraft.sampiyonlar.network.TabloPayload.ESYA_YUVASI
 						&& !sa.esyalar().getFirst().isEmpty());
 				MacSonuPayload.Takim m = p.mavi(), k = p.kirmizi();
 				kontrol("takim: mavi 2 kule 1 inhib 1 ejder 4 oldurme, kirmizi 1 Baron",
@@ -273,8 +273,8 @@ public class MacSonuTest extends TestTabani {
 					o.get("oldurme").getAsInt() == 4 && o.get("olum").getAsInt() == 1 && o.get("asist").getAsInt() == 3 && o.get("minyon").getAsInt() == 87
 							&& o.get("altin").getAsInt() == 6420 && o.get("sampiyonHasari").getAsInt() > 50 && o.get("alinanHasar").getAsInt() > 50
 							&& Math.abs(o.get("iyilestirme").getAsInt() - 260) <= 1 && o.get("totemKoyulan").getAsInt() == 1 && o.get("totemKirilan").getAsInt() == 1);
-			kontrol("kayit: 7 esya yuvasi, runler, 2 buyu", o.getAsJsonArray("esyalar").size(),
-					o.getAsJsonArray("esyalar").size() == 7 && "minecraft:diamond_sword".equals(o.getAsJsonArray("esyalar").get(0).getAsString())
+			kontrol("kayit: 8 esya yuvasi (6 + gorev + totem), runler, 2 buyu", o.getAsJsonArray("esyalar").size(),
+					o.getAsJsonArray("esyalar").size() == com.kuzencraft.sampiyonlar.network.TabloPayload.ESYA_YUVASI && "minecraft:diamond_sword".equals(o.getAsJsonArray("esyalar").get(0).getAsString())
 							&& o.has("runler") && o.get("runler").getAsString().split(",").length == 9 && o.getAsJsonArray("buyuler").size() == 2);
 		} catch (Exception e) {
 			kontrol("kayit okunamadi: " + e, 0, false);
@@ -365,10 +365,11 @@ public class MacSonuTest extends TestTabani {
 				{"minecraft:blaze_rod", "minecraft:book"}, {"minecraft:golden_apple", "minecraft:amethyst_shard"}, {"minecraft:iron_sword", "minecraft:shield"}};
 		List<MacSonuPayload.Satir> l = new ArrayList<>();
 		for (int i = 0; i < 10; i++) {
-			List<String> e = new ArrayList<>(java.util.Collections.nCopies(7, ""));
+			List<String> e = new ArrayList<>(java.util.Collections.nCopies(com.kuzencraft.sampiyonlar.network.TabloPayload.ESYA_YUVASI, ""));
 			String[] es = esya[i % 5];
 			for (int j = 0; j < es.length; j++) e.set(j, es[j]);
-			e.set(6, i % 3 == 0 ? "minecraft:ender_eye" : "minecraft:spider_eye");
+			if (i % 5 == 2) e.set(com.kuzencraft.sampiyonlar.network.TabloPayload.GOREV_YUVASI, "minecraft:leather_boots"); // Alt rol görevinin çizme yuvası (A16)
+			e.set(com.kuzencraft.sampiyonlar.mac.Totemler.YUVA, i % 3 == 0 ? "minecraft:ender_eye" : "minecraft:spider_eye");
 			int[] x = v[i];
 			l.add(new MacSonuPayload.Satir(i < 5 ? "Mavi" + (i + 1) : "Kirmizi" + (i - 4), i < 5 ? 0 : 1, samp[i], 13 + (i * 7) % 6, x[0], x[1], x[2], x[3], x[4],
 					e, x[5], x[6], x[7], x[8], x[9]));

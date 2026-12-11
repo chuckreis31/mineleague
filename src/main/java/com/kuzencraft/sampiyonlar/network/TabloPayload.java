@@ -18,8 +18,15 @@ public record TabloPayload(List<Satir> satirlar) implements CustomPacketPayload 
 	public static final Type<TabloPayload> TYPE = new Type<>(Sampiyonlar.id("tablo"));
 	public static final StreamCodec<ByteBuf, TabloPayload> CODEC = StreamCodec.of(TabloPayload::yaz, TabloPayload::oku);
 
-	/** Eşya yuvası sayısı (6 eşya + 1 totem), Faz 3D'deki dükkan için hazır. */
-	public static final int ESYA_YUVASI = 7;
+	/**
+	 * Eşya yuvası sayısı: 6 eşya + 1 görev yuvası ({@link #GOREV_YUVASI}) + 1 totem (son dizin; {@code mac/Totemler.YUVA}).
+	 */
+	public static final int ESYA_YUVASI = 8;
+	/**
+	 * Görev yuvasının dizini (Ar-Ge 23 A16; LoL "Role Quest slot"): Alt rol görevi tamamlanınca çizme buraya taşınır, eşya
+	 * yuvalarından biri boşalır. Görev tamamlanmadıysa hep boştur ({@code mac/Dukkan.gorevYuvasi()} ile aynı dizin).
+	 */
+	public static final int GOREV_YUVASI = 6;
 
 	/**
 	 * @param takim   0 mavi, 1 kırmızı

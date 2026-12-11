@@ -27,7 +27,7 @@ import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * 4. parti: Hançer Dansçısı (Hançer Dansçısı) ve Lanetli Mumya (Lanetli Mumya). Hedefler antrenman kuklası (1000 can, 0 zırh / büyü
+ * 4. parti: Hançer Dansçısı (Katarina) ve Lanetli Mumya (Amumu). Hedefler antrenman kuklası (1000 can, 0 zırh / büyü
  * direnci: LoL hasarı olduğu gibi düşer). Oyuncu mavi takımda, (0, -60, 0)'da güneye (+Z) bakar; seviye 18 kum havuzu
  * (dereceler en üstte, eşya yok: YG 0, bonus SG 0).
  */

@@ -1,0 +1,22 @@
+{
+	"sampiyonlar.sampiyon.vahsi_cadi": "Nidalee",
+	"sampiyonlar.sampiyon.vahsi_cadi.rol": "Orman · Uzak Suikastçı",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.0": "Mızrak Atışı",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.1": "Vahşi Pusu",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.2": "İlkel Güdü",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.3": "Puma Sureti",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.4": "Yere Ser",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.5": "Atıl",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.6": "Pençele",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.7": "İnsan Sureti",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.0.aciklama": "Bir mızrak fırlatırsın: ilk rakibe 70-150 (+%%50 YG) büyü hasarı; uzaklıkla %%225'e kadar artar. İsabet ettiği rakip Avlanan olur. (6 sn)",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.1.aciklama": "Yere görünmez bir kapan kurarsın (1,5 sn'de kurulur, 2 dk kalır); basan rakip 4 sn'de 40-200 (+%%20 YG) büyü hasarı alır ve Avlanan olur. (13-9 sn)",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.2.aciklama": "Dostu ya da kendini 50-150 (+%%35 YG) iyileştirirsin (eksik cana göre iki katına kadar) ve 7 sn %%20-60 saldırı hızı verirsin. (12 sn)",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.3.aciklama": "Pumaya dönüşürsün (yakın dövüş, 125 menzil); pumanın yetenekleri bunun derecesiyle güçlenir. 1. seviyede açıktır. (3 sn)",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.4.aciklama": "Puma: sonraki normal vuruş (10 sn) +75 menzil ve 5-80 (+%%75 SG) (+%%40 YG) büyü hasarı; hedefin eksik canıyla %%175'e kadar artar, Avlanana %%30 fazla. (6 sn)",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.5.aciklama": "Puma: ileri sıçrarsın (Avlanana iki kat uzaktan); indiğin yerde 50-170 (+%%50 bonus SG) (+%%30 YG) büyü hasarı. Öldürünce ya da Avlanana sıçrayınca bekleme 3-1,5 sn. (6 sn)",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.6.aciklama": "Puma: önündeki yarım daireye pençe savurursun: 70-250 (+%%70 bonus SG) (+%%55 YG) büyü hasarı. (6 sn)",
+	"sampiyonlar.sampiyon.vahsi_cadi.yetenek.7.aciklama": "İnsana dönersin (uzak, 525 menzil). (3 sn)",
+	"sampiyonlar.sampiyon.vahsi_cadi.pasif": "Kolaçan",
+	"sampiyonlar.sampiyon.vahsi_cadi.pasif.aciklama": "Çalıda %%10 hareket hızı. Mızrak ve kapanın isabet ettiği rakip 4 sn Avlanan olur (açığa çıkar); Avlanan yakında görünürken %%30 hareket hızı. İnsanken Avlanan işaretlemek Puma Biçimi'nin beklemesini sıfırlar."
+}

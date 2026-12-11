@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.gunes_muhafizi": "Sun Guardian",
+	"sampiyonlar.sampiyon.gunes_muhafizi": "Leona",
 	"sampiyonlar.sampiyon.gunes_muhafizi.rol": "Tank · Vanguard",
-	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.0": "Sunrise Bash",
+	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.0": "Shield of Daybreak",
 	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.0.aciklama": "Your next attack deals +10-110 (+30%% AP) magic damage and stuns for 1 s. (5 s)",
-	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.1": "Solar Bulwark",
+	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.1": "Eclipse",
 	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.1.aciklama": "+20-50 (+20%% bonus) armor and magic resist for 3 s; each instance of damage is reduced by 8-24 (at most by half). Then it bursts: 55-175 (+40%% AP); if it hits, the protection lasts 3 s longer. (14-10 s)",
-	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.2": "Sunpath Lunge",
+	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.2": "Zenith Blade",
 	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.2.aciklama": "Solar blade: 50-210 (+40%% AP); you dash to the last champion it hits and root it for 0.5 s. (12-6 s)",
-	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.3": "Falling Sun",
+	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.3": "Solar Flare",
 	"sampiyonlar.sampiyon.gunes_muhafizi.yetenek.3.aciklama": "Solar beam: 150-300 (+80%% AP); the center stuns for 1.75 s, the edge slows by 80%%. (90-60 s)",
-	"sampiyonlar.sampiyon.gunes_muhafizi.pasif": "Solar Brand",
+	"sampiyonlar.sampiyon.gunes_muhafizi.pasif": "Sunlight",
 	"sampiyonlar.sampiyon.gunes_muhafizi.pasif.aciklama": "Your abilities mark enemies for 2.5 s. If a teammate hits a marked target, the mark bursts for 32-151 (by your level) magic damage.",
-	"sampiyonlar.mesaj.gunes_muhafizi.tutulma": "Solar Bulwark hit: protection extended!"
+	"sampiyonlar.mesaj.gunes_muhafizi.tutulma": "Eclipse hit: protection extended!"
 }

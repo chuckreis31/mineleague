@@ -55,6 +55,17 @@ public final class SampiyonKomutu {
 		return 1;
 	}
 
+	/** Antrenman aracı komutunu sunucu yetkisiyle çalıştır. */
+	private static int antrenman(CommandSourceStack src, ServerPlayer p, int islem, int deger) {
+		String hata = com.kuzencraft.sampiyonlar.mac.Antrenman.uygula(p, islem, deger);
+		if (hata != null) {
+			src.sendFailure(com.kuzencraft.sampiyonlar.Ceviri.coz(hata));
+			return 0;
+		}
+		src.sendSuccess(() -> Component.translatable("sampiyonlar.antrenman.tamam"), false);
+		return 1;
+	}
+
 	/** Seçim ekranı; yerleştirilmiş Vadi'nin alanı dışında açılmaz (seçilemez: VadiDisiSampiyon). */
 	private static int ekran(ServerPlayer oyuncu) {
 		if (com.kuzencraft.sampiyonlar.mac.yerlesim.VadiDisiSampiyon.secimEngellendi(oyuncu)) return 0;
@@ -170,6 +181,48 @@ public final class SampiyonKomutu {
 							AbilityManager.sayaclariSifirla(ctx.getSource().getPlayerOrException());
 							ctx.getSource().sendSuccess(() -> Component.translatable("sampiyonlar.komut.sifirlandi"), false);
 							return 1;
-						})));
+						}))
+				.then(Commands.literal("antrenman")
+						.requires(src -> (src.getServer() != null && src.getServer().isSingleplayer())
+								|| Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(src))
+						.executes(ctx -> com.kuzencraft.sampiyonlar.mac.Antrenman.ekranAc(ctx.getSource().getPlayerOrException()) ? 1 : 0)
+						.then(Commands.literal("sifirla").executes(ctx -> antrenman(ctx.getSource(),
+								ctx.getSource().getPlayerOrException(), com.kuzencraft.sampiyonlar.network.AntrenmanPayload.BEKLEME_SIFIRLA, 0)))
+						.then(Commands.literal("tazele").executes(ctx -> antrenman(ctx.getSource(),
+								ctx.getSource().getPlayerOrException(), com.kuzencraft.sampiyonlar.network.AntrenmanPayload.CAN_MANA_DOLDUR, 0)))
+						.then(Commands.literal("altin")
+								.executes(ctx -> antrenman(ctx.getSource(), ctx.getSource().getPlayerOrException(),
+										com.kuzencraft.sampiyonlar.network.AntrenmanPayload.ALTIN_VER, com.kuzencraft.sampiyonlar.mac.Antrenman.altinAdimi()))
+								.then(Commands.argument("miktar", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, com.kuzencraft.sampiyonlar.mac.Antrenman.enFazlaAltin()))
+										.executes(ctx -> antrenman(ctx.getSource(), ctx.getSource().getPlayerOrException(),
+												com.kuzencraft.sampiyonlar.network.AntrenmanPayload.ALTIN_VER,
+												com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "miktar")))))
+						.then(Commands.literal("seviye")
+								.then(Commands.argument("deger", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 20))
+										.executes(ctx -> antrenman(ctx.getSource(), ctx.getSource().getPlayerOrException(),
+												com.kuzencraft.sampiyonlar.network.AntrenmanPayload.SEVIYE_AYARLA,
+												com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "deger")))))
+						.then(Commands.literal("kukla")
+								.then(Commands.literal("dusman").executes(ctx -> antrenman(ctx.getSource(),
+										ctx.getSource().getPlayerOrException(), com.kuzencraft.sampiyonlar.network.AntrenmanPayload.KUKLA_DUSMAN, 0)))
+								.then(Commands.literal("dost").executes(ctx -> antrenman(ctx.getSource(),
+										ctx.getSource().getPlayerOrException(), com.kuzencraft.sampiyonlar.network.AntrenmanPayload.KUKLA_DOST, 0)))
+								.then(Commands.literal("temizle").executes(ctx -> antrenman(ctx.getSource(),
+										ctx.getSource().getPlayerOrException(), com.kuzencraft.sampiyonlar.network.AntrenmanPayload.KUKLA_TEMIZLE, 0))))
+						.then(Commands.literal("minyon")
+								.then(Commands.literal("ac").executes(ctx -> antrenman(ctx.getSource(),
+										ctx.getSource().getPlayerOrException(), com.kuzencraft.sampiyonlar.network.AntrenmanPayload.MINYON_DEGISTIR, 1)))
+								.then(Commands.literal("kapat").executes(ctx -> antrenman(ctx.getSource(),
+										ctx.getSource().getPlayerOrException(), com.kuzencraft.sampiyonlar.network.AntrenmanPayload.MINYON_DEGISTIR, 2))))
+						.then(Commands.literal("kule")
+								.then(Commands.literal("ac").executes(ctx -> antrenman(ctx.getSource(),
+										ctx.getSource().getPlayerOrException(), com.kuzencraft.sampiyonlar.network.AntrenmanPayload.KULE_DEGISTIR, 1)))
+								.then(Commands.literal("kapat").executes(ctx -> antrenman(ctx.getSource(),
+										ctx.getSource().getPlayerOrException(), com.kuzencraft.sampiyonlar.network.AntrenmanPayload.KULE_DEGISTIR, 2))))
+						.then(Commands.literal("sure")
+								.then(Commands.argument("saniye", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, com.kuzencraft.sampiyonlar.mac.Antrenman.enFazlaSureSn()))
+										.executes(ctx -> antrenman(ctx.getSource(), ctx.getSource().getPlayerOrException(),
+												com.kuzencraft.sampiyonlar.network.AntrenmanPayload.SURE_ILERI,
+												com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "saniye")))))));
 	}
 }

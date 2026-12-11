@@ -1,0 +1,7 @@
+{
+ "model": {
+  "type": "minecraft:model",
+  "model": "sampiyonlar:item/silah/kart_falcisi"
+ },
+ "hand_animation_on_swap": false
+}

@@ -32,7 +32,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Küçük Çekiç (Küçük Çekiç esinli): boyundan büyük bir savaş çekici taşıyan, inatçı küçük demirci kız; sırtında yuvarlak bir kalkan.
+ * Küçük Çekiç (Poppy esinli): boyundan büyük bir savaş çekici taşıyan, inatçı küçük demirci kız; sırtında yuvarlak bir kalkan.
  * <ul>
  *   <li>Pasif – Demir Elçi: sonraki vuruşu uzaktan kalkanını fırlatır (ek büyü); kalkan yere düşer, alırsan kalkan kazanırsın.
  *       Düşman şampiyon üstünden geçerse yok olur.</li>
@@ -70,7 +70,7 @@ public class KucukCekic extends Champion {
 	public static final int BAYRAK_KALKAN = 0;
 
 	public KucukCekic() {
-		super("kucuk_cekic", "Küçük Çekiç");
+		super("kucuk_cekic", "Poppy");
 	}
 
 	/** Etkin Sarsılmaz Duruş auraları (bütün Küçük Çekiçler; atılma kesme için). */
@@ -97,11 +97,11 @@ public class KucukCekic extends Champion {
 				if (a.sahip.level() != atilan.level() || !KitleKontrol.dusmanMi(a.sahip, atilan) || atilan instanceof Yapi) continue;
 				double r = a.durum.blok(DURUS, "yaricap") + atilan.getBbWidth() / 2;
 				if (Math.hypot(atilan.getX() - a.sahip.getX(), atilan.getZ() - a.sahip.getZ()) > r) continue;
-				// Wiki Küçük Çekiç: "It can only block a single dash per enemy per cast" (eskiden aura, vurduğu rakibin her atılmasını kesiyordu)
+				// Wiki Poppy: "It can only block a single dash per enemy per cast" (eskiden aura, vurduğu rakibin her atılmasını kesiyordu)
 				if (a.vurulan.add(atilan)) {
 					PlayerState d = a.durum;
 					ServerLevel level = a.sahip.level();
-					// Kitle kontrole bağışık (durdurulamaz) atılan hasarı alır ama durmaz: wiki Küçük Çekiç "still trigger the aura and
+					// Kitle kontrole bağışık (durdurulamaz) atılan hasarı alır ama durmaz: wiki Poppy "still trigger the aura and
 					// take the damage"; kitle kontrolleri bağışıklığa takılır, AtilmaEngeli de durdurmaz
 					boolean durmaz = com.kuzencraft.sampiyonlar.champion.Durdurulamaz.aktif(atilan);
 					if (!durmaz) Hareket.hizVer(atilan, new Vec3(0, Math.min(atilan.getDeltaMovement().y, 0), 0));
@@ -151,7 +151,7 @@ public class KucukCekic extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"İkiz Sarsıntı", "Kök Salmış Duruş", "Duvara İtiş", "Göğe Savuruş"};
+		return new String[] {"Çekiç Şoku", "Sarsılmaz Duruş", "Kahramanca Hücum", "Hüküm Çekici"};
 	}
 
 	@Override
@@ -161,7 +161,7 @@ public class KucukCekic extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Seken Kalkancık",
+		return new String[] {"Demir Elçi",
 				"Sonraki vuruşun +350 menzilden kalkanını fırlatır: 20-199 ek büyü (16-6 sn'de bir). Kalkan hedefin yanına düşer; "
 						+ "4 sn içinde alırsan 3 sn azami canının %11-21'i kadar kalkan. Düşman şampiyon üstünden geçerse kırılır."};
 	}
@@ -489,7 +489,7 @@ public class KucukCekic extends Champion {
 		v.rBirak = false;
 		v.rBas = level.getGameTime();
 		int kanal = durum.tick(HUKUM, "kanal");
-		KitleKontrol.yavaslat(oyuncu, kanal + 2, durum.d(HUKUM, "yavas"));
+		KitleKontrol.kendiYavaslat(oyuncu, kanal + 2, durum.d(HUKUM, "yavas"));
 		v.rGorsel = GorselEfekt.varlik(level, STIL_KC_HUKUM_YUK, oyuncu, 1, kanal + 2);
 		Kanal.baslat(oyuncu, kanal, false, null, () -> hukumBitti(oyuncu, durum, v, false), () -> hukumBitti(oyuncu, durum, v, v.rBirak));
 		level.playSound(null, oyuncu.getX(), oyuncu.getY(), oyuncu.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.2F, 0.6F);
@@ -636,5 +636,12 @@ public class KucukCekic extends Champion {
 	public static boolean pasifHazirMi(ServerPlayer oyuncu, PlayerState durum) {
 		Veri v = durum.veri();
 		return durum.statlar != null && oyuncu.level().getGameTime() >= v.pasifHazir;
+	}
+
+	/** Pasif yuvasının beklemesi (Ar-Ge 23 A17): {kalan, toplam} tick. */
+	@Override
+	public int[] pasifBeklemesi(ServerPlayer oyuncu, PlayerState durum) {
+		if (durum.statlar == null || !(durum.veri instanceof Veri v)) return PASIF_BEKLEMESIZ;
+		return kalanBekleme(v.pasifHazir, oyuncu.level().getGameTime(), pasifBekleme(durum));
 	}
 }

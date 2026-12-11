@@ -1,0 +1,15 @@
+{
+	"sampiyonlar.sampiyon.fener_ustasi": "Jax",
+	"sampiyonlar.sampiyon.fener_ustasi.pasif": "Amansız Saldırı",
+	"sampiyonlar.sampiyon.fener_ustasi.pasif.aciklama": "Her normal vuruş 2,5 sn süren bir yük verir (en çok 8): yük başına %%5-12,5 saldırı hızı (seviyeye göre). Süre bitince yükler teker teker düşer.",
+	"sampiyonlar.sampiyon.fener_ustasi.rol": "Dövüşçü · Çatışmacı",
+	"sampiyonlar.sampiyon.fener_ustasi.yetenek.0": "Sıçrama Saldırısı",
+	"sampiyonlar.sampiyon.fener_ustasi.yetenek.0.aciklama": "Nişangahtaki düşmana sıçrarsın; varınca 65-225 (+%%100 bonus SG) fiziksel hasar. (8-6 sn)",
+	"sampiyonlar.sampiyon.fener_ustasi.yetenek.1": "Güçlendir",
+	"sampiyonlar.sampiyon.fener_ustasi.yetenek.1.aciklama": "Sonraki normal vuruşun ya da Fener Sıçrayışı'n (10 sn içinde) +50-190 (+%%60 YG) büyü hasarı verir (yapıya yarısı); saldırı zamanlayıcın sıfırlanır, vuruşun menzili 50 artar. (7-3 sn)",
+	"sampiyonlar.sampiyon.fener_ustasi.yetenek.2": "Karşı Saldırı",
+	"sampiyonlar.sampiyon.fener_ustasi.yetenek.2.aciklama": "2 sn kule dışındaki bütün normal vuruşlardan kaçınırsın, şampiyon yeteneklerinden %%25 az hasar alırsın. 1 sn sonra tekrar basabilirsin; sonunda çevrendeki düşmanlar 1 sn sersemler ve 40-160 (+%%70 YG) (+en yüksek canlarının %%4'ü) büyü hasarı alır; kaçındığın her vuruş hasarı %%20 artırır (en çok iki katı). (17-9 sn)",
+	"sampiyonlar.sampiyon.fener_ustasi.yetenek.3": "Silah Ustası",
+	"sampiyonlar.sampiyon.fener_ustasi.yetenek.3.aciklama": "Pasif: her 3. normal vuruşun 75-185 (+%%60 YG) ek büyü hasarı verir. Etkin: 0,25 sn sonra feneri yere vurursun: çevreye 100-250 (+%%100 YG) büyü; 8 sn +45-75 (+%%40 bonus SG) zırh, +27-45 (+%%24 bonus SG) büyü direnci (vurduğun her ek şampiyon için daha fazla) ve her 2. vuruş güçlenir. (110-90 sn)",
+	"sampiyonlar.yuk.fener_ustasi": "🏮 %s/8"
+}

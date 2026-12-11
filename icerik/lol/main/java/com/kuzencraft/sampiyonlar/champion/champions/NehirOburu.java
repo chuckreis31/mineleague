@@ -33,7 +33,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Nehir Oburu (Nehir Oburu esinli): nehir yatağında yaşayan, yosun bıyıklı, şapkalı dev bir yayın balığı-kurbağa; pazarlığı
+ * Nehir Oburu (Tahm Kench esinli): nehir yatağında yaşayan, yosun bıyıklı, şapkalı dev bir yayın balığı-kurbağa; pazarlığı
  * sever, karnı hiç doymaz.
  * <ul>
  *   <li>Pasif – Edinilmiş Tat: vuruşları ve Dil Kamçısı ek büyü hasarı verir ve düşman şampiyonlara yük koyar (en çok 3).</li>
@@ -65,7 +65,7 @@ public class NehirOburu extends Champion {
 	private static final int ANIM_TUKURME = 0, ANIM_CIKIS = 1;
 
 	public NehirOburu() {
-		super("nehir_oburu", "Nehir Oburu");
+		super("nehir_oburu", "Tahm Kench");
 	}
 
 	static final class Yigin {
@@ -94,7 +94,7 @@ public class NehirOburu extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Çamur Dil Şaklağı", "Dere Yatağı Dalışı", "Kalın Yağ Tabakası", "Bir Lokmada Yut"};
+		return new String[] {"Dil Kamçısı", "Derinlere Dalış", "Kalın Deri", "Yutma"};
 	}
 
 	@Override
@@ -104,7 +104,7 @@ public class NehirOburu extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Baharatlama",
+		return new String[] {"Edinilmiş Tat",
 				"Vuruşların ve Çamur Dil Şaklağı 5-60 (+bonus canının %4'ü) ek büyü verir ve düşman şampiyonlara 1 yük koyar (en çok 3, "
 						+ "5 sn). 3 yüklü hedefi Çamur Dil Şaklağı sersemletir, Bir Lokmada Yut onu yutabilir."};
 	}
@@ -391,7 +391,7 @@ public class NehirOburu extends Champion {
 		boolean dusman = !KitleKontrol.dostMu(oyuncu, hedef);
 		if (dusman) {
 			yiginTuket(level, v, hedef);
-			KitleKontrol.yavaslat(oyuncu, sure, durum.d(YUTMA, "yavas"));
+			KitleKontrol.kendiYavaslat(oyuncu, sure, durum.d(YUTMA, "yavas"));
 		} else if (durum.statlar != null) {
 			durum.statlar.geciciEkle("hareket", "no_r", durum.d(YUTMA, "hareket"), sure, simdi);
 		}

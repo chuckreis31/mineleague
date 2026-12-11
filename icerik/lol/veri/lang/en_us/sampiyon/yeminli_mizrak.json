@@ -1,0 +1,20 @@
+{
+	"sampiyonlar.mesaj.yeminli_mizrak.gozcu_yok": "Sentinel: no charges (next in %s s)",
+	"sampiyonlar.mesaj.yeminli_mizrak.tutuldu": "Fate's Call: sneak (Shift) or wait, you will be launched",
+	"sampiyonlar.mesaj.yeminli_mizrak.uzak": "Fate's Call: your oathbound ally is too far",
+	"sampiyonlar.mesaj.yeminli_mizrak.yemin": "Oath sworn: %s is now your oathbound ally",
+	"sampiyonlar.mesaj.yeminli_mizrak.yeminli": "%s swore an oath with you",
+	"sampiyonlar.sampiyon.yeminli_mizrak": "Kalista",
+	"sampiyonlar.sampiyon.yeminli_mizrak.pasif": "Martial Poise",
+	"sampiyonlar.sampiyon.yeminli_mizrak.pasif.aciklama": "After a basic attack or Wraith Lance, if you are walking you dash a short distance that way (furthest sideways, shortest toward the target). Key 4, while you have no oathbound ally, binds you to the ally champion in your crosshair with a lasting oath.",
+	"sampiyonlar.sampiyon.yeminli_mizrak.rol": "Marksman · Skirmisher",
+	"sampiyonlar.sampiyon.yeminli_mizrak.yetenek.0": "Pierce",
+	"sampiyonlar.sampiyon.yeminli_mizrak.yetenek.0.aciklama": "After 0.25 s throw a straight spear: 10-270 (+105%% AD) physical to the first enemy and one Soul Wrench stack. If it kills the target it keeps going and transfers the target's stacks to the next enemy. (9 s)",
+	"sampiyonlar.sampiyon.yeminli_mizrak.yetenek.1": "Sentinel",
+	"sampiyonlar.sampiyon.yeminli_mizrak.yetenek.1.aciklama": "Passive: while your oath tether is taut, if you and your oathbound ally hit the same enemy within 4 s it takes 10-18%% of its maximum health as magic (at most 100-200 to non-champions; once per 10 s per target). Active: send a watcher in the direction you face; it gives vision where it lands for 12 s. 2 charges (90-50 s).",
+	"sampiyonlar.sampiyon.yeminli_mizrak.yetenek.2": "Rend",
+	"sampiyonlar.sampiyon.yeminli_mizrak.yetenek.2.aciklama": "Your basic attacks and Wraith Lance lodge spears in enemies (4 s). Press to rip the spears out of every stacked enemy around you: the first spear deals 5-45 (+70%% AD) (+65%% AP), each extra spear 7-35 (+20-50%% AD) (+50%% AP) physical, and slows by 10-42%% for 2 s. If a target dies, the cooldown resets and 10-30 mana is restored. Half damage to epic monsters. (10-8 s)",
+	"sampiyonlar.sampiyon.yeminli_mizrak.yetenek.3": "Fate's Call",
+	"sampiyonlar.sampiyon.yeminli_mizrak.yetenek.3.aciklama": "Pull your oathbound ally to you and hold them for up to 4 s (they take no damage, crowd control is cleansed). Press again to launch them at your crosshair (if your ally sneaks, toward where they look); when the time runs out, toward where you face. They stop at the first enemy champion hit and knock up those around for 1-2 s. (160-120 s)",
+	"sampiyonlar.yuk.yeminli_mizrak": "Sentinel: %s"
+}

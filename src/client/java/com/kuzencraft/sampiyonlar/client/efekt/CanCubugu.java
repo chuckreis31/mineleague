@@ -76,6 +76,23 @@ public final class CanCubugu {
 		return olumsuz.contains(e.getId());
 	}
 
+	/** Testler için: çizilen çağrılmış birim ({@code Yoldas}) çubuğu sayısı (birikir). */
+	public static volatile int yoldasCizilen;
+
+	/**
+	 * Takımı skor tablosundan gelen birimin (çağrılmış birim) rengi: Vadi takımındaysa {@link com.kuzencraft.sampiyonlar.client.TakimRengi}
+	 * (herkes kendini mavi görür), değilse benim takımımla aynıysa dost.
+	 */
+	public static int takimRengi(net.minecraft.world.entity.Entity e) {
+		var t = e.getTeam();
+		if (t != null && (com.kuzencraft.sampiyonlar.champion.Takimlar.MAVI.equals(t.getName())
+				|| com.kuzencraft.sampiyonlar.champion.Takimlar.KIRMIZI.equals(t.getName()))) {
+			return com.kuzencraft.sampiyonlar.client.TakimRengi.dost(t.getName()) ? DOST : RAKIP;
+		}
+		var ben = net.minecraft.client.Minecraft.getInstance().player;
+		return t != null && ben != null && t == ben.getTeam() ? DOST : RAKIP;
+	}
+
 	/** Birimin çubuk rengi: ölümsüzse altın, değilse {@code normal}. */
 	public static int cubukRengi(LivingEntity e, int normal) {
 		return olumsuzMu(e) ? ALTIN : normal;
@@ -125,6 +142,25 @@ public final class CanCubugu {
 	 * @param oran kalan can (0..1) @param rgb dolgu rengi @param centik kaç parçaya bölünsün (≤1: çentiksiz, en çok 30)
 	 */
 	public static void ciz(Ciz c, Vec3 tepe, float uzun, float kalin, float oran, int rgb, int centik) {
+		ciz(c, tepe, uzun, kalin, oran, rgb, centik, Ek.YOK);
+	}
+
+	/**
+	 * Can çubuğunun ekleri (Ar-Ge 23 A6), oranlar çubuğun boyuna göre (0..1): {@code iz} canın hemen ardından geriden eriyen
+	 * açık şerit, {@code kalkan}/{@code buyu}/{@code fiziksel} kalkan parçaları (beyaz / mor / turuncu), {@code infaz} çizgi
+	 * (0 = yok). Can + kalkan en yüksek canı aşarsa çağıran oranları toplama böler (LoL).
+	 */
+	public record Ek(float iz, float kalkan, float buyu, float fiziksel, float infaz) {
+		public static final Ek YOK = new Ek(0, 0, 0, 0, 0);
+	}
+
+	public static final int IZ = 0xF2E6CF, KALKAN = 0xF0F0F0, BUYU_KALKANI = 0xB070FF, FIZIKSEL_KALKAN = 0xFF9A30, INFAZ = 0xFFFFFF;
+
+	/**
+	 * Çubuk + ekler. Parçalar yine üst üste binmez: iç kısım kesim noktalarına bölünür, her aralığın rengi bir kez seçilir
+	 * (çentik ve infaz çizgisi kendi dilimini alır); infaz çizgisi çerçevenin üstüne/altına taşan ayrı dörtgenlerle uzar.
+	 */
+	public static void ciz(Ciz c, Vec3 tepe, float uzun, float kalin, float oran, int rgb, int centik, Ek ek) {
 		Vec3 bakis = tepe.subtract(c.kamera);
 		Vec3 sag = new Vec3(-bakis.z, 0, bakis.x);
 		if (sag.lengthSqr() < 1.0E-6) return;
@@ -135,29 +171,156 @@ public final class CanCubugu {
 		var rt = ustte("beyaz");
 		int koyu = renk(ZEMIN, 1, false), dolu = renk(rgb, 1, false);
 		double yarim = uzun / 2.0, y = kalin / 2.0, kenar = kalin * 0.3;
-		// Çerçeve: üst, alt (köşeler dahil), sol, sağ
+		oran = Math.max(0, Math.min(1, oran));
+		double ince = Math.max(0.012, bakis.length() * 0.0012) / 2;
+		double infazX = ek.infaz() > 0 && ek.infaz() < 1 ? uzun * ek.infaz() : -1;
+		double infazYari = ince * 1.6, tas = kalin * 0.45;
+		// Çerçeve: üst, alt (köşeler dahil), sol, sağ; infaz çizgisi çerçevenin dışına ayrı dörtgenlerle taşar
 		c.dortgen(rt, tepe, sag, ust, -yarim - kenar, yarim + kenar, y, y + kenar, koyu);
 		c.dortgen(rt, tepe, sag, ust, -yarim - kenar, yarim + kenar, -y - kenar, -y, koyu);
 		c.dortgen(rt, tepe, sag, ust, -yarim - kenar, -yarim, -y, y, koyu);
 		c.dortgen(rt, tepe, sag, ust, yarim, yarim + kenar, -y, y, koyu);
-		// İç: kesim noktalarıyla yan yana parçalar (dolu / çentik / boş)
-		oran = Math.max(0, Math.min(1, oran));
+		int beyaz = renk(INFAZ, 1, false);
+		if (infazX >= 0) {
+			c.dortgen(rt, tepe, sag, ust, infazX - infazYari - yarim, infazX + infazYari - yarim, y + kenar, y + kenar + tas, beyaz);
+			c.dortgen(rt, tepe, sag, ust, infazX - infazYari - yarim, infazX + infazYari - yarim, -y - kenar - tas, -y - kenar, beyaz);
+		}
+		// Temel parçalar: dolu | iz | kalkan | büyü kalkanı | fiziksel kalkan | boş
 		double bitis = uzun * oran;
+		double[] sinir = new double[5];
+		float[] eko = {ek.iz(), ek.kalkan(), ek.buyu(), ek.fiziksel()};
+		int[] ekRenk = {renk(IZ, 1, false), renk(KALKAN, 1, false), renk(BUYU_KALKANI, 1, false), renk(FIZIKSEL_KALKAN, 1, false)};
+		double x = bitis;
+		sinir[0] = x;
+		for (int i = 0; i < 4; i++) {
+			x = Math.min(uzun, x + uzun * Math.max(0, eko[i]));
+			sinir[i + 1] = x;
+		}
+		// Kesim noktaları: parça sınırları, çentikler (yalnız dolu kısımda), infaz çizgisi
+		java.util.TreeSet<Double> kes = new java.util.TreeSet<>();
+		kes.add(0.0);
+		kes.add((double) uzun);
+		for (double v : sinir) kes.add(v);
 		int parca = Math.min(30, centik);
-		double ince = Math.max(0.012, bakis.length() * 0.0012) / 2;
-		List<double[]> centikler = new ArrayList<>();
+		List<double[]> ozel = new ArrayList<>(); // {x0, x1, renk}
 		for (int i = 1; i < parca; i++) {
-			double x = uzun * i / (double) parca;
-			if (x + ince < bitis) centikler.add(new double[] {x - ince, x + ince});
+			double cx = uzun * i / (double) parca;
+			if (cx + ince < bitis) ozel.add(new double[] {cx - ince, cx + ince, koyu});
 		}
-		double x0 = 0;
-		for (double[] n : centikler) {
-			c.dortgen(rt, tepe, sag, ust, x0 - yarim, n[0] - yarim, -y, y, dolu);
-			c.dortgen(rt, tepe, sag, ust, n[0] - yarim, n[1] - yarim, -y, y, koyu);
-			x0 = n[1];
+		if (infazX >= 0) ozel.add(new double[] {Math.max(0, infazX - infazYari), Math.min(uzun, infazX + infazYari), beyaz});
+		for (double[] o : ozel) {
+			kes.add(o[0]);
+			kes.add(o[1]);
 		}
-		if (bitis > x0) c.dortgen(rt, tepe, sag, ust, x0 - yarim, bitis - yarim, -y, y, dolu);
-		if (bitis < uzun) c.dortgen(rt, tepe, sag, ust, Math.max(x0, bitis) - yarim, yarim, -y, y, koyu);
+		double onceki = -1, basla = 0;
+		int sonRenk = 0;
+		boolean acik = false;
+		for (double k : kes) {
+			if (onceki >= 0 && k - onceki > 1.0E-6) {
+				double orta = (onceki + k) / 2;
+				int r = koyu;
+				if (orta < sinir[0]) {
+					r = dolu;
+				} else {
+					for (int i = 0; i < 4; i++) {
+						if (orta < sinir[i + 1]) {
+							r = ekRenk[i];
+							break;
+						}
+					}
+				}
+				for (int i = ozel.size() - 1; i >= 0; i--) {
+					double[] o = ozel.get(i);
+					if (orta > o[0] && orta < o[1]) {
+						r = (int) o[2];
+						break;
+					}
+				}
+				if (!acik || r != sonRenk) {
+					if (acik) c.dortgen(rt, tepe, sag, ust, basla - yarim, onceki - yarim, -y, y, sonRenk);
+					basla = onceki;
+					sonRenk = r;
+					acik = true;
+				}
+			}
+			onceki = k;
+		}
+		if (acik) c.dortgen(rt, tepe, sag, ust, basla - yarim, uzun - yarim, -y, y, sonRenk);
+	}
+
+	// --- Birim çubuğu (A6): sunucunun görünüm verisiyle ----------------------------------------------------------------
+
+	/** Geriden eriyen şerit: varlık kimliği → {iz oranı, önceki oran, son düşüş zamanı, son kare zamanı}. */
+	private static final java.util.Map<Integer, float[]> IZLER = new java.util.HashMap<>();
+	private static final float IZ_GECIKME = 6;
+	private static final float ERIME = com.kuzencraft.sampiyonlar.stat.BirimGorunumu.ayar().get("erimeSuresiTick").getAsFloat();
+
+	static void erimeSifirla() {
+		IZLER.clear();
+	}
+
+	/** Testler için: birimin şu anki iz oranı (yoksa -1). */
+	public static float izOrani(int kimlik) {
+		float[] z = IZLER.get(kimlik);
+		return z == null ? -1 : z[0];
+	}
+
+	/**
+	 * Eriyen iz (A6): can düşünce eski oran {@link #IZ_GECIKME} tick durur, sonra {@code gorunum.json → erimeSuresiTick}'te
+	 * (tam çubuk) yeni orana erir; can artınca iz hemen yeni orana gelir.
+	 */
+	static float iz(int kimlik, float oran, float simdi) {
+		float[] z = IZLER.get(kimlik);
+		if (z == null || simdi < z[3]) {
+			IZLER.put(kimlik, new float[] {oran, oran, -1000, simdi});
+			return oran;
+		}
+		if (oran < z[1] - 1.0E-4F) {
+			if (z[0] < z[1]) z[0] = z[1];
+			z[2] = simdi;
+		}
+		if (oran > z[0]) z[0] = oran;
+		float dt = simdi - z[3];
+		if (simdi - z[2] > IZ_GECIKME && z[0] > oran) z[0] = Math.max(oran, z[0] - dt / ERIME);
+		z[1] = oran;
+		z[3] = simdi;
+		if (IZLER.size() > 512) IZLER.values().removeIf(v -> simdi - v[3] > 100); // çizilmeyen (uzak, ölen) birimler
+		return z[0];
+	}
+
+	/**
+	 * Birimin can çubuğu: eriyen iz, kalkan türleri, izleyenin infaz eşiği (sunucudan), Ağır Yara simgesi (sağda) ve KK
+	 * çubuğu (altta, {@link KkCubugu}). Görünüm verisi yoksa iz ve (istemcideki) emilim kalkanı eklenir.
+	 * @param kaynak altında kaynak çubuğu çizildi mi (KK çubuğu onun altına iner)
+	 */
+	public static void birimCiz(Ciz c, LivingEntity e, Vec3 tepe, float uzun, float kalin, float oran, int rgb, int centik, boolean kaynak) {
+		var s = Gorunum.satir(e);
+		float max = Math.max(1, e.getMaxHealth()), can = oran * max;
+		float kalkan = s != null ? s.kalkan() : Math.max(0, e.getAbsorptionAmount());
+		float buyu = s != null ? s.buyuKalkani() : 0, fiz = s != null ? s.fizikselKalkan() : 0;
+		float toplam = Math.max(max, can + kalkan + buyu + fiz);
+		float iz = iz(e.getId(), oran, c.zaman);
+		Ek ek = new Ek(Math.max(0, iz - oran) * max / toplam, kalkan / toplam, buyu / toplam, fiz / toplam,
+				s == null ? 0 : s.infaz() / 1000F * max / toplam);
+		ciz(c, tepe, uzun, kalin, can / toplam, rgb, centik <= 1 ? 0 : Math.round(centik * toplam / max), ek);
+		if (s != null && s.var(com.kuzencraft.sampiyonlar.network.GorunumPayload.AGIR_YARA)) agirYara(c, tepe, uzun, kalin);
+		if (s != null) KkCubugu.ciz(c, s, tepe, uzun, kalin, kaynak);
+	}
+
+	/** Testler için: çizilen Ağır Yara simgesi sayısı (birikir). */
+	public static volatile int agirYaraCizilen;
+
+	/** Ağır Yara (A6): çubuğun sağında koyu kırmızı kalp (LoL'deki kırık kalp simgesinin özgün karşılığı). */
+	static void agirYara(Ciz c, Vec3 tepe, float uzun, float kalin) {
+		Vec3 bakis = tepe.subtract(c.kamera);
+		Vec3 sag = new Vec3(-bakis.z, 0, bakis.x);
+		if (sag.lengthSqr() < 1.0E-6) return;
+		sag = sag.normalize();
+		Vec3 ust = sag.cross(bakis).normalize();
+		if (ust.y < 0) ust = ust.scale(-1);
+		double boy = kalin * 1.9, x0 = uzun / 2.0 + kalin * 0.55;
+		c.dortgen(ustte("kalp"), tepe, sag, ust, x0, x0 + boy, -boy / 2, boy / 2, renk(0xC81E1E, 1, false));
+		agirYaraCizilen++;
 	}
 
 	/**

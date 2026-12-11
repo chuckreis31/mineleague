@@ -31,7 +31,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Denge Bekçisi (Denge Bekçisi esinli): dağ manastırından, dengeyi gözeten sessiz bir savaşçı; yanında süzülen hayalet bir ruh kılıcı.
+ * Denge Bekçisi (Shen esinli): dağ manastırından, dengeyi gözeten sessiz bir savaşçı; yanında süzülen hayalet bir ruh kılıcı.
  * <ul>
  *   <li>Pasif – Ki Bariyeri: yetenek kullanınca kalkan kazanır (11 sn'de bir); yetenekleri şampiyona isabet ettikçe bekleme
  *       kısalır.</li>
@@ -69,7 +69,7 @@ public class DengeBekcisi extends Champion {
 	private static final int KILIC_GORSEL = 20 * 60 * 30;
 
 	public DengeBekcisi() {
-		super("denge_bekcisi", "Denge Bekçisi");
+		super("denge_bekcisi", "Shen");
 	}
 
 	/** Etkin Ruh Sığınakları (bütün Denge Bekçileri; vuruş engeli için). */
@@ -127,7 +127,7 @@ public class DengeBekcisi extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Kılıç Çağrısı", "Korunak Çemberi", "Kışkırtan Atılış", "Tutulan Söz"};
+		return new String[] {"Alacakaranlık Saldırısı", "Ruh Sığınağı", "Gölge Atılışı", "Birlik Halinde"};
 	}
 
 	@Override
@@ -137,7 +137,7 @@ public class DengeBekcisi extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Sükûnet Örtüsü",
+		return new String[] {"Ki Bariyeri",
 				"Yetenek kullanınca 2,5 sn 47-129 (+bonus canının %13'ü) kalkan kazanırsın (11 sn'de bir). Yeteneklerin bir şampiyona "
 						+ "isabet edince bekleme 4-8 sn kısalır."};
 	}
@@ -178,7 +178,7 @@ public class DengeBekcisi extends Champion {
 		};
 	}
 
-	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). E atılma; R ışınlanma kanalı (wiki Denge Bekçisi: Grounded Disabled). */
+	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). E atılma; R ışınlanma kanalı (wiki Shen: Grounded Disabled). */
 	@Override
 	public boolean hareketYetenegi(ServerPlayer oyuncu, PlayerState durum, int slot) {
 		return slot == ATILIS || slot == BIRLIK;
@@ -620,5 +620,12 @@ public class DengeBekcisi extends Champion {
 	public static long pasifHazir(PlayerState durum) {
 		Veri v = durum.veri();
 		return v.pasifHazir;
+	}
+
+	/** Pasif yuvasının beklemesi (Ar-Ge 23 A17): {kalan, toplam} tick. */
+	@Override
+	public int[] pasifBeklemesi(ServerPlayer oyuncu, PlayerState durum) {
+		if (durum.statlar == null || !(durum.veri instanceof Veri v)) return PASIF_BEKLEMESIZ;
+		return kalanBekleme(v.pasifHazir, oyuncu.level().getGameTime(), Math.round(durum.statlar.veri.pasif.d("bekleme") * 20));
 	}
 }

@@ -35,7 +35,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Sancak Prensi (Sancak Prensi esinli): altın zırhlı, mızraklı genç prens; savaşa sancağını dikerek girer.
+ * Sancak Prensi (Jarvan IV esinli): altın zırhlı, mızraklı genç prens; savaşa sancağını dikerek girer.
  * <ul>
  *   <li>Pasif – Savaş Ritmi: normal vuruşun hedefin mevcut canının %8'i kadar ek fiziksel hasar verir (hedef başına
  *       6-3 sn'de bir).</li>
@@ -68,7 +68,7 @@ public class SancakPrensi extends Champion {
 	public static final int BAYRAK_SANCAK = 0;
 
 	public SancakPrensi() {
-		super("sancak_prensi", "Sancak Prensi");
+		super("sancak_prensi", "Jarvan IV");
 	}
 
 	/** Dikili sancak. */
@@ -116,7 +116,7 @@ public class SancakPrensi extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Kargı Atılışı", "Yemin Kalkanı", "Toplanma Flaması", "Sur Çemberi"};
+		return new String[] {"Ejder Darbesi", "Altın Kalkan", "Sancak", "Kıyamet"};
 	}
 
 	@Override
@@ -126,7 +126,7 @@ public class SancakPrensi extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Taç Vergisi",
+		return new String[] {"Savaş Ritmi",
 				"Normal vuruşun hedefin mevcut canının %8'i kadar ek fiziksel hasar verir (en az 20, şampiyon olmayana en çok 400; "
 						+ "aynı hedefe 6-3 sn'de bir)."};
 	}
@@ -174,7 +174,7 @@ public class SancakPrensi extends Champion {
 		return v.duvar != null && !v.duvar.bittiMi();
 	}
 
-	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). R sıçrama. Q değil: wiki Sancak Prensi "will still pull Sancak Prensi to Demacian Standard even if he is immobilized or grounded" (Grounded: Not Disabled). */
+	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). R sıçrama. Q değil: wiki Jarvan IV "will still pull Jarvan IV to Demacian Standard even if he is immobilized or grounded" (Grounded: Not Disabled). */
 	@Override
 	public boolean hareketYetenegi(ServerPlayer oyuncu, PlayerState durum, int slot) {
 		return slot == KIYAMET;

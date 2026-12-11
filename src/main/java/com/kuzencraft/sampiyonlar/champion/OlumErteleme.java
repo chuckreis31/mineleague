@@ -11,7 +11,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * Ölümü erteleyen pasifler (LoL Ölümsüz Komutan "Ölümde Şan": ölünce bir süre daha yaşar). {@link AbilityManager#init} içinde, maçın
+ * Ölümü erteleyen pasifler (LoL Sion "Ölümde Şan": ölünce bir süre daha yaşar). {@link AbilityManager#init} içinde, maçın
  * ölüm işleyişinden ({@code Mac.olumIzni}: skor, öldürme duyurusu, izleyici) <b>önce</b> kaydolur: bir erteleyici true
  * dönerse birim ölmez ve maç ölümü hiç görmez. Erteleme bitince erteleyen {@link #gercektenOldur} çağırır; bu ölüm
  * erteleyicilere sorulmadan maça (ve öldüren olarak asıl kaynağa) gider.

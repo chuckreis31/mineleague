@@ -1,0 +1,16 @@
+{
+	"sampiyonlar.sampiyon.egilmez_mizrak": "Pantheon",
+	"sampiyonlar.sampiyon.egilmez_mizrak.rol": "Dövüşçü · Suikastçı",
+	"sampiyonlar.sampiyon.egilmez_mizrak.yetenek.0": "Meteor Mızrağı",
+	"sampiyonlar.sampiyon.egilmez_mizrak.yetenek.1": "Kalkan Hücumu",
+	"sampiyonlar.sampiyon.egilmez_mizrak.yetenek.2": "Siperli Saldırı",
+	"sampiyonlar.sampiyon.egilmez_mizrak.yetenek.3": "Gökkubbenin Çöküşü",
+	"sampiyonlar.sampiyon.egilmez_mizrak.yetenek.0.aciklama": "Tuşa dokunursan önüne 10 blok mızrak saplarsın; basılı tutup (0,35 sn sonra) bırakırsan 21 blok fırlatırsın: 70-190 (+%%115 bonus SG) fiziksel (fırlatmada +%%50 YG; ilk hedeften sonrakiler %%50). Canı %%20 altındaki hedefe 155-455 (+%%230 bonus SG). Saplama beklemenin %%60'ını geri verir. Güçlü: +20-240 (+%%115 bonus SG). (11-8 sn)",
+	"sampiyonlar.sampiyon.egilmez_mizrak.yetenek.1.aciklama": "Nişandaki düşmana atılırsın: varınca azami canının %%6-8'i fiziksel vurup 1 sn sersemletirsin. Güçlü: 4 sn içindeki sonraki normal vuruşun 3 kez vurur (her biri SG'nin %%40-55'i). (13-9 sn)",
+	"sampiyonlar.sampiyon.egilmez_mizrak.yetenek.2.aciklama": "1,5 sn baktığın yöne kalkan tutarsın: o yönden gelen kule dışı hasarı almazsın, önündeki koniye 0,25 sn'de bir mızrak saplarsın (toplam %%100 SG). Sonunda (ya da yeniden basınca) kalkanla vurursun: 55-255 (+%%150 bonus SG) fiziksel. Güçlü: 4 sn 5-30 zırh ve büyü direnci, 1,5 sn %%60 hareket hızı. (22-18 sn)",
+	"sampiyonlar.sampiyon.egilmez_mizrak.yetenek.3.aciklama": "Pasif: %%10-30 zırh delme. Haritadan seçtiğin noktaya (98 blok) 2 sn hazırlanıp havalanırsın (hedef alınamazsın): önce mızrağın düşer (Q hasarı, 2 sn %%50 yavaşlatma), sonra meteor gibi inersin: 300-700 (+%%100 YG) büyü, kenarda yarısı. Hazırlık kesilirse bekleme 30 sn. (180-150 sn)",
+	"sampiyonlar.sampiyon.egilmez_mizrak.pasif": "Fani Dirayeti",
+	"sampiyonlar.sampiyon.egilmez_mizrak.pasif.aciklama": "Her normal vuruşun ve yeteneğin 1 yük verir. 5 yükte sonraki Meteor Mızrağı, Kalkan Hücumu ya da Siperli Saldırı yükleri harcayıp güçlenir. Dirilince, geri çağırma bitince ve Gökkubbenin Çöküşü'nden inince 5 yük.",
+	"sampiyonlar.mesaj.egilmez_mizrak.hedef_yok": "Kalkan Hücumu: nişangahta menzilde düşman yok",
+	"sampiyonlar.yuk.egilmez_mizrak": "Fani Dirayeti %s/%s"
+}

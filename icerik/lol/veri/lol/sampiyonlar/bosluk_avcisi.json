@@ -1,0 +1,179 @@
+{
+  "roller": [
+    "orman"
+  ],
+  "kaynak": "MANA",
+  "evrimSuresi": 2,
+  "can": [
+    643,
+    99
+  ],
+  "canYenileme": [
+    7.5,
+    0.75
+  ],
+  "mana": [
+    327,
+    40
+  ],
+  "manaYenileme": [
+    7.59,
+    0.5
+  ],
+  "zirh": [
+    32,
+    4.2
+  ],
+  "buyuDirenci": [
+    32,
+    2.05
+  ],
+  "saldiriGucu": [
+    60,
+    3.1
+  ],
+  "saldiriHizi": 0.668,
+  "saldiriHiziOrani": 0.668,
+  "saldiriHiziArtisi": 2.7,
+  "menzil": 125,
+  "hareketHizi": 345,
+  "mcKlipSuresi": {
+    "ba_pence": 0.5,
+    "ba_pence_sol": 0.5,
+    "ba_kilik": 0.8
+  },
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/BoslukAvcisiModeli), saniye.",
+  "mcBotUltiMenzil": 8,
+  "pasif": {
+    "hasar1": 22,
+    "hasar18": 141,
+    "bonusAdOrani": 0.5,
+    "yavas": 0.25,
+    "yavasSure": 2
+  },
+  "yetenekler": [
+    {
+      "ad": "Q",
+      "mana": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "bekleme": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "gecikme": 0.25,
+      "menzil": 325,
+      "hasar": [
+        80,
+        105,
+        130,
+        155,
+        180
+      ],
+      "bonusAdOrani": 1.05,
+      "yalnizCarpan": 2.1,
+      "yalnizYaricap": 425,
+      "evrimMenzil": 50,
+      "evrimIade": 0.45
+    },
+    {
+      "ad": "W",
+      "mana": [
+        55,
+        60,
+        65,
+        70,
+        75
+      ],
+      "bekleme": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "gecikme": 0.25,
+      "menzil": 1025,
+      "genislik": 140,
+      "hiz": 1700,
+      "yaricap": 275,
+      "hasar": [
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "bonusAdOrani": 1.0,
+      "iyilesme": [
+        55,
+        75,
+        95,
+        115,
+        135
+      ],
+      "apOrani": 0.5,
+      "evrimAci": 22.5,
+      "evrimYavas": 0.4,
+      "evrimYalnizYavas": 0.6,
+      "evrimYavasSure": 2,
+      "evrimAciga": 2.25
+    },
+    {
+      "ad": "E",
+      "mana": [
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "bekleme": [
+        20,
+        18,
+        16,
+        14,
+        12
+      ],
+      "menzil": 700,
+      "yaricap": 300,
+      "hasar": [
+        65,
+        100,
+        135,
+        170,
+        205
+      ],
+      "bonusAdOrani": 0.4,
+      "evrimMenzil": 1000,
+      "mcHiz": 1.4
+    },
+    {
+      "ad": "R",
+      "mana": [
+        100,
+        100,
+        100
+      ],
+      "bekleme": [
+        100,
+        85,
+        70
+      ],
+      "gorunmezlik": 1.25,
+      "hiz": 0.4,
+      "pencere": 12,
+      "tekrarGecikme": 2,
+      "basis": 2,
+      "evrimGorunmezlik": 2,
+      "evrimBasis": 3
+    }
+  ]
+}

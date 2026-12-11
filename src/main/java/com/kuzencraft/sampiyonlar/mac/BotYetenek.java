@@ -46,9 +46,10 @@ final class BotYetenek {
 		double canOrani = hedef.getHealth() / Math.max(1, hedef.getMaxHealth());
 		for (int slot = 0; slot < 4; slot++) {
 			if (slot == 3 && (c.evrenselHasar(ps, slot) > 0 || !ultiUygun(hedef, canOrani))) continue; // evrensel: evrenselDene
-			if (st.derece[slot] == 0 || ps.sayaclar[slot] > 0 || c.temelBekleme(slot) == 0) continue;
+			if (!ps.ogrenildi(slot) || ps.sayaclar[slot] > 0 || c.temelBekleme(slot) == 0) continue; // dönüşümlüde derecenin yuvası
 			if (st.veri.kaynak.bedelli() && st.mana < StatMotoru.manaBedeli(ps, slot)) continue;
-			Nisan n = c.nisan(slot, aktif);
+			if (!z.ozel.yetenekOnay(slot, hedef, ps)) continue; // şampiyona özel kural (Dört Kurşun, Kart Falcısı)
+			Nisan n = c.nisan(slot, ps);
 			boolean uygun = switch (n.tur()) {
 				case YOK -> d <= Math.max(menzil + 1.5, 4);
 				case CIZGI, HEDEF -> d <= n.menzil() * 0.95;
@@ -116,7 +117,7 @@ final class BotYetenek {
 		for (int slot = 0; slot < 3; slot++) {
 			if (st.derece[slot] == 0 || ps.sayaclar[slot] > 0 || c.temelBekleme(slot) == 0) continue;
 			if (st.veri.kaynak.bedelli() && st.mana < StatMotoru.manaBedeli(ps, slot)) continue;
-			Nisan n = c.nisan(slot, aktif);
+			Nisan n = c.nisan(slot, ps);
 			if (n.tur() == Nisan.Tur.CIZGI || n.tur() == Nisan.Tur.HEDEF || n.tur() == Nisan.Tur.ALAN) en = Math.max(en, n.menzil() * 0.9);
 		}
 		return en;
@@ -128,7 +129,7 @@ final class BotYetenek {
 		int[] aktif = c.hudAktifSureler(ps);
 		for (int slot = 0; slot < 3; slot++) {
 			if (st.derece[slot] == 0 || ps.sayaclar[slot] > 0 || c.temelBekleme(slot) == 0) continue;
-			if (c.nisan(slot, aktif).tur() != Nisan.Tur.YON) continue;
+			if (c.nisan(slot, ps).tur() != Nisan.Tur.YON) continue;
 			if (st.veri.kaynak.bedelli() && st.mana < StatMotoru.manaBedeli(ps, slot)) continue;
 			bot.setYRot(BotZeka.aciYaw(yon));
 			bot.setXRot(0);
@@ -136,7 +137,7 @@ final class BotYetenek {
 		}
 	}
 
-	private boolean kullan(PlayerState ps, int slot, Vec3 yon) {
+	boolean kullan(PlayerState ps, int slot, Vec3 yon) {
 		Vec3 y = yon.lengthSqr() < 1.0E-6 ? Vec3.ZERO : yon.normalize();
 		int once = ps.sayaclar[slot];
 		AbilityManager.useAbility(bot, new YetenekKullanPayload(slot, (float) y.x, (float) y.z));
@@ -209,7 +210,7 @@ final class BotYetenek {
 		String takim = Takimlar.takimi(bot);
 		for (int slot = 0; slot < 4; slot++) {
 			if (st.derece[slot] == 0 || ps.sayaclar[slot] > 0 || c.temelBekleme(slot) == 0) continue;
-			Nisan n = c.nisan(slot, aktif);
+			Nisan n = c.nisan(slot, ps);
 			if (n.tur() != Nisan.Tur.DOST) continue;
 			if (st.veri.kaynak.bedelli() && st.mana < StatMotoru.manaBedeli(ps, slot)) continue;
 			double esik = slot == 3 ? ayar("dostUltiCan") : ayar("dostCan");
@@ -381,6 +382,20 @@ final class BotYetenek {
 		if ("orman".equals(z.rol) || !Dukkan.dukkanda(bot) || a.oran < buyuAyar("isinlanmaCan") || !buyuHazir("isinlanma")) return false;
 		if (Mac.oyunSuresi() < buyuAyar("isinlanmaDakika") * 1200) return false;
 		if (a.gorev.tur() == BotTakim.GorevTuru.SAVUN || a.gorev.epik()) return false; // görev üste ya da çukurda
+		LivingEntity hedef = isinlanmaHedefi(a, SihirdarBuyuleri.serbestMi(bot));
+		if (hedef == null) return false;
+		String[] b = SihirdarBuyuleri.secili(bot);
+		SihirdarBuyuleri.haritadanIsinlan(bot, "isinlanma".equals(b[0]) ? 0 : 1, hedef.getId());
+		if (!SihirdarBuyuleri.isinlaniyor(bot)) return false;
+		z.buyuSayisi++;
+		return true;
+	}
+
+	/**
+	 * Koridorun en öndeki güvenli dost kulesi (ve {@code minyonDahil} ise dost minyonu): ışınlanma varışı. Bota en az
+	 * {@code isinlanmaMesafe} blok uzakta değilse ya da yoksa null. Büyü ve Kart Falcısı'nın Yol Falı ({@link BotOzel}) paylaşır.
+	 */
+	LivingEntity isinlanmaHedefi(BotAlgi a, boolean minyonDahil) {
 		String koridor = z.hareket.koridor();
 		LivingEntity hedef = null;
 		double onde = -1;
@@ -392,7 +407,7 @@ final class BotYetenek {
 				hedef = k;
 			}
 		}
-		if (SihirdarBuyuleri.serbestMi(bot)) {
+		if (minyonDahil) {
 			for (Minyon m : Minyonlar.canli()) {
 				if (!m.isAlive() || !koridor.equals(m.koridor) || !a.takim.equals(m.takim())) continue;
 				double i = BotHareket.ilerleme(a.yol, m.position());
@@ -402,12 +417,8 @@ final class BotYetenek {
 				}
 			}
 		}
-		if (hedef == null || BotAlgi.yatay(bot.position(), hedef.position()) < buyuAyar("isinlanmaMesafe")) return false;
-		String[] b = SihirdarBuyuleri.secili(bot);
-		SihirdarBuyuleri.haritadanIsinlan(bot, "isinlanma".equals(b[0]) ? 0 : 1, hedef.getId());
-		if (!SihirdarBuyuleri.isinlaniyor(bot)) return false;
-		z.buyuSayisi++;
-		return true;
+		if (hedef == null || BotAlgi.yatay(bot.position(), hedef.position()) < buyuAyar("isinlanmaMesafe")) return null;
+		return hedef;
 	}
 
 	/** Varışta beni bekleyen yok: rakip kulesinin menzili dışında, yakınında takımımın gördüğü rakip şampiyon yok. */

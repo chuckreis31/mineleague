@@ -1,0 +1,18 @@
+{
+	"sampiyonlar.birim.diken_bahcivan.sarmasik": "Vine Lasher",
+	"sampiyonlar.birim.diken_bahcivan.tukuren": "Thorn Spitter",
+	"sampiyonlar.mesaj.diken_bahcivan.tohum_yok": "No seeds (%s s)",
+	"sampiyonlar.sampiyon.diken_bahcivan": "Zyra",
+	"sampiyonlar.sampiyon.diken_bahcivan.pasif": "Garden of Thorns",
+	"sampiyonlar.sampiyon.diken_bahcivan.pasif.aciklama": "Every 13.6-8.51 s (by level) a seed lasting 30 s drops near you (up to 8). A seed touched by your abilities becomes a plant that fights for 8 s: it hits for 15-82 (+20%% AP) magic, a second plant on the same target deals half damage. Plants have hit-based health (a melee attack kills one, a ranged attack takes two, an ability three). After 1 s an enemy champion stepping on a seed crushes it.",
+	"sampiyonlar.sampiyon.diken_bahcivan.rol": "Mage · Zone Control",
+	"sampiyonlar.sampiyon.diken_bahcivan.yetenek.0": "Deadly Spines",
+	"sampiyonlar.sampiyon.diken_bahcivan.yetenek.0.aciklama": "After 0.625 s thorns burst in a strip across your aim point, perpendicular to your view: 60-220 (+65%% AP) magic. Seeds it touches become Thorn Spitters (575 range). (7-5 s)",
+	"sampiyonlar.sampiyon.diken_bahcivan.yetenek.1": "Rampant Growth",
+	"sampiyonlar.sampiyon.diken_bahcivan.yetenek.1.aciklama": "Toss a seed lasting 60 s to your aim point (2 charges, one every 16-10 s). After 1.5 s an enemy stepping on it crushes it and is revealed for 2 s. (charges)",
+	"sampiyonlar.sampiyon.diken_bahcivan.yetenek.2": "Grasping Roots",
+	"sampiyonlar.sampiyon.diken_bahcivan.yetenek.2.aciklama": "Send vines forward that pass through enemies: 60-200 (+60%% AP) magic and a 1-2 s root. Seeds they touch become Whip Vines (400 range, their hits slow by 30%% for 2 s). (11 s)",
+	"sampiyonlar.sampiyon.diken_bahcivan.yetenek.3": "Stranglethorns",
+	"sampiyonlar.sampiyon.diken_bahcivan.yetenek.3.aciklama": "A thorny thicket grows at your aim point: 200-400 (+70%% AP) magic, after 2 s enemies inside are knocked up for 1 s. Plants inside become enraged: +50%% health, refreshed duration, two shots per attack (75%%). (110-90 s)",
+	"sampiyonlar.yuk.diken_bahcivan": "🌱 %s/2"
+}

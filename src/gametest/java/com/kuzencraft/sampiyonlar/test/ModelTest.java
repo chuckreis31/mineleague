@@ -73,15 +73,36 @@ public class ModelTest extends TestTabani {
 		String secim = System.getProperty("sampiyonlar.model");
 		List<String> hepsi = c.computeOnClient(mc -> new ArrayList<String>(Modeller.kimlikler()));
 		java.util.Collections.sort(hepsi);
-		if (secim == null || secim.isBlank()) return hepsi;
 		List<String> out = new ArrayList<>();
+		if (secim == null || secim.isBlank()) {
+			for (String id : hepsi) bicimleriyle(id, out);
+			return out;
+		}
 		for (String s : secim.split(",")) {
 			String id = s.trim();
 			if (id.isEmpty()) continue;
 			kontrol("modeli var: " + id, hepsi.contains(id), hepsi.contains(id));
-			if (hepsi.contains(id)) out.add(id);
+			if (hepsi.contains(id)) bicimleriyle(id, out);
 		}
 		return out;
+	}
+
+	/** Şampiyon + ikinci biçimleri ({@code ModelKurucu.bicim}; dönüşümlü şampiyon): {@code id}, {@code id@ek}. */
+	private void bicimleriyle(String id, List<String> out) {
+		out.add(id);
+		List<String> ekler = c.computeOnClient(mc -> {
+			List<String> l = new ArrayList<>();
+			for (ModelKaydi b : Modeller.get(id).bicimler()) l.add(b.bicimEki);
+			return l;
+		});
+		for (String ek : ekler) out.add(id + "@" + ek);
+	}
+
+	/** İkinci biçimi aç: dönüşümlü şampiyonda gerçek form değişimi ({@code Donusum.formaGec}), değilse bayrak. */
+	private static void bicimeGec(ServerPlayer p, int bayrak) {
+		var durum = AbilityManager.durum(p);
+		if (com.kuzencraft.sampiyonlar.champion.Donusum.of(durum) != null) com.kuzencraft.sampiyonlar.champion.Donusum.formaGec(p, durum, 1);
+		ModelBayraklari.ayarla(p, bayrak, true);
 	}
 
 	/** Dört yanı açık gri duvarlı, tavansız oda (20 blok uzaklık karesine yer: ±30, duvar 25 yüksek): arka plan her yönde aynı. */
@@ -97,8 +118,16 @@ public class ModelTest extends TestTabani {
 		s.runCommand("kill @e[type=!player]");
 	}
 
-	private void cek(String id) {
-		String ad = id.replace('_', '-');
+	private void cek(String giris) {
+		// "id@ek": dönüşümlü şampiyonun ikinci biçimi (ayrı kontak sayfası: <id>_<ek>)
+		int at = giris.indexOf('@');
+		String id = at < 0 ? giris : giris.substring(0, at), bicim = at < 0 ? null : giris.substring(at + 1);
+		String ad = (bicim == null ? id : id + "_" + bicim).replace('_', '-');
+		int bicimBayragi = bicim == null ? -1 : c.computeOnClient(mc -> {
+			ModelKaydi t = Modeller.get(id);
+			for (int i = 0; i < t.bicimler().size(); i++) if (bicim.equals(t.bicimler().get(i).bicimEki)) return t.bicimBayragi(i);
+			return -1;
+		});
 		String oyuncu = gercekAd(s);
 		// --- Başka oyuncuda (manken): dört açı + klipler ---
 		c.runOnClient(mc -> {
@@ -106,7 +135,7 @@ public class ModelTest extends TestTabani {
 			if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle(); // el ve HUD görünmesin
 		});
 		s.runOnServer(sv -> AbilityManager.sampiyonSec(oyuncu(sv), null));
-		ModelKaydi kayit = c.computeOnClient(mc -> Modeller.get(id));
+		ModelKaydi kayit = c.computeOnClient(mc -> bicimBayragi < 0 ? Modeller.get(id) : Modeller.get(id).bicim(1 << bicimBayragi));
 		// Kamera modelin ortasına baksın: uzun modelde biraz yukarı, minikte aşağı
 		double boy = kayit.boy > 0 ? kayit.boy : 1.8;
 		double orta = Math.max(0.75, boy / 2);
@@ -119,6 +148,7 @@ public class ModelTest extends TestTabani {
 		bos(ad, oyuncu, "arka", 0, 1, orta);
 		bos(ad, oyuncu, "solcapraz", -1, -1, orta);
 		int manken = s.computeOnServer(sv -> manken(sv, "Manken_" + id, id, X, Y, Z, 180).getId());
+		if (bicimBayragi >= 0) s.runOnServer(sv -> bicimeGec((ServerPlayer) sv.overworld().getEntity(manken), bicimBayragi));
 		kamera(oyuncu, 0, -1, orta);
 		c.waitTicks(25);
 		c.takeScreenshot("model-" + ad + "-1-on");
@@ -162,14 +192,18 @@ public class ModelTest extends TestTabani {
 		}
 		// Görünüş bayrakları (biçim değiştiren yetenek: sancak yerde, kalkan yerde) hepsi açık: çapraz ve arkadan
 		if (kayit.bayrakMaskesi != 0) {
-			s.runOnServer(sv -> sv.overworld().getEntity(manken).setAttached(ModelBayraklari.BAYRAKLAR, kayit.bayrakMaskesi));
+			int bb = bicimBayragi < 0 ? 0 : 1 << bicimBayragi;
+			s.runOnServer(sv -> sv.overworld().getEntity(manken).setAttached(ModelBayraklari.BAYRAKLAR, kayit.bayrakMaskesi | bb));
 			kamera(oyuncu, 1, -1, orta);
 			c.waitTicks(6);
 			c.takeScreenshot("model-" + ad + "-14-bayrak-capraz");
 			kamera(oyuncu, 0, 1, orta);
 			c.waitTicks(6);
 			c.takeScreenshot("model-" + ad + "-14-bayrak-arka");
-			s.runOnServer(sv -> sv.overworld().getEntity(manken).removeAttached(ModelBayraklari.BAYRAKLAR));
+			s.runOnServer(sv -> {
+				sv.overworld().getEntity(manken).removeAttached(ModelBayraklari.BAYRAKLAR);
+				if (bicimBayragi >= 0) ModelBayraklari.ayarla((ServerPlayer) sv.overworld().getEntity(manken), bicimBayragi, true);
+			});
 			c.waitTicks(3);
 		}
 		// Sol elli oyuncu: duruş (silah / elde tutulan sol elde) ve düz vuruşun %30'u, sol ön çaprazdan
@@ -260,6 +294,10 @@ public class ModelTest extends TestTabani {
 		// --- Kendi oyuncusunda: yürüme, hayalet, birinci şahıs ---
 		s.runCommand("tp " + oyuncu + " " + X + " " + Y + " -6.5 0 0");
 		s.runOnServer(sv -> ModNetworking.sec(oyuncu(sv), id));
+		if (bicimBayragi >= 0) {
+			c.waitTicks(2);
+			s.runOnServer(sv -> bicimeGec(oyuncu(sv), bicimBayragi));
+		}
 		c.waitTicks(15);
 		c.runOnClient(mc -> {
 			mc.gui.setScreen(null);

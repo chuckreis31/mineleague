@@ -1,15 +1,15 @@
 {
 	"sampiyonlar.yuk.demir_boynuz": "♉ %s Zafer",
-	"sampiyonlar.sampiyon.demir_boynuz": "Demir Boynuz",
+	"sampiyonlar.sampiyon.demir_boynuz": "Alistar",
 	"sampiyonlar.sampiyon.demir_boynuz.rol": "Destek · Tank",
-	"sampiyonlar.sampiyon.demir_boynuz.yetenek.0": "Toynak Sarsıntısı",
-	"sampiyonlar.sampiyon.demir_boynuz.yetenek.1": "Boynuz Toslaması",
-	"sampiyonlar.sampiyon.demir_boynuz.yetenek.2": "Ezen Toynaklar",
-	"sampiyonlar.sampiyon.demir_boynuz.yetenek.3": "İnatçı Boğa",
+	"sampiyonlar.sampiyon.demir_boynuz.yetenek.0": "Ezme",
+	"sampiyonlar.sampiyon.demir_boynuz.yetenek.1": "Kafa Atma",
+	"sampiyonlar.sampiyon.demir_boynuz.yetenek.2": "Çiğneme",
+	"sampiyonlar.sampiyon.demir_boynuz.yetenek.3": "Kırılmaz İrade",
 	"sampiyonlar.sampiyon.demir_boynuz.yetenek.0.aciklama": "Yere vurursun: çevrendeki düşmanlar 60-220 (+%%80 YG) büyü alır, 1 sn havaya kalkar ve sersemler. Boynuz Toslaması sırasında basarsan vardığında vurursun. (14-10 sn)",
 	"sampiyonlar.sampiyon.demir_boynuz.yetenek.1.aciklama": "Nişangahtaki düşmana atılırsın: 55-275 (+%%100 YG) büyü alır, geriye savrulur ve 0,75 sn sersemler (Toynak Sarsıntısı ile birlikte daha kısa savrulur). (14-10 sn)",
 	"sampiyonlar.sampiyon.demir_boynuz.yetenek.2.aciklama": "5 sn çevreni ezersin: 0,5 sn'de bir 8-20 (+%%7 YG) büyü. Şampiyona değen her eziş 1 yük; 5 yükte 6 sn içinde düşman şampiyona sonraki vuruşun 20-275 ek büyü verir ve 1 sn sersemletir. (12-10 sn)",
 	"sampiyonlar.sampiyon.demir_boynuz.yetenek.3.aciklama": "Üstündeki bütün kitle kontrolü kalkar; 7 sn aldığın hasar %%55-75 azalır. (120-80 sn)",
-	"sampiyonlar.sampiyon.demir_boynuz.pasif": "Sürü Böğürtüsü",
+	"sampiyonlar.sampiyon.demir_boynuz.pasif": "Zafer Kükremesi",
 	"sampiyonlar.sampiyon.demir_boynuz.pasif.aciklama": "Sersemlettiğin ya da yerinden ettiğin her düşman şampiyon ve yakında ölen her düşman minyon/canavar 1 yük verir. 7 yükte ya da yakında bir düşman şampiyon ölünce kükrersin: azami canının %%5'i kadar iyileşirsin, yakındaki dost şampiyonlar azami canlarının %%7'si kadar iyileşir (3 sn'de bir)."
 }

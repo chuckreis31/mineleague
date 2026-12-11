@@ -42,7 +42,7 @@ public final class Dukkan {
 	/** Statlar'daki eşya bonus anahtarları (hepsi her güncellemede yazılır; satılınca sıfırlansın). */
 	private static final String[] STATLAR = {"can", "mana", "ad", "ap", "zirh", "buyuDirenci", "saldiriHizi", "hareketDuz", "hareket",
 			"yetenekHizi", "canYenilemeYuzde", "manaYenilemeYuzde", "canCalma", "tumCanCalma", "isabet", "buyuDelme", "otomatikAzaltma",
-			"kritik", "kritikHasari", "sebat", "yavaslamaDirenci", "yuzdeBuyuDelme", "apCarpan", "iyilesmeGucu", "iyilestirmeGucu",
+			"kritik", "kritikHasari", "sebat", "yavaslamaDirenci", "yuzdeBuyuDelme", "apCarpan", "bonusAdCarpan", "iyilesmeGucu", "iyilestirmeGucu",
 			"ultiYetenekHizi", "canYenilemeDuz", "sihirdarBuyuHizi", "yuzdeZirhDelme", "olumculluk"};
 
 	/** Süren iksir: kalan tick ve tick başına iyileşme (Can İksiri, Doldurulabilir İksir). */
@@ -85,11 +85,53 @@ public final class Dukkan {
 		return eko().get("yuvaSayisi").getAsInt();
 	}
 
+	/** Görev yuvasının dizini (Alt rol görevi: çizme yuvası): eşya yuvalarından hemen sonra, totemden önce. */
+	public static int gorevYuvasi() {
+		return yuvaSayisi();
+	}
+
+	/** Oyuncunun eşya taşıyan yuva sayısı: {@link #yuvaSayisi()}; görev yuvası açıksa bir fazlası (o yuva yalnız çizme alır). */
+	public static int yuvaSayisi(Istatistik s) {
+		return yuvaSayisi() + (s != null && s.gorevYuvasi ? 1 : 0);
+	}
+
+	/** Eşya bu yuvaya konabilir mi? Görev yuvası yalnız çizme alır (wiki Role Quests: "reserved for any equipped Boots item"). */
+	static boolean yuvayaUyar(int yuva, String id) {
+		return yuva < yuvaSayisi() || cizmeMi(id);
+	}
+
+	/**
+	 * Alt rol görevi tamamlandı (wiki Role Quests → Bot Lane: <i>"The Role Quest slot is now reserved for any equipped Boots item. Any
+	 * Boots item in the inventory at the time of quest completion will be moved to this slot."</i>): görev yuvası açılır, eldeki
+	 * çizme oraya taşınır; sonradan alınan çizme de oraya gider ({@link #satinAl}, {@link #bedavaVer}). Geri alma geçmişi silinir:
+	 * eski anlık görüntü çizmeyi eski yuvasına geri koyardı.
+	 */
+	public static void gorevYuvasiAc(ServerPlayer p) {
+		Istatistik s = Mac.istatistik(p);
+		if (s == null || s.gorevYuvasi) return;
+		s.gorevYuvasi = true;
+		int g = gorevYuvasi();
+		boolean tasindi = false;
+		for (int i = 0; i < yuvaSayisi() && !tasindi; i++) {
+			if (!cizmeMi(s.esyalar.get(i))) continue;
+			s.esyalar.set(g, s.esyalar.get(i));
+			s.adetler[g] = s.adetler[i];
+			s.esyalar.set(i, "");
+			s.adetler[i] = 0;
+			tasindi = true;
+		}
+		GECMIS.remove(p.getUUID());
+		statlariUygula(p);
+		p.sendSystemMessage(Component.translatable(tasindi ? "sampiyonlar.gorev.cizme_tasindi" : "sampiyonlar.gorev.cizme_yuvasi").withStyle(ChatFormatting.GOLD));
+		gonder(p);
+	}
+
 	// --- Maç başı / sonu / tick --------------------------------------------------------------------------
 
 	static void macBasi(Istatistik s) {
 		s.altin = eko().get("baslangicAltini").getAsInt();
 		s.altinKesir = 0;
+		s.gorevYuvasi = false;
 		for (int i = 0; i < s.esyalar.size(); i++) s.esyalar.set(i, "");
 		java.util.Arrays.fill(s.adetler, 0);
 		Totemler.macBasi(s);
@@ -115,6 +157,7 @@ public final class Dukkan {
 			st.kaliciAyarla(k, "karisim", 0); // Karışımlar (maç sonunda kalmasın)
 		}
 		com.kuzencraft.sampiyonlar.stat.EsyaPasifleri.statlariTemizle(st);
+		RolGorevi.statlariTemizle(st); // Orta görevi +%8 SG/YG, Orman görevi hızı
 	}
 
 	static void tick(MinecraftServer server, int oyunTick) {
@@ -145,11 +188,15 @@ public final class Dukkan {
 		IKSIRLER.clear();
 		IKSIRLER.addAll(kalan);
 		Totemler.tick(server);
+		DestekGorevi.tick(server, oyunTick);
 		com.kuzencraft.sampiyonlar.stat.Karisimlar.tick(server);
 		if (oyunTick % 10 == 5) {
 			for (ServerPlayer p : Mac.katilimcilar(server)) {
 				if (!GECMIS.isEmpty() && !dukkanda(p)) GECMIS.remove(p.getUUID()); // dükkân alanından çıktı (gönderim hemen aşağıda)
-				if (dukkanda(p) && !Mac.oluMu(p)) iksirleriDoldur(p); // Doldurulabilir İksir
+				if (dukkanda(p) && !Mac.oluMu(p)) {
+					iksirleriDoldur(p); // Doldurulabilir İksir
+					DestekGorevi.totemleriDoldur(p); // Destek görev eşyası totem şarjları
+				}
 				gonder(p);
 			}
 		}
@@ -218,13 +265,21 @@ public final class Dukkan {
 		return Math.max(0, f);
 	}
 
-	private static boolean cizmeMi(String id) {
-		JsonObject e = LolVeri.esya(id);
-		return e != null && "cizme".equals(e.get("tur").getAsString());
+	/** Oyuncuya özel fiyat (Destek rol görevi Kontrol Totemi indirimi dahil). */
+	public static int fiyat(ServerPlayer p, String id, List<String> sahip) {
+		int f = fiyat(id, sahip);
+		if (Totemler.KONTROL.equals(id) && p != null) return RolGorevi.kontrolTotemiFiyati(p, f);
+		return f;
+	}
+
+	static boolean cizmeMi(String id) {
+		JsonObject e = id == null || id.isEmpty() ? null : LolVeri.esya(id);
+		return e != null && e.has("tur") && "cizme".equals(e.get("tur").getAsString());
 	}
 
 	/** @return hata mesajı ya da null */
 	public static String satinAl(ServerPlayer p, String id) {
+		if (com.kuzencraft.sampiyonlar.champion.KitOdunc.esyaKilitli(p)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.odunc"); // ödünç kit: dükkân kapalı (LoL)
 		Islem once = anlik(p);
 		String hata = satinAlIc(p, id);
 		if (hata == null && once != null && !Totemler.tusEsyasi(id)) kaydet(p, once);
@@ -261,15 +316,16 @@ public final class Dukkan {
 		Istatistik s = Mac.istatistik(p);
 		String h = HEDEF.get(p.getUUID());
 		if (s == null || h == null) return null;
-		List<String> sahip = new ArrayList<>(s.esyalar.subList(0, yuvaSayisi()));
+		List<String> sahip = new ArrayList<>(s.esyalar.subList(0, yuvaSayisi(s)));
 		List<Integer> adet = new ArrayList<>();
-		for (int i = 0; i < yuvaSayisi(); i++) adet.add(s.adetler[i]);
+		for (int i = 0; i < yuvaSayisi(s); i++) adet.add(s.adetler[i]);
 		boolean carpmali = java.util.Arrays.asList(com.kuzencraft.sampiyonlar.champion.SihirdarBuyuleri.secili(p)).contains("carpma");
 		boolean tuketildi = OrmanYavrusu.tuketildi(p);
 		PlayerState ps = AbilityManager.durum(p);
 		int seviye = ps == null || ps.statlar == null ? 1 : ps.statlar.seviye;
+		String rolTamam = RolGorevi.tamamlandi(p) ? Roller.rol(p) : "";
 		return DukkanKurali.siradakiParca(h, sahip, s.altin,
-				id -> DukkanKurali.engel(id, sahip, adet, s.esyalar.get(Totemler.YUVA), carpmali, tuketildi, seviye) == null);
+				id -> DukkanKurali.engel(id, sahip, adet, s.esyalar.get(Totemler.YUVA), carpmali, tuketildi, seviye, rolTamam) == null);
 	}
 
 	/** Hedefin sıradaki parçasını al (tek tuş; otomatik alma yok). @return hata ya da null */
@@ -288,16 +344,23 @@ public final class Dukkan {
 		if (!dukkanda(p)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.sadece_fiskiye_al");
 		if (e.has("tur") && "donusum".equals(e.get("tur").getAsString())) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.donusum");
 		if (Totemler.tusEsyasi(id)) return Totemler.degistir(p, id);
-		if (e.has("tur") && "totem".equals(e.get("tur").getAsString()) || dukkandaYok(e)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.alinmaz");
-		int yuva = yuvaSayisi();
+		int yuva = yuvaSayisi(s); // görev yuvası açıksa o da sayılır (çizme tarifin parçası, tek çizme sınırı)
 		List<String> sahip = new ArrayList<>(s.esyalar.subList(0, yuva));
-		// Orman yavrusu kuralları (LoL 25.09+): Çarpma gerekir, tek; Çarpma alan önce yavru alır (tüketimler hariç)
+		boolean destekSon = e.has("destekSon") && e.get("destekSon").getAsBoolean() && sahip.contains("dunyanin_odulu");
+		boolean rolAcik = e.has("rolGorevi") && RolGorevi.tamamlandi(p) && e.get("rolGorevi").getAsString().equals(Roller.rol(p));
+		if (e.has("tur") && "totem".equals(e.get("tur").getAsString()) || dukkandaYok(e) && !destekSon && !rolAcik) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.alinmaz");
+		// Orman yavrusu kuralları (LoL 25.09+): Çarpma gerekir, tek; Çarpma alan önce yavru alır (tüketimler hariç); destek eşyasıyla dışlayıcı
 		String tur = e.has("tur") ? e.get("tur").getAsString() : "";
 		boolean carpmali = java.util.Arrays.asList(com.kuzencraft.sampiyonlar.champion.SihirdarBuyuleri.secili(p)).contains("carpma");
 		boolean yavruVar = OrmanYavrusu.yavru(p) != null;
+		boolean destekVar = false;
+		for (String sh : sahip) if (DestekGorevi.destekEsyasiMi(sh)) destekVar = true;
 		if ("orman".equals(tur)) {
 			if (!carpmali) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.yavru_carpma");
 			if (yavruVar) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.tek_yavru");
+			if (destekVar) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.sinir_grubu", com.kuzencraft.sampiyonlar.Ceviri.ref("sampiyonlar.esya.dunya_atlasi"));
+		} else if (DestekGorevi.destekEsyasiMi(id) && yavruVar) {
+			return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.sinir_grubu", com.kuzencraft.sampiyonlar.Ceviri.ref("sampiyonlar.esya.ruzgar_yavrusu"));
 		} else if (carpmali && !yavruVar && !"tuketim".equals(tur)) {
 			return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.once_yavru");
 		}
@@ -307,7 +370,7 @@ public final class Dukkan {
 		if (e.has("seviye") && seviye < e.get("seviye").getAsInt()) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.seviye_gerek", e.get("seviye").getAsInt());
 		String kilit = com.kuzencraft.sampiyonlar.stat.Karisimlar.alimEngeli(p, id);
 		if (kilit != null) return kilit;
-		int fiyat = fiyat(id, sahip);
+		int fiyat = fiyat(p, id, sahip);
 		if (s.altin < fiyat) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.yetersiz_altin_mesaj", s.altin, fiyat);
 		int yigin = e.has("yigin") ? e.get("yigin").getAsInt() : 1;
 		// Kontrol totemi: en fazla 2 taşınır (LoL), ayrı yığın açılmasın
@@ -338,7 +401,9 @@ public final class Dukkan {
 			}
 		}
 		int bos = -1;
-		for (int i = 0; i < yuva && bos < 0; i++) if (sahip.get(i).isEmpty() || tuketilen.contains(i)) bos = i;
+		// Alt rol görevi: çizme hep görev yuvasına (tek çizme kuralı gereği orası boş ya da bu tarifte tüketiliyor); başka eşya oraya girmez
+		if (cizme && s.gorevYuvasi) bos = gorevYuvasi();
+		else for (int i = 0; i < yuvaSayisi() && bos < 0; i++) if (sahip.get(i).isEmpty() || tuketilen.contains(i)) bos = i;
 		if (bos < 0) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.yuva_dolu");
 		for (int i : tuketilen) {
 			s.esyalar.set(i, "");
@@ -355,14 +420,14 @@ public final class Dukkan {
 		Istatistik s = Mac.istatistik(p);
 		JsonObject e = LolVeri.esya(yeni);
 		if (s == null || e == null) return false;
-		for (int i = 0; i < yuvaSayisi(); i++) {
+		for (int i = 0; i < yuvaSayisi(s); i++) {
 			if (!eski.equals(s.esyalar.get(i))) continue;
 			s.esyalar.set(i, yeni);
 			s.adetler[i] = 1;
 			gecmisiSil(p); // LoL: eşya dönüşünce geri alınamaz
 			statlariUygula(p);
 			p.sendSystemMessage(Component.translatable("sampiyonlar.dukkan.uyandi", com.kuzencraft.sampiyonlar.Ceviri.esyaAdi(yeni)).withStyle(ChatFormatting.LIGHT_PURPLE));
-			Sesler.kisisel(p, SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.7F, 1.8F);
+			Sesler.arayuz(p, ModSesleri.ESYA_DONUSTU, 0.8F, 1.0F);
 			return true;
 		}
 		return false;
@@ -371,16 +436,17 @@ public final class Dukkan {
 	private static String alindi(ServerPlayer p, JsonObject e, Istatistik s) {
 		com.kuzencraft.sampiyonlar.stat.Runler.satinAlindi(p, e); // Geri Ödeme
 		statlariUygula(p);
-		Sesler.kisisel(p, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.6F, 1.6F);
+		Sesler.arayuz(p, ModSesleri.DUKKAN_AL, 0.7F, 1.0F);
 		gonder(p);
 		return null;
 	}
 
 	/** Bir yuvadaki eşyayı (yığından bir tane) sat. @return hata ya da null */
 	public static String sat(ServerPlayer p, int yuva) {
+		if (com.kuzencraft.sampiyonlar.champion.KitOdunc.esyaKilitli(p)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.odunc"); // ödünç kit: dükkân kapalı (LoL)
 		Islem once = anlik(p);
 		Istatistik s = Mac.istatistik(p);
-		String id = s != null && yuva >= 0 && yuva < yuvaSayisi() ? s.esyalar.get(yuva) : "";
+		String id = s != null && yuva >= 0 && yuva < yuvaSayisi(s) ? s.esyalar.get(yuva) : "";
 		String hata = satIc(p, yuva);
 		// Satışı kalıcı etki veren eşya (Bisküvi: +30 azami can) geri alınamaz: sat → geri al → sat ile can birikmesin
 		if (hata == null && com.kuzencraft.sampiyonlar.stat.Runler.kaliciSatis(id)) gecmisiSil(p);
@@ -394,7 +460,7 @@ public final class Dukkan {
 	private static Islem anlik(ServerPlayer p) {
 		Istatistik s = Mac.istatistik(p);
 		if (s == null) return null;
-		int y = yuvaSayisi();
+		int y = yuvaSayisi() + 1; // görev yuvası hep dahil (kapalıyken boş)
 		return new Islem(s.altin, s.esyalar.subList(0, y).toArray(new String[0]), java.util.Arrays.copyOf(s.adetler, y));
 	}
 
@@ -420,6 +486,7 @@ public final class Dukkan {
 
 	/** Son satın alma/satmayı geri al: yuvalar eski hâline döner, altın farkı geri verilir/alınır. @return hata ya da null */
 	public static String geriAl(ServerPlayer p) {
+		if (com.kuzencraft.sampiyonlar.champion.KitOdunc.esyaKilitli(p)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.odunc"); // ödünç kit: dükkân kapalı (LoL)
 		Istatistik s = Mac.istatistik(p);
 		var yigin = GECMIS.get(p.getUUID());
 		if (s == null || yigin == null || yigin.isEmpty()) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.geri_al_yok");
@@ -436,7 +503,7 @@ public final class Dukkan {
 			s.adetler[k] = i.adetler()[k];
 		}
 		statlariUygula(p);
-		Sesler.kisisel(p, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.6F, 1.2F);
+		Sesler.arayuz(p, ModSesleri.DUKKAN_GERI_AL, 0.7F, 1.0F);
 		gonder(p);
 		return null;
 	}
@@ -448,7 +515,7 @@ public final class Dukkan {
 
 	private static String satIc(ServerPlayer p, int yuva) {
 		Istatistik s = Mac.istatistik(p);
-		if (s == null || yuva < 0 || yuva >= yuvaSayisi()) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.gecersiz_yuva");
+		if (s == null || yuva < 0 || yuva >= yuvaSayisi(s)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.gecersiz_yuva");
 		if (!dukkanda(p)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.sadece_fiskiye_sat");
 		JsonObject e = LolVeri.esya(s.esyalar.get(yuva));
 		if (e == null) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.yuva_bos");
@@ -466,7 +533,7 @@ public final class Dukkan {
 			s.esyalar.set(yuva, "");
 		}
 		statlariUygula(p);
-		Sesler.kisisel(p, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.6F, 0.8F);
+		Sesler.arayuz(p, ModSesleri.DUKKAN_SAT, 0.7F, 1.0F);
 		gonder(p);
 		return null;
 	}
@@ -479,10 +546,14 @@ public final class Dukkan {
 				&& !com.kuzencraft.sampiyonlar.stat.EsyaPasifleriFiziksel.kitleKontroldeKullanilir(p, yuva >= 0 && yuva < s.esyalar.size() ? s.esyalar.get(yuva) : null)) {
 			return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.kk_engeli");
 		}
+		// Ödünç kit (Viego'nun ele geçirmesi): eşyalar kaynağın, etkinleri ve sarf malzemesi kullanılamaz; totem sahibinin kalır
+		if (yuva != Totemler.YUVA && com.kuzencraft.sampiyonlar.champion.KitOdunc.esyaKilitli(p)) {
+			return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.odunc");
+		}
 		// " tuşu: totem yuvası (gizli totem; Gözcü Gözü alındıysa geçici olarak o)
 		if (s != null && yuva == Totemler.YUVA) {
 			String y = s.esyalar.get(Totemler.YUVA);
-			return Gozcu.GOZ.equals(y) ? Gozcu.gozKullan(p) : KahinMercegi.ID.equals(y) ? KahinMercegi.kullan(p) : Totemler.gizliKoy(p);
+			return Gozcu.GOZ.equals(y) ? Gozcu.gozKullan(p) : KahinMercegi.ID.equals(y) ? KahinMercegi.kullan(p) : Totemler.UZAK.equals(y) ? Totemler.uzakKoy(p) : Totemler.gizliKoy(p);
 		}
 		if (s == null || yuva < 0 || yuva >= yuvaSayisi()) return null;
 		String id = s.esyalar.get(yuva);
@@ -527,6 +598,11 @@ public final class Dukkan {
 			return null;
 		}
 		if (LolVeri.esya(id) != null && LolVeri.esya(id).has("dolanIksir")) return dolanIksirIc(p, s, yuva, LolVeri.esya(id).getAsJsonObject("dolanIksir"));
+		if (DestekGorevi.totemliDestekEsyasi(id)) {
+			String h = DestekGorevi.totemKullan(p, s, yuva);
+			if (h == null) GeriCagir.iptal(p, "totem");
+			return h;
+		}
 		if (!"can_iksiri".equals(id)) {
 			// Etkin eşyalar (Kum Saati, Kehanet Kalkanı, Demir Madalyon, Kurtuluş Feneri)
 			String h = com.kuzencraft.sampiyonlar.stat.EsyaPasifleri.kullan(p, id);
@@ -591,7 +667,9 @@ public final class Dukkan {
 		JsonObject e = LolVeri.esya(id);
 		if (s == null || e == null) return false;
 		int yuva = yuvaSayisi(), yigin = e.has("yigin") ? e.get("yigin").getAsInt() : 1, bos = -1;
-		for (int i = 0; i < yuva; i++) {
+		boolean gorevCizmesi = s.gorevYuvasi && cizmeMi(id); // Alt rol görevi: bedava çizme de görev yuvasına
+		if (gorevCizmesi && s.esyalar.get(gorevYuvasi()).isEmpty()) bos = gorevYuvasi();
+		for (int i = 0; i < yuva && !gorevCizmesi; i++) {
 			if (yigin > 1 && id.equals(s.esyalar.get(i)) && s.adetler[i] < yigin) {
 				bos = i;
 				break;
@@ -608,7 +686,7 @@ public final class Dukkan {
 		gecmisiSil(p);
 		statlariUygula(p);
 		p.sendSystemMessage(Component.translatable("sampiyonlar.dukkan.run_esyasi", com.kuzencraft.sampiyonlar.Ceviri.esyaAdi(id)).withStyle(ChatFormatting.AQUA));
-		Sesler.kisisel(p, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.6F, 1.4F);
+		Sesler.arayuz(p, ModSesleri.DUKKAN_AL, 0.7F, 1.1F);
 		gonder(p);
 		return true;
 	}
@@ -627,7 +705,7 @@ public final class Dukkan {
 		Istatistik s = Mac.istatistik(p);
 		if (ps == null || ps.statlar == null || s == null) return;
 		Map<String, Double> toplam = new HashMap<>();
-		for (int i = 0; i < yuvaSayisi(); i++) {
+		for (int i = 0; i < yuvaSayisi(s); i++) {
 			JsonObject e = LolVeri.esya(s.esyalar.get(i));
 			if (e == null) continue;
 			for (Map.Entry<String, JsonElement> st : e.getAsJsonObject("statlar").entrySet()) {
@@ -637,7 +715,8 @@ public final class Dukkan {
 			}
 		}
 		for (String k : STATLAR) ps.statlar.kaliciAyarla(k, "esya", toplam.getOrDefault(k, 0.0));
-		com.kuzencraft.sampiyonlar.stat.EsyaPasifleri.guncelle(p, s.esyalar.subList(0, yuvaSayisi()));
+		DestekGorevi.esyaDegisti(p);
+		com.kuzencraft.sampiyonlar.stat.EsyaPasifleri.guncelle(p, s.esyalar.subList(0, yuvaSayisi(s)));
 		ps.statlar.mana = Math.min(ps.statlar.mana, ps.statlar.maxMana());
 		StatMotoru.uygula(p, ps.statlar);
 	}
@@ -704,7 +783,8 @@ public final class Dukkan {
 						.withStyle(Takimlar.MAVI.equals(Takimlar.takimi(olduren)) ? ChatFormatting.BLUE : ChatFormatting.RED));
 			}
 		}
-		altinVer(olduren, odul + ilk, bas(kurban));
+		// Alt rol görevinin ek altını verilir ama ödül birikimine (Odul.oldurmeKazanci) ve kurbanın düşüşüne (dagitilan) girmez
+		altinVer(olduren, odul + ilk + RolGorevi.katilimEkAltin(olduren), bas(kurban));
 		Istatistik os = Mac.istatistik(olduren);
 		if (os != null) Odul.oldurmeKazanci(os, odul + ilk, kapatmaPayi);
 		double dagitilan = odul + ilk;
@@ -716,7 +796,7 @@ public final class Dukkan {
 			int pay = (int) Math.round(havuz / asistciler.size());
 			double payKapatma = odul > 0 ? pay * kapatmaPayi / odul : 0;
 			for (ServerPlayer a : asistciler) {
-				altinVer(a, pay);
+				altinVer(a, pay + RolGorevi.katilimEkAltin(a));
 				Istatistik as = Mac.istatistik(a);
 				if (as != null) Odul.oldurmeKazanci(as, pay, payKapatma);
 				dagitilan += pay;
@@ -748,9 +828,32 @@ public final class Dukkan {
 
 	/** Minyon/canavar altını (LoL "GV"): altın verir ve ödül birikimine yazar. */
 	public static void gvAltinVer(ServerPlayer p, int miktar, net.minecraft.world.entity.Entity olen) {
-		altinVer(p, miktar, olen == null ? null : bas(olen));
+		gvAltinVer(p, miktar, 0, olen);
+	}
+
+	/**
+	 * {@link #gvAltinVer(ServerPlayer, int, net.minecraft.world.entity.Entity)} + ödül birikimine girmeyen ek altın.
+	 * @param ek altın üreten etkiden gelen pay (Alt rol görevinin minyon başına ek altını): verilir, birikime yazılmaz (wiki
+	 *           Champion gold bounties: "Gold-generating champion, item and rune effects never count toward champion bounties")
+	 */
+	public static void gvAltinVer(ServerPlayer p, int miktar, int ek, net.minecraft.world.entity.Entity olen) {
+		altinVer(p, miktar + Math.max(0, ek), olen == null ? null : bas(olen));
 		Istatistik s = Mac.istatistik(p);
 		if (s != null) Odul.gvKazanci(s, miktar);
+	}
+
+	/**
+	 * Destek görev eşyasının ürettiği altın: ödül birikimine GV olarak girer (wiki Champion gold bounties, GV kaynakları:
+	 * minyon ve canavar altını "as well as Support item generation").
+	 * @param konum dürtmede hedefin başı ("+N" orada yükselir); null = sessiz (pasif akış: her yarım saniyede yazı çıkmasın,
+	 *              genel pasif altın gibi)
+	 */
+	public static void destekAltiniVer(ServerPlayer p, int miktar, net.minecraft.world.phys.Vec3 konum) {
+		Istatistik s = Mac.istatistik(p);
+		if (s == null || miktar <= 0) return;
+		if (konum != null) altinVer(p, miktar, konum);
+		else s.altin += miktar;
+		Odul.gvKazanci(s, miktar);
 	}
 
 	// --- İstemciye --------------------------------------------------------------------------------------------
@@ -762,9 +865,10 @@ public final class Dukkan {
 			if (ENVANTER_GIDEN.gerekli(p, EnvanterPayload.BOS, p.level().getServer().getTickCount())) ServerPlayNetworking.send(p, EnvanterPayload.BOS);
 			return;
 		}
-		List<String> e = new ArrayList<>(s.esyalar.subList(0, yuvaSayisi()));
+		// Görev yuvası açıksa liste bir uzar (son eleman = görev yuvası): istemci açık olduğunu listenin boyundan anlar
+		List<String> e = new ArrayList<>(s.esyalar.subList(0, yuvaSayisi(s)));
 		List<Integer> a = new ArrayList<>();
-		for (int i = 0; i < yuvaSayisi(); i++) a.add(s.adetler[i]);
+		for (int i = 0; i < yuvaSayisi(s); i++) a.add(s.adetler[i]);
 		List<Integer> kalan = new ArrayList<>(), toplam = new ArrayList<>();
 		for (String id : e) {
 			kalan.add(id.isEmpty() ? 0 : com.kuzencraft.sampiyonlar.stat.EsyaPasifleri.aktifBekleme(p, id));
@@ -773,7 +877,8 @@ public final class Dukkan {
 		EnvanterPayload paket = new EnvanterPayload(true, s.altin, e, a, dukkanda(p), s.esyalar.get(Totemler.YUVA),
 				s.adetler[Totemler.YUVA], Gozcu.GOZ.equals(s.esyalar.get(Totemler.YUVA)) ? Gozcu.kalanSn(p) : Totemler.dolumSn(p), kalan, toplam,
 				geriAlinabilir(p), OrmanYavrusu.yavru(p) == null ? EnvanterPayload.Yavru.YOK
-						: new EnvanterPayload.Yavru(OrmanYavrusu.odul(p), OrmanYavrusu.tuketildi(p)), hedef(p));
+						: new EnvanterPayload.Yavru(OrmanYavrusu.odul(p), OrmanYavrusu.tuketildi(p)), hedef(p),
+				RolGorevi.tamamlandi(p) ? Roller.rol(p) : "");
 		// Değişmediyse gönderme (Ar-Ge 8 P4): yarım saniyede bir herkese aynı envanter gidiyordu
 		if (ENVANTER_GIDEN.gerekli(p, paket, p.level().getServer().getTickCount())) ServerPlayNetworking.send(p, paket);
 	}

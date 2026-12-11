@@ -313,9 +313,33 @@ public final class SihirdarBuyuleri {
 		return Math.max(0, durum(p).hazir[yuva] - p.level().getGameTime());
 	}
 
+	/** Bir yuvanın durum pingi için kalan beklemesi (Hexflash ve Çarpma yükü dahil, tick). */
+	public static long durumKalanTick(ServerPlayer p, int yuva) {
+		if (yuva < 0 || yuva > 1) return 0;
+		String[] s = etkin(p);
+		Durum d = durum(p);
+		long simdi = p.level().getGameTime();
+		if ("hexflash".equals(s[yuva])) return Math.max(0, d.hexHazir - simdi);
+		long k = d.hazir[yuva] - simdi;
+		if ("carpma".equals(s[yuva]) && d.carpmaYuk <= 0) k = Math.max(k, d.carpmaSonrakiYuk - simdi);
+		return Math.max(0, k);
+	}
+
 	/** Testler için: iki yuvanın beklemesini sıfırla. */
 	public static void beklemeSifirla(ServerPlayer p) {
-		java.util.Arrays.fill(durum(p).hazir, 0);
+		Durum d = durum(p);
+		java.util.Arrays.fill(d.hazir, 0);
+		java.util.Arrays.fill(d.asilHazir, 0);
+		d.hexHazir = 0;
+		gonder(p);
+	}
+
+	/** Antrenman aracı: tüm sihirdar büyüsü beklemelerini ve Çarpma yüklerini sıfırla. */
+	public static void antrenmanBeklemeSifirla(ServerPlayer p) {
+		Durum d = durum(p);
+		d.carpmaYuk = 2;
+		d.carpmaSonrakiYuk = 0;
+		beklemeSifirla(p);
 	}
 
 	/** Çarpmanın yük sayısı (test ve HUD). */
@@ -344,6 +368,7 @@ public final class SihirdarBuyuleri {
 		if (simdi < d.hazir[yuva] || carpma && d.carpmaYuk <= 0) {
 			long kalan = carpma && d.carpmaYuk <= 0 ? Math.max(d.hazir[yuva], d.carpmaSonrakiYuk) - simdi : d.hazir[yuva] - simdi;
 			p.sendOverlayMessage(Component.translatable("sampiyonlar.buyu_mesaj.hazir_degil", com.kuzencraft.sampiyonlar.Ceviri.buyuAdi(id), String.format("%.0f", kalan / 20.0)));
+			com.kuzencraft.sampiyonlar.mac.Sesler.arayuz(p, com.kuzencraft.sampiyonlar.mac.ModSesleri.HAZIR_DEGIL, 0.5F, 1.0F);
 			return;
 		}
 		// Sersemken/köklüyken sadece hareket büyüleri engellenir (LoL); Arındırma tam bunun için
@@ -362,6 +387,7 @@ public final class SihirdarBuyuleri {
 		};
 		if (!oldu) return;
 		com.kuzencraft.sampiyonlar.stat.Runler.buyuKullanildi(p, b.get("bekleme").getAsDouble()); // Bulut Pelerini
+		com.kuzencraft.sampiyonlar.stat.EsyaPasifleriDestek.sihirdarBuyusuKullanildi(p);
 		// Işınlanma'nın beklemesi atılma bitince başlar (LoL)
 		if (!id.equals("isinlanma")) {
 			d.hazir[yuva] = simdi + Math.round(bekleme(p, id) * 20);
@@ -728,6 +754,8 @@ public final class SihirdarBuyuleri {
 			Statlar st = Hasar.statlar(p);
 			if (st != null) st.geciciEkle("hareket", "isinlanma", s.get("hiz").getAsDouble(), (int) Math.round(s.get("hizSure").getAsDouble() * 20), simdi);
 		}
+		com.kuzencraft.sampiyonlar.mac.RolGorevi.isinlanmaVardi(p);
+		com.kuzencraft.sampiyonlar.stat.EsyaPasifleriDestek.sihirdarBuyusuKullanildi(p);
 		level.sendParticles(ParticleTypes.PORTAL, son.x, son.y + 1, son.z, 30, 0.5, 1, 0.5, 0.6);
 		level.playSound(null, son.x, son.y, son.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
 		gonder(p);
@@ -845,6 +873,7 @@ public final class SihirdarBuyuleri {
 		if (simdi < d.hexHazir) {
 			p.sendOverlayMessage(Component.translatable("sampiyonlar.buyu_mesaj.hazir_degil", com.kuzencraft.sampiyonlar.Ceviri.buyuAdi("hexflash"),
 					String.format("%.0f", (d.hexHazir - simdi) / 20.0)));
+			com.kuzencraft.sampiyonlar.mac.Sesler.arayuz(p, com.kuzencraft.sampiyonlar.mac.ModSesleri.HAZIR_DEGIL, 0.5F, 1.0F);
 			return;
 		}
 		// Yere bağlı, kökte, sersem, havada ya da susturulmuşken kullanılamaz (wiki)
@@ -889,6 +918,7 @@ public final class SihirdarBuyuleri {
 			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, son.x, son.y + 1, son.z, 14, 0.3, 0.6, 0.3, 0.05);
 			level.playSound(null, son.x, son.y, son.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.7F, 1.8F);
 			com.kuzencraft.sampiyonlar.stat.Runler.buyuKullanildi(p, b.get("bekleme").getAsDouble()); // Bulut Pelerini
+		com.kuzencraft.sampiyonlar.stat.EsyaPasifleriDestek.sihirdarBuyusuKullanildi(p);
 		}
 		gonder(p);
 	}

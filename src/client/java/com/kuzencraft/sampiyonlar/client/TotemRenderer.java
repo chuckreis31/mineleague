@@ -15,7 +15,7 @@ import net.minecraft.resources.Identifier;
  */
 public class TotemRenderer extends MobRenderer<Totem, TotemRenderer.Durum, VexModel> {
 	public static class Durum extends VexRenderState {
-		public boolean kontrol;
+		public int tur;
 	}
 
 	private static final Identifier DOKU = Identifier.withDefaultNamespace("textures/entity/illager/vex.png");
@@ -32,7 +32,7 @@ public class TotemRenderer extends MobRenderer<Totem, TotemRenderer.Durum, VexMo
 	@Override
 	public void extractRenderState(Totem t, Durum s, float kesir) {
 		super.extractRenderState(t, s, kesir);
-		s.kontrol = t.kontrol();
+		s.tur = t.tur();
 	}
 
 	@Override
@@ -42,7 +42,7 @@ public class TotemRenderer extends MobRenderer<Totem, TotemRenderer.Durum, VexMo
 
 	@Override
 	protected int getModelTint(Durum s) {
-		return s.kontrol ? 0xFFFF3050 : 0xFFFFD820;
+		return s.tur == Totem.TUR_KONTROL ? 0xFFFF3050 : s.tur == Totem.TUR_UZAK ? 0xFF30A8FF : 0xFFFFD820;
 	}
 
 	@Override

@@ -85,7 +85,7 @@ public final class IstatistikBilgisi {
 				hd = d;
 			}
 		}
-		return new IstatistikPayload(degerler(s.statlar), hedef, hd);
+		return new IstatistikPayload(degerler(s.statlar), hedef, hd, ekDegerler(s.statlar));
 	}
 
 	/** Şampiyonun değerleri (LoL sırası). */
@@ -103,12 +103,33 @@ public final class IstatistikBilgisi {
 	}
 
 	/**
+	 * Genişletilmiş panelin değerleri (Ar-Ge 23 A8; {@link IstatistikPayload#EK_ADLARI} sırası): hasar hesabının
+	 * ({@code Hasar}) okuduğu bonuslarla aynı kaynaktan; yüzdeler ×10, yenilenmeler 5 sn'lik ×10.
+	 */
+	public static List<Integer> ekDegerler(Statlar st) {
+		List<Integer> l = new ArrayList<>(IstatistikPayload.EK_SAYI);
+		l.add((int) Math.round(st.bonus("olumculluk")));
+		l.add((int) Math.round(Math.min(1, st.bonus("yuzdeZirhDelme")) * 1000));
+		l.add((int) Math.round(st.bonus("buyuDelme")));
+		l.add((int) Math.round(Math.min(1, st.bonus("yuzdeBuyuDelme")) * 1000));
+		l.add((int) Math.round(st.bonus("canCalma") * 1000));
+		l.add((int) Math.round(st.bonus("tumCanCalma") * 1000));
+		l.add((int) Math.round(st.sebat() * 1000));
+		l.add((int) Math.round(st.menzil()));
+		l.add((int) Math.round(st.bonus("iyilestirmeGucu") * 1000));
+		l.add((int) Math.round(st.canYenileme() * 10));
+		l.add((int) Math.round(st.manaYenileme() * 10));
+		// Kritik hasarı: eşya pasiflerinin vuruş hesabıyla aynı ((taban + bonus) × şampiyon çarpanı)
+		l.add((int) Math.round((LolVeri.ekonomi().get("kritikHasarTaban").getAsDouble() + st.bonus("kritikHasari")) * st.kritikHasarCarpani() * 1000));
+		return l;
+	}
+
+	/**
 	 * İzleyenin görebildiği birimin değerleri; göremiyorsa, uzaksa ya da değerleri olan bir birim değilse null. Şampiyon:
 	 * hepsi; LoL ölçekli birim ({@link LolBirimi}: minyon, canavar, kukla): saldırı gücü (varsa), zırh, büyü direnci.
 	 */
 	public static List<Integer> hedefDegerleri(ServerPlayer o, Entity e) {
-		if (e == null || e == o || !(e instanceof LivingEntity le) || !le.isAlive() || e.level() != o.level()) return null;
-		if (e.distanceToSqr(o) > MENZIL * MENZIL || e.isInvisibleTo(o) || !Sis.izleyenAlir(o, e)) return null;
+		if (!gorunurHedef(o, e)) return null;
 		if (e instanceof ServerPlayer p) {
 			if (p.isSpectator()) return null;
 			PlayerState s = AbilityManager.durum(p);
@@ -123,6 +144,22 @@ public final class IstatistikBilgisi {
 			return l;
 		}
 		return null;
+	}
+
+	/**
+	 * İncelenen birim izleyene gösterilebilir mi (yaşıyor, aynı dünyada, menzilde, görünmez değil, sis kuralı): istatistik
+	 * kutusu ve etki çubuğu ({@code EtkiListesi}) aynı süzgeçten geçer.
+	 */
+	public static boolean gorunurHedef(ServerPlayer o, Entity e) {
+		if (e == null || e == o || !(e instanceof LivingEntity le) || !le.isAlive() || e.level() != o.level()) return false;
+		if (e instanceof ServerPlayer p && p.isSpectator()) return false;
+		return e.distanceToSqr(o) <= MENZIL * MENZIL && !e.isInvisibleTo(o) && Sis.izleyenAlir(o, e);
+	}
+
+	/** Oyuncunun incelediği birimin kimliği (yoksa -1). */
+	public static int incelenen(ServerPlayer o) {
+		Integer k = INCELENEN.get(o);
+		return k == null ? -1 : k;
 	}
 
 	/** Oyuncunun kaydını unut (çıkış). */

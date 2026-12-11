@@ -168,7 +168,20 @@ public final class Duyurular {
 
 	/** Yapı yıkıldı: {@code kazanan} yıkan takım, {@code yapi} yapı türü kimliği (dis, ic, inhibKule, nexusKule, inhibitor). */
 	public static void yapi(MinecraftServer server, String kazanan, ServerPlayer yikan, String yapi) {
-		gonder(server, new DuyuruPayload("yapi", kazanan, yikan == null ? "" : yikan.getScoreboardName(), sampiyon(yikan), "", "", 0, yapi, sn("baslikSure")));
+		yapi(server, kazanan, yikan, yapi, false);
+	}
+
+	/** {@code ilkKule}: maçın ilk kulesi (sayı 1; spiker "ilk kule" satırını okur). */
+	public static void yapi(MinecraftServer server, String kazanan, ServerPlayer yikan, String yapi, boolean ilkKule) {
+		gonder(server, new DuyuruPayload("yapi", kazanan, yikan == null ? "" : yikan.getScoreboardName(), sampiyon(yikan), "", "", ilkKule ? 1 : 0, yapi, sn("baslikSure")));
+	}
+
+	/**
+	 * Başlıksız, yalnız sesli spiker anonsu ({@code client.Spiker}): {@code satir} hos_geldin, minyon_30, minyon_hareket,
+	 * inhib_dogdu (takım göreli), mac_sonu (kazanan takıma zafer, öbürüne bozgun). {@code takim} göreli satırın takımı.
+	 */
+	public static void spiker(MinecraftServer server, String takim, String satir) {
+		gonder(server, new DuyuruPayload("spiker", takim == null ? "" : takim, "", "", "", "", 0, satir, 0));
 	}
 
 	/** Epik canavar kesildi: {@code epik} ejder, kadim ya da baron. */
@@ -195,7 +208,7 @@ public final class Duyurular {
 	}
 
 	private static String sampiyon(ServerPlayer p) {
-		PlayerState s = p == null ? null : AbilityManager.durum(p);
+		PlayerState s = p == null ? null : AbilityManager.asilDurum(p); // ödünç kit sürse de kendi şampiyonu
 		return s == null || s.sampiyon == null ? "" : s.sampiyon.id();
 	}
 

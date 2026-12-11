@@ -50,6 +50,9 @@ public class SecimEkrani extends Screen {
 	/** Karta tıklanan (henüz kilitlenmemiş) şampiyon. */
 	private String aday = "";
 	private Button kilitleDugmesi, birakDugmesi;
+	/** A14 takas: gelen isteğe Kabul / Ret (son hazırlık bandında) ve takım satırlarındaki "⇄" alanları (ad → x, y, g, y). */
+	private Button takasKabul, takasRet;
+	private final java.util.Map<String, int[]> takasAlanlari = new java.util.HashMap<>();
 
 	public SecimEkrani() {
 		super(Component.translatable("sampiyonlar.secim.baslik"));
@@ -78,6 +81,11 @@ public class SecimEkrani extends Screen {
 			com.kuzencraft.sampiyonlar.Sampiyonlar.LOGGER.warn("arama_takma_adlari.json okunamadı: {}", e.toString());
 		}
 		return takmaAdlar = m;
+	}
+
+	/** Şampiyonun LoL adıyla araması var mı (test: yeni parti takma ad dosyasına girmiş mi). */
+	public static boolean takmaAdiVar(String id) {
+		return !takmaAdlar().getOrDefault(id, List.of()).isEmpty();
 	}
 
 	/** Aramada karşılaştırma biçimi: küçük harf, Türkçe/aksanlı harfler düz (ı→i, ş→s...), harf ve rakam dışı atılır. */
@@ -162,15 +170,37 @@ public class SecimEkrani extends Screen {
 		return false;
 	}
 
-	/** Takım arkadaşlarının kilitlediği şampiyonlar (seçilemez); seçimde yasaklananlar da. */
+	/** Takım arkadaşlarının kilitlediği şampiyonlar (seçilemez); seçimde yasaklananlar ve rakibin kilitledikleri de (A13). */
 	private Set<String> alinanlar() {
 		Set<String> l = new HashSet<>();
 		if (!macSecimi()) return l;
-		if (!yasakModu()) l.addAll(takim.yasaklilar());
+		if (!yasakModu()) {
+			l.addAll(takim.yasaklilar());
+			l.addAll(rakipKilitli());
+		}
 		for (SecimDurumPayload.Satir s : takim.satirlar()) {
 			if (s.kilitli() && !s.ad().equals(benimAdim()) && !s.sampiyon().isEmpty()) l.add(s.sampiyon());
 		}
 		return l;
+	}
+
+	/** Rakibin kilitlediği şampiyonlar (A13: LoL Draft'ta bir şampiyon maçta bir kez). */
+	private static Set<String> rakipKilitli() {
+		Set<String> l = new HashSet<>();
+		for (SecimDurumPayload.Satir s : takim.rakipler()) if (s.kilitli() && !s.sampiyon().isEmpty()) l.add(s.sampiyon());
+		return l;
+	}
+
+	/** Sıralı seçimde (A12) kilitleme sırası bende mi? (Yasakta ve son hazırlıkta değil.) */
+	public static boolean siradayim(net.minecraft.client.Minecraft mc) {
+		if (!macSecimi() || takim.yasak() || takim.sonlandirma() || mc.player == null) return false;
+		String ben = mc.player.getScoreboardName();
+		for (SecimDurumPayload.Satir s : takim.satirlar()) if (s.ad().equals(ben)) return s.sirada();
+		return false;
+	}
+
+	private boolean siradayim() {
+		return siradayim(minecraft);
 	}
 
 	@Override
@@ -209,7 +239,7 @@ public class SecimEkrani extends Screen {
 		// Alt düğmeler: her biri yazısına yetecek genişlikte. Rün sayfası seçici (açılır liste + kalem) uzun sayfa adı için geniş olmalı:
 		// aynı satıra sığıyorsa düğmelerin yanında, sığmıyorsa (küçük pencere) düğmelerin üstünde ayrı satırda.
 		int a = 4, kalem = 20, EN_COK = 120, SECICI_ISTENEN = 130, SECICI_EN_COK = 220;
-		String[][] yazilar = {{"sampiyonlar.secim.kilitle", "sampiyonlar.secim.kilitlendi", "sampiyonlar.secim.yasakla", "sampiyonlar.secim.yasaklandi_tik"},
+		String[][] yazilar = {{"sampiyonlar.secim.kilitle", "sampiyonlar.secim.kilitlendi", "sampiyonlar.secim.yasakla", "sampiyonlar.secim.yasaklandi_tik", "sampiyonlar.secim.sirani_bekle"},
 				{"sampiyonlar.secim.birak"}, {"sampiyonlar.buyu_secim.baslik"}, {"sampiyonlar.ekran.kapat"}};
 		int[] bg = new int[4];
 		int toplamDugme = 0;
@@ -269,18 +299,68 @@ public class SecimEkrani extends Screen {
 		}
 		addRenderableWidget(Button.builder(Component.translatable("sampiyonlar.ekran.kapat"), b -> onClose())
 				.bounds(kapatX, y, bg[3], 20).build());
+		int kg = Math.max(this.font.width(I18n.get("sampiyonlar.secim.takas_kabul")), this.font.width(I18n.get("sampiyonlar.secim.takas_ret"))) + 12;
+		takasKabul = addRenderableWidget(Button.builder(Component.translatable("sampiyonlar.secim.takas_kabul").withStyle(net.minecraft.ChatFormatting.GREEN),
+				b -> ClientPlayNetworking.send(new com.kuzencraft.sampiyonlar.network.SecimTakasPayload(com.kuzencraft.sampiyonlar.network.SecimTakasPayload.KABUL, "")))
+				.bounds(0, 0, kg, 16).build());
+		takasRet = addRenderableWidget(Button.builder(Component.translatable("sampiyonlar.secim.takas_ret").withStyle(net.minecraft.ChatFormatting.RED),
+				b -> ClientPlayNetworking.send(new com.kuzencraft.sampiyonlar.network.SecimTakasPayload(com.kuzencraft.sampiyonlar.network.SecimTakasPayload.RET, "")))
+				.bounds(0, 0, kg, 16).build());
 		dugmeleriGuncelle();
 	}
 
 	private void dugmeleriGuncelle() {
 		if (kilitleDugmesi == null) return;
 		boolean kilitli = kilitledim();
-		kilitleDugmesi.active = !aday.isEmpty() && !kilitli && !alinanlar().contains(aday)
-				&& (macSecimi() || !aday.equals(SampiyonlarClient.durum.sampiyon()));
 		boolean yasak = yasakModu();
-		kilitleDugmesi.setMessage(Component.translatable(yasak ? (kilitli ? "sampiyonlar.secim.yasaklandi_tik" : "sampiyonlar.secim.yasakla") : kilitli ? "sampiyonlar.secim.kilitlendi" : "sampiyonlar.secim.kilitle"));
+		// A12: maç seçiminde kilitleme yalnız sıra gelince (ön seçim her zaman)
+		boolean sirasiDegil = macSecimi() && !yasak && !kilitli && !siradayim();
+		kilitleDugmesi.active = !aday.isEmpty() && !kilitli && !sirasiDegil && !alinanlar().contains(aday)
+				&& (macSecimi() || !aday.equals(SampiyonlarClient.durum.sampiyon()));
+		kilitleDugmesi.setMessage(Component.translatable(yasak ? (kilitli ? "sampiyonlar.secim.yasaklandi_tik" : "sampiyonlar.secim.yasakla")
+				: kilitli ? "sampiyonlar.secim.kilitlendi" : sirasiDegil ? "sampiyonlar.secim.sirani_bekle" : "sampiyonlar.secim.kilitle"));
 		birakDugmesi.setMessage(Component.translatable(yasak ? "sampiyonlar.secim.yasak_yok_dugme" : "sampiyonlar.secim.birak"));
 		birakDugmesi.active = yasak ? !kilitli : !macSecimi() && !SampiyonlarClient.durum.sampiyon().isEmpty();
+		// A14: gelen takas isteği bandı (kart alanının üstünde; küçük pencerede de görünür)
+		boolean gelen = takasBandiVar() && !takim.takasGelen().isEmpty();
+		takasKabul.visible = takasRet.visible = gelen;
+		for (Button r : rolDugmeleri.values()) r.visible = !takasBandiVar(); // bant onların yerinde: tıklama alttaki düğmeye gitmesin
+		if (gelen) {
+			int[] b = takasBandi();
+			takasRet.setPosition(b[2] - 3 - takasRet.getWidth(), b[1] + 3);
+			takasKabul.setPosition(takasRet.getX() - 3 - takasKabul.getWidth(), b[1] + 3);
+		}
+	}
+
+	/** Son hazırlıkta takas bandı gösterilecek mi (gelen ya da giden istek var)? */
+	private static boolean takasBandiVar() {
+		return macSecimi() && takim.sonlandirma() && (!takim.takasGelen().isEmpty() || !takim.takasGiden().isEmpty());
+	}
+
+	/** Takas bandının kutusu (x0, y0, x1, y1): tam genişlikte, rol süzgeci satırının yerinde (son hazırlıkta seçim bitti). */
+	private int[] takasBandi() {
+		return new int[] {6, 24, this.width - 6, 46};
+	}
+
+	/** Takas bandı: gelen istek (kim, iki şampiyon, kalan süre; Kabul / Ret düğmeleri) ya da bekleyen giden istek. */
+	private void takasBandiCiz(GuiGraphicsExtractor g) {
+		int[] b = takasBandi();
+		g.fill(b[0], b[1], b[2], b[3], 0xF0182030);
+		g.outline(b[0], b[1], b[2] - b[0], b[3] - b[1], 0xFFFFD86A);
+		String metin;
+		if (!takim.takasGelen().isEmpty()) {
+			String onun = "", benim = "";
+			for (SecimDurumPayload.Satir st : takim.satirlar()) {
+				String ad = st.sampiyon().isEmpty() ? "" : Ceviri.sampiyonAdi(st.sampiyon()).getString();
+				if (st.ad().equals(takim.takasGelen())) onun = ad;
+				if (st.ad().equals(benimAdim())) benim = ad;
+			}
+			metin = I18n.get("sampiyonlar.secim.takas_gelen_bant", takim.takasGelen(), onun, benim, takim.takasKalan());
+		} else {
+			metin = I18n.get("sampiyonlar.secim.takas_giden_bant", takim.takasGiden(), takim.takasKalan());
+		}
+		int sag = takasKabul.visible ? takasKabul.getX() - 4 : b[2] - 4;
+		g.text(this.font, kisalt(metin, sag - b[0] - 6), b[0] + 5, b[1] + 7, 0xFFFFD86A, true);
 	}
 
 	private void kilitle() {
@@ -318,15 +398,20 @@ public class SecimEkrani extends Screen {
 		return macSecimi() ? TAKIM_G + 10 : 0;
 	}
 
+	/** Sağdaki rakip takım paneli (A13; yalnız maç seçiminde, rakip varsa). */
+	private int sagKenar() {
+		return macSecimi() && !takim.rakipler().isEmpty() ? TAKIM_G + 10 : 0;
+	}
+
 	private int sutun() {
-		return Math.max(1, Math.min(sampiyonlar.size(), (this.width - solKenar() - 20) / (KART_G + BOSLUK)));
+		return Math.max(1, Math.min(sampiyonlar.size(), (this.width - solKenar() - sagKenar() - 20) / (KART_G + BOSLUK)));
 	}
 
 	private int kartX(int i) {
 		int s = sutun();
 		int satirdaki = Math.min(s, sampiyonlar.size() - (i / s) * s);
 		int genislik = satirdaki * KART_G + (satirdaki - 1) * BOSLUK;
-		int orta = solKenar() + (this.width - solKenar()) / 2;
+		int orta = solKenar() + (this.width - solKenar() - sagKenar()) / 2;
 		return orta - genislik / 2 + (i % s) * (KART_G + BOSLUK);
 	}
 
@@ -348,8 +433,10 @@ public class SecimEkrani extends Screen {
 		dugmeleriGuncelle();
 		super.extractRenderState(g, mx, my, a);
 		if (yasakModu) g.centeredText(this.font, Component.translatable("sampiyonlar.secim.bir_sampiyon_yasakla"), this.width / 2, 12, 0xFFFF6A6A);
+		else if (macSecimi()) g.centeredText(this.font, siraBasligi(), this.width / 2, 12, siradayim() ? 0xFF6AE0FF : 0xFFFFD86A);
 		else g.centeredText(this.font, this.title, this.width / 2, 12, 0xFFFFD86A);
 		Set<String> yasakli = macSecimi() && !yasakModu ? new HashSet<>(takim.yasaklilar()) : Set.of();
+		Set<String> rakipte = macSecimi() && !yasakModu ? rakipKilitli() : Set.of();
 
 		String secili = SampiyonlarClient.durum.sampiyon();
 		boolean kilitli = kilitledim();
@@ -388,6 +475,9 @@ public class SecimEkrani extends Screen {
 			} else if (yasakli.contains(c.id())) {
 				g.fill(px, py, px + 64, py + 64, 0xC0200004);
 				g.centeredText(this.font, I18n.get("sampiyonlar.secim.kart.yasakli"), x + KART_G / 2, py + 28, 0xFFFF4A4A);
+			} else if (rakipte.contains(c.id())) {
+				g.fill(px, py, px + 64, py + 64, 0xB0300010);
+				g.centeredText(this.font, I18n.get("sampiyonlar.secim.kart.rakipte"), x + KART_G / 2, py + 28, 0xFFFF8A6A);
 			} else if (alindi) {
 				g.fill(px, py, px + 64, py + 64, 0xA0000000);
 				g.centeredText(this.font, I18n.get(yasakModu ? "sampiyonlar.secim.kart.yasaklandi" : "sampiyonlar.secim.kart.alindi"), x + KART_G / 2, py + 28, 0xFFFF6A6A);
@@ -417,10 +507,22 @@ public class SecimEkrani extends Screen {
 		if (sampiyonlar.isEmpty()) g.centeredText(this.font, I18n.get("sampiyonlar.secim.sonuc_yok", aramaMetni), solKenar() + (this.width - solKenar()) / 2, UST + 30, 0xFF9AA4B0);
 
 		if (macSecimi()) takimPaneli(g);
+		if (sagKenar() > 0) rakipPaneli(g);
+		if (takasBandiVar()) {
+			takasBandiCiz(g);
+			takasKabul.extractRenderState(g, mx, my, a); // bant düğmelerin üstüne çizildi: düğmeler yeniden
+			takasRet.extractRenderState(g, mx, my, a);
+		}
+		for (int[] r : takasAlanlari.values()) {
+			if (mx >= r[0] && mx < r[0] + r[2] && my >= r[1] && my < r[1] + r[3]) ipucu = List.of(Component.translatable("sampiyonlar.secim.takas_iste").getVisualOrderText());
+		}
 
 		if (maksKaydirma() > 0) {
 			String ipucuMetni = kaydirma < maksKaydirma() ? I18n.get("sampiyonlar.secim.kaydir", sampiyonlar.size()) : I18n.get("sampiyonlar.secim.yukari_kaydir");
-			g.text(this.font, ipucuMetni, this.width - this.font.width(ipucuMetni) - 6, 12, 0xFF8A8A8A, false); // başlığın sağında (rol düğmeleriyle çakışmasın)
+			int ix = this.width - this.font.width(ipucuMetni) - 6;
+			int baslikG = this.font.width(yasakModu ? Component.translatable("sampiyonlar.secim.bir_sampiyon_yasakla") : macSecimi() ? siraBasligi() : this.title);
+			// başlığın sağında (rol düğmeleriyle çakışmasın); uzun başlığın (sıralı seçim) üstüne binecekse yazılmaz
+			if (ix > this.width / 2 + baslikG / 2 + 6) g.text(this.font, ipucuMetni, ix, 12, 0xFF8A8A8A, false);
 		}
 		if (ipucu != null) {
 			g.setTooltipForNextFrame(ipucu, mx, my);
@@ -441,9 +543,21 @@ public class SecimEkrani extends Screen {
 		g.text(this.font, I18n.get(yasak ? (kilitledim() ? "sampiyonlar.secim.yasakladin" : "sampiyonlar.secim.yasakla_iki_takim") : kilitledim() ? "sampiyonlar.secim.kilitledin" : "sampiyonlar.secim.sec_kilitle"),
 				x + 6, y + 16, 0xFF808890, false);
 		int sy = y + 30;
+		takasAlanlari.clear();
+		boolean takasOlur = takim.sonlandirma() && kilitledim();
 		for (SecimDurumPayload.Satir s : takim.satirlar()) {
 			boolean ben = s.ad().equals(benimAdim());
+			// A14: son hazırlıkta kilitli takım arkadaşının satırında "⇄" (takas iste)
+			if (takasOlur && !ben && s.kilitli()) {
+				int bx = x + TAKIM_G - 20, by = sy + 3;
+				boolean bekliyor = s.ad().equals(takim.takasGiden());
+				g.fill(bx, by, bx + 16, by + 14, 0xFF203048);
+				g.outline(bx, by, 16, 14, bekliyor ? 0xFFFFD86A : 0xFF60E0FF);
+				g.centeredText(this.font, "⇄", bx + 8, by + 3, bekliyor ? 0xFFFFD86A : 0xFF60E0FF);
+				takasAlanlari.put(s.ad(), new int[] {bx, by, 16, 14});
+			}
 			if (ben) g.fill(x + 3, sy - 2, x + TAKIM_G - 2, sy + satir - 4, 0x40FFFFFF);
+			if (s.sirada() && !yasak) g.outline(x + 3, sy - 2, TAKIM_G - 5, satir - 2, 0xFF6AE0FF); // A12: sırası gelen
 			Champion c = s.sampiyon().isEmpty() ? null : ChampionRegistry.get(s.sampiyon());
 			if (c != null) {
 				g.blit(RenderPipelines.GUI_TEXTURED, Dokular.portre(c.id()), x + 6, sy, 0, 0, 20, 20, 20, 20);
@@ -452,12 +566,13 @@ public class SecimEkrani extends Screen {
 				g.fill(x + 6, sy, x + 26, sy + 20, 0xFF202028);
 				g.centeredText(this.font, "?", x + 16, sy + 6, 0xFF808890);
 			}
-			g.text(this.font, kisalt(s.ad(), TAKIM_G - 36), x + 30, sy + 1, ben ? 0xFFFFD86A : 0xFFFFFFFF, true);
+			int yazi = takasAlanlari.containsKey(s.ad()) ? TAKIM_G - 56 : TAKIM_G - 36;
+			g.text(this.font, kisalt(s.ad(), yazi), x + 30, sy + 1, ben ? 0xFFFFD86A : 0xFFFFFFFF, true);
 			String cad = c == null ? "" : Ceviri.sampiyonAdi(c).getString();
 			String alt = yasak ? (c == null ? I18n.get(s.kilitli() ? "sampiyonlar.secim.yasak_yok" : "sampiyonlar.secim.yasakliyor") : s.kilitli() ? "⛔ " + cad : I18n.get("sampiyonlar.secim.on_yasak", cad))
-					: c == null ? I18n.get("sampiyonlar.secim.seciyor") : s.kilitli() ? "✔ " + cad : I18n.get("sampiyonlar.secim.on_secim", cad);
+					: c == null ? I18n.get(s.sirada() || s.sira() == 0 ? "sampiyonlar.secim.seciyor" : "sampiyonlar.secim.bekliyor") : s.kilitli() ? "✔ " + cad : I18n.get("sampiyonlar.secim.on_secim", cad);
 			int renk = yasak ? (s.kilitli() ? 0xFFFF6A6A : 0xFF9AA4B0) : s.kilitli() ? 0xFF6AE08A : 0xFF9AA4B0;
-			g.text(this.font, kisalt(alt, TAKIM_G - 36), x + 30, sy + 11, renk, false);
+			g.text(this.font, kisalt(alt, yazi), x + 30, sy + 11, renk, false);
 			sy += satir;
 		}
 		// Seçimde: iki takımın yasakları (küçük, soluk portreler)
@@ -474,6 +589,46 @@ public class SecimEkrani extends Screen {
 				i++;
 			}
 		}
+	}
+
+	/**
+	 * Sağ panel (A13): rakip takımın seçim sırası; şampiyon yalnız kilitlediyse ya da sırası gelmişken üzerinde durduğu
+	 * (sunucu süzer: sırası gelmemiş rakibin ön seçimi pakette yok).
+	 */
+	private void rakipPaneli(GuiGraphicsExtractor g) {
+		int x = this.width - 6 - TAKIM_G, y = UST - 4, satir = 26;
+		int n = Math.max(1, takim.rakipler().size());
+		g.fill(x, y, x + TAKIM_G, y + 18 + n * satir, 0xC0101018);
+		g.fill(x + TAKIM_G - 2, y, x + TAKIM_G, y + 18 + n * satir, 0xFFE04A4A); // rakip her zaman kırmızı (LoL)
+		g.text(this.font, I18n.get("sampiyonlar.secim.rakip_takim"), x + 6, y + 4, 0xFFFF9A9A, true);
+		int sy = y + 18;
+		for (SecimDurumPayload.Satir s : takim.rakipler()) {
+			if (s.sirada() && !yasakModu()) g.outline(x + 2, sy - 2, TAKIM_G - 5, satir - 2, 0xFFFF8A6A);
+			Champion c = s.sampiyon().isEmpty() ? null : ChampionRegistry.get(s.sampiyon());
+			if (c != null) {
+				g.blit(RenderPipelines.GUI_TEXTURED, Dokular.portre(c.id()), x + 6, sy, 0, 0, 20, 20, 20, 20);
+				if (!s.kilitli()) g.fill(x + 6, sy, x + 26, sy + 20, 0x90000000);
+			} else {
+				g.fill(x + 6, sy, x + 26, sy + 20, 0xFF202028);
+				g.centeredText(this.font, "?", x + 16, sy + 6, 0xFF808890);
+			}
+			g.text(this.font, kisalt(s.ad(), TAKIM_G - 36), x + 30, sy + 1, 0xFFFFFFFF, true);
+			String cad = c == null ? "" : Ceviri.sampiyonAdi(c).getString();
+			String alt = yasakModu() ? "" : s.kilitli() ? "✔ " + cad : s.sirada() ? (c == null ? I18n.get("sampiyonlar.secim.seciyor") : I18n.get("sampiyonlar.secim.on_secim", cad))
+					: I18n.get("sampiyonlar.secim.bekliyor");
+			g.text(this.font, kisalt(alt, TAKIM_G - 36), x + 30, sy + 11, s.kilitli() ? 0xFFFF8A6A : 0xFF9AA4B0, false);
+			sy += satir;
+		}
+	}
+
+	/** Maç seçiminin başlığı (A12): sıra bende / kimde / son hazırlık. */
+	private Component siraBasligi() {
+		if (takim.sonlandirma()) return Component.translatable("sampiyonlar.secim.sonlandirma_baslik");
+		if (siradayim()) return Component.translatable("sampiyonlar.secim.sira_sende");
+		List<String> adlar = new ArrayList<>();
+		for (SecimDurumPayload.Satir s : takim.satirlar()) if (s.sirada()) adlar.add(s.ad());
+		for (SecimDurumPayload.Satir s : takim.rakipler()) if (s.sirada()) adlar.add(s.ad());
+		return adlar.isEmpty() ? this.title : Component.translatable("sampiyonlar.secim.sira_kimde", String.join(", ", adlar));
 	}
 
 	private String kisalt(String s, int g) {
@@ -506,6 +661,15 @@ public class SecimEkrani extends Screen {
 			return true;
 		}
 		if (super.mouseClicked(e, ciftTik)) return true;
+		// A14: takım satırındaki "⇄" → takas isteği
+		for (var en : takasAlanlari.entrySet()) {
+			int[] r = en.getValue();
+			if (e.x() >= r[0] && e.x() < r[0] + r[2] && e.y() >= r[1] && e.y() < r[1] + r[3]) {
+				minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0F));
+				ClientPlayNetworking.send(new com.kuzencraft.sampiyonlar.network.SecimTakasPayload(com.kuzencraft.sampiyonlar.network.SecimTakasPayload.ISTE, en.getKey()));
+				return true;
+			}
+		}
 		if (e.y() >= UST - 4 && e.y() < this.height - alt) {
 			for (int i = 0; i < sampiyonlar.size(); i++) {
 				int x = kartX(i), y = kartY(i);
@@ -552,6 +716,22 @@ public class SecimEkrani extends Screen {
 		double o = mc.getWindow().getGuiScale();
 		Button b = e.birakDugmesi;
 		return new int[] {(int) ((b.getX() + b.getWidth() / 2.0) * o), (int) ((b.getY() + b.getHeight() / 2.0) * o), b.active ? 1 : 0};
+	}
+
+	/** Testler için: takım satırındaki "⇄" (takas iste) alanının ortası (pencere pikseli); yoksa {-1, -1}. */
+	public static int[] takasDugmesi(net.minecraft.client.Minecraft mc, String ad) {
+		if (!(mc.gui.screen() instanceof SecimEkrani e) || !e.takasAlanlari.containsKey(ad)) return new int[] {-1, -1};
+		double o = mc.getWindow().getGuiScale();
+		int[] r = e.takasAlanlari.get(ad);
+		return new int[] {(int) ((r[0] + r[2] / 2.0) * o), (int) ((r[1] + r[3] / 2.0) * o)};
+	}
+
+	/** Testler için: takas bandındaki Kabul ({@code kabul}) / Ret düğmesinin ortası (pencere pikseli); görünmüyorsa {-1, -1}. */
+	public static int[] takasCevapDugmesi(net.minecraft.client.Minecraft mc, boolean kabul) {
+		if (!(mc.gui.screen() instanceof SecimEkrani e) || e.takasKabul == null || !e.takasKabul.visible) return new int[] {-1, -1};
+		double o = mc.getWindow().getGuiScale();
+		Button b = kabul ? e.takasKabul : e.takasRet;
+		return new int[] {(int) ((b.getX() + b.getWidth() / 2.0) * o), (int) ((b.getY() + b.getHeight() / 2.0) * o)};
 	}
 
 	/** Testler için: arama kutusunun ortası (pencere pikseli) ve odakta mı (1/0). */

@@ -201,7 +201,10 @@ public class Sampiyonlar implements ModInitializer {
 				com.kuzencraft.sampiyonlar.champion.Kukla.ozellikler());
 		net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(YOLDAS,
 				com.kuzencraft.sampiyonlar.champion.Yoldas.ozellikler());
+		com.kuzencraft.sampiyonlar.champion.YerlesikBirim.kaydet(); // taret / bitki (Parti 19)
+		com.kuzencraft.sampiyonlar.champion.Kalinti.kaydet(); // kalıntı / hortlak (Parti 24)
 		com.kuzencraft.sampiyonlar.champion.Kukla.init();
+		com.kuzencraft.sampiyonlar.mac.ModSesleri.init(); // arayüz sesleri (Ar-Ge 25 P2)
 		ChampionRegistry.init();
 		java.util.Objects.requireNonNull(com.kuzencraft.sampiyonlar.champion.ModelBayraklari.BAYRAKLAR); // eşitlenen ek iki tarafta da kayıtlı olsun
 		ModNetworking.init();
@@ -218,7 +221,11 @@ public class Sampiyonlar implements ModInitializer {
 		com.kuzencraft.sampiyonlar.stat.OtomatikSaldiri.init();
 		com.kuzencraft.sampiyonlar.champion.Olumsuzluk.init(); // ölümsüzlerin altın can çubuğu herkese
 		com.kuzencraft.sampiyonlar.champion.CubukBilgisi.init(); // can çubuğunda seviye + kaynak (sis süzgeçli)
+		com.kuzencraft.sampiyonlar.stat.BirimGorunumu.init(); // Ar-Ge 23: birimlerin görünen durumu (sis süzgeçli)
+		com.kuzencraft.sampiyonlar.stat.SavasSayilari.init(); // Ar-Ge 23 A4: uçan savaş sayıları
 		com.kuzencraft.sampiyonlar.stat.IstatistikBilgisi.init(); // istatistik kutusu: kendi + incelenen birim (sis süzgeçli)
+		com.kuzencraft.sampiyonlar.stat.EtkiListesi.init(); // etki çubuğu: güçlendirme/zayıflatma (Ar-Ge 23 A1)
+		com.kuzencraft.sampiyonlar.mac.TabEkBilgisi.init(); // Tab: rünler, kule ve larva sayısı (Ar-Ge 23 A10)
 		CommandRegistrationCallback.EVENT.register((dispatcher, ctx, selection) -> {
 			SampiyonKomutu.register(dispatcher);
 			com.kuzencraft.sampiyonlar.mac.VadiKomutu.register(dispatcher);

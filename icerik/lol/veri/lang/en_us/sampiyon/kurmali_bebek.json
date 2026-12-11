@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.kurmali_bebek": "Clockwork Doll",
+	"sampiyonlar.sampiyon.kurmali_bebek": "Orianna",
 	"sampiyonlar.sampiyon.kurmali_bebek.rol": "Mage · Control",
-	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.0": "Orb Pitch",
-	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.1": "Static Hum",
-	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.2": "Escort Sphere",
-	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.3": "Mainspring Burst",
+	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.0": "Command: Attack",
+	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.1": "Command: Dissonance",
+	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.2": "Command: Protect",
+	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.3": "Command: Shockwave",
 	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.0.aciklama": "The Ball flies to the spot under your crosshair; enemies in its path and around where it lands take 60-180 (+60%% AP) magic (70%% after the first). The Ball stays there. (7-3 s)",
 	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.1.aciklama": "The Ball releases an electric pulse: 70-230 (+85%% AP) magic. The field lingers for 3 s: allies inside move 20-40%% faster, enemies are slowed by the same amount (decaying over 2 s after they leave). (7 s)",
 	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.2.aciklama": "The Ball flies to the ally under your crosshair (or to you): enemies in its path take 60-180 (+30%% AP) magic, the ally gains a 55-195 (+45%% AP) shield for 2.5 s. The Ball attaches to them; whoever carries it has +6-30 armor and magic resist. (9 s)",
 	"sampiyonlar.sampiyon.kurmali_bebek.yetenek.3.aciklama": "After half a second the Ball releases a shockwave: enemies around it take 225-475 (+110%% AP) magic, are stunned for 0.75 s and pulled toward the Ball. (110-80 s)",
-	"sampiyonlar.sampiyon.kurmali_bebek.pasif": "Spring Coil",
+	"sampiyonlar.sampiyon.kurmali_bebek.pasif": "Clockwork Windup",
 	"sampiyonlar.sampiyon.kurmali_bebek.pasif.aciklama": "Your basic attacks deal 10-55 (+15%% AP) bonus magic damage. Consecutive attacks on the same target deal 1.5-8.2 (+2.25%% AP) more per stack (up to 2 stacks, 4 s). Your abilities act where the Ball floating beside you is."
 }

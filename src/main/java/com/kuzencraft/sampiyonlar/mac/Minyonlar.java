@@ -18,8 +18,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -217,6 +215,10 @@ public final class Minyonlar {
 	public static void tick(MinecraftServer server, int oyunTick) {
 		JsonObject v = LolVeri.minyonlar();
 		if (sonrakiDalga < 0) sonrakiDalga = (int) Math.round(v.get("ilkDalga").getAsDouble() * 20);
+		// Spiker: ilk dalgadan 30 sn önce (hoş geldin anonsu bitmeden değil: en erken 3. saniye) ve ilk dalgada
+		int ilk = (int) Math.round(v.get("ilkDalga").getAsDouble() * 20);
+		if (!dalgalarKapali && ilk > 100 && oyunTick == Math.max(60, ilk - 600)) Duyurular.spiker(server, null, "minyon_30");
+		if (!dalgalarKapali && oyunTick == ilk) Duyurular.spiker(server, null, "minyon_hareket");
 		if (!dalgalarKapali && oyunTick >= sonrakiDalga) {
 			double sn = oyunTick / 20.0;
 			dalgaPlanla(oyunTick, sn);
@@ -297,6 +299,7 @@ public final class Minyonlar {
 	public static Minyon dogur(MinecraftServer server, String takim, String koridor, Minyon.Tur tur, int oyunTick) {
 		if (canli().size() >= EN_FAZLA) return null;
 		VadiNoktalari n = VadiNoktalari.get(server);
+		if (!n.koridorVar(koridor)) return null; // haritada olmayan koridor (ARAM: yalnız orta; Ar-Ge 26)
 		List<Vec3> yol = new ArrayList<>(n.koridor(koridor));
 		if (yol.size() < 2) return null;
 		if (Takimlar.KIRMIZI.equals(takim)) Collections.reverse(yol);
@@ -457,14 +460,17 @@ public final class Minyonlar {
 		String dusmanTakim = m.mavi() ? Takimlar.KIRMIZI : Takimlar.MAVI;
 		ServerPlayer olduren = kaynak.getEntity() instanceof ServerPlayer p && dusmanTakim.equals(Takimlar.takimi(p)) ? p : null;
 		if (olduren != null) {
+			RolGorevi.minyonOldu(olduren);
 			JsonObject t = LolVeri.minyonlar().getAsJsonObject("turler").getAsJsonObject(m.tur().id);
 			int altin = (int) Math.round(t.get("altin").getAsDouble() + t.get("altinArtisi").getAsDouble() * m.yukseltme());
-			altin = OrmanYavrusu.minyonAltini(olduren, altin); // Canavar Avcısı cezası
-			altin += com.kuzencraft.sampiyonlar.stat.EsyaPasifleriNisanci.minyonAltini(olduren); // Orak: Hasat
-			Mac.Istatistik ist = Mac.istatistik(olduren);
-			if (ist != null) ist.minyon++;
-			Dukkan.gvAltinVer(olduren, altin, m);
-			Sesler.kisisel(olduren, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.5F, 1.8F); // son vuruş altını: yalnız alan duyar
+			if (!DestekGorevi.minyonOldu(olduren, m, altin)) {
+				altin = OrmanYavrusu.minyonAltini(olduren, altin); // Canavar Avcısı cezası
+				altin += com.kuzencraft.sampiyonlar.stat.EsyaPasifleriNisanci.minyonAltini(olduren); // Orak: Hasat
+				Mac.Istatistik ist = Mac.istatistik(olduren);
+				if (ist != null) ist.minyon++;
+				Dukkan.gvAltinVer(olduren, altin, RolGorevi.minyonEkAltin(olduren), m); // + Alt rol görevi ek altını (birikime girmez)
+			}
+			Sesler.arayuz(olduren, ModSesleri.ALTIN, 0.5F, 1.0F); // son vuruş altını: yalnız alan duyar
 		}
 		Deneyim.minyonOldu(m.position(), m.tur().id, m.seviye(), olduren, Mac.yasayanDostlar(server, dusmanTakim));
 	}

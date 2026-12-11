@@ -1,0 +1,18 @@
+{
+	"sampiyonlar.birim.disli_profesor.taret": "H-28G Evolution Turret",
+	"sampiyonlar.birim.disli_profesor.ustun": "H-28Q Apex Turret",
+	"sampiyonlar.mesaj.disli_profesor.kit_yok": "No turret kit (%s s)",
+	"sampiyonlar.sampiyon.disli_profesor": "Heimerdinger",
+	"sampiyonlar.sampiyon.disli_profesor.pasif": "Hextech Affinity",
+	"sampiyonlar.sampiyon.disli_profesor.pasif.aciklama": "Gain 20%% movement speed within 300 units of an allied tower or one of your turrets.",
+	"sampiyonlar.sampiyon.disli_profesor.rol": "Mage · Zone Control",
+	"sampiyonlar.sampiyon.disli_profesor.yetenek.0": "H-28G Evolution Turret",
+	"sampiyonlar.sampiyon.disli_profesor.yetenek.0.aciklama": "Spend a turret kit (up to 3; one every 20 s) to build a turret at your aim point (up to 3 turrets, a 4th removes the oldest). It shoots for 7-23 (+35%% AP) magic, and its beam, charging 1.1%% per second, deals 40-120 (+55%% AP) magic; it goes dormant if you stay away for long. It attacks your targets first. (1 s)",
+	"sampiyonlar.sampiyon.disli_profesor.yetenek.1": "Hextech Micro-Rockets",
+	"sampiyonlar.sampiyon.disli_profesor.yetenek.1.aciklama": "Fire 5 rockets in a fan: the first deals 50-150 (+55%% AP), later rockets on the same target 10-30 (+12%% AP) magic (30-90 to minions). Each rocket on a champion charges nearby turret beams by 20%%. (11-7 s)",
+	"sampiyonlar.sampiyon.disli_profesor.yetenek.2": "CH-2 Electron Storm Grenade",
+	"sampiyonlar.sampiyon.disli_profesor.yetenek.2.aciklama": "Throw a lightning grenade to your aim point: 60-220 (+60%% AP) magic, 35%% slow for 2 s, enemies in the center are stunned for 1.5 s. Hitting a champion fully charges nearby turret beams. (11 s)",
+	"sampiyonlar.sampiyon.disli_profesor.yetenek.3": "UPGRADE!!!",
+	"sampiyonlar.sampiyon.disli_profesor.yetenek.3.aciklama": "Your next ability is empowered and costs no mana: Apex Turret (8 s, prioritizes champions, heavy slowing shots), Rocket Barrage (4 waves × 5 rockets), Bouncing Grenade (explodes 3 times). Press again to cancel. (100-70 s)",
+	"sampiyonlar.yuk.disli_profesor": "⚙ %s/3"
+}

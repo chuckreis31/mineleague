@@ -30,7 +30,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Roketçi (Roketçi esinli): iki silahlı, öldürdükçe coşan nişancı.
+ * Roketçi (Jinx esinli): iki silahlı, öldürdükçe coşan nişancı.
  * <ul>
  *   <li>Z – Değiştir: makineli (saldırdıkça saldırı hızı birikir) ↔ roketatar (mana harcar, menzil + alan hasarı).</li>
  *   <li>X – Şok: kısa yüklemeden sonra ilk düşmana çarpan elektrik atışı; hasar + yavaşlatma.</li>
@@ -44,7 +44,7 @@ import net.minecraft.world.phys.Vec3;
 @StilAraligi(1200)
 public class Roketci extends Champion {
 	// Görsel stiller (1200-1299; çizimleri istemcide client/efekt/stil/RoketciEfektleri)
-	// Roketçi (Roketçi esinli; pembe-camgöbeği)
+	// Roketçi (Jinx esinli; pembe-camgöbeği)
 	public static final int STIL_RC_MERMI = 1201;       // makineli mermisi: kısa pembe iz (mermi)
 	public static final int STIL_RC_ROKET = 1202;       // roket: gövde + alev izi (mermi)
 	public static final int STIL_RC_PATLAMA = 1203;     // roket patlaması: pembe-turuncu top + halka (patlama)
@@ -69,7 +69,7 @@ public class Roketci extends Champion {
 	private static final double MEGA_GOSTERGE = 60;
 
 	public Roketci() {
-		super("roketci", "Roketçi");
+		super("roketci", "Jinx");
 	}
 
 	static final class Tuzak {
@@ -109,7 +109,7 @@ public class Roketci extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Silah Değiş Tokuşu", "Kıvılcımlı Atış", "Isırgan Mayınlar", "Elveda Roketi"};
+		return new String[] {"Değiştir", "Şok", "Çatırtı Tuzakları", "Mega Roket"};
 	}
 
 	@Override
@@ -119,7 +119,7 @@ public class Roketci extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Coşku Dalgası",
+		return new String[] {"Heyecan",
 				"3 sn içinde vurduğun şampiyon, epik canavar, kule ya da inhibitör ölürse 6 sn boyunca azalan +%175 hareket ve +%25 saldırı hızı (şampiyonlarla 5 kata kadar)."};
 	}
 

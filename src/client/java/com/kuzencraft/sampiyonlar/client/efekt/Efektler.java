@@ -452,7 +452,32 @@ public final class Efektler {
 
 		/** Şampiyona ait olmayan stiller ve varsayılan görünüm ({@link StilCizici#bag} buraya düşer). */
 		public void ortak(Ciz c, Vec3 a, Vec3 b, float o, float t, float s, float uz) {
+			if (stil == STIL_BAG) {
+				ip(c, a, b, t, s, uz, kalinlik, 0xC8B4FF, 0xFFFFFF);
+				return;
+			}
 			c.serit(katki("isin"), a, b, kalinlik, renk(0xFFFFFF, s, true), 0, 1, 0);
+		}
+
+		/**
+		 * Ortak Bag ipi (şampiyon çizicileri de renk vererek kullanır): iki uç arası hafifçe sarkan, boyunca akan nabızlı ip;
+		 * uçlarda küçük düğüm. @param dis dış parıltı rengi @param ic iç çekirdek rengi
+		 */
+		public static void ip(Ciz c, Vec3 a, Vec3 b, float t, float s, float uz, float kalinlik, int dis, int ic) {
+			int n = Mth.clamp((int) (uz * 1.5F), 4, 24);
+			double sarkma = Math.min(0.6, uz * 0.04);
+			Vec3 onceki = a;
+			for (int i = 1; i <= n; i++) {
+				float k = i / (float) n;
+				Vec3 p = a.lerp(b, k).add(0, -sarkma * 4 * k * (1 - k) + Math.sin(t * 0.25F + k * 9) * 0.04, 0);
+				// Nabız: ipin boyunca kayan parlak dalga
+				float nabiz = 0.55F + 0.45F * (float) Math.max(0, Math.sin(k * 6.2832F * 1.5F - t * 0.35F));
+				c.serit(katki("isin"), onceki, p, kalinlik * 2.2F, renk(dis, 0.45F * s * nabiz, true), 0, 1, 0);
+				c.serit(katki("isin"), onceki, p, kalinlik * 0.7F, renk(ic, 0.9F * s, true), 0, 1, 0);
+				onceki = p;
+			}
+			c.kure(katki("parilti"), a, kalinlik * 3.5F, t * 0.1F, renk(dis, 0.7F * s, true));
+			c.kure(katki("parilti"), b, kalinlik * 3.5F, -t * 0.1F, renk(dis, 0.7F * s, true));
 		}
 	}
 }

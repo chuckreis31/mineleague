@@ -1,17 +1,17 @@
 {
-	"sampiyonlar.sampiyon.kor_kiz": "Kor Kız",
+	"sampiyonlar.sampiyon.kor_kiz": "Annie",
 	"sampiyonlar.sampiyon.kor_kiz.rol": "Büyücü · Patlayıcı",
-	"sampiyonlar.sampiyon.kor_kiz.yetenek.0": "Kor Fiskesi",
-	"sampiyonlar.sampiyon.kor_kiz.yetenek.1": "Alevli Üfürük",
-	"sampiyonlar.sampiyon.kor_kiz.yetenek.2": "Kor Pelerini",
-	"sampiyonlar.sampiyon.kor_kiz.yetenek.3": "Alevli Oyuncak Ayı",
+	"sampiyonlar.sampiyon.kor_kiz.yetenek.0": "Parçala",
+	"sampiyonlar.sampiyon.kor_kiz.yetenek.1": "Yak",
+	"sampiyonlar.sampiyon.kor_kiz.yetenek.2": "Erimiş Kalkan",
+	"sampiyonlar.sampiyon.kor_kiz.yetenek.3": "Ayıcık Çağır",
 	"sampiyonlar.sampiyon.kor_kiz.yetenek.0.aciklama": "Nişangahtaki düşmana ateş topu: 80-260 (+%%80 YG) büyü. Öldürürse mana iade edilir ve bekleme yarıya iner. (4 sn)",
 	"sampiyonlar.sampiyon.kor_kiz.yetenek.1.aciklama": "Önündeki koniye alev püskürtürsün: 70-230 (+%%80 YG) büyü. (7 sn)",
 	"sampiyonlar.sampiyon.kor_kiz.yetenek.2.aciklama": "Dosta/kendine 60-200 (+%%40 YG) kalkan (3 sn) ve sönen %%20-50 hareket hızı. Kalkan sürerken ona normal vuruş yapan her düşman bir kez 25-65 (+%%40 YG) büyü hasarı alır. (10 sn)",
-	"sampiyonlar.sampiyon.kor_kiz.yetenek.3.aciklama": "Nişan noktasına ateş ayısını indirirsin: çevreye 150-400 (+%%75 YG) büyü. Ayı 45 sn savaşır (1150-4100 can), çevresini yakar. Ayı varken tekrar bas: nişangahtaki düşmana saldırır. Pasif: %%10-20 büyü delme. (130-100 sn)",
-	"sampiyonlar.sampiyon.kor_kiz.pasif": "Kıvılcım Sayacı",
+	"sampiyonlar.sampiyon.kor_kiz.yetenek.3.aciklama": "Nişan noktasına ateş ayısını indirirsin: çevreye 150-400 (+%%75 YG) büyü. Ayı 45 sn savaşır (1275-4000 can), çevresini yakar. Ayı varken tekrar bas: nişangahtaki düşmana saldırır. Pasif: %%10-20 büyü delme. (130-100 sn)",
+	"sampiyonlar.sampiyon.kor_kiz.pasif": "Piromani",
 	"sampiyonlar.sampiyon.kor_kiz.pasif.aciklama": "Her 4 yetenek kullanımında bir, sonraki hasar veren yeteneğin vurduklarını 1,25-1,75 sn sersemletir (çevrende dönen kıvılcımlar hazır olduğunu gösterir). Ateş Ayısı sersemletince öfkelenir.",
 	"sampiyonlar.mesaj.kor_kiz.ayi_saldiriyor": "Ateş Ayısı saldırıyor!",
-	"sampiyonlar.yuk.kor_kiz.hazir": "🔥 Kıvılcım Sayacı HAZIR",
-	"sampiyonlar.yuk.kor_kiz": "🔥 Kıvılcım Sayacı %s/4"
+	"sampiyonlar.yuk.kor_kiz.hazir": "🔥 Piromani HAZIR",
+	"sampiyonlar.yuk.kor_kiz": "🔥 Piromani %s/4"
 }

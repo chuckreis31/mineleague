@@ -41,10 +41,10 @@ public final class GeriCagir {
 		return (int) Math.round(LolVeri.geriCagirma().get("sure").getAsDouble() * 20);
 	}
 
-	/** Bu oyuncu için kanal süresi: Baron Eli varken yarısı (LoL güçlendirilmiş geri çağırma). */
+	/** Bu oyuncu için kanal süresi: Baron Eli varken yarısı, Orta rol göreviyle 4 sn Güçlendirilmiş Geri Çağırma. */
 	public static int sureTick(ServerPlayer p) {
 		double c = Epikler.baronEli(p) ? LolVeri.epik().getAsJsonObject("baron").getAsJsonObject("el").get("geriCagirmaCarpani").getAsDouble() : 1;
-		return (int) Math.round(sureTick() * c);
+		return RolGorevi.geriCagirSureTick(p, (int) Math.round(sureTick() * c));
 	}
 
 	public static boolean kanalda(ServerPlayer p) {
@@ -157,6 +157,9 @@ public final class GeriCagir {
 				ModelAnimasyon.dur(p, ModelAnimasyon.GERI_CAGIRMA);
 				for (ServerPlayer v : izleyenler(p)) level.sendParticles(v, ParticleTypes.END_ROD, false, false, p.getX(), p.getY() + 1, p.getZ(), 30, 0.4, 0.8, 0.4, 0.05);
 				ses(p, SoundEvents.PLAYER_TELEPORT, 0.8F, 1.0F);
+				RolGorevi.geriCagirTamamlandi(p);
+				PlayerState gs = AbilityManager.durum(p);
+				if (gs != null) gs.sampiyon.geriCagirildi(p, gs);
 				Mac.usseIsinla(p);
 				p.sendOverlayMessage(Component.translatable("sampiyonlar.geri_cagir.donuldu").withStyle(ChatFormatting.AQUA));
 			}

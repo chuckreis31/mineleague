@@ -33,7 +33,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * 9. parti: Sancak Prensi (Sancak Prensi), Kurmalı Bebek (Kurmalı Bebek), Koca Yürek (Koca Yürek). Hedefler antrenman kuklası (1000 can,
+ * 9. parti: Sancak Prensi (Jarvan IV), Kurmalı Bebek (Orianna), Koca Yürek (Braum). Hedefler antrenman kuklası (1000 can,
  * 0 zırh / büyü direnci, şampiyon sayılır). Oyuncu mavi takımda, (0.5, -60, 0.5)'te güneye (+Z) bakar; seviye 18 kum havuzu
  * (dereceler en üstte, eşya yok: YG 0, bonus SG 0, kritik 0). 1 blok = 56 LoL birimi.
  * SG (18): Sancak Prensi 64 + 3×17 = 115; Kurmalı Bebek 44 + 2,6×17 = 88,2; Koca Yürek 55 + 3,2×17 = 109,4.

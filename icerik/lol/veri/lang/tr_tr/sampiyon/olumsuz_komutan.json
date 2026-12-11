@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.olumsuz_komutan": "Ölümsüz Komutan",
+	"sampiyonlar.sampiyon.olumsuz_komutan": "Sion",
 	"sampiyonlar.sampiyon.olumsuz_komutan.rol": "Tank · Öncü",
-	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.0": "Cellat Yarması",
-	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.1": "Kemik Fırını",
-	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.2": "Mezar Böğürtüsü",
-	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.3": "Koçbaşı Yürüyüşü",
+	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.0": "Kıyım Darbesi",
+	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.1": "Ruh Ocağı",
+	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.2": "Gözdağı Kükremesi",
+	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.3": "Durdurulamaz Saldırı",
 	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.0.aciklama": "Baltanı 2 sn'ye kadar yüklersin (yerinde), tekrar basınca indirirsin: önündeki alan 9-15 blok; 30-90 (+%%40-80 SG) ile 90-350 (+%%120-240 SG) arası fiziksel. 1 sn'den uzun yük 0,5-1 sn havaya kaldırır, 1,25-2,25 sn sersemletir. (10-6 sn)",
 	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.1.aciklama": "6 sn 60-120 (+%%40 YG) (+azami canının %%8-16'sı) kalkan. 3 sn sonra tekrar basınca ya da süre bitince kalkan duruyorsa patlar: çevrendekilere 40-140 (+%%40 YG) (+azami canlarının %%14'ü) büyü. Öldürdüğün her birim kalıcı can verir (+4 / +15). (15-11 sn)",
 	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.2.aciklama": "Kükreme dalgası: ilk düşmana 65-205 (+%%55 YG) büyü, 2,5 sn %%40-60 yavaşlatma ve 4 sn %%25 zırh azaltma. Minyona ya da canavara çarparsa onu fırlatırsın; fırlayan yolundakilere aynısını yapar. (12-8 sn)",
 	"sampiyonlar.sampiyon.olumsuz_komutan.yetenek.3.aciklama": "8 sn durdurulamaz hücum: hızlanırsın, fareyle yön verirsin. Şampiyona ya da duvara çarpınca, süre bitince ya da tekrar basınca yere vurursun: 150-450 ile 450-1350 (+%%40-120 bonus SG) fiziksel ve %%40-50 yavaşlatma; yakındakiler sana çekilip 0,25-1,75 sn sersemler. Duvara çarparsan sen de sersemlersin. (140-60 sn)",
-	"sampiyonlar.sampiyon.olumsuz_komutan.pasif": "Huzursuz Ceset",
+	"sampiyonlar.sampiyon.olumsuz_komutan.pasif": "Ölümde Şan",
 	"sampiyonlar.sampiyon.olumsuz_komutan.pasif.aciklama": "Ölünce 1,5 sn sonra azami canla dirilirsin; canın giderek hızlanan biçimde erir. Bu sürede saldırı hızın 1,75, vuruşların hedefin azami canının %%10'unu ekler ve %%100 can çalar; yeteneklerin yerine Ölüm Atılışı (%%67 hız)."
 }

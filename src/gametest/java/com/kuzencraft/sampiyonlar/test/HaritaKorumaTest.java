@@ -83,7 +83,7 @@ public class HaritaKorumaTest extends TestTabani {
 			// Halka (yarıçap 6,5-7,5 × 3 blok) en az ~120 bariyer; SR'de yapının altındaki çukur da dolu (>150). Iron Vale gri kutusunda
 			// nexus düz zeminde: çukur yok, yalnız halka.
 			kontrol("nexus cukurlari ve halkalari bariyerli (mavi, kirmizi)", engel[0] + "/" + engel[1], engel[0] >= 100 && engel[1] >= 100);
-			NexusEngeli.Yapi mn = NexusEngeli.YAPILAR.get(0);
+			NexusEngeli.Yapi mn = NexusEngeli.yapilar().get(0);
 			// Halkadaki bir blok (merkezden 7 blok) ve yapının içinde zeminin bir altı (SR: çukur → bariyer; düz zeminde katı blok)
 			BlockPos halka = BlockPos.containing(mn.x() + 7, mn.zemin() + 1, mn.z()), cukurNx = BlockPos.containing(mn.x() - 4.5, mn.zemin() - 1, mn.z());
 			kontrol("mavi nexus halkasi ve cukuru bariyer", halka.toShortString() + " / " + cukurNx.toShortString(),
@@ -269,7 +269,7 @@ public class HaritaKorumaTest extends TestTabani {
 	private static int[] nexusEngelleri(ServerLevel l) {
 		int[] n = new int[2];
 		for (int i = 0; i < 2; i++) {
-			NexusEngeli.Yapi y = NexusEngeli.YAPILAR.get(i);
+			NexusEngeli.Yapi y = NexusEngeli.yapilar().get(i);
 			for (BlockPos q : BlockPos.betweenClosed((int) y.x() - 9, y.zemin() - 9, (int) y.z() - 9, (int) y.x() + 9, y.zemin() + 3, (int) y.z() + 9)) {
 				if (Math.hypot(q.getX() + 0.5 - y.x(), q.getZ() + 0.5 - y.z()) < NexusEngeli.DUVAR_YARICAP && l.getBlockState(q).is(Blocks.BARRIER)) n[i]++;
 			}
@@ -283,7 +283,7 @@ public class HaritaKorumaTest extends TestTabani {
 	 * menzil dışında vurmaz. Kırmızı nexus, kırmızı yapılar yıkık (nexus açık).
 	 */
 	private void nexusDenetimi(ClientGameTestContext context, TestServerContext sv) {
-		NexusEngeli.Yapi y = NexusEngeli.YAPILAR.get(1);
+		NexusEngeli.Yapi y = NexusEngeli.yapilar().get(1);
 		kontrol("oyuncu canli", "", sv.computeOnServer(s -> oyuncu(s).isAlive() && !Mac.oluMu(oyuncu(s))));
 		sv.runOnServer(s -> {
 			Minyonlar.dalgalarKapali = true;

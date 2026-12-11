@@ -28,7 +28,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Fitil Cini (Fitil Cini esinli): bombadan başka bir şeyle ilgilenmeyen, kısa boylu ve kısa fitilli patlayıcı ustası.
+ * Fitil Cini (Ziggs esinli): bombadan başka bir şeyle ilgilenmeyen, kısa boylu ve kısa fitilli patlayıcı ustası.
  * <ul>
  *   <li>Pasif – Kısa Fitil: 12 sn'de bir sonraki vuruşu ek büyü hasarı verir (yapılara daha çok); her yetenek bu süreyi
  *       4/5/6 sn kısaltır.</li>
@@ -61,7 +61,7 @@ public class FitilCini extends Champion {
 	private static final int BOMBA = 0, CANTA = 1, MAYIN = 2, MEGA = 3;
 
 	public FitilCini() {
-		super("fitil_cini", "Fitil Cini");
+		super("fitil_cini", "Ziggs");
 	}
 
 	/** Havada yay çizerek uçan bir şey (bomba sekmesi, çanta, mayın kesesi, mega bomba). */
@@ -128,7 +128,7 @@ public class FitilCini extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Langırt Patlaması", "Savurucu Fıçı", "Saçılan Torpiller", "Kıyamet Paketi"};
+		return new String[] {"Seken Bomba", "Çanta Bombası", "Mayın Tarlası", "Mega Cehennem Bombası"};
 	}
 
 	@Override
@@ -138,7 +138,7 @@ public class FitilCini extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Kıvılcım Kapsülü",
+		return new String[] {"Kısa Fitil",
 				"12 sn'de bir sonraki normal vuruşun 20-184 (+%50 YG) ek büyü hasarı verir; yapılara 35-322 (+%87,5 YG). Her yetenek "
 						+ "kullandığında bu bekleme 4/5/6 sn (1/7/13. seviye) kısalır."};
 	}
@@ -588,5 +588,12 @@ public class FitilCini extends Champion {
 	public static long fitilKalan(ServerPlayer oyuncu, PlayerState durum) {
 		Veri v = durum.veri();
 		return Math.max(0, v.fitilHazir - oyuncu.level().getGameTime());
+	}
+
+	/** Pasif yuvasının beklemesi (Ar-Ge 23 A17): {kalan, toplam} tick. */
+	@Override
+	public int[] pasifBeklemesi(ServerPlayer oyuncu, PlayerState durum) {
+		if (durum.statlar == null || !(durum.veri instanceof Veri v)) return PASIF_BEKLEMESIZ;
+		return kalanBekleme(v.fitilHazir, oyuncu.level().getGameTime(), Math.round(durum.statlar.veri.pasif.d("bekleme") * 20));
 	}
 }

@@ -97,7 +97,7 @@ public class BotAgitTest extends TestTabani {
 	}
 
 	/**
-	 * Ağıt Hortlağı (40, 40)'ta, oyuncu (rakip) 100 blok ötede {@code can} oranında.
+	 * Karthus (40, 40)'ta, oyuncu (rakip) 100 blok ötede {@code can} oranında.
 	 *
 	 * @param gorunur oyuncunun yanında Karthus'un takımının minyonu var
 	 * @param dipte   kırmızı bot Karthus'un 6 blok yanında

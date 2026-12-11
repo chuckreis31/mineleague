@@ -1,0 +1,14 @@
+{
+	"sampiyonlar.sampiyon.duman_ninja": "Akali",
+	"sampiyonlar.sampiyon.duman_ninja.rol": "Assassin · Energy",
+	"sampiyonlar.sampiyon.duman_ninja.yetenek.0": "Five Point Strike",
+	"sampiyonlar.sampiyon.duman_ninja.yetenek.0.aciklama": "Throw five kunai into a cone in front of you: 45-145 (+65%% AD) (+60%% AP) magic damage. Enemies at the tip are slowed by 50%% for 0.5 s. 110-70 energy. (1.5 s)",
+	"sampiyonlar.sampiyon.duman_ninja.yetenek.1": "Twilight Shroud",
+	"sampiyonlar.sampiyon.duman_ninja.yetenek.1.aciklama": "Drop a smoke bomb ahead: an expanding shroud that lasts 5-7 s. Inside it you are invisible; attacks and abilities briefly reveal you and turrets see you. Restore 100 energy, gain +100 maximum energy and 30-50%% move speed decaying over 2 s. (20-16 s)",
+	"sampiyonlar.sampiyon.duman_ninja.yetenek.2": "Shuriken Flip",
+	"sampiyonlar.sampiyon.duman_ninja.yetenek.2.aciklama": "Throw a shuriken and flip backward: 21-105 (+30%% AD) (+33%% AP) magic. The first enemy or shroud it hits is marked for 3 s. Recast: dash to the mark, dealing 49-245 (+70%% AD) (+77%% AP) magic damage. 30 energy. (16-10 s)",
+	"sampiyonlar.sampiyon.duman_ninja.yetenek.3": "Perfect Execution",
+	"sampiyonlar.sampiyon.duman_ninja.yetenek.3.aciklama": "Dash through the enemy champion in your crosshair: 110-330 (+50%% bonus AD) (+30%% AP) magic to enemies in your path. After 2.5 s, within 10 s, recast: dash where you look, dealing 70-210 up to 210-630 (+30-90%% AP) magic based on each enemy's missing health. (120-60 s)",
+	"sampiyonlar.sampiyon.duman_ninja.pasif": "Assassin's Mark",
+	"sampiyonlar.sampiyon.duman_ninja.pasif.aciklama": "Damaging a champion with an ability creates a ring around it that only you can see (4 s). Inside, you gain 30-60%% move speed while moving away from its center. Leaving the ring empowers your next basic attack within 4 s: double range and 35-182 (by level) (+60%% bonus AD) (+55%% AP) bonus magic damage; for 2 s you gain move speed while facing enemy champions."
+}

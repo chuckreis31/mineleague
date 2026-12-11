@@ -95,7 +95,7 @@ public class GunesMuhafizi extends Champion {
 	}
 
 	public GunesMuhafizi() {
-		super("gunes_muhafizi", "Güneş Muhafızı");
+		super("gunes_muhafizi", "Leona");
 		ServerTickEvents.END_SERVER_TICK.register(server -> isaretTick());
 	}
 
@@ -116,7 +116,7 @@ public class GunesMuhafizi extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Gün Doğumu Darbesi", "Güneş Siperi", "Güneş Yolu Hamlesi", "Düşen Güneş"};
+		return new String[] {"Şafak Kalkanı", "Tutulma", "Zirve Kılıcı", "Güneş Patlaması"};
 	}
 
 	@Override
@@ -136,7 +136,7 @@ public class GunesMuhafizi extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Güneş Damgası",
+		return new String[] {"Güneş Işığı",
 				"Yeteneklerin düşmanı 2,5 sn işaretler. Bir takım arkadaşın işaretli hedefe vurursa işaret patlar: 32-151 (seviyene göre) büyü hasarı."};
 	}
 
@@ -161,7 +161,7 @@ public class GunesMuhafizi extends Champion {
 		};
 	}
 
-	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). E isabette atılma (wiki Güneş Muhafızı: Grounded Disabled). */
+	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). E isabette atılma (wiki Leona: Grounded Disabled). */
 	@Override
 	public boolean hareketYetenegi(ServerPlayer oyuncu, PlayerState durum, int slot) {
 		return slot == ZIRVE;
@@ -303,7 +303,7 @@ public class GunesMuhafizi extends Champion {
 	// --- 3: Zirve Kılıcı --------------------------------------------------------------------
 
 	/**
-	 * LoL (wiki Güneş Muhafızı, Zenith Blade): kılıç yoldaki bütün düşmanlara hasar verir (minyonlardan geçer); en az bir şampiyona
+	 * LoL (wiki Leona, Zenith Blade): kılıç yoldaki bütün düşmanlara hasar verir (minyonlardan geçer); en az bir şampiyona
 	 * isabet ederse vurulan SON şampiyona atılır ve yalnız onu kökler. Yalnız minyon/canavar vurursa atılmaz.
 	 * {@link Mermi} ile uçar: aşağı bakınca ya da basamakta toprağa gömülmez, zeminde kayar (eskiden kendi döngüsü ilk
 	 * katı blokta duruyordu; minyona nişan alınca kılıç minyonun dibinde toprağa girip arkadaki şampiyona varmıyordu).

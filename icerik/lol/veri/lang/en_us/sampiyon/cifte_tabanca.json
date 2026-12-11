@@ -1,14 +1,14 @@
 {
-	"sampiyonlar.sampiyon.cifte_tabanca": "Twin Pistols",
+	"sampiyonlar.sampiyon.cifte_tabanca": "Lucian",
 	"sampiyonlar.sampiyon.cifte_tabanca.rol": "Marksman · Fighter",
-	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.0": "Searing Line",
-	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.1": "Star Flare",
-	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.2": "Swift Sidestep",
-	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.3": "Lead Storm",
+	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.0": "Piercing Light",
+	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.1": "Ardent Blaze",
+	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.2": "Relentless Pursuit",
+	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.3": "The Culling",
 	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.0.aciklama": "Aim at a nearby target in your crosshair for 0.4-0.25 s, then fire a beam that extends past it: 90-250 (+100%% bonus AD) physical to every enemy in the line. (9-5 s)",
 	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.1.aciklama": "After 0.25 s fire a flame that explodes in a cross on the first enemy or at max range: 75-215 (+90%% AP) magic and a 6 s mark. When you or an ally damage a marked enemy you gain +60-80 movement speed for 1 s. (14-10 s)",
 	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.2.aciklama": "Dash 425 units toward where you walk (or look); your attack timer resets. Echo Trigger hits lower the cooldown. (16-14 s)",
 	"sampiyonlar.sampiyon.cifte_tabanca.yetenek.3.aciklama": "For 3 s fire bullets where you look (you can walk; no basic attacks, 1 or 2): 22 bullets (more with crit chance), each 15-45 (+25%% AD) (+15%% AP) physical, double against minions. Press again after 0.75 s to stop. (110-90 s)",
-	"sampiyonlar.sampiyon.cifte_tabanca.pasif": "Echo Trigger",
+	"sampiyonlar.sampiyon.cifte_tabanca.pasif": "Lightslinger",
 	"sampiyonlar.sampiyon.cifte_tabanca.pasif.aciklama": "After you use an ability, your next basic attack within 3.5 s fires a second shot 0.25 s later: 50-60%% AD (by level; 100%% against minions) that can crit on its own. Each of these hits lowers Swift Sidestep's cooldown by 1 s (2 s on champions). Vigilance: when a nearby enemy champion is immobilized, your next 2 shots deal +5 (+15%% AD) magic damage."
 }

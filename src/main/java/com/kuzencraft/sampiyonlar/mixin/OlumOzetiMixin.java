@@ -38,5 +38,6 @@ public abstract class OlumOzetiMixin {
 		float kalkan = Math.max(0, sampiyonlar$ozetKalkan - bu.getAbsorptionAmount());
 		sampiyonlar$ozetCan = -1;
 		OlumOzeti.kaydet(sp, kaynak, can, kalkan);
+		com.kuzencraft.sampiyonlar.stat.Hasar.gercekKayipBildir(sp, can + kalkan);
 	}
 }

@@ -1,0 +1,22 @@
+{
+	"sampiyonlar.sampiyon.cekic_mucit": "Jayce",
+	"sampiyonlar.sampiyon.cekic_mucit.rol": "Üst · Uzak Savaşçı",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.0": "Göklere!",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.1": "Şimşek Sahası",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.2": "Gürleyen Darbe",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.3": "Merkür Topu",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.4": "Şok Patlaması",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.5": "Hiper Yük",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.6": "Hızlandırma Geçidi",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.7": "Merkür Çekici",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.0.aciklama": "Çekiç: rakibe sıçrarsın; inişte çevreye 60-310 (+%%135 bonus SG) fiziksel hasar ve 2 sn %%35-60 yavaşlatma. (16-6 sn)",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.1.aciklama": "Çekiç: 4 sn çevrendeki rakiplere saniyede 35-110 (+%%25 YG) büyü hasarı. Pasif: çekiçteki her normal vuruş 15-25 mana verir. (10 sn)",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.2.aciklama": "Çekiç: yakındaki rakibe azami canının %%8-22'si (+%%100 bonus SG) büyü hasarı (canavara en çok 200-700) ve onu geri savurursun. (20-10 sn)",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.3.aciklama": "Topa geçersin (500 menzil, uzak vuruş); topun ilk vuruşu 5 sn hedefin zırh ve büyü direncini %%20-35 azaltır. (6 sn)",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.4.aciklama": "Top: patlayan bir gülle atarsın; ilk isabette çevreye 80-285 (+%%130 bonus SG) fiziksel hasar. Hız Kemeri'nden geçerse %%40 fazla hasar verir, hızlanır, daha uzağa gider ve daha geniş patlar. (8 sn)",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.5.aciklama": "Top: sonraki 3 normal vuruşun 4 sn içinde %%360 saldırı hızıyla ve vuruş başına %%70-110 SG hasarla. (13-5 sn)",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.6.aciklama": "Top: önüne bir hız kemeri kurarsın (4 sn); içinden geçen dostlar %%35-60 hareket hızı kazanır (3 sn'de azalır). (16 sn)",
+	"sampiyonlar.sampiyon.cekic_mucit.yetenek.7.aciklama": "Çekice geçersin (yakın); çekiçteyken bonus zırh ve büyü direnci 5-26 (+%%7,5 bonus SG); ilk vuruş +25-130 (+%%30 bonus SG) büyü hasarı. (6 sn)",
+	"sampiyonlar.sampiyon.cekic_mucit.pasif": "Hextech Kapasitör",
+	"sampiyonlar.sampiyon.cekic_mucit.pasif.aciklama": "Her dönüşümde 0,75 sn 30 hareket hızı kazanırsın."
+}

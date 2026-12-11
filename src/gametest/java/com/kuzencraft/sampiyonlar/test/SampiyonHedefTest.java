@@ -15,7 +15,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Yalnız şampiyona atılan hedefli yetenek ({@code Hedefleme.nisanAlinanSampiyon}; 21 Kasım geri bildirimi, madde 17): Kara
- * Büyücü'nün ultisi (LoL Kara Büyücü R) nişangahtaki minyona atılmaz; minyonun arkasındaki düşman şampiyonu (kukla) bulur ve
+ * Büyücü'nün ultisi (LoL Veigar R) nişangahtaki minyona atılmaz; minyonun arkasındaki düşman şampiyonu (kukla) bulur ve
  * vurur, minyon hasar almaz. Önünde yalnız minyon varken ulti harcanmaz (mana ve bekleme yerinde).
  */
 @Katman(Katman.HIZLI)

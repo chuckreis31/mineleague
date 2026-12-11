@@ -242,11 +242,12 @@ public final class Yengecler {
 		MinecraftServer server = ((ServerLevel) y.level()).getServer();
 		JsonObject t = veri();
 		if (Mac.asama() == Mac.Asama.OYUN && kaynak.getEntity() instanceof ServerPlayer p && Mac.katilimciMi(p) && !Mac.oluMu(p)) {
-			Dukkan.gvAltinVer(p, (int) Math.round(OrmanCanavari.seviyeli(t, "altin", y.seviye())), y);
+			Dukkan.gvAltinVer(p, (int) Math.round(OrmanCanavari.seviyeli(t, "altin", y.seviye())), RolGorevi.ormanKampEkAltin(p), y);
 			Mac.canavarCs(p, t);
 			OrmanYavrusu.canavarOldu(p, "yengec", OrmanCanavari.seviyeli(t, "altin", y.seviye()), true, true); // yengeç büyük canavar
 			PlayerState ps = AbilityManager.durum(p);
-			if (ps != null && ps.statlar != null) StatMotoru.tpVer(p, ps.statlar, (int) Math.round(OrmanCanavari.seviyeli(t, "tp", y.seviye())));
+			if (ps != null && ps.statlar != null) StatMotoru.tpVer(p, ps.statlar,
+					(int) Math.round(OrmanCanavari.seviyeli(t, "tp", y.seviye())) + RolGorevi.ormanKampEkTp(p));
 			if (!Gozetleme.acik()) turbeKur(server, n, p); // gözetleme noktası olan haritada türbenin yerini o alır (Ar-Ge 21 karar 11)
 			if (y.bosluk()) enerjiBaslat(server, y.position(), Takimlar.takimi(p));
 		}

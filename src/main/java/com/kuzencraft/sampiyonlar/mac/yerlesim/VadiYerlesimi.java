@@ -21,7 +21,7 @@ public record VadiYerlesimi(String dunya, int kx, int ky, int kz) {
 	 * Paketin zemin yüksekliği (yerel y): kalıp önizlemesi seçilen zemine {@code ky = zemin - YEREL_ZEMIN} ile oturtur. Setin
 	 * harita tanımından ({@link com.kuzencraft.sampiyonlar.mac.HaritaTanimi#zemin}; SR: 10).
 	 */
-	public static final int YEREL_ZEMIN = com.kuzencraft.sampiyonlar.mac.HaritaTanimi.hazir().zemin();
+	public static final int YEREL_ZEMIN = com.kuzencraft.sampiyonlar.mac.HaritaTanimi.varsayilan().zemin();
 
 	/**
 	 * Gerçek dünyaya kurulan alan (yerel), setin harita tanımından ({@link com.kuzencraft.sampiyonlar.mac.HaritaTanimi#cerceve};
@@ -33,10 +33,13 @@ public record VadiYerlesimi(String dunya, int kx, int ky, int kz) {
 	 * merkezi (87.5, 68.5). Önizleme, inşa ve alan kuralları hep buradan okur; eski boyla kurulmuş yerleşimin kaldırılması
 	 * yedeğe bakar, bu değerden etkilenmez.
 	 * <p>
+	 * Gerçek dünyaya yerleşim yalnız varsayılan haritayla olur (Ar-Ge 26 §2): bu kutu ve {@link #YEREL_ZEMIN} hep varsayılan
+	 * haritanındır, seçili haritanın değil (ek haritalar yalnız ayrı Vadi boyutuna kurulur; orada alan bütün boyuttur).
+	 * <p>
 	 * Bu kutu <b>ölçüm çerçevesidir</b>; gerçekte kurulan / temizlenen / korunan yer kutunun içindeki maskedir
 	 * ({@link #maskede}, {@link VadiMaskesi}): haritanın gerçek dış hattı, boş iki köşe ve süs halkası dışarıda.
 	 */
-	public static final BoundingBox YEREL_ALAN = com.kuzencraft.sampiyonlar.mac.HaritaTanimi.hazir().cerceve();
+	public static final BoundingBox YEREL_ALAN = com.kuzencraft.sampiyonlar.mac.HaritaTanimi.varsayilan().cerceve();
 
 	/**
 	 * Tek soru noktası: yerel sütun Vadi'nin parçası mı (gerçek dünyaya kurulumda inşa edilen, temizlenen, korunan yer)?

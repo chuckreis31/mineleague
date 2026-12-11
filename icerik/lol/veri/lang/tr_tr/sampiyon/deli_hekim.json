@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.deli_hekim": "Deli Hekim",
+	"sampiyonlar.sampiyon.deli_hekim": "Dr. Mundo",
 	"sampiyonlar.sampiyon.deli_hekim.rol": "Tank · Dövüşçü",
-	"sampiyonlar.sampiyon.deli_hekim.yetenek.0": "Paslı Satır",
-	"sampiyonlar.sampiyon.deli_hekim.yetenek.1": "Çatırdayan Nabız",
-	"sampiyonlar.sampiyon.deli_hekim.yetenek.2": "Atel Darbesi",
-	"sampiyonlar.sampiyon.deli_hekim.yetenek.3": "Mucize Tonik",
+	"sampiyonlar.sampiyon.deli_hekim.yetenek.0": "Mikroplu Testere",
+	"sampiyonlar.sampiyon.deli_hekim.yetenek.1": "Kalp Şoku",
+	"sampiyonlar.sampiyon.deli_hekim.yetenek.2": "Künt Darbe",
+	"sampiyonlar.sampiyon.deli_hekim.yetenek.3": "Azami Doz",
 	"sampiyonlar.sampiyon.deli_hekim.yetenek.0.aciklama": "50-90 can: testere fırlatırsın; ilk düşman mevcut canının %%20-30'u (en az 80-280) büyü alır, 2 sn %%40 yavaşlar. İsabette bedelin yarısı, şampiyon/canavara tamamı geri gelir. (4 sn)",
 	"sampiyonlar.sampiyon.deli_hekim.yetenek.1.aciklama": "Mevcut canının %%8'i: 3 sn çevrene 0,25 sn'de bir 5-20 büyü; aldığın hasarın %%80-95'i gri can olur (0,75 sn sonra %%25). Tekrar bas ya da süre bitsin: 20-80 (+bonus canının %%7'si) büyü, gri canın %%50'si (şampiyon vurduysan %%100) iyileşir. (17-15 sn)",
 	"sampiyonlar.sampiyon.deli_hekim.yetenek.2.aciklama": "Pasif: azami canının %%2-3,2'si kadar SG. 10-70 can: sonraki vuruşun eksik canına göre +5-45 ile +7-63 (+bonus canının %%5-7'si) fiziksel vurur; minyon ve canavara %%40 fazla. (9-6 sn)",
 	"sampiyonlar.sampiyon.deli_hekim.yetenek.3.aciklama": "10 sn: eksik canının %%15-25'i kadar azami can kazanırsın, %%15-35 hızlanırsın ve azami canının %%20-60'ını yenilersin. 3. derecede yakındaki her rakip şampiyon için +%%5. (120 sn)",
-	"sampiyonlar.sampiyon.deli_hekim.pasif": "Huysuz Hasta",
+	"sampiyonlar.sampiyon.deli_hekim.pasif": "Bildiğini Okur",
 	"sampiyonlar.sampiyon.deli_hekim.pasif.aciklama": "Manan yok, yeteneklerin candan ödenir. 60-15 sn'de bir sonraki sersemletme/kökleme/havaya kaldırmaya aldırmazsın: mevcut canının %%4'ünü kaybedersin, yere iksir kabı düşer. Kabı alırsan azami canının %%4'ü iyileşir, bekleme 15 sn kısalır; rakip şampiyon basarsa kırılır. 5 sn'de azami canının %%0,4-2,3'ünü yenilersin.",
 	"sampiyonlar.yuk.deli_hekim": "♥ %s sn"
 }

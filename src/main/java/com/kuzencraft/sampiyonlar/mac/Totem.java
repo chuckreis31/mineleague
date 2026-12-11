@@ -28,7 +28,11 @@ import net.minecraft.world.phys.Vec3;
  * Yapı sayılır ({@link Yapi}): yetenekler etkilemez, yalnızca rakip şampiyonun normal vuruşu 1 can götürür.
  */
 public class Totem extends Mob implements Yapi {
-	private static final EntityDataAccessor<Boolean> KONTROL = SynchedEntityData.defineId(Totem.class, EntityDataSerializers.BOOLEAN);
+	public static final int TUR_GIZLI = 0;
+	public static final int TUR_KONTROL = 1;
+	public static final int TUR_UZAK = 2;
+
+	private static final EntityDataAccessor<Byte> TUR = SynchedEntityData.defineId(Totem.class, EntityDataSerializers.BYTE);
 
 	UUID sahip;
 	String takim;
@@ -36,6 +40,8 @@ public class Totem extends Mob implements Yapi {
 	int kalan = -1;
 	int yas;
 	int sonHasar = -100000;
+	/** Uzak Görüş totemi: rakip şampiyon yaklaşınca kırılacağı yas tick'i (-1 = tetiklenmedi). */
+	int uzakTetik = -1;
 
 	public Totem(EntityType<? extends Mob> type, Level level) {
 		super(type, level);
@@ -51,15 +57,27 @@ public class Totem extends Mob implements Yapi {
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder b) {
 		super.defineSynchedData(b);
-		b.define(KONTROL, false);
+		b.define(TUR, (byte) TUR_GIZLI);
+	}
+
+	public int tur() {
+		return entityData.get(TUR);
 	}
 
 	public boolean kontrol() {
-		return entityData.get(KONTROL);
+		return tur() == TUR_KONTROL;
+	}
+
+	public boolean uzak() {
+		return tur() == TUR_UZAK;
+	}
+
+	void turAyarla(int t) {
+		entityData.set(TUR, (byte) t);
 	}
 
 	void kontrolAyarla(boolean k) {
-		entityData.set(KONTROL, k);
+		turAyarla(k ? TUR_KONTROL : TUR_GIZLI);
 	}
 
 	public String takim() {
@@ -70,15 +88,15 @@ public class Totem extends Mob implements Yapi {
 		return sahip;
 	}
 
-	/** Gizli totem görünmezliği bitti mi (dikildikten sonraki görünür süre geçti mi)? */
+	/** Gizli totem görünmezliği bitti mi (dikildikten sonraki görünür süre geçti mi)? Kontrol ve Uzak totem hep görünür. */
 	public boolean gizlendi() {
-		return !kontrol() && yas >= Totemler.gizliGorunurTick();
+		return tur() == TUR_GIZLI && yas >= Totemler.gizliGorunurTick();
 	}
 
 	void adiYaz() {
 		Object sure = kalan > 0 ? Component.translatable("sampiyonlar.totem.sure", (kalan + 19) / 20) : "";
-		setCustomName(Component.translatable(kontrol() ? "sampiyonlar.totem.ad.kontrol" : "sampiyonlar.totem.ad.gizli", (int) Math.ceil(getHealth()),
-				(int) getMaxHealth(), sure));
+		String anahtar = uzak() ? "sampiyonlar.totem.ad.uzak" : kontrol() ? "sampiyonlar.totem.ad.kontrol" : "sampiyonlar.totem.ad.gizli";
+		setCustomName(Component.translatable(anahtar, (int) Math.ceil(getHealth()), (int) getMaxHealth(), sure));
 		setCustomNameVisible(true);
 	}
 

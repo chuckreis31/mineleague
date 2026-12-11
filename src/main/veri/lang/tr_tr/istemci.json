@@ -4,5 +4,7 @@
 	"sampiyonlar.istemci.buyu_macta": "Sihirdar büyüleri maç sırasında değiştirilemez; şampiyon seçiminde ya da maç dışında U ile seç.",
 	"sampiyonlar.istemci.menzil_acik": "Saldırı menzili halkası: açık",
 	"sampiyonlar.istemci.menzil_kapali": "Saldırı menzili halkası: kapalı",
+	"sampiyonlar.istemci.yalniz_sampiyon_acik": "Yalnız şampiyonları hedefle: açık",
+	"sampiyonlar.istemci.yalniz_sampiyon_kapali": "Yalnız şampiyonları hedefle: kapalı",
 	"sampiyonlar.istemci.yetenek_iptal": "Yetenek iptal edildi"
 }

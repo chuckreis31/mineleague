@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.kral_muhafizi": "King's Guard",
+	"sampiyonlar.sampiyon.kral_muhafizi": "Garen",
 	"sampiyonlar.sampiyon.kral_muhafizi.rol": "Fighter · Tank",
-	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.0": "Hushing Blow",
+	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.0": "Decisive Strike",
 	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.0.aciklama": "Shake off slows and gain 35%% move speed. Your next attack deals +30-150 (+50%% AD) physical damage and silences for 1.5 s. (8 s)",
-	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.1": "Bulwark Resolve",
+	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.1": "Courage",
 	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.1.aciklama": "Passive: each unit you kill grants +0.2 armor and magic resist (up to 150 stacks). Active: take 25-41%% less damage for 4 s; a 65-145 (+18%% bonus health) shield for 0.75 s. (22-12 s)",
-	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.2": "Steel Carousel",
+	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.2": "Judgment",
 	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.2.aciklama": "Spin for 3 s: 7 spins (+1 per 25%% bonus attack speed), each dealing 4-16 (+40-52%% AD) physical damage. The 6th hit on the same champion shreds 25%% armor for 6 s. (9-6 s)",
-	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.3": "Final Decree",
+	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.3": "King's Justice",
 	"sampiyonlar.sampiyon.kral_muhafizi.yetenek.3.aciklama": "A giant sword: 125-275 + 25-35%% of missing health as true damage. (120-80 s)",
-	"sampiyonlar.sampiyon.kral_muhafizi.pasif": "Quiet Recovery",
+	"sampiyonlar.sampiyon.kral_muhafizi.pasif": "Perseverance",
 	"sampiyonlar.sampiyon.kral_muhafizi.pasif.aciklama": "If you take no damage from champions, epic monsters or towers for 8 seconds, you regenerate 1.5-10.1%% (by level) of your max health every 5 seconds.",
 	"sampiyonlar.mesaj.kral_muhafizi.adalet": "%s brought justice to %s!"
 }

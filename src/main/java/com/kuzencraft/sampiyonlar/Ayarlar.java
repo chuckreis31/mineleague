@@ -34,12 +34,14 @@ public final class Ayarlar {
 	public double beklemeCarpani = 1.0;
 	// --- Sihirdar Vadisi maçı ---
 	public int macHedefOldurme = 0;         // >0 ise bu kadar öldürmeye ulaşan takım da kazanır (0 = sadece nexus)
-	public int macSecimSuresi = 60;         // şampiyon seçimi (sn)
 	public int macYasakSuresi = 30;         // seçimden önceki yasaklama (sn; 0 = yasak yok)
 	public int macYasakEnAzOyuncu = 2;      // yasaklama ancak bu kadar katılımcı varsa (tek başına denemede yok)
 	// Nexus canı ve yeniden doğma süresi LoL değerleriyle json'da: lol/yapilar.json → nexus, lol/mac.json → dogma (Ar-Ge 15 F4/F5)
 	public double macFiskiyeYaricap = 7;    // üs fıskiyesi (iyileştirme / düşmana hasar) yarıçapı
 	public int macEnAzOyuncu = 1;           // /vadi baslat için en az katılımcı
+	// Kum havuzu denemesi (LoL'de yok, varsayılan kapalı): maç dışında ölen antrenman kuklası rakip şampiyon ölümü sayılır;
+	// ölüme bağlı şampiyon pasifleri kuklayla denenebilir (Viego: kukla rastgele bir şampiyonun hortlağını bırakır)
+	public boolean kuklaOlumPasifleri = false;
 	public Map<String, SampiyonAyari> sampiyonlar = new LinkedHashMap<>();
 
 	public static final class SampiyonAyari {
@@ -75,8 +77,7 @@ public final class Ayarlar {
 				if (okunan == null) okunan = new Ayarlar();
 				if (okunan.sampiyonlar == null) okunan.sampiyonlar = new LinkedHashMap<>();
 				if (okunan.ayarSurumu < 4) {
-					// Sürüm 4: seçim süresi 30 → 60 sn (kilitleme eklendi); elle değiştirilmişse dokunma
-					if (okunan.macSecimSuresi == 30) okunan.macSecimSuresi = 60;
+					// Sürüm 4: seçim süresi ayarı vardı; Ar-Ge 23 A12'den beri süreler lol/mac.json'da (alan kaldırıldı)
 					if (okunan.ayarSurumu < 2) {
 						// LoL değerlerine geçiş: eski küçük-sayı dengesi için konan çarpanlar artık gerekmiyor
 						okunan.pvpHasarCarpani = 1.0;

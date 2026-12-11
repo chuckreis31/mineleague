@@ -1,15 +1,15 @@
 {
-	"sampiyonlar.sampiyon.tilki_buyucu": "Fox Mage",
+	"sampiyonlar.sampiyon.tilki_buyucu": "Ahri",
 	"sampiyonlar.sampiyon.tilki_buyucu.rol": "Mage · Assassin",
-	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.0": "Wandering Pearl",
+	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.0": "Orb of Deception",
 	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.0.aciklama": "An orb that goes out and returns: 35-135 (+50%% AP) magic on the way out, the same as true damage on the way back. (7 s)",
-	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.1": "Foxlight Wisps",
+	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.1": "Fox-Fire",
 	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.1.aciklama": "3 fox-fires fly at nearby enemies: 40-120 (+40%% AP); further ones on the same target 40%%. You gain 40%% speed. (9-5 s)",
-	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.2": "Beguiling Kiss",
+	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.2": "Charm",
 	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.2.aciklama": "A kiss: 80-240 (+85%% AP) magic damage; the target is charmed for 1.2-1.8 s and walks toward you. (12 s)",
-	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.3": "Vixen Bounds",
+	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.3": "Spirit Rush",
 	"sampiyonlar.sampiyon.tilki_buyucu.yetenek.3.aciklama": "Dash; twice more within 15 s. Each dash hits 3 nearby enemies for 75-175 (+35%% AP). (140-100 s)",
-	"sampiyonlar.sampiyon.tilki_buyucu.pasif": "Moonlit Mending",
+	"sampiyonlar.sampiyon.tilki_buyucu.pasif": "Essence Theft",
 	"sampiyonlar.sampiyon.tilki_buyucu.pasif.aciklama": "Every 9 ability hits, you heal for 35-95 (by level) +20%% AP.",
 	"sampiyonlar.yuk.tilki_buyucu": "✿ %s/%s Essence"
 }

@@ -94,7 +94,7 @@ public class IzleyiciTest extends TestTabani {
 			temizle();
 
 			// --- Maç: kadro iki bot, gerçek oyuncu kadro dışı ---
-			s.runCommand("vadi bot ekle mavi tas_dev kolay");
+			s.runCommand("vadi bot ekle mavi kasif kolay"); // A13: bir şampiyon maçta bir kez (sahte = kırmızının tas_dev'i)
 			s.runCommand("vadi bot ekle kirmizi tas_dev kolay");
 			c.waitTicks(5);
 			macBaslat();
@@ -282,7 +282,7 @@ public class IzleyiciTest extends TestTabani {
 	private void macBaslat() {
 		// Botlar maç bitince oyundan çıkar (Mac.sifirla): sonraki maçın iki botu yeniden eklenir
 		if (s.computeOnServer(sv -> Botlar.hepsi().isEmpty())) {
-			s.runCommand("vadi bot ekle mavi tas_dev kolay");
+			s.runCommand("vadi bot ekle mavi kasif kolay"); // A13: bir şampiyon maçta bir kez (sahte = kırmızının tas_dev'i)
 			s.runCommand("vadi bot ekle kirmizi tas_dev kolay");
 			c.waitTicks(5);
 		}

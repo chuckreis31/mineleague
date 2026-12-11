@@ -16,8 +16,6 @@
 	"sampiyonlar.mac.nexus_yikildi_dost": "💥 Allied Nexus destroyed!",
 	"sampiyonlar.mac.nexus_yikildi_rakip": "💥 Enemy Nexus destroyed!",
 	"sampiyonlar.mac.oldu": " died.",
-	"sampiyonlar.mac.oldun": "YOU DIED",
-	"sampiyonlar.mac.oldun_alt": "Respawning at base in %s s",
 	"sampiyonlar.mac.secim_basladi": "⚔ Champion select started! Pick within %s s (each champion once per team).",
 	"sampiyonlar.mac.skor": "— Score: Blue %s · %s Red —",
 	"sampiyonlar.mac.sure_doldu_on": "Time's up; your hovered pick %s was locked in.",

@@ -75,7 +75,7 @@ public class TumTestler implements FabricClientGameTest {
 		// Setin hazır haritası yok (ozgun, Iron Vale gelene kadar): hata değil, yalnız "atlandı"
 		if (!com.kuzencraft.sampiyonlar.mac.HaritaTanimi.tanimli()) throw new TestAtlandi("bu içerik setinin hazır haritası yok", false);
 		if (!VadiHaritasi.var()) {
-			throw new TestAtlandi("harita paketi (" + VadiHaritasi.KAYNAK + ") yok: ana klasörden kopyala ya da python araclar/harita_paketle.py --icerik=lol",
+			throw new TestAtlandi("harita paketi (" + VadiHaritasi.kaynak() + ") yok: ana klasörden kopyala ya da python araclar/harita_paketle.py --icerik=lol",
 					!Boolean.getBoolean("sampiyonlar.haritasizIzin"));
 		}
 	}

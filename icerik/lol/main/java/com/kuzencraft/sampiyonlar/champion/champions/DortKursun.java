@@ -12,6 +12,7 @@ import com.kuzencraft.sampiyonlar.champion.KayitSirasi;
 import com.kuzencraft.sampiyonlar.champion.KitleKontrol;
 import com.kuzencraft.sampiyonlar.champion.Kukla;
 import com.kuzencraft.sampiyonlar.champion.Mermi;
+import com.kuzencraft.sampiyonlar.champion.ModelAnimasyon;
 import com.kuzencraft.sampiyonlar.champion.Nisan;
 import com.kuzencraft.sampiyonlar.champion.PlayerState;
 import com.kuzencraft.sampiyonlar.champion.StilAraligi;
@@ -40,7 +41,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Dört Kurşun (Dört Kurşun esinli): her şeyi dörde bölen, gösteriye düşkün uzak menzil tetikçisi. Parti 17.
+ * Dört Kurşun (Jhin esinli): her şeyi dörde bölen, gösteriye düşkün uzak menzil tetikçisi. Parti 17.
  * <ul>
  *   <li>Pasif – Kusursuz Dörtlü: 4 kurşunluk şarjör ({@link Cephane}); boşalınca 2,5 sn dolar. 4. kurşun her zaman kritik
  *       ve eksik canın %15-25'i ek fiziksel. Saldırı hızı sabit, bonus saldırı hızı ve kritik şansı SG'ye döner; kritikte
@@ -68,10 +69,14 @@ public class DortKursun extends Champion {
 	public static final int STIL_DK_KONI = 17110;      // Büyük Final konisinin kenarı (ışın)
 
 	private static final int FISEK = 0, HUKUM = 1, KAPAN = 2, FINAL = 3;
+	/** 3B model özel klipleri ({@code ModelAnimasyon.OZEL + n}; istemcide DortKursunModeli): 4. kurşun, şarjör dolumu, R kurşunu. */
+	public static final int ANIM_DORDUNCU = 0, ANIM_DOLUM = 1, ANIM_FINAL_ATIS = 2;
+	/** R kurşununun geri tepme klibi (tick); bitince kanal duruşu kalan süreyle yeniden başlar (dort_kursun.json → mcKlipSuresi.final_atisi). */
+	private static final int FINAL_ATIS_KLIBI = 16;
 	static final String TUZAK_TURU = "dort_kursun.cicek";
 
 	public DortKursun() {
-		super("dort_kursun", "Dört Kurşun");
+		super("dort_kursun", "Jhin");
 	}
 
 	static final class Veri {
@@ -97,8 +102,13 @@ public class DortKursun extends Champion {
 	}
 
 	@Override
+	public com.kuzencraft.sampiyonlar.mac.BotKurali botKurali() {
+		return new DortKursunBotu();
+	}
+
+	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Zıplayan Fişek", "Uzak Hüküm", "Sahne Kapanı", "Büyük Final"};
+		return new String[] {"İlham Ateşi", "Trajedi", "Esaret Çiçeği", "Son Perde"};
 	}
 
 	@Override
@@ -108,7 +118,7 @@ public class DortKursun extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Kusursuz Dörtlü",
+		return new String[] {"Suflör",
 				"Silahında 4 kurşun var; hepsi bitince 2,5 sn doldurursun (bu sırada normal vuruş yok), 10 sn vuruş yapmazsan da dolar. "
 						+ "4. kurşun her zaman kritik vurur ve hedefin eksik canının %15-25'i kadar ek fiziksel verir. Saldırı hızın yalnız seviyeyle artar: "
 						+ "SG'n %4-44 (seviyeye göre) artar, her %1 kritik şansı +%0,35, her %1 bonus saldırı hızı +%0,3 ekler. Kritik vurunca 2 sn %14 hız."};
@@ -209,10 +219,20 @@ public class DortKursun extends Champion {
 			v.dorduncuUcan.addLast(simdi);
 			oyuncu.level().playSound(null, oyuncu.getX(), oyuncu.getY(), oyuncu.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.35F, 1.8F);
 			GorselEfekt.patlama(oyuncu.level(), STIL_DK_FLAS, Hedefleme.namlu(oyuncu, 0.9, 0.3, -0.3), 0.7, 4);
+			modelDorduncu(oyuncu, v);
 			return STIL_DK_DORDUNCU;
 		}
 		v.dorduncuUcan.addLast(-simdi - 1); // sıradan kurşun (negatif: sırayı tutar)
 		return STIL_DK_ATIS;
+	}
+
+	/** 3B model: 4. kurşunun klibi, atış klibi bitince şarjör dolumu (kalan dolum süresince). */
+	private static void modelDorduncu(ServerPlayer oyuncu, Veri v) {
+		ModelAnimasyon.yayinla(oyuncu, ModelAnimasyon.OZEL + ANIM_DORDUNCU, 0);
+		Zamanlayici.sonra(oyuncu, 14, () -> {
+			int kalan = v.cephane == null ? 0 : v.cephane.dolumKalan(oyuncu.level().getGameTime());
+			if (kalan > 4 && !v.rAktif) ModelAnimasyon.yayinla(oyuncu, ModelAnimasyon.OZEL + ANIM_DOLUM, kalan);
+		});
 	}
 
 	@Override
@@ -504,6 +524,7 @@ public class DortKursun extends Champion {
 		v.rAktif = false;
 		for (int id : v.rGorseller) GorselEfekt.bitir(oyuncu.level(), id, oyuncu.position());
 		v.rGorseller.clear();
+		ModelAnimasyon.dur(oyuncu, FINAL); // 3B model: kanal duruşu biter (son kurşunun geri tepmesi kendi süresince oynar)
 		durum.sayaclar[FINAL] = bekleme(FINAL, durum); // LoL: bekleme kanal bitince başlar
 		durum.maksSayaclar[FINAL] = durum.sayaclar[FINAL];
 	}
@@ -553,6 +574,15 @@ public class DortKursun extends Champion {
 				}));
 		GorselEfekt.patlama(level, STIL_DK_FLAS, bas, son ? 1.4 : 1.0, 5);
 		level.playSound(null, oyuncu.getX(), oyuncu.getY(), oyuncu.getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, son ? 1.2F : 0.8F, son ? 0.6F : 0.9F);
+		// 3B model: bir tur geri tepme, sonra kanal duruşu kalan süreyle (son kurşunda kanal biter)
+		ModelAnimasyon.yayinla(oyuncu, ModelAnimasyon.OZEL + ANIM_FINAL_ATIS, FINAL_ATIS_KLIBI);
+		if (!son) {
+			long atis = v.rSonAtis;
+			Zamanlayici.sonra(oyuncu, FINAL_ATIS_KLIBI, () -> {
+				int kalan = durum.tick(FINAL, "sure") - (int) (oyuncu.level().getGameTime() - v.rBas);
+				if (v.rAktif && v.rSonAtis == atis && kalan > 0) ModelAnimasyon.yayinla(oyuncu, FINAL, kalan);
+			});
+		}
 		if (son) Kanal.kes(oyuncu);
 	}
 
@@ -569,11 +599,7 @@ public class DortKursun extends Champion {
 			v.sarj++;
 			v.sarjSayac = durum.tick(KAPAN, "sarjYenileme");
 		}
-		// Bot ultiyi kendisi tekrar basmaz: kanal boyunca kurşunlar baktığı yöne kendiliğinden
-		if (v.rAktif && oyuncu instanceof com.kuzencraft.sampiyonlar.mac.Bot) {
-			long simdi = oyuncu.level().getGameTime();
-			if (v.rAtilan == 0 ? simdi - v.rBas >= 10 : simdi - v.rSonAtis >= durum.tick(FINAL, "atisAraligi")) finalAtis(oyuncu, durum, v);
-		}
+		// Bot ultide hedefe nişan alıp tekrar basar (mac/BotOzel.kanalda; kendiliğinden atış yok: hedefsiz kurşun boşa gitmesin)
 	}
 
 	@Override
@@ -649,6 +675,25 @@ public class DortKursun extends Champion {
 	public static boolean finalSuruyor(PlayerState durum) {
 		Veri v = durum.veri();
 		return v.rAktif;
+	}
+
+	/** Büyük Final kanalında kilitlenen yön (kanal yoksa null). Botlar hedefi koni içinde arar. */
+	public static Vec3 finalYonu(PlayerState durum) {
+		Veri v = durum.veri();
+		return v.rAktif ? v.rYon : null;
+	}
+
+	/** Koninin yarım açısı (radyan). */
+	public static double finalYarimAci(PlayerState durum) {
+		return Math.toRadians(durum.d(FINAL, "aci") / 2);
+	}
+
+	/** Kanaldaki tekrar basış şimdi bir kurşun atar mı (ilki 0,2 sn sonra, sonrakiler 1 sn arayla)? */
+	public static boolean finalHazir(ServerPlayer oyuncu, PlayerState durum) {
+		Veri v = durum.veri();
+		if (!v.rAktif) return false;
+		long simdi = oyuncu.level().getGameTime();
+		return v.rAtilan == 0 ? simdi - v.rBas >= durum.tick(FINAL, "gecikme") : simdi - v.rSonAtis >= durum.tick(FINAL, "atisAraligi");
 	}
 
 	public static int finalAtilan(PlayerState durum) {

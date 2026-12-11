@@ -2,6 +2,17 @@
   "roller": [
     "alt"
   ],
+  "_mcKlipSuresi": "3B model klipleri (client/model/sampiyon/DortKursunModeli), saniye. tek_atis düz vuruş (yedek; gerçek süre saldırı aralığından); dorduncu_atis 4. kurşun (atış 0,36); dolum şarjör dolumu (yedek; sunucu kalan dolum süresini yollar); fisek_atma Q (fırlatma 0,36 × 0,7 = 0,25 sn = Q gecikme); uzak_nisan W (atış 0,68 × 1,1 = 0,75 sn = W gecikme); kapan_atma E; final_durusu R'nin bir turu (kanal süresince döner); final_atisi R kurşununun geri tepmesi (0,8 sn = DortKursun.FINAL_ATIS_KLIBI 16 tick).",
+  "mcKlipSuresi": {
+    "tek_atis": 0.5,
+    "dorduncu_atis": 0.7,
+    "dolum": 1.8,
+    "fisek_atma": 0.7,
+    "uzak_nisan": 1.1,
+    "kapan_atma": 0.6,
+    "final_durusu": 1.0,
+    "final_atisi": 0.8
+  },
   "kaynak": "MANA",
   "can": [
     655,

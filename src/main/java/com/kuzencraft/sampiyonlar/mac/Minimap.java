@@ -25,12 +25,14 @@ public final class Minimap {
 		VadiNoktalari vn = VadiNoktalari.get(server);
 		byte doku = VadiUretici.KIMLIK.equals(vn.uretici) ? MinimapPayload.DOKU_URETILEN
 				: vn.vadiMi() ? MinimapPayload.DOKU_INDIRILEN : MinimapPayload.DOKU_YOK;
+		String harita = HaritaTanimi.varsayilanSecili() ? "" : String.valueOf(HaritaTanimi.hazir().kimlik());
 		List<Birim> herkes = new ArrayList<>();
 		List<LivingEntity> varliklar = new ArrayList<>();
+		MinimapPayload[] takimPaketi = new MinimapPayload[2];
 		for (ServerPlayer p : oyuncular) {
 			String t = Takimlar.takimi(p);
 			if (t == null) continue;
-			PlayerState s = AbilityManager.durum(p);
+			PlayerState s = AbilityManager.asilDurum(p); // ödünç kit sürse de kendi şampiyonu ve ultisi
 			boolean olu = Mac.oluMu(p);
 			short ulti;
 			if (olu) ulti = -3;
@@ -49,7 +51,7 @@ public final class Minimap {
 		for (Totem t : Totemler.canli()) {
 			if (!t.isAlive() || t.takim() == null) continue;
 			herkes.add(new Birim(MinimapPayload.TOTEM, takim(t.takim()), t.getId(), (float) t.getX(), (float) t.getZ(),
-					t.kontrol() ? "kontrol" : "gizli", yuzde(t), (short) -1, ""));
+					t.uzak() ? "uzak" : t.kontrol() ? "kontrol" : "gizli", yuzde(t), (short) -1, ""));
 			varliklar.add(t);
 		}
 		for (VadiYapisi y : Yapilar.hepsi()) {
@@ -83,7 +85,8 @@ public final class Minimap {
 							: new Birim(b.tur(), b.takim(), b.id(), b.x(), b.z(), b.sampiyon(), b.can(), (short) -1, b.rol()));
 				}
 			}
-			MinimapPayload paket = new MinimapPayload(doku, l);
+			MinimapPayload paket = new MinimapPayload(doku, harita, l);
+			takimPaketi[takim] = paket; // izleyici yayınında o takımın görüşünü seçen izleyici (A15)
 			for (ServerPlayer p : oyuncular) {
 				String t = Takimlar.takimi(p);
 				if (t == null || takim(t) != takim || !ServerPlayNetworking.canSend(p, MinimapPayload.TYPE)) continue;
@@ -105,14 +108,32 @@ public final class Minimap {
 				ortak.add(b.tur() != MinimapPayload.SAMPIYON ? b
 						: new Birim(b.tur(), b.takim(), b.id(), b.x(), b.z(), b.sampiyon(), b.can(), (short) -1, b.rol()));
 			}
-			MinimapPayload ortakPaket = new MinimapPayload(doku, ortak), tamPaket = new MinimapPayload(doku, herkes);
+			MinimapPayload ortakPaket = new MinimapPayload(doku, harita, ortak), tamPaket = new MinimapPayload(doku, harita, herkes);
 			for (ServerPlayer p : izleyiciler) {
-				MinimapPayload paket = Sis.serbestGorur(p) ? tamPaket : ortakPaket;
+				MinimapPayload paket = Sis.serbestGorur(p) ? yayinPaketi(p, doku, harita, herkes, varliklar, takimPaketi, tamPaket) : ortakPaket;
 				if (GONDERILEN.gerekli(p, paket, server.getTickCount())) ServerPlayNetworking.send(p, paket);
 			}
 		}
 		KampBilgisi.gonder(server, oyuncular);
 		KampBilgisi.izleyicilere(server, izleyiciler);
+	}
+
+	/**
+	 * Tam görüşlü izleyicinin minimapi: yayında seçtiği görüşe göre (Ar-Ge 23 A15, {@link IzleyiciYayini}): seçmediyse her şey,
+	 * mavi / kırmızı = o takımın paketi, iki takım = iki takımdan birinin gördüğü (ultiler açık: izleyici zaten tam bilgili).
+	 */
+	private static MinimapPayload yayinPaketi(ServerPlayer p, byte doku, String harita, List<Birim> herkes, List<LivingEntity> varliklar,
+			MinimapPayload[] takimPaketi, MinimapPayload tamPaket) {
+		String g = IzleyiciYayini.gorusAnahtari(p);
+		if (g == null) return tamPaket;
+		if (Takimlar.MAVI.equals(g) && takimPaketi[0] != null) return takimPaketi[0];
+		if (Takimlar.KIRMIZI.equals(g) && takimPaketi[1] != null) return takimPaketi[1];
+		List<Birim> l = new ArrayList<>();
+		for (int i = 0; i < herkes.size(); i++) {
+			Birim b = herkes.get(i);
+			if (b.olu() || MinimapPayload.yapi(b.tur()) || gorunur(varliklar.get(i), (byte) 0) || gorunur(varliklar.get(i), (byte) 1)) l.add(b);
+		}
+		return new MinimapPayload(doku, harita, l);
 	}
 
 	/** Oyuncuya son giden minimap paketi. */

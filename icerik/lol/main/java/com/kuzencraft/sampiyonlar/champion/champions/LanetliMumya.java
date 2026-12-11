@@ -23,7 +23,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Lanetli Mumya (Lanetli Mumya esinli): bandajla yakalayıp herkesi sersemleten, lanetiyle büyü hasarını artıran tank.
+ * Lanetli Mumya (Amumu esinli): bandajla yakalayıp herkesi sersemleten, lanetiyle büyü hasarını artıran tank.
  * <ul>
  *   <li>Z – Bandaj Atışı (2 yük): ilk vurduğu düşmanı sersemletir, sen ona çekilirsin.</li>
  *   <li>X – Umutsuzluk: aç/kapa; yarım saniyede bir çevrene en yüksek canın yüzdesi kadar büyü hasarı (saniyede 8 mana).</li>
@@ -37,7 +37,7 @@ import net.minecraft.world.phys.Vec3;
 @StilAraligi(1500)
 public class LanetliMumya extends Champion {
 	// Görsel stiller (1500-1599; çizimleri istemcide client/efekt/stil/LanetliMumyaEfektleri)
-	// Lanetli Mumya (Lanetli Mumya esinli; sargı beji ve zehir yeşili)
+	// Lanetli Mumya (Amumu esinli; sargı beji ve zehir yeşili)
 	public static final int STIL_LM_BANDAJ = 1501;      // uçan bandaj yumağı + sargı izi (mermi)
 	public static final int STIL_LM_UMUTSUZLUK = 1502;  // Umutsuzluk: yerde yeşil zehir halkası, yükselen damlalar (varlık)
 	public static final int STIL_LM_OFKE = 1503;        // Öfke Nöbeti: kahverengi-yeşil şok halkası (patlama)
@@ -47,7 +47,7 @@ public class LanetliMumya extends Champion {
 	private static final int BANDAJ = 0, UMUTSUZLUK = 1, OFKE = 2, LANET = 3;
 
 	public LanetliMumya() {
-		super("lanetli_mumya", "Lanetli Mumya");
+		super("lanetli_mumya", "Amumu");
 	}
 
 	static final class Veri {
@@ -83,7 +83,7 @@ public class LanetliMumya extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Keten Kement", "Gözyaşı Halesi", "Ağlama Krizi", "Yalnızlık Feryadı"};
+		return new String[] {"Bandaj Atışı", "Umutsuzluk", "Öfke Nöbeti", "Hüzünlü Mumyanın Laneti"};
 	}
 
 	@Override
@@ -93,7 +93,7 @@ public class LanetliMumya extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Sargılı Lanet",
+		return new String[] {"Lanetli Dokunuş",
 				"Normal vuruşların 3 sn lanetler. Lanetli düşman, kimden gelirse gelsin büyü hasarının %10'unu ayrıca gerçek hasar olarak alır."};
 	}
 
@@ -151,7 +151,7 @@ public class LanetliMumya extends Champion {
 		return slot == UMUTSUZLUK && v.umutsuzluk;
 	}
 
-	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). Q isabette atılma (wiki Lanetli Mumya: "Can no longer be cast while rooted", Grounded Disabled). */
+	/** LoL hareket yeteneği: köklü/yere bağlıyken kullanılamaz ({@link com.kuzencraft.sampiyonlar.champion.AtilmaEngeli}). Q isabette atılma (wiki Amumu: "Can no longer be cast while rooted", Grounded Disabled). */
 	@Override
 	public boolean hareketYetenegi(ServerPlayer oyuncu, PlayerState durum, int slot) {
 		return slot == BANDAJ;

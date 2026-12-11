@@ -98,6 +98,19 @@ public final class EsyaPasifleriFiziksel {
 		KANAMALAR.clear();
 	}
 
+	/** Şampiyon değişti / bırakıldı: ondan kalan Acıyı Yok Say kanamalarını siler. */
+	static void oyuncuTemizle(UUID oyuncu) {
+		KANAMALAR.removeIf(k -> k.oyuncu.equals(oyuncu));
+	}
+
+	/** Şampiyon öldü (izleyiciye geçiş dahil): Ölüm Dansı kanamasını ve bekleyen iyileşmeyi temizler. */
+	public static void oldu(ServerPlayer p) {
+		UUID id = p.getUUID();
+		KANAMALAR.removeIf(k -> k.oyuncu.equals(id));
+		Durum d = DURUMLAR.get(id);
+		if (d != null) d.dansKalan = 0;
+	}
+
 	private static Pasif pasif(LivingEntity e, String tip) {
 		return EsyaPasifleri.pasif(e, tip);
 	}
@@ -358,10 +371,14 @@ public final class EsyaPasifleriFiziksel {
 				Pasif x = pasif(p, "titanYarma");
 				if (x != null) aktifBeklemesi(p, x.esya(), simdi);
 			}
-			if (d.dansKalan > 0 && simdi >= d.dansSonraki && p.isAlive()) {
-				p.heal((float) d.dansParca);
-				d.dansKalan--;
-				d.dansSonraki = simdi + 5;
+			if (d.dansKalan > 0) {
+				if (!com.kuzencraft.sampiyonlar.mac.Mac.canliMi(p)) {
+					d.dansKalan = 0;
+				} else if (simdi >= d.dansSonraki) {
+					p.heal((float) d.dansParca);
+					d.dansKalan--;
+					d.dansSonraki = simdi + 5;
+				}
 			}
 		}
 		if (KANAMALAR.isEmpty()) return;
@@ -370,7 +387,7 @@ public final class EsyaPasifleriFiziksel {
 		for (Iterator<Kanama> it = KANAMALAR.iterator(); it.hasNext();) {
 			Kanama k = it.next();
 			ServerPlayer p = server.getPlayerList().getPlayer(k.oyuncu);
-			if (p == null || !p.isAlive()) {
+			if (!com.kuzencraft.sampiyonlar.mac.Mac.canliMi(p)) {
 				it.remove();
 				continue;
 			}

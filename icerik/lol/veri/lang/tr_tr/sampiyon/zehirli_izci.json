@@ -1,16 +1,16 @@
 {
-	"sampiyonlar.sampiyon.zehirli_izci": "Zehirli İzci",
+	"sampiyonlar.sampiyon.zehirli_izci": "Teemo",
 	"sampiyonlar.sampiyon.zehirli_izci.rol": "Üst · Nişancı · Sinsi",
-	"sampiyonlar.sampiyon.zehirli_izci.yetenek.0": "Göz Yakan Dart",
-	"sampiyonlar.sampiyon.zehirli_izci.yetenek.1": "Tabanları Yağla",
-	"sampiyonlar.sampiyon.zehirli_izci.yetenek.2": "Zehir Uçları",
-	"sampiyonlar.sampiyon.zehirli_izci.yetenek.3": "Kurbağa Mantarı Tuzağı",
+	"sampiyonlar.sampiyon.zehirli_izci.yetenek.0": "Kör Eden Dart",
+	"sampiyonlar.sampiyon.zehirli_izci.yetenek.1": "Çevik Adımlar",
+	"sampiyonlar.sampiyon.zehirli_izci.yetenek.2": "Zehirli Atış",
+	"sampiyonlar.sampiyon.zehirli_izci.yetenek.3": "Zehirli Tuzak",
 	"sampiyonlar.sampiyon.zehirli_izci.yetenek.0.aciklama": "Nişangahtaki düşmana dart: 80-260 (+%%70 YG) büyü ve 2-3 sn körlük (normal vuruşları ıskalar; minyon ve canavarlara 4-6 sn). (7 sn)",
 	"sampiyonlar.sampiyon.zehirli_izci.yetenek.1.aciklama": "Pasif: %%12-28 hareket hızı (şampiyon ya da kule hasarı alınca 5 sn kaybolur). Kullanınca 3 sn %%24-56 hareket hızı, hasar alsan da sürer. (14 sn)",
 	"sampiyonlar.sampiyon.zehirli_izci.yetenek.2.aciklama": "Pasif: normal vuruşların 9-65 (+%%5 bonus SG, +%%30 YG) ek büyü verir ve 4 sn zehirler: saniyede 6-30 (+%%2,5 bonus SG, +%%10 YG). Canavarlara %%160.",
 	"sampiyonlar.sampiyon.zehirli_izci.yetenek.3.aciklama": "Nişangahtaki yere mantar atarsın (3-5 şarj, 35-25 sn'de bir dolar). 1 sn'de kurulur, sonra rakibe görünmez; 5 dk durur. Basan düşmanın çevresindekiler 4 sn %%30-50 yavaşlar ve 200-450 (+%%50 YG) büyü zehri alır. Mantarın üstüne atılan mantar ileri seker. (0,25 sn)",
-	"sampiyonlar.sampiyon.zehirli_izci.pasif": "Çalılık Pususu",
+	"sampiyonlar.sampiyon.zehirli_izci.pasif": "Gerilla Savaşı",
 	"sampiyonlar.sampiyon.zehirli_izci.pasif.aciklama": "1,5 sn kıpırdamazsan görünmez olursun (çalıdaysan yürürken de). Görünmezlikten çıkınca 5 sn %%20-80 saldırı hızı kazanırsın. Normal vuruş görünmezliği bozar.",
-	"sampiyonlar.mesaj.zehirli_izci.mantar_yok": "Kurbağa Mantarı Tuzağı: mantar yok (sonraki %s sn)",
+	"sampiyonlar.mesaj.zehirli_izci.mantar_yok": "Zehirli Tuzak: mantar yok (sonraki %s sn)",
 	"sampiyonlar.yuk.zehirli_izci": "🍄 %s mantar"
 }

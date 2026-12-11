@@ -31,7 +31,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Kör Keşiş (Kör Keşiş esinli): gözleri bağlı, enerjiyle dövüşen orman keşişi. Temel yeteneklerinin hepsi iki aşamalıdır
+ * Kör Keşiş (Lee Sin esinli): gözleri bağlı, enerjiyle dövüşen orman keşişi. Temel yeteneklerinin hepsi iki aşamalıdır
  * ({@link IkiAsamali}): ilk kullanımdan sonra 3 sn içinde tekrar basınca ikinci aşama çalışır.
  * <ul>
  *   <li>Pasif – Hız Akışı: her yetenekten sonra 3 sn %40 saldırı hızı; sonraki 2 vuruş enerji kazandırır (ikincisi yarısı).</li>
@@ -49,7 +49,7 @@ import net.minecraft.world.phys.Vec3;
 @StilAraligi(2100)
 public class KorKesis extends Champion {
 	// Görsel stiller (2100-2199; çizimleri istemcide client/efekt/stil/KorKesisEfektleri)
-	// Kör Keşiş (Kör Keşiş esinli; turuncu ejder ateşi, mavi ses dalgası)
+	// Kör Keşiş (Lee Sin esinli; turuncu ejder ateşi, mavi ses dalgası)
 	public static final int STIL_KK_DALGA = 2101;       // Ses Dalgası: mavi-beyaz hilal ses dalgası (mermi)
 	public static final int STIL_KK_ISARET = 2102;      // işaretli hedef: başında dönen mavi çan halkası (varlık)
 	public static final int STIL_KK_KALKAN = 2103;      // Koruma kalkanı: altın el izli halka (varlık)
@@ -64,7 +64,7 @@ public class KorKesis extends Champion {
 	private static final String AKIS = "kk_akis", DEMIR = "kk_w2";
 
 	public KorKesis() {
-		super("kor_kesis", "Kör Keşiş");
+		super("kor_kesis", "Lee Sin");
 	}
 
 	static final class Veri {
@@ -83,7 +83,7 @@ public class KorKesis extends Champion {
 
 	@Override
 	public String[] yetenekAdlari() {
-		return new String[] {"Yankı Avcısı", "Koruyucu Adım", "Zemin Kıran Avuç", "Fırlatan Tekme"};
+		return new String[] {"Ses Dalgası", "Koruma", "Fırtına", "Ejder Öfkesi"};
 	}
 
 	@Override
@@ -93,7 +93,7 @@ public class KorKesis extends Champion {
 
 	@Override
 	public String[] pasif() {
-		return new String[] {"Dalgalanan Dinçlik",
+		return new String[] {"Hız Akışı",
 				"Her yetenekten sonra 3 sn %40 saldırı hızı kazanırsın; sonraki 2 normal vuruşun 20-40 enerji geri verir "
 						+ "(ikincisi yarısı)."};
 	}
@@ -269,7 +269,7 @@ public class KorKesis extends Champion {
 
 	private boolean koruma(ServerPlayer oyuncu, PlayerState durum) {
 		double menzil = durum.blok(KORUMA, "menzil");
-		LivingEntity hedef = Hedefleme.nisangahtaki(oyuncu, menzil + 1, e -> atlanabilir(oyuncu, e));
+		LivingEntity hedef = Hedefleme.kendineAtis() ? null : Hedefleme.nisangahtaki(oyuncu, menzil + 1, e -> atlanabilir(oyuncu, e));
 		ServerLevel level = oyuncu.level();
 		double kalkan = durum.d(KORUMA, "kalkan") + durum.ap() * durum.d(KORUMA, "kalkanApOrani");
 		int sure = durum.tick(KORUMA, "kalkanSure");
