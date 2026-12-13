@@ -209,6 +209,23 @@ test('okuma uçları anahtarsız / yanlış anahtarla 401', async () => {
 	assert.equal((await calistir(oku('/liste', 'GET', 'kisa'), { ...env, OKUMA_ANAHTARI: 'kisa' })).status, 401);
 });
 
+test('RAPOR_ANAHTARI yalnız okur, silemez; tanımsızsa hiçbir şey açmaz', async () => {
+	const RAPOR = 'rapor-anahtari-yalniz-okuma-16+';
+	const env = { ...ortam(), RAPOR_ANAHTARI: RAPOR };
+	await calistir(gonder(gecerliGovde()), env);
+	for (const yol of ['/liste', '/ozet', '/mac/liste', '/mac/ozet']) {
+		assert.equal((await calistir(oku(yol, 'GET', RAPOR), env)).status, 200, yol);
+	}
+	assert.equal((await calistir(oku('/kayit/1', 'DELETE', RAPOR), env)).status, 401);
+	assert.equal(env.DB.sql('SELECT COUNT(*) AS n FROM geribildirim')[0].n, 1);
+	// Asıl anahtar yine her yerde geçer:
+	assert.equal((await calistir(oku('/liste'), env)).status, 200);
+	// RAPOR_ANAHTARI tanımlı değilse ya da kısaysa onunla girilmez:
+	assert.equal((await calistir(oku('/liste', 'GET', RAPOR), ortam())).status, 401);
+	assert.equal((await calistir(oku('/liste', 'GET', 'kisa'), { ...ortam(), RAPOR_ANAHTARI: 'kisa' })).status, 401);
+	assert.equal((await calistir(oku('/kayit/1', 'DELETE'), env)).status, 200);
+});
+
 test('/liste: doğru anahtarla kayıtlar, sonra/sonraId/limit', async () => {
 	const env = ortam();
 	for (let i = 0; i < 5; i++) {

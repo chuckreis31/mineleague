@@ -397,13 +397,20 @@ export async function sabitZamanliEsit(a, b) {
 	return fark === 0;
 }
 
-/** `Authorization: Bearer <OKUMA_ANAHTARI>`. Anahtar tanımsız ya da 16 karakterden kısaysa her zaman reddedilir. */
-export async function yetkiliMi(request, env) {
-	const anahtar = env.OKUMA_ANAHTARI;
-	if (typeof anahtar !== 'string' || anahtar.length < 16) return false;
+/**
+ * `Authorization: Bearer <anahtar>`. OKUMA_ANAHTARI her uçta geçer (okuma + silme). İsteğe bağlı RAPOR_ANAHTARI yalnız okuma
+ * uçlarında geçer, silemez (zamanlanmış rapor ajanları için). Anahtar tanımsız ya da 16 karakterden kısaysa reddedilir.
+ */
+export async function yetkiliMi(request, env, yalnizOkuma = false) {
 	const m = /^Bearer\s+(\S+)$/i.exec(request.headers.get('Authorization') || '');
 	if (!m) return false;
-	return sabitZamanliEsit(m[1], anahtar);
+	const anahtarlar = yalnizOkuma ? [env.OKUMA_ANAHTARI, env.RAPOR_ANAHTARI] : [env.OKUMA_ANAHTARI];
+	let gecti = false;
+	for (const anahtar of anahtarlar) {
+		if (typeof anahtar !== 'string' || anahtar.length < 16) continue;
+		if (await sabitZamanliEsit(m[1], anahtar)) gecti = true;
+	}
+	return gecti;
 }
 
 // ---- Gövde okuma (sınırlı) ----------------------------------------------------------------------------------------
@@ -667,7 +674,7 @@ async function macOzet(db, simdi) {
 // ---- Yönlendirme --------------------------------------------------------------------------------------------------
 /**
  * Bütün istekler buradan geçer. `secenek.simdi` ve `secenek.sinirlar` yalnız testler içindir.
- * env: DB (D1), TUZ (gizli), OKUMA_ANAHTARI (gizli), GIZLILIK_ADRESI (isteğe bağlı).
+ * env: DB (D1), TUZ (gizli), OKUMA_ANAHTARI (gizli), RAPOR_ANAHTARI (gizli, isteğe bağlı, yalnız okuma), GIZLILIK_ADRESI (isteğe bağlı).
  */
 export async function istekIsle(request, env, ctx, secenek = {}) {
 	const simdi = secenek.simdi || new Date();
@@ -691,7 +698,7 @@ export async function istekIsle(request, env, ctx, secenek = {}) {
 	const beklenen = silYolu ? 'DELETE' : 'GET';
 	if (yontem !== beklenen) return hata(405, 'yontem_yok', { Allow: beklenen });
 	if (!env.DB) return hata(500, 'yapilandirma');
-	if (!(await yetkiliMi(request, env))) return hata(401, 'yetkisiz', { 'WWW-Authenticate': 'Bearer' });
+	if (!(await yetkiliMi(request, env, !silYolu))) return hata(401, 'yetkisiz', { 'WWW-Authenticate': 'Bearer' });
 
 	try {
 		if (silYolu) return await sil(silYolu[1], env.DB);
