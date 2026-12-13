@@ -39,6 +39,24 @@ public final class TakimRengi {
 		return dost(Takimlar.MAVI.equals(takim));
 	}
 
+	/** Ortak takım paleti (Ar-Ge 27): can çubuğu, yer alanı kenarı, etiket ve kenar uyarıları aynı tonu kullanır. */
+	public static final int DOST = 0x4E9BFF, RAKIP = 0xFF4E4E, RAKIP_RENK_KORU = 0xFF9A2E;
+
+	/** Dost rengi (mavi; renk körü paletinde de aynı). */
+	public static int dostRengi() {
+		return DOST;
+	}
+
+	/** Rakip rengi: kırmızı, {@code GorunumAyari.renkKoru} açıksa turuncu. */
+	public static int rakipRengi() {
+		return GorunumAyari.get().renkKoru ? RAKIP_RENK_KORU : RAKIP;
+	}
+
+	/** Paletten: dost ya da rakip rengi. */
+	public static int iliskiRengi(boolean dost) {
+		return dost ? dostRengi() : rakipRengi();
+	}
+
 	/** Dostsa {@code mavi}, rakipse {@code kirmizi}. */
 	public static int renk(boolean birimMavi, int mavi, int kirmizi) {
 		return dost(birimMavi) ? mavi : kirmizi;

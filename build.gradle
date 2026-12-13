@@ -115,6 +115,10 @@ tasks.named("runClientGameTest") {
 	if (project.hasProperty("modelKitaplik")) {
 		jvmArgs("-Dsampiyonlar.modelKitaplik=true")
 	}
+	// Savaş okunabilirliği sahnesi (SavasOkunabilirlikTest): -Psavas=yakin,serbest (kadro adları / serbest; yoksa hepsi)
+	if (project.hasProperty("savas")) {
+		jvmArgs("-Dsampiyonlar.savas=" + project.property("savas"))
+	}
 }
 
 // Makine geneli test kilidi (Ar-Ge 15 F7; 22 Kasım 2026: 3 yuva): bilgisayarda aynı anda en çok 3 Minecraft (worktree'ler,
@@ -430,6 +434,17 @@ tasks.register("yayin", Sync) {
 		def harita = new File(paketKlasoru, new groovy.json.JsonSlurper().parse(tanimDosya, "UTF-8").paket)
 		if (!harita.exists()) {
 			throw new GradleException("Harita paketi yok (" + harita + "): önce `python araclar/harita_paketle.py` çalıştır (set: " + setAdi + ").")
+		}
+		// Ek haritalar (Ar-Ge 26; haritalar.json → ekler). ARAM paketi de üçüncü kişinin eseri, gitignore'da (11.12.2026)
+		def ekler = new File(paketKlasoru, "haritalar.json")
+		if (ekler.exists()) {
+			for (k in new groovy.json.JsonSlurper().parse(ekler, "UTF-8").ekler) {
+				def t = new File(paketKlasoru, "harita_" + k + ".json")
+				def p = new File(paketKlasoru, new groovy.json.JsonSlurper().parse(t, "UTF-8").paket)
+				if (!p.exists()) {
+					throw new GradleException("Ek harita paketi yok (" + p + "): önce `python araclar/harita_olcekle.py` ve `python araclar/harita_paketle.py --harita=" + k + "`.")
+				}
+			}
 		}
 	}
 	from(tasks.named("yayinJar")) { rename { "${ad}.jar" } }

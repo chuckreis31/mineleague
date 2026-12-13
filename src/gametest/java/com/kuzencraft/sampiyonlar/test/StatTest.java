@@ -52,11 +52,14 @@ public class StatTest extends TestTabani {
 
 			// --- Mana bedeli ---
 			sec("kara_buyucu");
-			double manaOnce = s.computeOnServer(sv -> oyuncuDurumu(sv).statlar.mana);
-			s.runOnServer(sv -> AbilityManager.useAbility(oyuncu(sv), new YetenekKullanPayload(0, 0, 0)));
-			c.waitTicks(1);
-			double manaSonra = s.computeOnServer(sv -> oyuncuDurumu(sv).statlar.mana);
-			kontrol("Q mana bedeli 50", manaOnce - manaSonra, Math.abs(manaOnce - manaSonra - 50) < 2);
+			// Önce/sonra aynı sunucu görevinde okunur: araya tick giremez. Arada 1 tick beklenince, o tick'in yarım saniyelik
+			// mana yenilenmesine (StatMotoru.tick: tickCount % 10, sv18'de 2,16) denk geldiği koşuda fark 47,84 çıkıyordu
+			double harcanan = s.computeOnServer(sv -> {
+				double once = oyuncuDurumu(sv).statlar.mana;
+				AbilityManager.useAbility(oyuncu(sv), new YetenekKullanPayload(0, 0, 0));
+				return once - oyuncuDurumu(sv).statlar.mana;
+			});
+			kontrol("Q mana bedeli 50", harcanan, Math.abs(harcanan - 50) < 0.01);
 
 			// --- Zırh formülü ---
 			kontrol("zirh formulu: 100 zirhta %50", Hasar.azalt(100, 100), Math.abs(Hasar.azalt(100, 100) - 50) < 0.01);
@@ -65,16 +68,17 @@ public class StatTest extends TestTabani {
 			// --- Vanilla ölçek: zombi şampiyona 30 kat vurur ---
 			sec("kral_muhafizi");
 			int z = zombi(0, 1.2, false);
-			float canOnce = s.computeOnServer(sv -> oyuncu(sv).getHealth());
-			boolean vurdu = s.computeOnServer(sv -> {
+			// Önce/sonra aynı görevde: araya can yenilenmesi ya da yapay zekâlı zombinin kendi vuruşu giremez
+			float kayip = s.computeOnServer(sv -> {
+				ServerPlayer p = oyuncu(sv);
 				Zombie zb = (Zombie) sv.overworld().getEntity(z);
-				oyuncu(sv).damageCooldownTime = 0;
-				return oyuncu(sv).hurtServer(sv.overworld(), sv.overworld().damageSources().mobAttack(zb), 3.0F);
+				p.damageCooldownTime = 0;
+				float once = p.getHealth();
+				boolean vurdu = p.hurtServer(sv.overworld(), sv.overworld().damageSources().mobAttack(zb), 3.0F);
+				System.out.println("[STAT] zombi vurusu hurtServer sonucu: " + vurdu);
+				return once - p.getHealth();
 			});
-			System.out.println("[STAT] zombi vurusu hurtServer sonucu: " + vurdu);
-			c.waitTicks(2);
-			float canSonra = s.computeOnServer(sv -> oyuncu(sv).getHealth());
-			kontrol("zombi vurusu x30 (normal zorluk 3 → ~90, zirhla azalmaz)", canOnce - canSonra, canOnce - canSonra >= 60);
+			kontrol("zombi vurusu x30 (normal zorluk 3 → ~90, zirhla azalmaz)", kayip, kayip >= 60);
 			s.runCommand("kill @e[type=minecraft:zombie]");
 
 			// --- Otomatik saldırı: yakın (Kral Muhafızı, SG 145,5 → zombiye 4,85) ---

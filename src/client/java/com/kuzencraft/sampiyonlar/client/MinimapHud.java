@@ -48,7 +48,7 @@ public class MinimapHud implements HudElement {
 
 	/** VadiUretici'nin haritasının dokusu (… vadi). */
 	private static final Identifier DOKU_URETILEN = Sampiyonlar.id("textures/gui/minimap_vadi.png");
-	private static final int MAVI = 0xFF4A9AFF, KIRMIZI = 0xFFFF4A4A, ALTIN = 0xFFFFD060, KOYU = 0xFF0A0A10;
+	private static final int ALTIN = 0xFFFFD060, KOYU = 0xFF0A0A10;
 	/** Totem gözü: gizli totem sarı, kontrol totemi pembe-kırmızı, uzak görüş totemi mavi. */
 	private static final int GIZLI_TOTEM = 0xFFFFE04A, KONTROL_TOTEM = 0xFFFF5AA0, UZAK_TOTEM = 0xFF4AD0FF;
 
@@ -115,18 +115,65 @@ public class MinimapHud implements HudElement {
 	}
 
 	/**
-	 * Minimapin ekrandaki yeri ve boyutu: {x, y, boyut}. Sağ altta (LoL); alt panel küçülerek de sığmıyorsa
-	 * ({@link AltPanel#yer}) panelin üstüne çıkar.
+	 * Minimapin ekrandaki yeri ve boyutu: {x, y, boyut} = haritanın bütün dokusunun ({@code boyut}×{@code boyut} kare)
+	 * sol üst köşesi; dünya ↔ ekran hesabı ({@link #ekranX}, {@link #ekranY}, {@link #dunya}) bu kareyle yapılır. Ekranda
+	 * yalnız {@link #kesit} görünür ({@link #gorunurYer}): ARAM köprüsünde alçak, geniş şerit (Ar-Ge 27 C), SR'de bütün kare.
+	 * Görünen kısım sağ altta (LoL); alt panel küçülerek de sığmıyorsa ({@link AltPanel#yer}) panelin üstüne çıkar.
 	 */
 	public static int[] yer(int w, int h) {
 		int s = boyut(h);
-		int x = w - s - 4;
-		int y = h - s - 4;
+		float[] k = kesit();
+		int sol = Math.round(k[0] * s), sag = Math.round(k[2] * s), alt = Math.round(k[3] * s);
+		int x = w - 4 - sag;
+		int y = h - 4 - alt;
 		if (AltPanel.gorunur()) {
 			AltPanel.Yer p = AltPanel.yer(w, h);
-			if (x < p.ekranX(p.genislik()) + 4) y = Math.min(y, (int) p.y() - s - 14);
+			if (x + sol < p.ekranX(p.genislik()) + 4) y = Math.min(y, (int) p.y() - 14 - alt);
 		}
 		return new int[] {x, y, s};
+	}
+
+	/** Ekranda görünen harita dikdörtgeni {x, y, genişlik, yükseklik} ({@link #yer}'in karesinin {@link #kesit}'i). */
+	public static int[] gorunurYer(int w, int h) {
+		return gorunurYer(yer(w, h));
+	}
+
+	static int[] gorunurYer(int[] yer) {
+		int s = yer[2];
+		float[] k = kesit();
+		int sol = Math.round(k[0] * s), ust = Math.round(k[1] * s), sag = Math.round(k[2] * s), alt = Math.round(k[3] * s);
+		return new int[] {yer[0] + sol, yer[1] + ust, sag - sol, alt - ust};
+	}
+
+	private static final float[] TAM = {0, 0, 1, 1};
+	private static String kesitHarita;
+	private static float[] kesitOnbellek = TAM;
+
+	/**
+	 * Harita dokusunun ekranda gösterilen kısmı: kare içinde {sol, üst, sağ, alt} kesirleri (Ar-Ge 27 C). Hazır haritada doku
+	 * alanı ({@code HaritaTanimi.minimapSiniri}) ile oynanabilir çerçevenin ({@code HaritaTanimi.cerceve}) kesişimi: ARAM'ın
+	 * köprüsü dokunun ortasında ince bir şerit, çevresi boş; SR'nin çerçevesi dokuyu kapsar (bütün kare, değişmez). Ölçü seçili
+	 * haritanın tanımından gelir (sabit yok); üretilen haritada bütün kare.
+	 */
+	public static float[] kesit() {
+		if (durum.doku() != MinimapPayload.DOKU_INDIRILEN) return TAM;
+		String id = durum.harita();
+		if (id.equals(kesitHarita)) return kesitOnbellek;
+		float[] k = TAM;
+		com.kuzencraft.sampiyonlar.mac.HaritaTanimi t = hazirHarita();
+		double[] a = t.minimapSiniri();
+		net.minecraft.world.level.levelgen.structure.BoundingBox c = t.cerceve();
+		if (a != null && c != null) {
+			double x0 = Math.max(a[0], c.minX()), x1 = Math.min(a[2], c.maxX() + 1);
+			double z0 = Math.max(a[1], c.minZ()), z1 = Math.min(a[3], c.maxZ() + 1);
+			if (x1 > x0 && z1 > z0) {
+				k = new float[] {(float) ((z0 - a[1]) / (a[3] - a[1])), (float) (1 - (x1 - a[0]) / (a[2] - a[0])),
+						(float) ((z1 - a[1]) / (a[3] - a[1])), (float) (1 - (x0 - a[0]) / (a[2] - a[0]))};
+			}
+		}
+		kesitHarita = id;
+		kesitOnbellek = k;
+		return k;
 	}
 
 	@Override
@@ -136,10 +183,13 @@ public class MinimapHud implements HudElement {
 		if (mc.player == null || d.birimler().isEmpty() || !SampiyonlarClient.lolHud() && !Gorus.izleyici()) return; // izleyici de görür
 		int[] yer = yer(g.guiWidth(), g.guiHeight());
 		int x0 = yer[0], y0 = yer[1], s = yer[2];
+		int[] gor = gorunurYer(yer);
+		int gx = gor[0], gy = gor[1], gw = gor[2], gh = gor[3];
 		Font f = mc.font;
 		float t = Math.min(1, (System.currentTimeMillis() - gelis) / 500F);
 
-		zemin(g, x0, y0, s, d.doku());
+		zeminKesit(g, x0, y0, s, gx, gy, gw, gh, d.doku());
+		g.enableScissor(gx, gy, gx + gw, gy + gh); // ARAM şeridinin dışındaki boş kare çizilmez
 
 		byte benimTakim = -1;
 		for (Birim b : d.birimler()) if (b.id() == mc.player.getId()) benimTakim = b.takim();
@@ -169,7 +219,11 @@ public class MinimapHud implements HudElement {
 				int px = ekranX(wx, wz, x0, s), py = ekranY(wx, wz, y0, s);
 				// kırpılmış alanın dışı (çeşme arkası vb.): şampiyon kenarda kalır, diğerleri çizilmez
 				if (tur != MinimapPayload.SAMPIYON && disarida(wx, wz)) continue;
-				int renk = TakimRengi.dost(b.takim()) ? MAVI : KIRMIZI;
+				if (tur == MinimapPayload.SAMPIYON) { // görünen şeridin içinde kalsın
+					px = Math.max(gx + 3, Math.min(gx + gw - 3, px));
+					py = Math.max(gy + 3, Math.min(gy + gh - 3, py));
+				}
+				int renk = takimRengi(b.takim());
 				switch (tur) {
 					case MinimapPayload.MINYON -> kare(g, px, py, 1, renk);
 					case MinimapPayload.KULE -> kule(g, px, py, renk, b.can());
@@ -192,13 +246,14 @@ public class MinimapHud implements HudElement {
 						// küçük can çubuğu
 						g.fill(px - k - 1, py + k + 1, px + k + 1, py + k + 3, KOYU);
 						g.fill(px - k, py + k + 1, px - k + (2 * k) * Math.max(0, b.can()) / 100, py + k + 2,
-								(benimTakim >= 0 ? b.takim() == benimTakim : TakimRengi.dost(b.takim())) ? 0xFF4AE060 : 0xFFE04A4A);
+								canRengi(benimTakim >= 0 ? b.takim() == benimTakim : TakimRengi.dost(b.takim())));
 					}
 				}
 			}
 		}
 
 		PingIstemci.minimapCiz(g, f, x0, y0, s);
+		g.disableScissor();
 
 		// LoL takım paneli: minimapin üstünde takım arkadaşları, onların üstünde yalnız ÖLÜ rakipler (yaşayan rakip gösterilmez)
 		if (TabEkrani.acik()) return; // skor tablosu aynı bilgiyi gösterir; dar ekranda portreler tablonun sütunlarını kapatıyordu
@@ -221,7 +276,7 @@ public class MinimapHud implements HudElement {
 		List<Birim> dost = arkadaslar(d, benimTakim, mc.player.getId());
 		List<Birim> olu = oluRakipler;
 		if (dost.isEmpty() && olu.isEmpty()) return List.of();
-		int[] yer = yer(ekranW, ekranH);
+		int[] yer = gorunurYer(ekranW, ekranH);
 		int x0 = yer[0], s = yer[2], yuva = s / 5;
 		int dd = Math.max(PORTRE_MIN, Math.min(PORTRE_MAX, yuva - 5));
 		int h = dd + PORTRE_ALT + 3;
@@ -250,7 +305,7 @@ public class MinimapHud implements HudElement {
 		int px = h.x(), py = h.y(), d = h.cap();
 		boolean rakip = h.rakip();
 		boolean olu = b.olu();
-		int halka = TakimRengi.dost(b.takim()) ? MAVI : KIRMIZI;
+		int halka = takimRengi(b.takim());
 		daire(g, px - 1, py - 1, d + 2, KOYU);
 		daire(g, px, py, d, olu ? soluk(halka) : halka);
 		int ic = d - 2;
@@ -269,7 +324,7 @@ public class MinimapHud implements HudElement {
 		// can çubuğu
 		int by = py + d + 1;
 		g.fill(px, by, px + d, by + 3, KOYU);
-		if (!olu) g.fill(px + 1, by + 1, px + 1 + (d - 2) * Math.max(0, b.can()) / 100, by + 2, 0xFF4AE060);
+		if (!olu) g.fill(px + 1, by + 1, px + 1 + (d - 2) * Math.max(0, b.can()) / 100, by + 2, canRengi(true));
 		// ulti rozeti: hazırsa parlak yeşil "R", beklemedeyse sönük + kalan saniye; ölüyken gösterilmez, öğrenilmemişse sönük
 		short u = b.ulti();
 		if (!olu && u != -1) {
@@ -298,7 +353,8 @@ public class MinimapHud implements HudElement {
 	/** Dost seçiminin büyük portresi ({@link DostSecimEkrani}): takım halkası, üzerindeyken altın; ölüyse gri. */
 	static void secimPortresi(GuiGraphicsExtractor g, Birim b, int x, int y, int d, boolean uzerinde) {
 		daire(g, x - 2, y - 2, d + 4, uzerinde ? ALTIN : KOYU);
-		daire(g, x, y, d, b.olu() ? soluk(MAVI) : MAVI);
+		int dost = 0xFF000000 | TakimRengi.dostRengi();
+		daire(g, x, y, d, b.olu() ? soluk(dost) : dost);
 		if (!b.sampiyon().isEmpty()) portreDaire(g, Dokular.portre(b.sampiyon()), x + 2, y + 2, d - 4);
 		else daire(g, x + 2, y + 2, d - 4, KOYU);
 		if (b.olu()) daire(g, x + 2, y + 2, d - 4, OLU_ORTUSU);
@@ -351,6 +407,32 @@ public class MinimapHud implements HudElement {
 	}
 
 	// --- Çizim yardımcıları (IsinlanmaEkrani'ndaki büyük harita da kullanır) ---
+
+	/** Birimin takım rengi (opak): göreli dost/rakip, renk körü paletiyle ({@link TakimRengi#iliskiRengi}). */
+	static int takimRengi(int takim) {
+		return 0xFF000000 | TakimRengi.iliskiRengi(TakimRengi.dost(takim));
+	}
+
+	/** Küçük can çubuğu: dost yeşil, rakip kırmızı; renk körü paletinde yeşil/kırmızı ayrışmadığı için dost mavi, rakip turuncu. */
+	static int canRengi(boolean dost) {
+		if (GorunumAyari.get().renkKoru) return 0xFF000000 | TakimRengi.iliskiRengi(dost);
+		return dost ? 0xFF4AE060 : 0xFFE04A4A;
+	}
+
+	/** HUD minimapi: yalnız görünen kesit ({@link #kesit}), çerçeve onun çevresinde; doku kare ({@code s}) ölçüsünde. */
+	private static void zeminKesit(GuiGraphicsExtractor g, int x0, int y0, int s, int gx, int gy, int gw, int gh, byte doku) {
+		if (gw == s && gh == s) {
+			zemin(g, x0, y0, s, doku);
+			return;
+		}
+		g.fill(gx - 2, gy - 2, gx + gw + 2, gy + gh + 2, 0xFF07070A);
+		g.fill(gx - 1, gy - 1, gx + gw + 1, gy + gh + 1, 0xFF6E6248);
+		if (doku == MinimapPayload.DOKU_INDIRILEN) {
+			g.blit(RenderPipelines.GUI_TEXTURED, dokuHazir(), gx, gy, gx - x0, gy - y0, gw, gh, s, s);
+		} else {
+			g.fill(gx, gy, gx + gw, gy + gh, 0xFF13261A);
+		}
+	}
 
 	/** Çerçeve ve harita zemini ({@code s}×{@code s} kare). */
 	static void zemin(GuiGraphicsExtractor g, int x0, int y0, int s, byte doku) {
@@ -540,7 +622,8 @@ public class MinimapHud implements HudElement {
 	static void kamp(GuiGraphicsExtractor g, int px, int py, byte tur, boolean canli) {
 		if (KampPayload.gozetleme(tur)) {
 			// Gözetleme noktası: içi boş halka; kapalı gri, tarafsız beyaz, sahipli takım renginde (dost mavi) ve ortası dolu
-			int renk = !canli ? HALKA_BOS : tur == KampPayload.GOZETLEME_DOST ? MAVI : tur == KampPayload.GOZETLEME_RAKIP ? KIRMIZI : 0xFFF0F4FF;
+			int renk = !canli ? HALKA_BOS : tur == KampPayload.GOZETLEME_DOST ? 0xFF000000 | TakimRengi.dostRengi()
+					: tur == KampPayload.GOZETLEME_RAKIP ? 0xFF000000 | TakimRengi.rakipRengi() : 0xFFF0F4FF;
 			yuvarlak(g, px, py, 4, KOYU);
 			yuvarlak(g, px, py, 3, renk);
 			yuvarlak(g, px, py, 2, KOYU);

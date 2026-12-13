@@ -162,18 +162,22 @@ public class Parti18Test extends TestTabani {
 		yetenek(3);
 		c.waitTicks(2);
 		boolean soz = s.computeOnServer(sv -> MantraBilgesi.sozAcik(durum(sv)));
-		int rSayac0 = s.computeOnServer(sv -> durum(sv).sayaclar[3]);
+		// Sayaç ile sunucu saati aynı anda okunur: geçen süre istemci beklemesinden değil sunucu tick'inden hesaplanır
+		// (paralel yükte 45 tick'lik bekleme 49 sunucu tick'i sürüp ölçümü düşürüyordu: 209)
+		long[] r0 = s.computeOnServer(sv -> new long[] {durum(sv).sayaclar[3], sv.overworld().getGameTime()});
+		int rSayac0 = (int) r0[0];
 		yetenek(0);
 		c.waitTicks(15);
 		float gIlk = kayip(g);
 		f5Ekran("mb-q-alan");
 		c.waitTicks(30);
 		float gSon = kayip(g);
-		int rSayac1 = s.computeOnServer(sv -> durum(sv).sayaclar[3]);
+		long[] r1 = s.computeOnServer(sv -> new long[] {durum(sv).sayaclar[3], sv.overworld().getGameTime()});
+		long kisalma = (r0[0] - r1[0]) - (r1[1] - r0[1]);
 		kontrol("MB R: söz açık, bekleme 34 sn", soz + " " + rSayac0, soz && rSayac0 >= 34 * 20 - 3);
 		kontrol("MB güçlü Q: ilk isabet 480", gIlk, Math.abs(gIlk - 480) < 1);
 		kontrol("MB güçlü Q: alan patlaması +310 = 790", gSon, Math.abs(gSon - 790) < 1.5);
-		kontrol("MB pasif: iki isabet ultiyi 160 tick kısaltır", rSayac0 - rSayac1, rSayac0 - rSayac1 >= 45 + 160 - 3 && rSayac0 - rSayac1 <= 45 + 160 + 3);
+		kontrol("MB pasif: iki isabet ultiyi 160 tick kısaltır", kisalma + " (gecen " + (r1[1] - r0[1]) + " tick)", Math.abs(kisalma - 160) <= 2);
 		temizle();
 
 		// W: 140 + bağ 2 sn tutunca 140 + 2 sn kök

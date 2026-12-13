@@ -56,9 +56,16 @@ import net.minecraft.world.entity.Entity;
  * champion's abilities will be immediately removed", kalkanlar korunur; alan ve mermiler için kural yazılmamış).
  * Misafirin {@code veri}'sindeki her şey (yük, form, işaret, ikinci aşama) nesneyle birlikte gider.
  *
- * <h2>Sınırlar</h2>
- * Yalnız {@link Ayar#tam} kip denenmiştir. Tek yuva ödüncü (Sylas) için yönlendirme hazırdır ama o kipte statların
- * ayrışması (yetenek verisi kaynağın, taban istatistik sahibin) Sylas eklenirken yapılacaktır.
+ * <h2>Tek yuva kipi (Sylas)</h2>
+ * {@link Ayar#tam} değilse ({@link Ayar#tekYuva}; Parti 25, Sylas'ın Gasp'ı) oyuncu kendi şampiyonu olarak kalır:
+ * {@link AbilityManager#durum} <b>asılı</b> döndürür (normal vuruş, kaynak, pasif, botlar, HUD kimliği sahibinin), beden,
+ * eşyalar ve statlar değişmez. Misafir durumun statları sahibin statlarının <b>yansımasıdır</b> ({@link Statlar#yansima}):
+ * yetenek sayıları ödünç şampiyonun json'undan, can / SG / YG / zırh / bonuslar canlı olarak sahibinden; yuva derecesi
+ * {@link Kaynak#derece}'den (Sylas: Gasp'ın derecesi). Ödünç ulti YG ile ölçeklenmiyorsa ({@code LolVeri.Yetenek.ygOlcekli})
+ * SG oranları YG'ye döner ({@link Ayar#toplamAdYg}, {@link Ayar#bonusAdYg}). Misafir kod yalnız kendi çağrılarında
+ * ({@code kullan}, {@code tusBirakildi}, {@code tick}: {@link #kapsamda}) {@code AbilityManager.durum}'dan kendi durumunu
+ * okur. Yuva kullanılınca ({@link #yuvaKullanildi}) ödünç {@link Ayar#kullanimSonrasi} kadar daha yaşar (tekrar basışlı
+ * ultiler, süren etkiler), sonra biter; bitişte sahibin kanalı, atılması ve gecikmeli işleri kesilmez.
  */
 public final class KitOdunc {
 	private KitOdunc() {}
@@ -67,6 +74,9 @@ public final class KitOdunc {
 	public interface Oduncu {
 		/** Ödünç bitti; {@code asil} kendi durumu (statlar geri alınmış, görünüm dönmüş). */
 		default void oduncBitti(ServerPlayer p, PlayerState asil, Neden neden) {}
+
+		/** Tek yuva kipinde ödünç yuva kullanıldı (Sylas: çalınan ulti atıldı). */
+		default void oduncYuvasiKullanildi(ServerPlayer p, PlayerState asil, int slot) {}
 	}
 
 	public enum Neden {
@@ -111,8 +121,24 @@ public final class KitOdunc {
 	 * @param serbest       asıl şampiyonun ödünç sürerken bedelsiz / beklemesiz açık yuvaları (bit alanı)
 	 * @param serbestKilit  serbest yuvaların açılmasına kadar geçen süre (tick)
 	 * @param esyalar       kaynağın eşyaları da geçsin mi (totem yuvası hariç; maçta)
+	 * @param toplamAdYg    tek yuva kipi: YG'siz ödünç yetenekte toplam SG başına YG oranı (NaN = çeviri yok)
+	 * @param bonusAdYg     tek yuva kipi: bonus SG başına YG oranı
+	 * @param kullanimSonrasi tek yuva kipi: ödünç yuva kullanılınca ödüncün en çok yaşayacağı süre (tick; tekrar basışlı ulti)
+	 * @param kullanimEnAz  tek yuva kipi: kullanımdan sonra en az bu kadar (tick) yaşar; sonra yuva tekrar basılamıyorsa biter
 	 */
-	public record Ayar(int yuvalar, boolean tam, int sure, int serbest, int serbestKilit, boolean esyalar) {}
+	public record Ayar(int yuvalar, boolean tam, int sure, int serbest, int serbestKilit, boolean esyalar,
+			double toplamAdYg, double bonusAdYg, int kullanimSonrasi, int kullanimEnAz) {
+		/** Eski biçim (tam kip, Viego): çeviri yok, kullanım sonrası penceresi yok. */
+		public Ayar(int yuvalar, boolean tam, int sure, int serbest, int serbestKilit, boolean esyalar) {
+			this(yuvalar, tam, sure, serbest, serbestKilit, esyalar, Double.NaN, Double.NaN, 0, 0);
+		}
+
+		/** Tek yuva kipi (Sylas): yalnız {@code yuva} ödünç, beden / statlar / eşyalar sahibin. */
+		public static Ayar tekYuva(int yuva, int sure, double toplamAdYg, double bonusAdYg, int kullanimSonrasi, int kullanimEnAz) {
+			int sonra = Math.max(1, kullanimSonrasi);
+			return new Ayar(1 << yuva, false, sure, 0, 0, false, toplamAdYg, bonusAdYg, sonra, Math.max(0, Math.min(sonra, kullanimEnAz)));
+		}
+	}
 
 	/** Süren bir ödünç. */
 	public static final class Kayit {
@@ -122,6 +148,10 @@ public final class KitOdunc {
 		List<String> esyaYedek;
 		int[] adetYedek;
 		boolean bitiyor;
+		/** Tek yuva kipi: ödünç yuva kullanıldıysa ödüncün bitiş zamanı (oyun tick'i); kullanılmadıysa -1. */
+		long kullanimBitis = -1;
+		/** Tek yuva kipi: ödünç yuvanın ilk kullanıldığı oyun tick'i (-1: kullanılmadı). */
+		long kullanimAni = -1;
 
 		Kayit(PlayerState asil, PlayerState misafir, Ayar ayar, long baslangic) {
 			this.asil = asil;
@@ -133,6 +163,11 @@ public final class KitOdunc {
 		/** Bu yuvanın tuşu hangi duruma gider? */
 		public PlayerState yuvaDurumu(int slot) {
 			return (ayar.yuvalar & (1 << slot)) != 0 ? misafir : asil;
+		}
+
+		/** Tek yuva kipinde ödünç yuva kullanıldı mı (ödünç kısa süre daha yaşar)? */
+		public boolean kullanildi() {
+			return kullanimBitis >= 0;
 		}
 
 		/** Asıl şampiyonun bedelsiz açık yuvası mı? */
@@ -151,6 +186,12 @@ public final class KitOdunc {
 			.buildAndRegister(Sampiyonlar.id("odunc_gorunum"));
 
 	private static final Map<UUID, Kayit> KAYITLAR = new HashMap<>();
+	/**
+	 * Tek yuva kipi, artçı: atılmış ödünç ulti erken biter (yuva sahibine döner) ama kendi süren işleri (şarj, kanal
+	 * sayacı gibi {@code tick}'le yürüyenler) {@link Ayar#kullanimSonrasi} dolana dek misafir durumla tick almaya devam eder;
+	 * misafirin {@code olunce}/{@code birakildi} temizliği artçı bitince çağrılır.
+	 */
+	private static final Map<UUID, Kayit> ARTCI = new HashMap<>();
 	private static final DegisinceGonder GONDER = new DegisinceGonder();
 	/** Testler: başlayan / biten ödünç sayısı. */
 	public static int baslayan, biten;
@@ -182,15 +223,33 @@ public final class KitOdunc {
 
 	/** Bu durum süren bir ödüncün misafir durumu mu? (ödünç şampiyonun kendi kodu "ben ödüncüm" diye sorabilir) */
 	public static boolean misafirMi(PlayerState s) {
-		if (s == null || s.statlar == null || s.statlar.catalSahibi == null) return false;
+		if (s == null || s.statlar == null || (s.statlar.catalSahibi == null && s.statlar.yansimaKaynagi == null)) return false;
 		for (Kayit k : KAYITLAR.values()) if (k.misafir == s) return true;
+		for (Kayit k : ARTCI.values()) if (k.misafir == s) return true;
 		return false;
 	}
 
 	/** Kalan süre (tick; ödünç yoksa 0). */
 	public static int kalan(ServerPlayer p) {
 		Kayit k = kayit(p);
-		return k == null ? 0 : (int) Math.max(0, k.baslangic + k.ayar.sure - p.level().getGameTime());
+		return k == null ? 0 : (int) Math.max(0, bitis(k) - p.level().getGameTime());
+	}
+
+	/** Ödüncün biteceği oyun tick'i (süre ya da kullanım sonrası penceresi, hangisi önceyse). */
+	/** Tek yuva kipi: ödünç yuvalardan biri şu an tekrar basılabilir mi (misafirin kendi kuralı, kapsamında)? */
+	private static boolean tekrarAcik(ServerPlayer p, Kayit k) {
+		boolean[] acik = {false};
+		kapsamda(p, k.misafir, () -> {
+			for (int i = 0; i < 4; i++) {
+				if ((k.ayar.yuvalar() & (1 << i)) != 0 && k.misafir.sampiyon.tekrarKullanilabilir(p, k.misafir, i)) acik[0] = true;
+			}
+		});
+		return acik[0];
+	}
+
+	private static long bitis(Kayit k) {
+		long b = k.baslangic + k.ayar.sure;
+		return k.kullanimBitis >= 0 ? Math.min(b, k.kullanimBitis) : b;
 	}
 
 	/** Serbest yuvaların açılmasına kalan süre (tick). */
@@ -201,13 +260,81 @@ public final class KitOdunc {
 
 	/** {@link AbilityManager#durum}: asıl durumun yerine geçen etkin durum (tam kipte misafir). Bayat kaydı atar. */
 	static PlayerState etkin(ServerPlayer p, PlayerState asil) {
+		if (KAPSAM != null && KAPSAM.asil == asil && ARTCI.get(p.getUUID()) == KAPSAM) return KAPSAM.misafir;
 		Kayit k = KAYITLAR.get(p.getUUID());
 		if (k == null) return asil;
 		if (k.asil != asil) { // asıl durum yenilenmiş (bitiş yolu atlanmış): misafir sahipsiz kalmasın
 			KAYITLAR.remove(p.getUUID());
 			return asil;
 		}
-		return k.ayar.tam ? k.misafir : asil;
+		return k.ayar.tam || KAPSAM == k ? k.misafir : asil;
+	}
+
+	/** Tek yuva kipi: şu an misafir şampiyonun kendi kodu çalışıyor ({@link #kapsamda}); yoksa null. */
+	private static Kayit KAPSAM;
+
+	/**
+	 * Tek yuva kipinde misafir şampiyonun kodunu ({@code kullan}, {@code tusBirakildi}, {@code tick}) çalıştırır: süresince
+	 * {@link AbilityManager#durum} misafir durumu döndürür (şampiyonların "{@code durum(oyuncu).veri() instanceof Veri}"
+	 * okumaları kendi verisini bulsun). {@code s} bu oyuncunun tek yuva misafiri değilse yalnız {@code is} çalışır.
+	 */
+	public static void kapsamda(ServerPlayer p, PlayerState s, Runnable is) {
+		Kayit k = kayit(p);
+		if (k == null || k.ayar.tam || k.misafir != s) {
+			Kayit a = ARTCI.get(p.getUUID());
+			if (a != null && a.misafir == s) {
+				kapsamIle(a, is);
+				return;
+			}
+			is.run();
+			return;
+		}
+		kapsamIle(k, is);
+	}
+
+	private static void kapsamIle(Kayit k, Runnable is) {
+		Kayit onceki = KAPSAM;
+		KAPSAM = k;
+		try {
+			is.run();
+		} finally {
+			KAPSAM = onceki;
+		}
+	}
+
+	/** Tek yuva kipinde süren ödünçte {@code is}'i misafir durumla çalıştırır (motorun asıla ilettiği tick vb. için). */
+	public static void misafireDe(ServerPlayer p, Consumer<PlayerState> is) {
+		Kayit k = kayit(p);
+		if (k != null && !k.ayar.tam && !k.bitiyor) kapsamda(p, k.misafir, () -> is.accept(k.misafir));
+		Kayit a = ARTCI.get(p.getUUID());
+		if (a != null) kapsamIle(a, () -> is.accept(a.misafir));
+	}
+
+	/** Artçıyı bitirir: misafirin temizliği (kapsamında). */
+	private static void artciBitir(ServerPlayer p) {
+		Kayit a = ARTCI.remove(p.getUUID());
+		if (a == null) return;
+		String id = a.misafir.sampiyon.id();
+		kapsamIle(a, () -> {
+			HataKalkani.calistir(id + ".olunce (ödünç artçısı bitti)", () -> a.misafir.sampiyon.olunce(p, a.misafir));
+			HataKalkani.calistir(id + ".birakildi (ödünç artçısı bitti)", () -> a.misafir.sampiyon.birakildi(p));
+		});
+	}
+
+	/**
+	 * {@code AbilityManager.useAbility}: yuva başarıyla kullanıldı. Tek yuva kipinde ödünç yuvadaysa ödünç
+	 * {@link Ayar#kullanimSonrasi} sonra biter ve sahibin şampiyonuna bildirilir ({@link Oduncu#oduncYuvasiKullanildi}).
+	 * Pencere içindeki tekrar basışlar (ikinci aşama) pencereyi uzatmaz.
+	 */
+	public static void yuvaKullanildi(ServerPlayer p, PlayerState s, int slot) {
+		Kayit k = kayit(p);
+		if (k == null || k.ayar.tam || k.misafir != s || k.kullanildi()) return;
+		k.kullanimAni = p.level().getGameTime();
+		k.kullanimBitis = k.kullanimAni + k.ayar.kullanimSonrasi();
+		if (k.asil.sampiyon instanceof Oduncu o) {
+			HataKalkani.calistir(k.asil.sampiyon.id() + ".oduncYuvasiKullanildi", () -> o.oduncYuvasiKullanildi(p, k.asil, slot));
+		}
+		AbilityManager.hudYenile(p);
 	}
 
 	/** Tam kipte süren ödünçte {@code is}'i asıl durumla da çalıştırır (motorun misafire ilettiği olay kancaları için). */
@@ -235,6 +362,7 @@ public final class KitOdunc {
 		if (asil == null || asil.statlar == null) return null;
 		LolVeri.Sampiyon veri = kaynak.sampiyon().lol();
 		if (veri == null) return null;
+		if (!ayar.tam()) return tekYuvaBaslat(p, kaynak, ayar, asil, veri);
 		float oran = p.getHealth() / Math.max(1, p.getMaxHealth());
 		Statlar f = asil.statlar.catalla(veri);
 		f.bedelsiz = true;
@@ -260,16 +388,64 @@ public final class KitOdunc {
 		return k;
 	}
 
+	/**
+	 * Tek yuva kipi: misafir durum sahibin statlarının yansımasıyla kurulur; beden, eşyalar, statlar ve can dokunulmaz.
+	 * Ödünç yuvalardan biri YG ile ölçeklenmiyorsa SG → YG çevirisi açılır (LoL Sylas: "Hijacked ultimates ... that do not
+	 * scale with ability power have their attack damage ratios converted to ability power ratios").
+	 */
+	private static Kayit tekYuvaBaslat(ServerPlayer p, Kaynak kaynak, Ayar ayar, PlayerState asil, LolVeri.Sampiyon veri) {
+		Statlar f = asil.statlar.yansima(veri);
+		f.bedelsiz = true;
+		int[] kd = kaynak.derece();
+		boolean ygli = true;
+		for (int i = 0; i < 4; i++) {
+			f.derece[i] = Math.max(1, Math.min(f.enFazlaDerece(i), kd == null || i >= kd.length ? 1 : kd[i]));
+			if ((ayar.yuvalar() & (1 << i)) != 0 && i < veri.yetenekSayisi() && !veri.yetenek(i).ygOlcekli()) ygli = false;
+		}
+		f.puansizUltiyiAyarla();
+		if (!ygli) {
+			f.toplamAdYg = ayar.toplamAdYg();
+			f.bonusAdYg = ayar.bonusAdYg();
+		}
+		PlayerState m = new PlayerState(kaynak.sampiyon(), f);
+		Kayit k = new Kayit(asil, m, ayar, p.level().getGameTime());
+		KAYITLAR.put(p.getUUID(), k);
+		baslayan++;
+		AbilityManager.hudYenile(p);
+		return k;
+	}
+
 	/** Süren ödüncü bitirir (yoksa etkisiz). Bütün bitiş yolları buradan geçer. */
 	public static void bitir(ServerPlayer p, Neden neden) {
+		if (neden != Neden.SURE) artciBitir(p); // ölüm, şampiyon değişimi, yeni ödünç, sıfırlama: artçı da biter
 		Kayit k = KAYITLAR.get(p.getUUID());
 		if (k == null || k.bitiyor) return;
 		k.bitiyor = true;
 		float oran = p.getHealth() / Math.max(1, p.getMaxHealth());
 		String id = k.misafir.sampiyon.id();
+		// Tek yuva, atılmış ulti süre içinde bitiyor: yuva hemen döner, ultinin süren işleri artçıda yaşar (temizlik sonra)
+		boolean artci = !k.ayar.tam && neden == Neden.SURE && k.kullanildi() && p.level().getGameTime() < k.kullanimBitis;
 		// Misafir hâlâ kayıtlıyken: şampiyonların temizliği AbilityManager.durum(oyuncu)'dan kendi verisini okur
-		HataKalkani.calistir(id + ".olunce (ödünç bitti)", () -> k.misafir.sampiyon.olunce(p, k.misafir));
-		HataKalkani.calistir(id + ".birakildi (ödünç bitti)", () -> k.misafir.sampiyon.birakildi(p));
+		// (tek yuva kipinde kapsam içinde: misafir kod durum(oyuncu)'dan kendi durumunu bulsun)
+		if (!artci) {
+			kapsamda(p, k.misafir, () -> {
+				HataKalkani.calistir(id + ".olunce (ödünç bitti)", () -> k.misafir.sampiyon.olunce(p, k.misafir));
+				HataKalkani.calistir(id + ".birakildi (ödünç bitti)", () -> k.misafir.sampiyon.birakildi(p));
+			});
+		}
+		if (!k.ayar.tam) { // tek yuva: beden ve kendi işleri sahibin; kanalı, atılması, gecikmeli işleri kesilmez
+			KAYITLAR.remove(p.getUUID());
+			if (artci) {
+				artciBitir(p);
+				ARTCI.put(p.getUUID(), k);
+			}
+			biten++;
+			AbilityManager.hudYenile(p);
+			if (k.asil.sampiyon instanceof Oduncu o) {
+				HataKalkani.calistir(k.asil.sampiyon.id() + ".oduncBitti", () -> o.oduncBitti(p, k.asil, neden));
+			}
+			return;
+		}
 		HataKalkani.calistir("ödünç: kanal", () -> Kanal.kes(p));
 		Hareket.durdur(p);
 		Zamanlayici.temizle(p);
@@ -343,13 +519,26 @@ public final class KitOdunc {
 
 	/** {@code AbilityManager} her tick (şampiyon tick'lerinden sonra): seviye eşitleme, süre, HUD paketi. */
 	static void tick(ServerPlayer p) {
+		Kayit artci = ARTCI.get(p.getUUID());
+		if (artci != null && (p.level().getGameTime() >= artci.kullanimBitis || AbilityManager.asilDurum(p) != artci.asil)) artciBitir(p);
 		Kayit k = KAYITLAR.get(p.getUUID());
-		if (k != null) {
+		if (k != null && !k.ayar.tam) { // tek yuva: yansımanın seviyesi sahibinden; süre / kullanım sonrası penceresi
+			k.misafir.statlar.yansimaEsitle();
+			long simdi = p.level().getGameTime();
+			boolean bitti = simdi >= bitis(k);
+			// Atıldıktan sonra: en az süre geçti ve yuva tekrar basılamıyorsa (tek atışlık ulti) hemen biter; tekrar basışlı
+			// ulti (pencere açık) kullanım sonrası penceresi boyunca yaşar
+			if (!bitti && k.kullanildi() && simdi >= k.kullanimAni + k.ayar.kullanimEnAz() && !tekrarAcik(p, k)) bitti = true;
+			if (bitti) {
+				bitir(p, Neden.SURE);
+				k = null;
+			}
+		} else if (k != null) {
 			k.misafir.statlar.catalEsitle();
 			// Ödünç kit bedelsizdir: bedeli kendisi düşen (ikinci basış, basılı tutma) ya da manaya / enerjiye bakan kit kaynaksız kalmasın
 			Statlar ms = k.misafir.statlar;
 			if (ms.bedelsiz && ms.veri != null && ms.veri.kaynak.bedelli()) ms.mana = ms.maxMana();
-			if (p.level().getGameTime() >= k.baslangic + k.ayar.sure) {
+			if (p.level().getGameTime() >= bitis(k)) {
 				bitir(p, Neden.SURE);
 				k = null;
 			}
@@ -390,13 +579,17 @@ public final class KitOdunc {
 	/** İstemci: bu yuvanın ikonu / adı / göstergesi hangi şampiyondan? ({@code hudSampiyon} = durum paketindeki kimlik) */
 	public static String istemciYuvaSampiyonu(String hudSampiyon, int slot) {
 		OduncPayload o = istemci;
-		if (o.bos() || slot < 0 || slot > 3 || !o.misafir().equals(hudSampiyon)) return hudSampiyon;
-		return (o.yuvalar() & (1 << slot)) != 0 ? o.misafir() : o.asil();
+		if (o.bos() || slot < 0 || slot > 3) return hudSampiyon;
+		boolean misafirde = (o.yuvalar() & (1 << slot)) != 0;
+		if (o.misafir().equals(hudSampiyon)) return misafirde ? o.misafir() : o.asil(); // tam kip: HUD ödünç şampiyonda
+		if (o.asil().equals(hudSampiyon) && misafirde) return o.misafir(); // tek yuva kipi: HUD sahibinde, ödünç yuva misafirden
+		return hudSampiyon;
 	}
 
 	/** Maç sınırı / sunucu duruşu: kayıtlar atılır (çevrimiçi oyuncuların ödüncü {@code AbilityManager.durumuYenile} ile zaten bitmiştir). */
 	public static void hepsiniTemizle() {
 		KAYITLAR.clear();
+		ARTCI.clear();
 		GONDER.temizle();
 	}
 

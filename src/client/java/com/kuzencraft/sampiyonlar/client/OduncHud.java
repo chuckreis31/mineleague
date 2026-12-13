@@ -13,7 +13,8 @@ import net.minecraft.client.resources.language.I18n;
 /**
  * Ödünç kitin HUD'u (Parti 24, {@code champion/KitOdunc}; Viego'nun ele geçirmesi): {@link YetenekHud} yuvaları ödünç
  * şampiyonun ikonlarını çizer (durum paketi onun kimliğiyle gelir); misafire gitmeyen yuvanın ikonu / adı / göstergesi
- * {@link #yuvaSampiyonu} ile oyuncunun kendi şampiyonundan. Yuvaların üstünde kalan süre şeridi. Durum
+ * {@link #yuvaSampiyonu} ile oyuncunun kendi şampiyonundan. Tek yuva kipinde (Parti 25, Sylas'ın Gasp'ı) durum paketi
+ * sahibin kimliğiyle gelir; ödünç yuvanın ikonu / adı / göstergesi misafirden, şerit yalnız o yuvanın üstünde. Yuvaların üstünde kalan süre şeridi. Durum
  * {@link KitOdunc#istemciDurumu} (sunucu {@link OduncPayload}).
  */
 public final class OduncHud {
@@ -49,10 +50,17 @@ public final class OduncHud {
 	/** Yetenek yuvalarının üstüne kalan süre şeridi ve etiketi (YetenekHud'un matrisinde). */
 	static void sure(GuiGraphicsExtractor g, Font font, Champion c) {
 		OduncPayload o = KitOdunc.istemciDurumu();
-		if (c == null || o.bos() || !o.misafir().equals(c.id())) return;
+		if (c == null || o.bos()) return;
+		boolean tam = o.misafir().equals(c.id()), tekYuva = !tam && o.asil().equals(c.id()); // tek yuva: HUD sahibinde (Sylas)
+		if (!tam && !tekYuva) return;
 		int kalan = KitOdunc.istemciKalan(simdi());
 		if (kalan <= 0) return;
 		int x = AltPanel.YETENEK_X, w = 4 * AltPanel.YETENEK_ARA - 2, y = AltPanel.UST - 5;
+		if (tekYuva && o.yuvalar() != 0) { // şerit yalnız ödünç yuvaların üstünde
+			int ilk = Integer.numberOfTrailingZeros(o.yuvalar()), son = 31 - Integer.numberOfLeadingZeros(o.yuvalar());
+			x = AltPanel.YETENEK_X + ilk * AltPanel.YETENEK_ARA;
+			w = (son - ilk + 1) * AltPanel.YETENEK_ARA - 2;
+		}
 		g.fill(x - 1, y - 1, x + w + 1, y + 3, 0xE00A0E12);
 		g.fill(x, y, x + (int) Math.round(w * Math.min(1.0, kalan / (double) Math.max(1, o.toplam()))), y + 2, 0xFF58E0C0);
 		String anahtar = "sampiyonlar.odunc." + o.asil();

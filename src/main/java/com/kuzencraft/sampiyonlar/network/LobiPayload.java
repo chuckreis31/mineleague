@@ -19,22 +19,26 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
  * @param gelenIstek alıcıya yer değiştirme isteği gönderenin adı (boş = yok); {@code gelenKalanSn} kalan süre
  * @param gidenIstek alıcının yer değiştirme isteği gönderdiği oyuncu (boş = yok); {@code gidenKalanSn} kalan süre
  * @param mesaj      son işlemin sonucu ({@code Ceviri.kod}; boş = yok), birkaç saniye durur; {@code mesajHata} kırmızı mı
+ * @param harita     seçili harita kimliği (Ar-Ge 26 aşama 4d; yönetici {@code LobiIslemPayload.HARITA} ile değiştirir)
+ * @param haritalar  bilinen haritalar (kimlikler)
+ * @param mod        bir sonraki maçın modu ({@code mac/MacModu} kimliği; yönetici {@code LobiIslemPayload.MOD} ile değiştirir)
  */
 public record LobiPayload(boolean acik, boolean ekraniAc, boolean yetkili, List<Satir> satirlar, String gelenIstek, int gelenKalanSn,
-		String gidenIstek, int gidenKalanSn, String mesaj, boolean mesajHata) implements CustomPacketPayload {
+		String gidenIstek, int gidenKalanSn, String mesaj, boolean mesajHata, String harita, List<String> haritalar, String mod)
+		implements CustomPacketPayload {
 	public static final int MAVI = 0, KIRMIZI = 1, IZLEYICI = 2;
 	/** Satır sınırı (çözerken; sunucuda oyuncu sayısı bundan azdır). */
 	private static final int AZAMI_SATIR = 128;
 
 	public record Satir(String ad, int bolum, boolean bot, String rol) {}
 
-	public static final LobiPayload KAPALI = new LobiPayload(false, false, false, List.of(), "", 0, "", 0, "", false);
+	public static final LobiPayload KAPALI = new LobiPayload(false, false, false, List.of(), "", 0, "", 0, "", false, "", List.of(), "klasik");
 	public static final Type<LobiPayload> TYPE = new Type<>(Sampiyonlar.id("lobi"));
 	public static final StreamCodec<ByteBuf, LobiPayload> CODEC = StreamCodec.of(LobiPayload::yaz, LobiPayload::oku);
 
 	/** Aynı durum, ekranı açarak. */
 	public LobiPayload acarak() {
-		return new LobiPayload(acik, true, yetkili, satirlar, gelenIstek, gelenKalanSn, gidenIstek, gidenKalanSn, mesaj, mesajHata);
+		return new LobiPayload(acik, true, yetkili, satirlar, gelenIstek, gelenKalanSn, gidenIstek, gidenKalanSn, mesaj, mesajHata, harita, haritalar, mod);
 	}
 
 	private static void yaz(ByteBuf b, LobiPayload p) {
@@ -54,6 +58,10 @@ public record LobiPayload(boolean acik, boolean ekraniAc, boolean yetkili, List<
 		ByteBufCodecs.VAR_INT.encode(b, p.gidenKalanSn);
 		ByteBufCodecs.stringUtf8(512).encode(b, p.mesaj);
 		ByteBufCodecs.BOOL.encode(b, p.mesajHata);
+		ByteBufCodecs.stringUtf8(64).encode(b, p.harita);
+		ByteBufCodecs.VAR_INT.encode(b, p.haritalar.size());
+		for (String h : p.haritalar) ByteBufCodecs.stringUtf8(64).encode(b, h);
+		ByteBufCodecs.stringUtf8(16).encode(b, p.mod);
 	}
 
 	private static LobiPayload oku(ByteBuf b) {
@@ -73,7 +81,12 @@ public record LobiPayload(boolean acik, boolean ekraniAc, boolean yetkili, List<
 		int gidenSn = ByteBufCodecs.VAR_INT.decode(b);
 		String mesaj = ByteBufCodecs.stringUtf8(512).decode(b);
 		boolean hata = ByteBufCodecs.BOOL.decode(b);
-		return new LobiPayload(acik, ac, yetkili, l, gelen, gelenSn, giden, gidenSn, mesaj, hata);
+		String harita = ByteBufCodecs.stringUtf8(64).decode(b);
+		int hn = ByteBufCodecs.VAR_INT.decode(b);
+		if (hn < 0 || hn > 32) throw new IllegalArgumentException("lobi harita sayısı: " + hn);
+		List<String> haritalar = new ArrayList<>(hn);
+		for (int i = 0; i < hn; i++) haritalar.add(ByteBufCodecs.stringUtf8(64).decode(b));
+		return new LobiPayload(acik, ac, yetkili, l, gelen, gelenSn, giden, gidenSn, mesaj, hata, harita, haritalar, ByteBufCodecs.stringUtf8(16).decode(b));
 	}
 
 	@Override

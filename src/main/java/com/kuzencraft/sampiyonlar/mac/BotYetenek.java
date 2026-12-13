@@ -379,7 +379,7 @@ final class BotYetenek {
 	 * @return kanal başladı
 	 */
 	boolean isinlanmaDene(BotAlgi a) {
-		if ("orman".equals(z.rol) || !Dukkan.dukkanda(bot) || a.oran < buyuAyar("isinlanmaCan") || !buyuHazir("isinlanma")) return false;
+		if (z.ormanci() || !Dukkan.dukkanda(bot) || a.oran < buyuAyar("isinlanmaCan") || !buyuHazir("isinlanma")) return false;
 		if (Mac.oyunSuresi() < buyuAyar("isinlanmaDakika") * 1200) return false;
 		if (a.gorev.tur() == BotTakim.GorevTuru.SAVUN || a.gorev.epik()) return false; // görev üste ya da çukurda
 		LivingEntity hedef = isinlanmaHedefi(a, SihirdarBuyuleri.serbestMi(bot));

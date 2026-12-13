@@ -1,7 +1,10 @@
 {
 	"sampiyonlar.vadidisi.birakildi": "Sihirdar Vadisi'nin dışındasın: şampiyonun bırakıldı. Vadi'de yeniden seçebilirsin.",
+	"sampiyonlar.vadidisi.birakildi.aram": "Uluyan Uçurum'un dışındasın: şampiyonun bırakıldı. Haritaya dönünce yeniden seçebilirsin.",
 	"sampiyonlar.vadidisi.git_dugme": "[Vadi'ye git]",
 	"sampiyonlar.vadidisi.git_ipucu": "Tıkla: Sihirdar Vadisi'ne ışınlan",
+	"sampiyonlar.vadidisi.git_ipucu.aram": "Tıkla: Uluyan Uçurum'a ışınlan",
 	"sampiyonlar.vadidisi.mac_bitti": "Maç bitti: şampiyonun bırakıldı. Antrenman için Vadi'de yeniden seçebilirsin.",
-	"sampiyonlar.vadidisi.secilemez": "Şampiyon yalnız Sihirdar Vadisi'nde seçilir (Vadi'nin ortası: x %s, z %s)."
+	"sampiyonlar.vadidisi.secilemez": "Şampiyon yalnız Sihirdar Vadisi'nde seçilir (Vadi'nin ortası: x %s, z %s).",
+	"sampiyonlar.vadidisi.secilemez.aram": "Şampiyon yalnız Uluyan Uçurum'da seçilir (haritanın ortası: x %s, z %s)."
 }

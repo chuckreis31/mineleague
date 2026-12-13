@@ -1,0 +1,18 @@
+{
+	"sampiyonlar.sampiyon.kirik_zincir": "Sylas",
+	"sampiyonlar.sampiyon.kirik_zincir.rol": "Büyücü · Suikastçı",
+	"sampiyonlar.sampiyon.kirik_zincir.yetenek.0": "Kırbaç Zincir",
+	"sampiyonlar.sampiyon.kirik_zincir.yetenek.1": "Kral Katili",
+	"sampiyonlar.sampiyon.kirik_zincir.yetenek.2": "Firar / Kaçır",
+	"sampiyonlar.sampiyon.kirik_zincir.yetenek.3": "Gasp",
+	"sampiyonlar.sampiyon.kirik_zincir.yetenek.0.aciklama": "İki zincirini hedef noktada kesiştirirsin (14 blok): değdiği düşmanlara 40-120 (+%%40 YG) büyü ve 1,5 sn %%15-35 yavaşlatma. 0,6 sn sonra kesişme noktası patlar: 60-280 (+%%80 YG) büyü. (10-6 sn)",
+	"sampiyonlar.sampiyon.kirik_zincir.yetenek.1.aciklama": "Hedef düşmana atılıp vurursun (7 blok): 75-215 (+%%60 YG) büyü. Bir şampiyona değerse 20-100 (+%%30 YG) (+%%5 bonus can) iyileşirsin; canın azaldıkça iki katına kadar artar (canın %%40'ın altındayken en çok). (12-6 sn)",
+	"sampiyonlar.sampiyon.kirik_zincir.yetenek.2.aciklama": "Baktığın yöne atılırsın (7 blok). 3,5 sn içinde tekrar bas: Kaçır — zincirini fırlatırsın (15 blok), değdiği ilk düşmana atılırsın: 80-280 (+%%80 YG) büyü ve 0,5 sn havaya kaldırma. (13-9 sn)",
+	"sampiyonlar.sampiyon.kirik_zincir.yetenek.3.aciklama": "Rakip bir şampiyonun ultisini çalarsın (17 blok): ulti yuvan 90 sn o ultidir, bir kez bedelsiz atarsın; Gasp'ın derecesiyle ve senin istatistiklerinle çalışır (YG'siz ultide SG oranları YG'ye döner: toplam SG ×0,6, bonus SG ×0,4). Aynı şampiyonu yeniden seçmek için onun ulti beklemesinin iki katı (en az 40 sn) beklemelisin. (80-30 sn)",
+	"sampiyonlar.sampiyon.kirik_zincir.pasif": "Petrisit Patlaması",
+	"sampiyonlar.sampiyon.kirik_zincir.pasif.aciklama": "Her yetenek kullanımın 4 sn'lik bir yük verir (en çok 3). Yük varken %%125 saldırı hızı kazanırsın; yüklü vuruşun zincirlerini savurur: ana hedefe %%130 SG (+%%30 YG), 5 blok çevresindeki diğer düşmanlara %%40 SG (+%%20 YG) büyü hasarı. 25 canın altına düşen minyonlar ölür.",
+	"sampiyonlar.mesaj.kirik_zincir.hedef_yok": "Gasp: nişangahta menzilde rakip şampiyon yok.",
+	"sampiyonlar.mesaj.kirik_zincir.calinamaz": "Gasp: %s ultisi çalınamaz.",
+	"sampiyonlar.mesaj.kirik_zincir.kilitli": "Gasp: %s ultisini yeniden çalmak için %s sn bekle.",
+	"sampiyonlar.yuk.kirik_zincir": "⛓ Petrisit %s/3"
+}

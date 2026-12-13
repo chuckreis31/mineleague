@@ -184,7 +184,7 @@ final class KalipCizimi {
 		// Bu dünyada zaten kurulu bir Vadi varsa onun alanı soluk kırmızı çerçeve (yeni yerleşim onu kaldırır/çakışır)
 		VadiYerlesimi mevcut = VadiAlani.istemciYerlesimi();
 		if (mevcut != null && !mevcut.ayriBoyut() && mevcut.dunya().equals(mc.level.dimension().identifier().toString())) {
-			double my = mevcut.ky() + VadiYerlesimi.YEREL_ZEMIN + 0.03;
+			double my = mevcut.ky() + mevcut.zemin() + 0.03;
 			for (Vec3[] kenar : hat(mevcut.kx(), mevcut.kz())) {
 				Vec3 p = kenar[0].add(0, my, 0), q = kenar[1].add(0, my, 0);
 				int parca = Math.max(1, (int) Math.ceil(p.distanceTo(q) / IZGARA));
@@ -236,7 +236,7 @@ final class KalipCizimi {
 
 		// Yazılar: ortada ad + ölçü, nexusların üstünde takım
 		double ox = (x0 + x1) / 2, oz = (z0 + z1) / 2;
-		yazi(top, poz, new Vec3(ox, zemin + YAZI, oz), I18n.get("sampiyonlar.kalip.ad"), 0xFF000000 | DONUK_RENK, 1.6F, 0);
+		yazi(top, poz, new Vec3(ox, zemin + YAZI, oz), I18n.get(KalipModu.tanim().metin("sampiyonlar.kalip.ad")), 0xFF000000 | DONUK_RENK, 1.6F, 0);
 		yazi(top, poz, new Vec3(ox, zemin + YAZI, oz),
 				I18n.get("sampiyonlar.kalip.olcu", a.getXSpan(), a.getZSpan(), a.getYSpan()), 0xFFFFFFFF, 1.2F, 1);
 		for (VadiSemasi.Isaret is : sema.isaretler) {
@@ -251,13 +251,13 @@ final class KalipCizimi {
 
 	/** Dünya noktası (x, z) kökeni (kx, kz) olan kalıbın maskesinde mi? */
 	private static boolean maskede(int kx, int kz, double x, double z) {
-		return VadiYerlesimi.maskede((int) Math.floor(x) - kx, (int) Math.floor(z) - kz);
+		return VadiMaskesi.icinde(KalipModu.tanim(), (int) Math.floor(x) - kx, (int) Math.floor(z) - kz);
 	}
 
 	/** Maskenin dış hattı, dünya koordinatında kenarlar (y = 0; {@link VadiMaskesi#disHat}). */
 	static List<Vec3[]> hat(int kx, int kz) {
 		List<Vec3[]> l = new java.util.ArrayList<>();
-		for (double[][] halka : VadiMaskesi.disHat()) {
+		for (double[][] halka : VadiMaskesi.disHat(KalipModu.tanim())) {
 			for (int i = 0; i < halka.length; i++) {
 				double[] p = halka[i], q = halka[(i + 1) % halka.length];
 				l.add(new Vec3[] {v(kx + p[0], 0, kz + p[1]), v(kx + q[0], 0, kz + q[1])});
@@ -268,7 +268,7 @@ final class KalipCizimi {
 
 	/** Direklerin yeri: kutunun dört köşesine en yakın dış hat noktaları (en büyük halkada). */
 	private static List<Vec3> direkler(int kx, int kz, double x0, double z0, double x1, double z1) {
-		List<double[][]> hat = VadiMaskesi.disHat();
+		List<double[][]> hat = VadiMaskesi.disHat(KalipModu.tanim());
 		List<Vec3> l = new java.util.ArrayList<>();
 		double[][] koseler = {{x0, z0}, {x1, z0}, {x1, z1}, {x0, z1}};
 		if (hat.isEmpty()) {

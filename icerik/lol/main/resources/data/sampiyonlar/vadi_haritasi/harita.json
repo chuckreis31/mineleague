@@ -334,14 +334,26 @@
       "koridor": "alt",
       "tur": "inhibKule",
       "x": -24.5,
-      "z": 14.5
+      "z": 14.5,
+      "menzilBlok": 16.5,
+      "serit": [
+        91.9,
+        -14.5,
+        17.5
+      ]
     },
     {
       "takim": "kirmizi",
       "koridor": "alt",
       "tur": "inhibKule",
       "x": 142.5,
-      "z": 180.5
+      "z": 180.5,
+      "menzilBlok": 16.5,
+      "serit": [
+        -180.0,
+        -16.5,
+        15.5
+      ]
     },
     {
       "takim": "mavi",
@@ -494,7 +506,13 @@
       "koridor": "ust",
       "tur": "inhibKule",
       "x": 31.5,
-      "z": -42.5
+      "z": -42.5,
+      "menzilBlok": 16.5,
+      "serit": [
+        0.0,
+        -17.5,
+        14.5
+      ]
     },
     {
       "takim": "kirmizi",

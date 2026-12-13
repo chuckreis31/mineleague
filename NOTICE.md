@@ -26,6 +26,15 @@ The ready-made map installed by `/vadi kur onay` and the minimap texture derived
 map "Re League of Legend Summoner's Rift". All rights belong to its creator; these files are not covered by MineLeague's
 licences.
 
+ARAM haritası (`/vadi harita aram` + `/vadi kur onay`; `data/sampiyonlar/vadi_haritasi/aram.bin`) ve ondan türetilen
+`textures/gui/minimap_aram.png`, ChaosCrafter'ın "League of Legend's Howling Abyss" haritasından, yapımcının izniyle alınıp
+modun ölçeğine küçültülmüştür. Bütün hakları yapımcısına aittir; bu dosyalar MineLeague'in lisanslarının kapsamında değildir.
+Harita sayfası: https://www.planetminecraft.com/project/league-of-legend-s-howling-abyss-map-by-chaoscrafter/
+
+The ARAM map (`aram.bin`) and `minimap_aram.png` come from ChaosCrafter's "League of Legend's Howling Abyss" map, used with
+the creator's permission and scaled down to the mod's size. All rights belong to its creator; these files are not covered
+by MineLeague's licences.
+
 `/vadi kur ozgun` komutunun kurduğu harita ve `minimap_vadi.png` modun kendi üretimidir.
 
 ## Lisanslar / Licences

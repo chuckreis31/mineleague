@@ -117,7 +117,7 @@ public final class HaritaKoruma {
 		Long son = SON_UYARI.get(sp.getUUID());
 		if (son != null && simdi - son >= 0 && simdi - son < 40) return;
 		SON_UYARI.put(sp.getUUID(), simdi);
-		sp.sendOverlayMessage(Component.translatable("sampiyonlar.koruma.yasak").withStyle(ChatFormatting.RED));
+		sp.sendOverlayMessage(Component.translatable(HaritaTanimi.alandaki(sp.level().getServer()).metin("sampiyonlar.koruma.yasak")).withStyle(ChatFormatting.RED));
 	}
 
 	static { MacDurumu.sunucuDurunca("HaritaKoruma", SON_UYARI::clear); } // sıfırlama defteri: oyun saatine göre: yeni dünyada uyarı susmasın

@@ -196,6 +196,19 @@ public class DortKursun extends Champion {
 		return cephane(durum, durum.veri());
 	}
 
+	/** 4. kurşun hep kritik: HUD'da ayrı renk, sıradaki mermi o iken ekran kenarı uyarısı. */
+	@Override
+	public boolean sonMermiOzel() {
+		return true;
+	}
+
+	/** Büyük Final kanalında sol tık da kurşun atar (R'ye yeniden basmak gibi). */
+	@Override
+	public int solTikYuvasi(ServerPlayer oyuncu, PlayerState durum) {
+		Veri v = durum.veri();
+		return v.rAktif ? FINAL : -1;
+	}
+
 	@Override
 	public boolean saldiriyaIzin(ServerPlayer oyuncu, PlayerState durum, LivingEntity hedef) {
 		Veri v = durum.veri();

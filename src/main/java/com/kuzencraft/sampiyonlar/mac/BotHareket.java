@@ -56,7 +56,7 @@ final class BotHareket {
 	void kac(List<Vec3> yol, double oran, List<ServerPlayer> rakipler, List<Minyon> rakipMinyon, List<Kule> rakipKule,
 			PlayerState ps, Statlar st) {
 		if (Dukkan.dukkanda(bot)) {
-			if (oran >= 0.9) {
+			if (oran >= 0.9 || MacModu.aram()) { // ARAM: fıskiye yenilemez, beklemek boşuna
 				z.geriCekil = false;
 				return;
 			}
@@ -65,15 +65,10 @@ final class BotHareket {
 			return;
 		}
 		z.durum = "kacis";
-		boolean tehlike = z.sayac - z.sonHasar < 60;
+		boolean tehlike = tehlikede(rakipler, rakipMinyon, rakipKule);
 		ServerPlayer yakin = null;
-		for (ServerPlayer p : rakipler) {
-			if (p.distanceTo(bot) < 14) tehlike = true;
-			if (yakin == null || p.distanceTo(bot) < yakin.distanceTo(bot)) yakin = p;
-		}
-		for (Minyon m : rakipMinyon) if (m.distanceTo(bot) < 7) tehlike = true;
-		for (Kule k : rakipKule) if (k.menzilde(bot)) tehlike = true;
-		if (!tehlike) {
+		for (ServerPlayer p : rakipler) if (yakin == null || p.distanceTo(bot) < yakin.distanceTo(bot)) yakin = p;
+		if (!tehlike && !GeriCagir.kapali()) {
 			GeriCagir.baslat(bot);
 			if (GeriCagir.kanalda(bot)) {
 				z.durum = "geri_cagir";
@@ -90,10 +85,19 @@ final class BotHareket {
 			if (yakin.distanceTo(bot) < 5 && oran < BotYetenek.buyuAyar("kacisSicramaCan")) z.yetenek.buyuKullan("sicrama", new Vec3(uzak.x, 0, uzak.z), null);
 		}
 		Vec3 us = usKonumu();
-		if ("orman".equals(z.rol)) yol = enYakinKoridor();
+		if (z.ormanci()) yol = enYakinKoridor();
 		double ilerleme = ilerleme(yol, bot.position());
 		z.hedefNokta = ilerleme > 25 ? nokta(yol, ilerleme - 25) : us;
 		z.durma = 1.5;
+	}
+
+	/** Kaçış tehlikesi: son 3 sn'de hasar aldım, 14 blokta rakip şampiyon, 7 blokta rakip minyon ya da rakip kulesi menzilindeyim. */
+	boolean tehlikede(List<ServerPlayer> rakipler, List<Minyon> rakipMinyon, List<Kule> rakipKule) {
+		if (z.sayac - z.sonHasar < 60) return true;
+		for (ServerPlayer p : rakipler) if (p.distanceTo(bot) < 14) return true;
+		for (Minyon m : rakipMinyon) if (m.distanceTo(bot) < 7) return true;
+		for (Kule k : rakipKule) if (k.menzilde(bot)) return true;
+		return false;
 	}
 
 	/**
@@ -438,8 +442,9 @@ final class BotHareket {
 		return z.gorevKoridoru != null ? z.gorevKoridoru : rolKoridoru();
 	}
 
-	/** Rolün koridoru (destek nişancıyla altta, ormancı ortada sayılır). */
+	/** Rolün koridoru (destek nişancıyla altta, ormancı ortada sayılır). ARAM'da tek koridor var: herkes orta (Ar-Ge 26). */
 	String rolKoridoru() {
+		if (MacModu.aram()) return "orta";
 		return switch (z.rol) {
 			case "ust" -> "ust";
 			case "alt", "destek" -> "alt";

@@ -60,6 +60,14 @@ public final class LolVeri {
 	private static JsonObject mac = new JsonObject();
 	private static JsonObject animasyon = new JsonObject();
 	private static JsonObject imza = new JsonObject();
+	/** ARAM kural paketi ({@code lol/aram.json}; Ar-Ge 26 aşama 4). */
+	private static JsonObject aram = new JsonObject();
+	/**
+	 * Maç modunun katmanı ({@code aram.katman}; {@code mac/MacModu} kurar): blok adı → klasik bloğun üstüne derin birleştirilmiş kopya.
+	 * Boşken (klasik maç, maç yok) erişiciler klasik nesnenin kendisini döndürür.
+	 */
+	private static final Map<String, JsonObject> KATMANLI = new HashMap<>();
+	private static JsonObject katman;
 
 	private LolVeri() {}
 
@@ -88,13 +96,76 @@ public final class LolVeri {
 			mac = kok.has("mac") ? kok.getAsJsonObject("mac") : new JsonObject();
 			animasyon = kok.has("animasyon") ? kok.getAsJsonObject("animasyon") : new JsonObject();
 			imza = kok.has("imza") ? kok.getAsJsonObject("imza") : new JsonObject();
+			aram = kok.has("aram") ? kok.getAsJsonObject("aram") : new JsonObject();
 			SAMPIYONLAR.clear();
 			for (Map.Entry<String, JsonElement> en : kok.getAsJsonObject("sampiyonlar").entrySet()) {
 				SAMPIYONLAR.put(en.getKey(), new Sampiyon(en.getValue().getAsJsonObject()));
 			}
+			katmanKur();
 		} catch (Exception e) {
 			Sampiyonlar.LOGGER.error("LoL değerleri okunamadı", e);
 		}
+	}
+
+	/** {@code aram} bloğu (ARAM kural paketi; katman dışındaki kurallar yalnız ARAM'da okunur). */
+	public static JsonObject aram() {
+		if (SAMPIYONLAR.isEmpty()) yukle();
+		return aram;
+	}
+
+	/**
+	 * Maç modunun katmanını kurar ({@code null} = klasik: katman yok). Katmandaki her nesne bloğu aynı adlı klasik bloğun
+	 * üstüne derin birleştirilir; yalnız yazılan anahtarlar değişir. Bilinen bloklar: minyonlar, mac, ekonomi, teslim,
+	 * geriCagirma, yapilar, deneyim.
+	 */
+	public static void katmanAyarla(JsonObject k) {
+		if (SAMPIYONLAR.isEmpty()) yukle();
+		katman = k;
+		katmanKur();
+	}
+
+	/** Katman kurulu mu (ARAM maçı)? */
+	public static boolean katmanVar() {
+		return !KATMANLI.isEmpty();
+	}
+
+	private static void katmanKur() {
+		KATMANLI.clear();
+		if (katman == null) return;
+		for (Map.Entry<String, JsonElement> en : katman.entrySet()) {
+			if (!en.getValue().isJsonObject()) continue;
+			JsonObject taban = switch (en.getKey()) {
+				case "minyonlar" -> minyonlar;
+				case "mac" -> mac;
+				case "ekonomi" -> ekonomi;
+				case "teslim" -> teslim;
+				case "geriCagirma" -> geriCagirma;
+				case "yapilar" -> yapilar;
+				case "deneyim" -> deneyim;
+				default -> null;
+			};
+			if (taban == null) {
+				Sampiyonlar.LOGGER.warn("aram.katman: bilinmeyen blok '{}' yok sayıldı", en.getKey());
+				continue;
+			}
+			JsonObject kopya = taban.deepCopy();
+			derinBirlestir(kopya, en.getValue().getAsJsonObject());
+			KATMANLI.put(en.getKey(), kopya);
+		}
+	}
+
+	/** {@code ust}'teki her anahtarı {@code hedef}'e yazar; ikisi de nesneyse iç içe birleştirir (dizi ve sayı yer değiştirir). */
+	static void derinBirlestir(JsonObject hedef, JsonObject ust) {
+		for (Map.Entry<String, JsonElement> en : ust.entrySet()) {
+			JsonElement eski = hedef.get(en.getKey());
+			if (eski != null && eski.isJsonObject() && en.getValue().isJsonObject()) derinBirlestir(eski.getAsJsonObject(), en.getValue().getAsJsonObject());
+			else hedef.add(en.getKey(), en.getValue().deepCopy());
+		}
+	}
+
+	private static JsonObject katmanli(String ad, JsonObject klasik) {
+		JsonObject k = KATMANLI.isEmpty() ? null : KATMANLI.get(ad);
+		return k != null ? k : klasik;
 	}
 
 	public static Sampiyon get(String id) {
@@ -132,7 +203,7 @@ public final class LolVeri {
 	/** {@code deneyim} bloğundan sayı; iç içe değerler noktalı yolla ({@code "minyon.yakin"}). */
 	public static double deneyim(String yol) {
 		if (SAMPIYONLAR.isEmpty()) yukle();
-		JsonObject o = deneyim;
+		JsonObject o = katmanli("deneyim", deneyim);
 		String[] parca = yol.split("\\.");
 		for (int i = 0; i < parca.length - 1; i++) o = o.getAsJsonObject(parca[i]);
 		return o.get(parca[parca.length - 1]).getAsDouble();
@@ -141,19 +212,19 @@ public final class LolVeri {
 	/** {@code deneyim} bloğundaki iki elemanlı dizinin {@code i}. elemanı (ör. sampiyonTek [sv1, sv18]). */
 	public static double deneyimDizi(String ad, int i) {
 		if (SAMPIYONLAR.isEmpty()) yukle();
-		return deneyim.getAsJsonArray(ad).get(i).getAsDouble();
+		return katmanli("deneyim", deneyim).getAsJsonArray(ad).get(i).getAsDouble();
 	}
 
 	/** {@code minyonlar} bloğu (dalga zamanlaması ve minyon türlerinin değerleri). */
 	public static JsonObject minyonlar() {
 		if (SAMPIYONLAR.isEmpty()) yukle();
-		return minyonlar;
+		return katmanli("minyonlar", minyonlar);
 	}
 
 	/** {@code mac} bloğu (asist penceresi, fıskiye, maç sonu bekleme). */
 	public static JsonObject mac() {
 		if (SAMPIYONLAR.isEmpty()) yukle();
-		return mac;
+		return katmanli("mac", mac);
 	}
 
 	/** {@code mac} bloğundan bir sayı. */
@@ -188,7 +259,7 @@ public final class LolVeri {
 	/** {@code ekonomi} bloğu (altın kuralları ve eşyalar). */
 	public static JsonObject ekonomi() {
 		if (SAMPIYONLAR.isEmpty()) yukle();
-		return ekonomi;
+		return katmanli("ekonomi", ekonomi);
 	}
 
 	/** Bir eşyanın tanımı (yoksa null). */
@@ -201,7 +272,7 @@ public final class LolVeri {
 	/** {@code teslim} bloğu (teslim olma ve yeniden başlatma oylaması). */
 	public static JsonObject teslim() {
 		if (SAMPIYONLAR.isEmpty()) yukle();
-		return teslim;
+		return katmanli("teslim", teslim);
 	}
 
 	/** {@code animasyon} bloğu (3B model kliplerinin süreleri; istemcide {@code client/model/anim}). */
@@ -213,7 +284,7 @@ public final class LolVeri {
 	/** {@code geriCagirma} bloğu (B, üsse dönüş). */
 	public static JsonObject geriCagirma() {
 		if (SAMPIYONLAR.isEmpty()) yukle();
-		return geriCagirma;
+		return katmanli("geriCagirma", geriCagirma);
 	}
 
 	/** {@code yapilar} bloğu (kuleler, inhibitör). */
@@ -251,7 +322,7 @@ public final class LolVeri {
 
 	public static JsonObject yapilar() {
 		if (SAMPIYONLAR.isEmpty()) yukle();
-		return yapilar;
+		return katmanli("yapilar", yapilar);
 	}
 
 	/** [[başlangıç sn, değer], ...] tablosundan {@code sn} anındaki değer (son geçilen satır). */
@@ -410,6 +481,24 @@ public final class LolVeri {
 
 		public double mana(int derece) {
 			return d("mana", derece);
+		}
+
+		/** YG oranı anahtarı: "ap" ile başlar ya da "Ap" içerir ({@code apOrani}, {@code kalkanAp}, {@code ilkApOrani}; "yaricap" değil). */
+		private static final java.util.regex.Pattern YG_ANAHTARI = java.util.regex.Pattern.compile("^ap|Ap");
+
+		/**
+		 * Yetenek YG ile ölçekleniyor mu: sıfırdan farklı bir YG oranı anahtarı var mı ({@link #YG_ANAHTARI}; {@code _not} gibi
+		 * altçizgili notlar sayılmaz). Sylas'ın Gasp'ı (tek yuva ödüncü) SG oranlarını yalnız YG'siz ultide YG'ye çevirir.
+		 */
+		public boolean ygOlcekli() {
+			for (var e : j.entrySet()) {
+				String k = e.getKey();
+				if (k.startsWith("_") || !YG_ANAHTARI.matcher(k).find()) continue;
+				JsonElement v = e.getValue();
+				if (v.isJsonPrimitive() && v.getAsJsonPrimitive().isNumber() && v.getAsDouble() != 0) return true;
+				if (v.isJsonArray()) for (JsonElement x : v.getAsJsonArray()) if (x.isJsonPrimitive() && x.getAsDouble() != 0) return true;
+			}
+			return false;
 		}
 
 		public double bekleme(int derece) {

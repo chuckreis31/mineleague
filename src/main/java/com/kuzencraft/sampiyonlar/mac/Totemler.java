@@ -71,8 +71,15 @@ public final class Totemler {
 	// --- Maç başı / sonu ------------------------------------------------------------------------------
 
 	static void macBasi(Istatistik s) {
-		s.esyalar.set(YUVA, GIZLI);
-		s.adetler[YUVA] = (int) v("totemBaslangicSarj");
+		String bas = baslangicTusEsyasi();
+		s.esyalar.set(YUVA, bas);
+		s.adetler[YUVA] = bas.isEmpty() ? 0 : (int) v("totemBaslangicSarj");
+	}
+
+	/** Maç başı tuş eşyası: {@code ekonomi.baslangicTusEsyasi} (ARAM katmanı "": tuş yuvası boş; LoL ARAM'da totem yok), yoksa Gizli Totem. */
+	public static String baslangicTusEsyasi() {
+		var e = LolVeri.ekonomi();
+		return e.has("baslangicTusEsyasi") ? e.get("baslangicTusEsyasi").getAsString() : GIZLI;
 	}
 
 	static void sifirla() {
@@ -203,6 +210,7 @@ public final class Totemler {
 	public static String degistir(ServerPlayer p, String id) {
 		Istatistik s = Mac.istatistik(p);
 		if (s == null || !tusEsyasi(id)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.alinmaz");
+		if (Dukkan.dukkandaYok(LolVeri.esya(id))) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.alinmaz"); // ARAM: json alinmaz
 		if (!Dukkan.dukkanda(p)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.sadece_fiskiye_al");
 		var e = LolVeri.esya(id);
 		PlayerState ps = AbilityManager.durum(p);

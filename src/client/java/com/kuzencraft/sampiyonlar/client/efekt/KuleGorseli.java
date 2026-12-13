@@ -4,17 +4,21 @@ import static com.kuzencraft.sampiyonlar.client.efekt.Ciz.katki;
 import static com.kuzencraft.sampiyonlar.client.efekt.Ciz.renk;
 import static com.kuzencraft.sampiyonlar.client.efekt.Ciz.opak;
 
+import com.kuzencraft.sampiyonlar.champion.Takimlar;
 import com.kuzencraft.sampiyonlar.mac.Kule;
+import com.kuzencraft.sampiyonlar.mac.MacYapisi;
 import com.kuzencraft.sampiyonlar.mac.VadiYapisi;
 import com.kuzencraft.sampiyonlar.stat.LolVeri;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Kule ve inhibitör: tepede büyük can çubuğu (her zaman takım renginde — gri okunmuyordu), inhibitörde süzülen kristal
- * ışığı, düşman kulesine yaklaşınca yerde saldırı menzili çemberi (LoL'deki gibi; içine girince kırmızılaşır).
+ * Maç yapıları ({@link MacYapisi}: kule, inhibitör, nexus): büyük can çubuğu (her zaman takım renginde — gri okunmuyordu;
+ * yapılar LoL'deki gibi sisten etkilenmez), inhibitörde süzülen kristal ışığı (nexusunki {@link NexusGorseli}'nde),
+ * düşman kulesine yaklaşınca yerde saldırı menzili çemberi (LoL'deki gibi; içine girince kırmızılaşır).
  * Çemberin yüksekliği kule başına bir kez, çemberin geçtiği zeminden ölçülür ve sabit kalır.
  */
 public final class KuleGorseli {
@@ -31,11 +35,13 @@ public final class KuleGorseli {
 		String benim = mc.player.getTeam() == null ? null : mc.player.getTeam().getName();
 		double menzil = LolVeri.blok(LolVeri.yapilar().get("menzil").getAsDouble());
 		for (Entity e : level.entitiesForRendering()) {
-			if (!(e instanceof VadiYapisi y) || !y.isAlive()) continue;
-			Vec3 taban = y.getPosition(c.kesir);
+			if (!(e instanceof MacYapisi yapi) || !e.isAlive()) continue;
+			LivingEntity govde = yapi.varlik();
+			Vec3 taban = govde.getPosition(c.kesir);
 			if (taban.distanceToSqr(c.kamera) > CUBUK_MENZILI * CUBUK_MENZILI) continue;
-			int rgb = com.kuzencraft.sampiyonlar.client.TakimRengi.renk(y.mavi(), 0x4E9BFF, 0xFF4E4E);
-			cubuk(c, y, cubukYeri(c, y, taban), rgb);
+			int rgb = com.kuzencraft.sampiyonlar.client.TakimRengi.renk(Takimlar.MAVI.equals(yapi.takim()), 0x4E9BFF, 0xFF4E4E);
+			cubuk(c, govde, cubukYeri(c, govde, taban), rgb);
+			if (!(e instanceof VadiYapisi y)) continue; // nexus: ışığı NexusGorseli'nde, menzil çemberi yok
 			if (!(y instanceof Kule)) {
 				Vec3 m = taban.add(0, y.getBbHeight() * 0.6 + 0.15 * Mth.sin(c.zaman * 0.1F), 0);
 				c.kure(katki("parilti"), m, 2.4F, 0, renk(rgb, 0.5F, true));
@@ -83,7 +89,7 @@ public final class KuleGorseli {
 	 * kuleleri ~12 blok boyunda ve sütunlu; tepeye konan çubuk hem çok yüksekte kalıyor hem de taş taç içinde görünmüyordu
 	 * (kullanıcı, 14 Kasım 2026: "kırmızı bayrakların önüne, göz hizasına"). Diğer yapılar: tepelerinin üstünde.
 	 */
-	private static Vec3 cubukYeri(Ciz c, VadiYapisi y, Vec3 taban) {
+	private static Vec3 cubukYeri(Ciz c, LivingEntity y, Vec3 taban) {
 		if (!(y instanceof Kule)) return taban.add(0, y.getBbHeight() + 0.8, 0);
 		Vec3 yon = new Vec3(c.kamera.x - taban.x, 0, c.kamera.z - taban.z);
 		double uzak = yon.length();
@@ -122,32 +128,47 @@ public final class KuleGorseli {
 		return sonuc;
 	}
 
-	private static void cubuk(Ciz c, VadiYapisi y, Vec3 tepe, int rgb) {
+	/**
+	 * Can çubuğuna bakarak nişan ({@link CubukNisani}; Ar-Ge 27 tur 4): çizilen yapı çubuğunun (arka şerit: en
+	 * {@code uzun + 0,12}, boy 0,34) ekran dikdörtgeni aday olur. Bakış kilidi yok (yalnız şampiyonda); yapı gövdesi büyük
+	 * olduğundan ışın çoğu zaman onu zaten bulur, çubuk uzaktan / yandan bakışı kolaylaştırır.
+	 */
+	private static void nisanAdayi(Ciz c, LivingEntity y, Vec3 tepe, float uzun) {
+		if (KatmanAnahtari.cubukKapali) return;
+		double[] e = GostergeYerlesimi.ekranda(c, tepe);
+		if (e == null) return;
+		double w = (uzun / 2.0 + 0.06) / e[2], h = 0.17 / e[2];
+		CubukNisani.aday(y.getId(), false, e[2], e[0] - w, e[0] + w, e[1] - h, e[1] + h, GostergeYerlesimi.ayar("mcNisanPayi") * 2 * h);
+	}
+
+	private static void cubuk(Ciz c, LivingEntity y, Vec3 tepe, int rgb) {
 		float oran = Math.max(0, Math.min(1, y.getHealth() / Math.max(1, y.getMaxHealth())));
 		Vec3 bakis = tepe.subtract(c.kamera);
-		Vec3 sag = new Vec3(-bakis.z, 0, bakis.x);
-		if (sag.lengthSqr() < 1.0E-6) return;
-		sag = sag.normalize();
-		float uzun = y instanceof Kule ? 3.2F : 2.6F;
+		// Ekrana hizalı (Ar-Ge 27 tur 2): geniş görüş açısında ekran kenarındaki yapı çubuğu eğik durmasın
+		Vec3 sag = CanCubugu.ekranSag(c);
+		float uzun = y instanceof VadiYapisi v && !v.tur().kule() ? 2.6F : 3.2F; // inhibitör kısa; kule ve nexus uzun
 		Vec3 sol = tepe.subtract(sag.scale(uzun / 2)), sagUc = tepe.add(sag.scale(uzun / 2));
+		nisanAdayi(c, y, tepe, uzun);
 		c.serit(opak("beyaz"), sol.subtract(sag.scale(0.06)), sagUc.add(sag.scale(0.06)), 0.34F, renk(0x101014, 1, false), 0, 1, 0);
 		Vec3 one = bakis.normalize().scale(-0.03);
 		// Kaplama (LoL can çubuğundaki 5 parça): kalan kaplamaların dilim sınırlarında çubuk ayrı parçalar hâlinde, aralarında
 		// boşlukla çizilir. Eskiden tek çubuğun üstüne koyu çentik bindiriliyordu; yakından bakınca kenardaki çentikler
 		// perspektifle çubuğun arkasında kalıp kayboluyordu (uzakta 4, yakında 3 parça görünüyordu; kullanıcı, 14 Kasım 2026).
 		int kaplama = y instanceof Kule k0 ? k0.kaplama() : 0;
-		double bosluk = 0.035;
+		double bosluk = 0.035, dolu = 0;
 		for (int i = 0; i < Math.max(1, kaplama); i++) {
 			double bas = kaplama > 1 ? (double) i / 5 : 0, son = kaplama > 1 && i < kaplama - 1 ? (double) (i + 1) / 5 : 1;
 			double a0 = uzun * bas + (bas > 0 ? bosluk : 0), a1 = Math.min(uzun * son - (son < 1 ? bosluk : 0), uzun * oran);
 			if (a1 <= a0) continue;
 			c.serit(opak("beyaz"), sol.add(one).add(sag.scale(a0)), sol.add(one).add(sag.scale(a1)), 0.22F, renk(rgb, 1, false), 0, 1, 0);
+			dolu = a1;
 		}
+		KatmanAnahtari.YAPI_CUBUKLARI.put(y.getId(), (float) (dolu / uzun)); // testler: salt okunur
 		if (!(y instanceof Kule k)) return;
 		// Siper: çubuğun üstünde altın şerit (yük başına çeyrek)
 		int siper = k.siperYuku();
 		if (siper > 0) {
-			Vec3 ust = sol.add(one).add(0, 0.24, 0);
+			Vec3 ust = sol.add(one).add(CanCubugu.ekranUst(c).scale(0.24));
 			c.serit(opak("beyaz"), ust, ust.add(sag.scale(uzun * siper / 4.0)), 0.08F, renk(0xFFD040, 1, false), 0, 1, 0);
 		}
 		// Kristal Büyümesi: çubuğun sağında büyüdükçe irileşen mor kristal (ilk vuran şampiyon gerçek hasar verir)

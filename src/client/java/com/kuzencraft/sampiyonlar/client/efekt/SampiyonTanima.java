@@ -16,7 +16,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -25,15 +24,16 @@ import net.minecraft.world.phys.Vec3;
  * Şampiyonu tanıma (Ar-Ge 8, İ7): 3B modeller gelene kadar kaplamadan başka ayırt edici işaretler. Maçta çubuğun
  * çevresinde ({@link SampiyonGorseli} çağırır):
  * <ul>
- *   <li>Etiket: çubuğun hemen üstünde takım renginde şampiyon lakabı, onun üstünde küçük oyuncu adı
- *       ("lakap · ad" iki satırda; tek satırda yan yana duran oyuncuların etiketleri birbirine giriyordu)</li>
+ *   <li>Etiket: çubuğun hemen üstünde takım renginde şampiyon adı; {@code GorunumAyari.ad} ayarında onun üstünde küçük
+ *       oyuncu adı ya da hiç etiket (Ar-Ge 27; varsayılan yalnız şampiyon adı)</li>
+ *   <li>Rakipte bloğun dört köşesinde açık renk parantez: düşman renkten bağımsız da okunur (renk körü)</li>
  *   <li>Çubuğun solunda seviye kutusu, takım renginde çerçeveli (LoL; Ar-Ge 16 G2'de portrenin yerine; seviye sunucudan,
  *       sisteki rakibinki hiç gelmez)</li>
  *   <li>Çubuğun (ve altındaki kaynak çubuğunun) altında şampiyona özel ince vurgu şeridi; renk portrenin baskın renginden
  *       ({@link #vurguRengi})</li>
  * </ul>
- * Hepsi uzaklıkla büyür ({@link #olcek}): vanilla isim etiketi dünya boyunda olduğu için 18 blokta okunmuyordu; bu yüzden
- * maçta şampiyonun vanilla etiketi kapatılır ({@code AvatarRendererMixin}) ve etiket burada çizilir. Maç dışında vanilla
+ * Hepsi uzaklıkla büyür ({@link #olcek}), ekrandaki boyları ise alt ve üst sınırlıdır ({@link GostergeYerlesimi}; Ar-Ge 27):
+ * vanilla isim etiketi dünya boyunda olduğu için 18 blokta okunmuyordu; bu yüzden maçta şampiyonun vanilla etiketi kapatılır ({@code AvatarRendererMixin}) ve etiket burada çizilir. Maç dışında vanilla
  * etiketi tek satır "lakap · ad" olur ({@link #isimEtiketi}).
  * <p>
  * Görünürlük çubukla aynı: sisteki/duvar arkasındaki/gizlenmiş rakibin çubuğu çizilmediği için seviyesi ve etiketi de
@@ -41,8 +41,8 @@ import net.minecraft.world.phys.Vec3;
  * seviye ve şerit F1'de oyun bilgisi olarak kalır (LoL'de de arayüz gizlenince can çubukları durur).
  */
 public final class SampiyonTanima {
-	/** Etikette lakabın rengi (dost / rakip, eski isim renkleri), oyuncu adı, yazı zemini. */
-	public static final int ETIKET_DOST = 0x6AB0FF, ETIKET_RAKIP = 0xFF6A6A, AD = 0xD8D8E0, ZEMIN = 0xB0000000;
+	/** Etikette oyuncu adının rengi ve yazı zemini (lakap takım renginde: {@link #etiketRengi}). */
+	public static final int AD = 0xD8D8E0, ZEMIN = 0xB0000000;
 	/** Maç dışında (seçim, deneme dünyası) lakabın rengi ve ayraç. */
 	public static final int ETIKET_MAC_DISI = 0xFFD27A, AYRAC = 0x8A8A96;
 	/** Portresinde doygun renk olmayan şampiyonun vurgusu. */
@@ -50,7 +50,7 @@ public final class SampiyonTanima {
 	/** Bu uzaklığa (blok) kadar dünya boyunda; ötesinde uzaklığın karekökü kadar büyür. */
 	public static final double SABIT_BOY = 9;
 
-	/** Son karede çizilen etiketler ("lakap · ad"; testler okur). */
+	/** Son karede etiketi çizilen şampiyonlar ("lakap · ad" kimliği; görünen satırlar {@code GorunumAyari.ad}'a göre; testler okur). */
 	public static final List<String> CIZILEN = new ArrayList<>();
 
 	private static final Map<String, Integer> RENKLER = new HashMap<>();
@@ -147,72 +147,149 @@ public final class SampiyonTanima {
 		return java.awt.Color.HSBtoRGB(hsb[0], s, 0.95F) & 0xFFFFFF;
 	}
 
-	// --- Çubuğun çevresi: portre, vurgu şeridi, etiket -------------------------------------------------------------
+	// --- Çubuğun çevresi: seviye kutusu, vurgu şeridi, rakip köşeleri, etiket ---------------------------------------------
 
 	/** Seviye kutusunun çerçevesi ve vurgu şeridi kalınlığı (blok, büyütmesiz). */
 	static final double CERCEVE = 0.03, SERIT = 0.045;
 	/** Lakap ve oyuncu adı yazısının boyu (1 = vanilla isim etiketi). */
 	static final float LAKAP = 0.7F, AD_BOYU = 0.55F;
-	/** Seviye yazısının rengi. */
-	public static final int SEVIYE = 0xFFFFFF;
+	/** Seviye yazısının rengi; rakip bloğunun köşe parantezleri (renkten bağımsız ayırt edici biçim, renk körü dahil). */
+	public static final int SEVIYE = 0xFFFFFF, RAKIP_KOSE = 0xF2F2F2;
 
 	/** Son karede çizilen seviye kutuları ("lakap=seviye"; testler okur). */
 	public static final List<String> SEVIYELER = new ArrayList<>();
+	/** Son karede çizilen rakip köşe parantezleri (lakap; testler okur). */
+	public static final List<String> RAKIP_KOSELERI = new ArrayList<>();
 
 	/** Karenin başında (SampiyonGorseli): çizilen etiket listesini boşalt. */
 	static void kareBasi() {
 		CIZILEN.clear();
 		SEVIYELER.clear();
-		ETIKETLER.clear();
+		RAKIP_KOSELERI.clear();
+	}
+
+	/** Seviye kutusu dahil bloğun çubuk ortasından sola uzanımı (blok). */
+	static double solUzanim(float uzun, float kalin, int seviye, boolean kaynak) {
+		double kenar = kalin * 0.3, disX = uzun / 2.0 + kenar;
+		return seviye > 0 ? disX + kalin / 2.0 + kenar + CanCubugu.altKenar(kalin, kaynak) : disX;
+	}
+
+	/** Rakip köşe parantezinin kalınlığı (blok): bloğun dört yanına bu kadar taşar. */
+	static double koseKalinligi(float kalin, float o) {
+		return Math.max(CERCEVE * o, kalin * 0.22);
+	}
+
+	/** Çubuğun üstünde etiket çizilir mi (ad ayarı, F1, görünmezlik)? */
+	static boolean etiketVar(Player p) {
+		Minecraft mc = Minecraft.getInstance();
+		if (com.kuzencraft.sampiyonlar.client.GorunumAyari.get().ad == com.kuzencraft.sampiyonlar.client.GorunumAyari.Ad.YOK) return false;
+		return !mc.gui.hud.isHidden() && !(mc.player != null && p.isInvisibleTo(mc.player)) && sampiyon(p) != null;
+	}
+
+	/** Oyuncu adı satırı da var mı ({@code GorunumAyari.ad = SAMPIYON_VE_OYUNCU})? */
+	private static boolean oyuncuSatiri() {
+		return com.kuzencraft.sampiyonlar.client.GorunumAyari.get().ad == com.kuzencraft.sampiyonlar.client.GorunumAyari.Ad.SAMPIYON_VE_OYUNCU;
+	}
+
+	/** Ad kutusuyla çubuk arası boşluk (font pikseli): yazının arka plan kutusu 1 piksel aşağı taşar, çubuğa yapışmasın. */
+	static final double AD_BOSLUGU = 2.5;
+
+	/**
+	 * Etiketin ölçüsü (blok): {yarı genişlik, yükseklik}, çubuğun üst kenarından boşluk dahil; etiket yoksa {0, 0}.
+	 * @param k lakap yazısının ölçeği
+	 */
+	static double[] etiketOlcu(Player p, float k, float o) {
+		if (!etiketVar(p)) return new double[] {0, 0};
+		Font font = Minecraft.getInstance().font;
+		String id = sampiyon(p);
+		double yari = font.width(Ceviri.sampiyonAdi(id).getVisualOrderText()) * k / 2 + k;
+		double boy = 0.03 * o + (10 + AD_BOSLUGU) * k;
+		if (oyuncuSatiri()) {
+			float kAd = k * AD_BOYU / LAKAP;
+			yari = Math.max(yari, font.width(p.getScoreboardName()) * kAd / 2 + kAd);
+			boy += 10 * kAd;
+		}
+		return new double[] {yari, boy};
+	}
+
+	/** Etiket yazısının rengi: takım rengi ({@code TakimRengi}; renk körü paleti dahil), yazı için açılmış. */
+	static int etiketRengi(boolean dost) {
+		int r = com.kuzencraft.sampiyonlar.client.TakimRengi.iliskiRengi(dost);
+		int kr = (r >> 16 & 0xFF), kg = (r >> 8 & 0xFF), kb = (r & 0xFF);
+		return 0xFF000000 | (kr + (255 - kr) * 3 / 10) << 16 | (kg + (255 - kg) * 3 / 10) << 8 | (kb + (255 - kb) * 3 / 10);
 	}
 
 	/**
 	 * Çubuğun ({@link CanCubugu#ciz} ile aynı {@code tepe}, {@code uzun}, {@code kalin}) soluna seviye kutusu (LoL; eskiden
-	 * portre: Ar-Ge 16 G2), altına vurgu şeridi, üstüne etiket. Kutu can ve kaynak çubuğunu birlikte boydan boya kaplar, kare.
-	 * Parçalar çubuğun çerçevesine bitişik döşenir, hiçbiri üst üste binmez ({@link Ciz#ustte} sırası önemsiz kalsın).
-	 * @param o büyütme ({@link #olcek}) @param takim kutu çerçevesinin rengi @param dost etiket rengi için
+	 * portre: Ar-Ge 16 G2), altına vurgu şeridi, rakipse dört köşesine açık renk parantez, üstüne etiket (şampiyon adı; ayarda
+	 * oyuncu adı da). Kutu can ve kaynak çubuğunu birlikte boydan boya kaplar, kare. Parçalar çubuğun çerçevesine bitişik
+	 * döşenir, hiçbiri üst üste binmez ({@link Ciz#ustte} sırası önemsiz kalsın). Bütün blok {@code SampiyonGorseli}'nin
+	 * yerleşimiyle birlikte kayar (Ar-Ge 27: eskiden etiketler ayrı yerleşiyordu, çubuklar hiç).
+	 * @param o büyütme @param takim kutu çerçevesinin rengi @param dost etiket rengi / rakip köşeleri için
 	 * @param seviye sunucudan gelen seviye (0 = bilinmiyor: kutu yok) @param kaynak altında kaynak çubuğu var mı
+	 * @param k lakap yazısının ölçeği (ekran boyu sınırlı)
 	 */
-	static void ciz(Ciz c, Player p, Vec3 tepe, float uzun, float kalin, float o, int takim, boolean dost, int seviye, boolean kaynak) {
+	static void ciz(Ciz c, Player p, Vec3 tepe, float uzun, float kalin, float o, int takim, boolean dost, int seviye, boolean kaynak, float k) {
 		String id = sampiyon(p);
 		if (id == null) return;
-		Vec3 bakis = tepe.subtract(c.kamera);
-		Vec3 sag = new Vec3(-bakis.z, 0, bakis.x);
-		if (sag.lengthSqr() < 1.0E-6) return;
-		sag = sag.normalize();
-		Vec3 ust = sag.cross(bakis).normalize();
-		if (ust.y < 0) ust = ust.scale(-1);
+		// Ekrana hizalı (Ar-Ge 27 tur 2): çubuk yazıyla aynı eksende, yukarıdan/aşağıdan bakınca çapraz dönmez
+		Vec3 sag = CanCubugu.ekranSag(c), ust = CanCubugu.ekranUst(c);
 		// Çubuğun dış çerçevesi (CanCubugu ile aynı ölçü): yatayda ±(uzun/2 + kenar), dikeyde üstte kalin/2 + kenar, altta
 		// kaynak çubuğu varsa onun alt çerçevesine dek
 		double kenar = kalin * 0.3, disX = uzun / 2.0 + kenar, disUst = kalin / 2.0 + kenar, disAlt = CanCubugu.altKenar(kalin, kaynak);
 		double kutu = disUst + disAlt, cr = CERCEVE * o;
+		float a = CanCubugu.alfa;
 		var duz = Ciz.ustte("beyaz");
 		double sol = -disX;
 		if (seviye > 0) {
 			// Seviye kutusu: çubuğun solunda, can + kaynak boyunda kare; takım renginde çerçeve, koyu iç, beyaz sayı
-			int cerceve = renk(takim, 1, false);
+			int cerceve = renk(takim, a, false);
 			double x1 = -disX, x0 = x1 - kutu, y0 = -disAlt, y1 = disUst;
 			c.dortgen(duz, tepe, sag, ust, x0, x1, y1 - cr, y1, cerceve);
 			c.dortgen(duz, tepe, sag, ust, x0, x1, y0, y0 + cr, cerceve);
 			c.dortgen(duz, tepe, sag, ust, x0, x0 + cr, y0 + cr, y1 - cr, cerceve);
 			c.dortgen(duz, tepe, sag, ust, x1 - cr, x1, y0 + cr, y1 - cr, cerceve);
-			c.dortgen(duz, tepe, sag, ust, x0 + cr, x1 - cr, y0 + cr, y1 - cr, renk(CanCubugu.ZEMIN, 1, false));
+			c.dortgen(duz, tepe, sag, ust, x0 + cr, x1 - cr, y0 + cr, y1 - cr, renk(CanCubugu.ZEMIN, a, false));
 			seviyeYazisi(c, tepe.add(sag.scale((x0 + x1) / 2)).add(ust.scale((y0 + y1) / 2)), String.valueOf(seviye), kutu - 2 * cr);
 			sol = x0;
 			SEVIYELER.add(Ceviri.sampiyonAdi(id).getString() + "=" + seviye);
 		}
 		// Vurgu şeridi: en alttaki çerçevenin hemen altında, boydan boya (kutunun altından çubuğun sağ ucuna)
-		c.dortgen(duz, tepe, sag, ust, sol, disX, -disAlt - SERIT * o, -disAlt, renk(vurguRengi(id), 1, false));
+		double serit = SERIT * o;
+		c.dortgen(duz, tepe, sag, ust, sol, disX, -disAlt - serit, -disAlt, renk(vurguRengi(id), a, false));
+		// Rakip: bloğun dört köşesinde dışa taşan açık parantez (renge bakmadan "düşman" okunur)
+		if (!dost) {
+			koseler(c, duz, tepe, sag, ust, sol, disX, -disAlt - serit, disUst, koseKalinligi(kalin, o), kalin * 1.0, renk(RAKIP_KOSE, 0.95F * a, false));
+			RAKIP_KOSELERI.add(Ceviri.sampiyonAdi(id).getString());
+		}
 
-		// Etiket: lakap çubuğun üst kenarının hemen üstünde, oyuncu adı onun üstünde. Karenin sonunda hepsi birlikte
-		// yerleştirilir (etiketleriCiz): üst üste binenler yukarı kaydırılır.
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.gui.hud.isHidden() || mc.player != null && p.isInvisibleTo(mc.player)) return;
-		float k = 0.025F * o;
-		ETIKETLER.add(new Etiket(tepe.add(ust.scale(disUst + 0.03 * o)), Ceviri.sampiyonAdi(id).getVisualOrderText(),
-				Component.literal(p.getScoreboardName()).getVisualOrderText(), (dost ? ETIKET_DOST : ETIKET_RAKIP) | 0xFF000000,
-				k * LAKAP, k * AD_BOYU, tepe.distanceToSqr(c.kamera), tepe, -sol, disX, -disAlt - SERIT * o, disUst));
+		// Etiket: lakap çubuğun üst kenarının hemen üstünde (rakipte parantezin de üstünde), ayarda oyuncu adı onun üstünde
+		if (!etiketVar(p)) return;
+		KatmanAnahtari.etiket++; // testler: salt okunur sayaç
+		double taban = disUst + 0.03 * o + AD_BOSLUGU * k + (dost ? 0 : koseKalinligi(kalin, o));
+		int zemin = Math.round(0xB0 * a) << 24, harf = etiketRengi(dost) & 0xFFFFFF | Math.round(255 * a) << 24;
+		Vec3 alt = tepe.add(ust.scale(taban));
+		GostergeYerlesimi.yazi(c, alt, Ceviri.sampiyonAdi(id).getVisualOrderText(), harf, k, zemin, false);
+		if (oyuncuSatiri()) {
+			float kAd = k * AD_BOYU / LAKAP;
+			GostergeYerlesimi.yazi(c, alt.add(ust.scale(10 * k)), Component.literal(p.getScoreboardName()).getVisualOrderText(),
+					AD & 0xFFFFFF | Math.round(255 * a) << 24, kAd, zemin, false);
+		}
 		CIZILEN.add(Ceviri.sampiyonAdi(id).getString() + " · " + p.getScoreboardName());
+	}
+
+	/** Dikdörtgenin [x0, x1] × [y0, y1] dışında dört köşe parantezi (her biri iki dörtgen, üst üste binmez). */
+	private static void koseler(Ciz c, net.minecraft.client.renderer.rendertype.RenderType rt, Vec3 m, Vec3 sag, Vec3 ust, double x0, double x1,
+			double y0, double y1, double t, double l, int argb) {
+		// Sol üst, sağ üst, sol alt, sağ alt: yatay parça köşeyi de kapsar, dikey parça bitişik
+		c.dortgen(rt, m, sag, ust, x0 - t, x0 - t + l, y1, y1 + t, argb);
+		c.dortgen(rt, m, sag, ust, x0 - t, x0, y1 - l + t, y1, argb);
+		c.dortgen(rt, m, sag, ust, x1 + t - l, x1 + t, y1, y1 + t, argb);
+		c.dortgen(rt, m, sag, ust, x1, x1 + t, y1 - l + t, y1, argb);
+		c.dortgen(rt, m, sag, ust, x0 - t, x0 - t + l, y0 - t, y0, argb);
+		c.dortgen(rt, m, sag, ust, x0 - t, x0, y0, y0 + l - t, argb);
+		c.dortgen(rt, m, sag, ust, x1 + t - l, x1 + t, y0 - t, y0, argb);
+		c.dortgen(rt, m, sag, ust, x1, x1 + t, y0, y0 + l - t, argb);
 	}
 
 	/** Seviye sayısı: {@code orta}da (dünya), kameraya dönük, her şeyin önünde; {@code boy} kutunun iç kenarı (blok). */
@@ -226,88 +303,6 @@ public final class SampiyonTanima {
 		c.poz.scale(k, -k, k);
 		c.toplayici.submitText(c.poz, -(font.width(metin) - 1) / 2F, -3.5F, Component.literal(metin).getVisualOrderText(), false,
 				Font.DisplayMode.SEE_THROUGH, LightCoordsUtil.FULL_BRIGHT, SEVIYE | 0xFF000000, 0, 0);
-		c.poz.popPose();
-	}
-
-	/**
-	 * Bir karede çizilecek etiket: {@code alt} lakabın alt kenarının ortası (dünya), k'ler yazı ölçekleri; {@code cubuk}
-	 * çubuğun ortası, {@code sol/sag/alt/ust} çubuk + seviye kutusu + şeridin ortaya göre uzanımı (blok).
-	 */
-	private record Etiket(Vec3 alt, FormattedCharSequence lakap, FormattedCharSequence ad, int renk, float kLakap, float kAd, double uzak2,
-			Vec3 cubuk, double cSol, double cSag, double cAlt, double cUst) {}
-
-	private static final List<Etiket> ETIKETLER = new ArrayList<>();
-
-	/**
-	 * Karenin etiketlerini çizer. Yakından uzağa yerleştirir: ekranda daha yakın bir etiketle çakışan etiket, çakışmayana
-	 * dek kameranın yukarısına kaydırılır (10 kişilik kümede yazılar birbirine giriyordu). Uzaktan yakına çizilir, zemin
-	 * koyu olduğundan yakındaki etiket öndekini örter.
-	 */
-	static void etiketleriCiz(Ciz c) {
-		if (ETIKETLER.isEmpty()) return;
-		Font font = Minecraft.getInstance().font;
-		org.joml.Vector3f i = c.kameraYon.transform(new org.joml.Vector3f(0, 0, -1));
-		org.joml.Vector3f y = c.kameraYon.transform(new org.joml.Vector3f(0, 1, 0));
-		org.joml.Vector3f x = c.kameraYon.transform(new org.joml.Vector3f(1, 0, 0));
-		Vec3 ileri = new Vec3(i.x, i.y, i.z), yukari = new Vec3(y.x, y.y, y.z), sag = new Vec3(x.x, x.y, x.z);
-		ETIKETLER.sort(java.util.Comparator.comparingDouble(Etiket::uzak2));
-		// Ekran düzleminde (derinliğe bölünmüş) dikdörtgenler: {sol, sağ, alt, üst, uzaklık²}. Engeller: yerleşen etiketler
-		// ve daha yakındaki şampiyonların çubukları (arka sıranın etiketi öndekinin çubuğunu örtmesin)
-		List<double[]> cubuklar = new ArrayList<>();
-		for (Etiket e : ETIKETLER) {
-			Vec3 rel = e.cubuk.subtract(c.kamera);
-			double z = rel.dot(ileri);
-			if (z < 0.1) continue;
-			double sx = rel.dot(sag) / z, sy = rel.dot(yukari) / z;
-			cubuklar.add(new double[] {sx - e.cSol / z, sx + e.cSag / z, sy + e.cAlt / z, sy + e.cUst / z, e.uzak2});
-		}
-		List<double[]> yerlesen = new ArrayList<>();
-		List<Vec3> altlar = new ArrayList<>();
-		for (Etiket e : ETIKETLER) {
-			Vec3 rel = e.alt.subtract(c.kamera);
-			double z = rel.dot(ileri);
-			if (z < 0.1) {
-				altlar.add(e.alt);
-				yerlesen.add(new double[] {0, 0, 0, 0});
-				continue;
-			}
-			double yari = Math.max(font.width(e.lakap) * e.kLakap, font.width(e.ad) * e.kAd) / 2 + e.kLakap;
-			double boy = 10 * e.kLakap + 10 * e.kAd + e.kLakap;
-			double sx = rel.dot(sag) / z, sy = rel.dot(yukari) / z, w = yari / z, h = boy / z;
-			double kay = 0;
-			// En çok birkaç kat: iç içe kümede etiketler ekranın tepesine dek yığılmasın
-			for (int tur = 0; tur < 6; tur++) {
-				double ust = Double.NEGATIVE_INFINITY;
-				for (double[] r : yerlesen) {
-					if (sx - w < r[1] && sx + w > r[0] && sy + kay < r[3] && sy + kay + h > r[2]) ust = Math.max(ust, r[3]);
-				}
-				for (double[] r : cubuklar) {
-					if (r[4] < e.uzak2 - 1.0E-6 && sx - w < r[1] && sx + w > r[0] && sy + kay < r[3] && sy + kay + h > r[2]) ust = Math.max(ust, r[3]);
-				}
-				if (ust == Double.NEGATIVE_INFINITY) break;
-				kay = ust - sy + e.kLakap / z;
-			}
-			yerlesen.add(new double[] {sx - w, sx + w, sy + kay, sy + kay + h});
-			altlar.add(e.alt.add(yukari.scale(kay * z)));
-		}
-		for (int n = ETIKETLER.size() - 1; n >= 0; n--) {
-			Etiket e = ETIKETLER.get(n);
-			Vec3 alt = altlar.get(n);
-			yazi(c, alt, e.lakap, e.renk, e.kLakap);
-			yazi(c, alt.add(yukari.scale(10 * e.kLakap)), e.ad, AD | 0xFF000000, e.kAd);
-		}
-		ETIKETLER.clear();
-	}
-
-	/** Kameraya dönük, zeminli, her şeyin önünde yazı; {@code alt} yazının alt kenarının ortası. */
-	private static void yazi(Ciz c, Vec3 alt, FormattedCharSequence metin, int argb, float k) {
-		Font font = Minecraft.getInstance().font;
-		c.poz.pushPose();
-		c.poz.translate((float) (alt.x - c.kamera.x), (float) (alt.y - c.kamera.y), (float) (alt.z - c.kamera.z));
-		c.poz.rotate(c.kameraYon);
-		c.poz.scale(k, -k, k);
-		c.toplayici.submitText(c.poz, -font.width(metin) / 2F, -8, metin, false, Font.DisplayMode.SEE_THROUGH,
-				LightCoordsUtil.FULL_BRIGHT, argb, ZEMIN, 0);
 		c.poz.popPose();
 	}
 }

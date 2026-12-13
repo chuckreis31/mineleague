@@ -2,6 +2,7 @@ package com.kuzencraft.sampiyonlar.mac.yerlesim;
 
 import com.kuzencraft.sampiyonlar.KomutDili;
 import com.kuzencraft.sampiyonlar.champion.Hareket;
+import com.kuzencraft.sampiyonlar.mac.HaritaTanimi;
 import com.kuzencraft.sampiyonlar.mac.Izleyiciler;
 import com.kuzencraft.sampiyonlar.mac.Lobi;
 import com.kuzencraft.sampiyonlar.mac.Mac;
@@ -147,14 +148,15 @@ public final class VadiGirisi {
 
 	/** Oyuncuya gidecek giriş mesajı (testler tıklanır komutu buradan okur). */
 	public static Component mesaj(ServerPlayer p, Tur tur) {
+		HaritaTanimi h = HaritaTanimi.alandaki(p.level().getServer()); // metinde alanın haritasının adı (ARAM: kendi adı)
 		return switch (tur) {
-			case KATIL -> Component.translatable("sampiyonlar.vadigiris.lobi_acik",
+			case KATIL -> Component.translatable(h.metin("sampiyonlar.vadigiris.lobi_acik"),
 					dugme(p, "vadi katil", "sampiyonlar.vadigiris.katil_dugme", "sampiyonlar.vadigiris.katil_ipucu")).withStyle(ChatFormatting.GOLD);
-			case BASLAT -> Component.translatable("sampiyonlar.vadigiris.mac_yok_op",
+			case BASLAT -> Component.translatable(h.metin("sampiyonlar.vadigiris.mac_yok_op"),
 					dugme(p, "vadi baslat", "sampiyonlar.vadigiris.baslat_dugme", "sampiyonlar.vadigiris.baslat_ipucu")).withStyle(ChatFormatting.GOLD);
-			case BASLAT_ISTEGI -> Component.translatable(opVar(p) ? "sampiyonlar.vadigiris.istek_iletildi" : "sampiyonlar.vadigiris.yonetici_yok")
+			case BASLAT_ISTEGI -> Component.translatable(h.metin(opVar(p) ? "sampiyonlar.vadigiris.istek_iletildi" : "sampiyonlar.vadigiris.yonetici_yok"))
 					.withStyle(ChatFormatting.GOLD);
-			case IZLE -> Component.translatable("sampiyonlar.vadigiris.mac_suruyor",
+			case IZLE -> Component.translatable(h.metin("sampiyonlar.vadigiris.mac_suruyor"),
 					dugme(p, "vadi izle", "sampiyonlar.izleyici.izle_dugme", "sampiyonlar.izleyici.izle_ipucu")).withStyle(ChatFormatting.GOLD);
 		};
 	}
@@ -182,7 +184,7 @@ public final class VadiGirisi {
 	/** Op olmayanın maç isteği: çevrimiçi op'lara tıklanır "Maç başlat" satırı (lobiyi açar, Lobi kuralları). */
 	private static void oplaraBildir(MinecraftServer sv, ServerPlayer p) {
 		for (ServerPlayer o : oplar(sv, p)) {
-			o.sendSystemMessage(Component.translatable("sampiyonlar.vadigiris.istek_geldi", p.getScoreboardName(),
+			o.sendSystemMessage(Component.translatable(HaritaTanimi.alandaki(sv).metin("sampiyonlar.vadigiris.istek_geldi"), p.getScoreboardName(),
 					dugme(o, "vadi baslat", "sampiyonlar.vadigiris.baslat_dugme", "sampiyonlar.vadigiris.baslat_ipucu")).withStyle(ChatFormatting.YELLOW));
 		}
 	}

@@ -377,6 +377,13 @@
           "tutusturma"
         ]
       }
+    },
+    "_aram": "ARAM maçında (Ar-Ge 26 §6) önce aram[rol], yoksa aram[hepsi]; çift bu modda seçilemiyorsa yukarıdaki kural. ARAM'da yaygın çift Sıçrama + Tuttur (Kar Topu); Işınlanma ve Çarpma ARAM'da seçilemez.",
+    "aram": {
+      "hepsi": [
+        "sicrama",
+        "kar_topu"
+      ]
     }
   },
   "buyuler": {
@@ -418,6 +425,21 @@
     "fazla": 700,
     "rakipMesafe": 16,
     "enAz": 900
+  },
+  "aram": {
+    "mcPaketCan": 0.55,
+    "mcPaketMesafe": 40,
+    "mcPaketIleri": 8,
+    "mcPaketKulePayi": 1,
+    "mcPaketYolPayi": 4,
+    "mcKarTopuMenzilPayi": 0.9,
+    "mcKarTopuAtilmaCan": 0.5,
+    "mcKarTopuSayiYaricap": 12,
+    "mcKarTopuSayiFarki": 0,
+    "alinmazTurler": [
+      "orman",
+      "totem"
+    ]
   },
   "bosMac": {
     "dakika": 3

@@ -1,0 +1,20 @@
+{
+	"sampiyonlar.aram.dukkan_kapali": "ARAM: the shop closes once you leave the base or enter combat, and only reopens when you die.",
+	"sampiyonlar.aram.geri_cagirma_yok": "There is no Recall in ARAM.",
+	"sampiyonlar.aram.kar_topu_isabet": "Mark hit: recast to dash.",
+	"sampiyonlar.aram.secim.basladi": "ARAM champion select started: pick one of your cards (%s s). The ones you don't pick go to your team's bench.",
+	"sampiyonlar.aram.secim.baslik": "ARAM: pick one of your cards",
+	"sampiyonlar.aram.secim.baslik_son": "Finalization: you can swap from the bench",
+	"sampiyonlar.aram.secim.bekle": "Wait %s s before swapping again.",
+	"sampiyonlar.aram.secim.bekleme": "Swap cooldown: %s s",
+	"sampiyonlar.aram.secim.bekliyor": "WAIT",
+	"sampiyonlar.aram.secim.birakilmaz": "You can't release your champion in ARAM; pick one of your cards or one from the bench.",
+	"sampiyonlar.aram.secim.kartin": "YOUR CARD",
+	"sampiyonlar.aram.secim.kartin_degil": "%s is not one of your cards.",
+	"sampiyonlar.aram.secim.kilitli": "%s is a teammate's card; it unlocks during finalization.",
+	"sampiyonlar.aram.secim.kilitli_kart": "LOCKED",
+	"sampiyonlar.aram.secim.kulube": "Bench",
+	"sampiyonlar.aram.secim.kulubede_yok": "%s is not on your team's bench.",
+	"sampiyonlar.aram.secim.sonlandirma": "Finalization (%s s): after %s s every champion on the bench unlocks for your team.",
+	"sampiyonlar.aram.secim.zaten": "You already have this champion."
+}

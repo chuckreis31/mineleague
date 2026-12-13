@@ -1,34 +1,44 @@
 {
   "kimlik": "aram",
+  "mod": "aram",
   "paket": "aram.bin",
   "maske": "maske_aram.bin",
-  "duzen": "aram",
   "olcek": "sr",
   "yapiBloklari": false,
   "arac": {
     "kaynakKlasor": "haritalar/aram",
     "paketAlani": [
-      1124,
-      -156,
-      1435,
-      155
+      1234,
+      -173,
+      1326,
+      172
     ],
-    "paketPayi": 1,
+    "paketPayi": 0,
     "maskeKurali": "dolu",
-    "duzenDosyasi": "icerik/lol/veri/harita/duzen_aram.json"
+    "maskeBandi": [
+      79,
+      108
+    ],
+    "olcekleyici": "araclar/harita_olcekle.py"
+  },
+  "kaynak": {
+    "ad": "League of Legend's Howling Abyss (ChaosCrafter)",
+    "adres": "https://www.planetminecraft.com/project/league-of-legend-s-howling-abyss-map-by-chaoscrafter/"
   },
   "cerceve": {
     "min": [
-      1124,
-      0,
-      -156
+      1234,
+      75,
+      -173
     ],
     "max": [
-      1435,
-      31,
-      155
+      1326,
+      108,
+      172
     ],
-    "zemin": 10
+    "zemin": 80,
+    "kopru": true,
+    "ayak": 32
   },
   "minimap": {
     "sinir": [
@@ -38,18 +48,19 @@
       156.0
     ],
     "doku": "textures/gui/minimap_aram.png",
-    "donusum": "z_x"
+    "donusum": "z_x",
+    "dipY": 78
   },
   "usler": {
     "mavi": {
       "x": 1280.5,
-      "y": 13.0,
+      "y": 81.0,
       "z": -135.5,
       "yaw": 0.0
     },
     "kirmizi": {
       "x": 1280.5,
-      "y": 13.0,
+      "y": 81.0,
       "z": 135.5,
       "yaw": 180.0
     }
@@ -57,13 +68,13 @@
   "nexuslar": {
     "mavi": {
       "x": 1280.5,
-      "y": 13.0,
+      "y": 81.0,
       "z": -112.5,
       "yaw": 0.0
     },
     "kirmizi": {
       "x": 1280.5,
-      "y": 13.0,
+      "y": 81.0,
       "z": 112.5,
       "yaw": 0.0
     }
@@ -75,75 +86,79 @@
         -112.5
       ],
       [
-        1280.0,
+        1280.5,
         -98.5
       ],
       [
-        1280.0,
+        1280.5,
         -86.5
       ],
       [
-        1280.0,
+        1280.5,
         -74.5
       ],
       [
-        1280.0,
-        -62.5
+        1280.5,
+        -66.5
       ],
       [
-        1280.0,
-        -50.5
+        1280.5,
+        -56.5
       ],
       [
-        1280.0,
-        -38.5
+        1280.5,
+        -44.5
       ],
       [
-        1280.0,
-        -26.5
+        1280.5,
+        -36.5
       ],
       [
-        1280.0,
-        -14.5
+        1280.5,
+        -24.5
       ],
       [
-        1280.0,
-        -2.5
+        1280.5,
+        -12.5
       ],
       [
-        1280.0,
-        9.5
+        1280.5,
+        0.0
       ],
       [
-        1280.0,
-        21.5
+        1280.5,
+        12.5
       ],
       [
-        1280.0,
-        33.5
+        1280.5,
+        24.5
       ],
       [
-        1280.0,
-        45.5
+        1280.5,
+        36.5
       ],
       [
-        1280.0,
-        57.5
+        1280.5,
+        44.5
       ],
       [
-        1280.0,
-        69.5
+        1280.5,
+        56.5
       ],
       [
-        1280.0,
-        81.5
+        1280.5,
+        66.5
       ],
       [
-        1280.0,
-        93.5
+        1280.5,
+        74.5
       ],
       [
-        1280.0,
+        1280.5,
+        86.5
+      ],
+      [
+        1280.5,
         98.5
       ],
       [
@@ -158,35 +173,47 @@
       "koridor": "orta",
       "tur": "inhibitor",
       "x": 1280.5,
-      "z": -81.5
+      "z": -79.5
     },
     {
       "takim": "kirmizi",
       "koridor": "orta",
       "tur": "inhibitor",
       "x": 1280.5,
-      "z": 81.5
+      "z": 79.5
     },
     {
       "takim": "mavi",
       "koridor": "orta",
       "tur": "inhibKule",
       "x": 1280.5,
-      "z": -64.5
+      "z": -62.5,
+      "serit": [
+        90.0,
+        -14.3,
+        14.3
+      ],
+      "menzilBlok": 17.4
     },
     {
       "takim": "kirmizi",
       "koridor": "orta",
       "tur": "inhibKule",
       "x": 1280.5,
-      "z": 64.5
+      "z": 62.5,
+      "serit": [
+        -90.0,
+        -14.3,
+        14.3
+      ],
+      "menzilBlok": 17.4
     },
     {
       "takim": "mavi",
       "koridor": "orta",
       "tur": "dis",
       "x": 1280.5,
-      "z": -36.5,
+      "z": -30.5,
       "serit": [
         90.0,
         -15.4,
@@ -199,7 +226,7 @@
       "koridor": "orta",
       "tur": "dis",
       "x": 1280.5,
-      "z": 36.5,
+      "z": 30.5,
       "serit": [
         -90.0,
         -16.4,
@@ -211,39 +238,39 @@
       "takim": "mavi",
       "tur": "nexusKule",
       "x": 1273.5,
-      "z": -102.5
+      "z": -100.5
     },
     {
       "takim": "kirmizi",
       "tur": "nexusKule",
       "x": 1273.5,
-      "z": 102.5
+      "z": 100.5
     },
     {
       "takim": "mavi",
       "tur": "nexusKule",
-      "x": 1285.5,
-      "z": -102.5
+      "x": 1287.5,
+      "z": -100.5
     },
     {
       "takim": "kirmizi",
       "tur": "nexusKule",
-      "x": 1285.5,
-      "z": 102.5
+      "x": 1287.5,
+      "z": 100.5
     }
   ],
   "nexusBariyerleri": [
     {
       "x": 1280.5,
       "z": -112.5,
-      "zemin": 13,
-      "tepe": 16
+      "zemin": 81,
+      "tepe": 84
     },
     {
       "x": 1280.5,
       "z": 112.5,
-      "zemin": 13,
-      "tepe": 16
+      "zemin": 81,
+      "tepe": 84
     }
   ],
   "yuvalar": [
@@ -291,28 +318,28 @@
       "tur": "usKapisiCikis",
       "takim": "mavi",
       "x": 1279.8,
-      "z": -60.5,
+      "z": -58.8,
       "no": 0
     },
     {
       "tur": "usKapisiCikis",
       "takim": "kirmizi",
       "x": 1279.8,
-      "z": 60.5,
+      "z": 58.8,
       "no": 0
     },
     {
       "tur": "usKapisiCikis",
       "takim": "mavi",
       "x": 1279.9,
-      "z": -32.5,
+      "z": -26.6,
       "no": 1
     },
     {
       "tur": "usKapisiCikis",
       "takim": "kirmizi",
       "x": 1279.9,
-      "z": 32.5,
+      "z": 26.6,
       "no": 1
     },
     {

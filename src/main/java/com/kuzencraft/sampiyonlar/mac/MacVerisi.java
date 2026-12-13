@@ -60,6 +60,8 @@ public final class MacVerisi {
 
 	public static final Set<String> VERI_ALANLARI = Set.of("bicim", "modSurumu", "mcSurumu", "gun", "sureSn", "kazanan", "insanSayisi",
 			"botSayisi", "botZorluk", "sunucu", "takimlar", "oyuncular", "olaylar");
+	/** İsteğe bağlı alan (§6, Ar-Ge 26 aşama 4): yalnız ARAM maçında {@code "mod": "aram"}; klasik maçta hiç yazılmaz. */
+	public static final String MOD_ALANI = "mod";
 	public static final Set<String> TAKIM_ALANLARI = Set.of("oldurme", "kule", "inhibitor", "ejder", "baron");
 	public static final Set<String> OYUNCU_ALANLARI = Set.of("bot", "takim", "kazandi", "sampiyon", "rol", "seviye", "oldurme", "olum", "asist",
 			"minyon", "altin", "sampiyonHasari", "alinanHasar", "iyilestirme", "totemKoyulan", "totemKirilan", "esyalar", "runler", "runOneri",
@@ -173,6 +175,7 @@ public final class MacVerisi {
 		if (zorluk == null && bot > 0) zorluk = "bilinmiyor"; // bot var ama zorluğu okunamadı (ör. hepsi çevrimdışı): maç yine gitsin
 		v.add("botZorluk", zorluk == null ? JsonNull.INSTANCE : new JsonPrimitive(zorluk));
 		v.addProperty("sunucu", sunucuNo);
+		if ("aram".equals(metin(kayit, "mod"))) v.addProperty(MOD_ALANI, "aram");
 		JsonObject takimlar = new JsonObject();
 		JsonObject kt = kayit.has("takimlar") ? kayit.getAsJsonObject("takimlar") : new JsonObject();
 		for (String t : List.of(Takim.MAVI, Takim.KIRMIZI)) {
@@ -305,7 +308,12 @@ public final class MacVerisi {
 	 * @return ilk hatalı alan ya da geçerliyse null
 	 */
 	public static String dogrula(JsonObject v) {
-		if (!v.keySet().equals(VERI_ALANLARI)) return "veri";
+		if (v.has(MOD_ALANI)) {
+			if (!v.get(MOD_ALANI).isJsonPrimitive() || !"aram".equals(v.get(MOD_ALANI).getAsString())) return MOD_ALANI;
+			Set<String> anahtar = new java.util.HashSet<>(v.keySet());
+			anahtar.remove(MOD_ALANI);
+			if (!anahtar.equals(VERI_ALANLARI)) return "veri";
+		} else if (!v.keySet().equals(VERI_ALANLARI)) return "veri";
 		if (!tamMi(v.get("bicim"), BICIM, BICIM)) return "bicim";
 		if (!uyar(v.get("modSurumu"), MOD_SURUMU)) return "modSurumu";
 		if (!uyar(v.get("mcSurumu"), MC_SURUMU)) return "mcSurumu";

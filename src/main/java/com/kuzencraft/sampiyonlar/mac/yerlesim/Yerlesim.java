@@ -47,16 +47,26 @@ import net.minecraft.world.level.storage.LevelResource;
  * Komutlar (hepsi op): {@code /vadi yerlestir} (kalıp önizlemesi), {@code /vadi yerlestir <konum>} (önizlemesiz: bilgi + sohbette
  * tıklanır [Onayla] [İptal]), {@code /vadi yerlestir <konum> onay}, {@code /vadi yerlestir iptal}, {@code /vadi yerlesim durum},
  * {@code /vadi yerlesim kaldir [onay]}. {@code <konum>} = Vadi'nin merkezi, zemini o noktanın hizasında (ayak hizası; {@code ~ ~ ~}
- * = durduğun yer): köken = konum − ({@link #MERKEZ_X}, {@link VadiYerlesimi#YEREL_ZEMIN}, {@link #MERKEZ_Z}).
+ * = durduğun yer): köken = konum − (haritanın çerçevesinin ortası x, zemini, ortası z) ({@link #merkezden}). Yerleşim seçili haritayla
+ * olur (SR ya da köprü haritası ARAM; {@link VadiYerlesimi#harita}); bir anda tek yerleşim.
  * <p>
  * Kayıt: {@code <dünya>/mineleague/yerlesim/yerlesim.json} (tek yerleşim; yedeği aynı klasörde). Yerleştirme ayrı boyut
  * kurulumunu silmez; etkin kurulum = son kurulan ({@link #etkin}): yerleşim bitince {@link #kaydet} maçı oraya bağlar,
  * {@code /vadi kur onay} ayrı boyutu yeniden etkin yapar. Kaldırınca yerleşimden önceki Vadi noktaları geri yazılır.
  */
 public final class Yerlesim {
-	/** Vadi'nin merkezi (yerel, alanın ortası). */
+	/** Varsayılan haritada Vadi'nin merkezi (yerel, alanın ortası); genel hâli {@link #merkezX}. */
 	public static final int MERKEZ_X = (VadiYerlesimi.YEREL_ALAN.minX() + VadiYerlesimi.YEREL_ALAN.maxX()) / 2;
 	public static final int MERKEZ_Z = (VadiYerlesimi.YEREL_ALAN.minZ() + VadiYerlesimi.YEREL_ALAN.maxZ()) / 2;
+
+	/** Haritanın merkezi (yerel, çerçevenin ortası). */
+	public static int merkezX(com.kuzencraft.sampiyonlar.mac.HaritaTanimi t) {
+		return (t.cerceve().minX() + t.cerceve().maxX()) / 2;
+	}
+
+	public static int merkezZ(com.kuzencraft.sampiyonlar.mac.HaritaTanimi t) {
+		return (t.cerceve().minZ() + t.cerceve().maxZ()) / 2;
+	}
 
 	public static final String DURUM_INSA = "insa", DURUM_TAMAM = "tamam", DURUM_KALDIRMA = "kaldirma";
 
@@ -69,12 +79,14 @@ public final class Yerlesim {
 		 * sürüyor ya da yarıda kaldı. Tamam olmayan kayıt açılışta bildirilir ({@link #acilisDenetimi}).
 		 */
 		public String durum;
+		/** Yerleşimin haritası ({@link VadiYerlesimi#harita}; null = varsayılan, eski kayıtlar). */
+		public String harita;
 		/** Yerleşimden önceki {@code sampiyonlar_vadi.json} (kaldırınca geri yazılır). */
 		public String oncekiNoktalar;
 		public long yedekBayt;
 
 		public VadiYerlesimi yerlesim() {
-			return new VadiYerlesimi(dunya, kx, ky, kz);
+			return new VadiYerlesimi(dunya, kx, ky, kz, harita);
 		}
 	}
 
@@ -187,7 +199,7 @@ public final class Yerlesim {
 	 * ikisi de değilse null (ana dünyaya elle kurulmuş eski harita, özgün harita ya da hiç kurulum yok).
 	 */
 	public static VadiYerlesimi etkin(MinecraftServer server) {
-		return VadiNoktalari.alanYerlesimi(server); // yerleşim yalnız varsayılan haritayla (Ar-Ge 26 §2)
+		return VadiNoktalari.alanYerlesimi(server);
 	}
 
 	public static ServerLevel seviye(MinecraftServer server, VadiYerlesimi yer) {
@@ -254,6 +266,7 @@ public final class Yerlesim {
 		k.kx = yer.kx();
 		k.ky = yer.ky();
 		k.kz = yer.kz();
+		k.harita = yer.harita();
 		k.durum = DURUM_INSA;
 		k.oncekiNoktalar = GSON.toJson(VadiNoktalari.get(server));
 		return k;
@@ -265,14 +278,16 @@ public final class Yerlesim {
 		return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(p.createCommandSourceStack());
 	}
 
-	/** Konum (Vadi'nin merkezi, zemin hizası) → yerleşim. */
+	/** Konum (Vadi'nin merkezi, zemin hizası) → seçili haritanın yerleşimi. */
 	public static VadiYerlesimi merkezden(ServerLevel level, BlockPos merkez) {
-		return new VadiYerlesimi(level.dimension().identifier().toString(), merkez.getX() - MERKEZ_X, merkez.getY() - VadiYerlesimi.YEREL_ZEMIN,
-				merkez.getZ() - MERKEZ_Z);
+		var t = com.kuzencraft.sampiyonlar.mac.HaritaTanimi.hazir();
+		return new VadiYerlesimi(level.dimension().identifier().toString(), merkez.getX() - merkezX(t), merkez.getY() - t.zemin(),
+				merkez.getZ() - merkezZ(t), VadiYerlesimi.kimlik(t));
 	}
 
 	public static BlockPos merkez(VadiYerlesimi yer) {
-		return new BlockPos(yer.kx() + MERKEZ_X, yer.ky() + VadiYerlesimi.YEREL_ZEMIN, yer.kz() + MERKEZ_Z);
+		var t = yer.tanim();
+		return new BlockPos(yer.kx() + merkezX(t), yer.ky() + t.zemin(), yer.kz() + merkezZ(t));
 	}
 
 	static String boyutYazi(long bayt) {
@@ -316,9 +331,11 @@ public final class Yerlesim {
 		if (k == null && kayitBozuk) return Ceviri.kod("sampiyonlar.yerlesim.kayit_bozuk", klasor(server).resolve("yerlesim.json").toString());
 		if (k != null) return Ceviri.kod("sampiyonlar.yerlesim.zaten_var", k.dunya, konumYazi(merkez(k.yerlesim())),
 				komut(haric != null ? KomutDili.dil(haric) : KomutDili.VARSAYILAN_DIL, "vadi yerlesim kaldir", null));
-		// Paketin y aralığı (ky … ky+31) dünyanın içinde (C: KalipAraziTest dünyanın dibine sıkıştırır: ky = minY olabilir)
-		int enAz = level.getMinY() + VadiYerlesimi.YEREL_ZEMIN, enCok = level.getMaxY() - VadiPaketi.YEREL_UST + VadiYerlesimi.YEREL_ZEMIN;
-		int zemin = yer.ky() + VadiYerlesimi.YEREL_ZEMIN;
+		// Paketin yazılan y aralığı (ky + çerçevenin tabanı … tepesi; SR ky … ky+31) dünyanın içinde (C: KalipAraziTest dünyanın
+		// dibine sıkıştırır: ky = minY olabilir)
+		BoundingBox c = yer.yerelAlan();
+		int enAz = level.getMinY() - c.minY() + yer.zemin(), enCok = level.getMaxY() - c.maxY() + yer.zemin();
+		int zemin = yer.ky() + yer.zemin();
 		if (zemin < enAz || zemin > enCok) return Ceviri.kod("sampiyonlar.yerlesim.yukseklik", enAz, enCok);
 		BoundingBox a = yer.alan().inflatedBy(Insaci.YAMAC_EN_COK, 0, Insaci.YAMAC_EN_COK);
 		var sinir = level.getWorldBorder();
@@ -352,7 +369,7 @@ public final class Yerlesim {
 		if (!ServerPlayNetworking.canSend(p, KalipAcPayload.TYPE)) {
 			return hata(src, Ceviri.kod("sampiyonlar.yerlesim.kalip_yok", komut(dil, "vadi yerlestir", "~ ~ ~")));
 		}
-		ServerPlayNetworking.send(p, new KalipAcPayload(true));
+		ServerPlayNetworking.send(p, new KalipAcPayload(true, java.util.Objects.requireNonNullElse(VadiYerlesimi.kimlik(com.kuzencraft.sampiyonlar.mac.HaritaTanimi.hazir()), "")));
 		src.sendSuccess(() -> Component.translatable("sampiyonlar.yerlesim.kalip_acildi"), false);
 		return 1;
 	}
@@ -360,7 +377,7 @@ public final class Yerlesim {
 	/** {@code /vadi yerlestir iptal}: kalıbı kapatır. */
 	public static int iptal(CommandSourceStack src) {
 		ServerPlayer p = src.getPlayer();
-		if (p != null && ServerPlayNetworking.canSend(p, KalipAcPayload.TYPE)) ServerPlayNetworking.send(p, new KalipAcPayload(false));
+		if (p != null && ServerPlayNetworking.canSend(p, KalipAcPayload.TYPE)) ServerPlayNetworking.send(p, new KalipAcPayload(false, ""));
 		src.sendSuccess(() -> Component.translatable("sampiyonlar.yerlesim.iptal"), false);
 		return 1;
 	}
@@ -410,7 +427,7 @@ public final class Yerlesim {
 		kayitYaz(server, yeniKayit(server, yer));
 		VadiPaketi.hazirla(server);
 		ServerPlayer p = src.getPlayer();
-		if (p != null && ServerPlayNetworking.canSend(p, KalipAcPayload.TYPE)) ServerPlayNetworking.send(p, new KalipAcPayload(false));
+		if (p != null && ServerPlayNetworking.canSend(p, KalipAcPayload.TYPE)) ServerPlayNetworking.send(p, new KalipAcPayload(false, ""));
 		Insaci.kur(src, level, yer, yedekKlasoru(server));
 		src.sendSuccess(() -> Component.translatable("sampiyonlar.yerlesim.basladi", konumYazi(merkez(yer)), yer.dunya()), true);
 		return 1;
@@ -491,7 +508,8 @@ public final class Yerlesim {
 		}
 		ServerLevel level = oyuncu.level();
 		BlockPos k = payload.koken();
-		sor(oyuncu.createCommandSourceStack(), level, new VadiYerlesimi(level.dimension().identifier().toString(), k.getX(), k.getY(), k.getZ()));
+		sor(oyuncu.createCommandSourceStack(), level, new VadiYerlesimi(level.dimension().identifier().toString(), k.getX(), k.getY(), k.getZ(),
+				com.kuzencraft.sampiyonlar.mac.HaritaTanimi.hazir().kimlik()));
 	}
 
 	static {

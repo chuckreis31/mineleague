@@ -100,7 +100,7 @@ final class BotSavas {
 		List<Kule> rakipKule = a.rakipKule;
 		boolean sonVurus = a.sonVurus;
 		BotYetenek yt = z.yetenek;
-		boolean orman = "orman".equals(z.rol);
+		boolean orman = z.ormanci();
 		if (takasHedefi != null) {
 			// Saldırı menzilinde ölmek üzere başka bir rakip varsa ona geç (kaçan öldürmeler)
 			ServerPlayer olumcul = null;

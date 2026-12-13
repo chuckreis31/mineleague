@@ -4,9 +4,11 @@ import static com.kuzencraft.sampiyonlar.champion.champions.SerifNisanci.*;
 import static com.kuzencraft.sampiyonlar.client.efekt.Ciz.katki;
 import static com.kuzencraft.sampiyonlar.client.efekt.Ciz.renk;
 import static com.kuzencraft.sampiyonlar.client.efekt.Ciz.saydam;
+import static com.kuzencraft.sampiyonlar.client.efekt.Ciz.ustte;
 import static com.kuzencraft.sampiyonlar.client.efekt.Efektler.solma;
 
 import com.kuzencraft.sampiyonlar.champion.champions.SerifNisanci;
+import com.kuzencraft.sampiyonlar.client.efekt.CanCubugu;
 import com.kuzencraft.sampiyonlar.client.efekt.Ciz;
 import com.kuzencraft.sampiyonlar.client.efekt.Efektler;
 import com.kuzencraft.sampiyonlar.client.efekt.StilCizici;
@@ -110,6 +112,22 @@ public final class SerifNisanciEfektleri extends StilCizici {
 				c.kure(katki("halka_ince"), m, b2, t * 0.05F, renk(0xFF2A2A, 0.9F, true));
 				c.kure(katki("yildiz"), m, b2 * 0.4F, 0, renk(0xFF6060, 0.8F, true));
 				c.yatay(katki("halka_kalin"), taban.add(0, 0.06, 0), 0.9F, -t * 0.1F, renk(0xFF2A2A, 0.7F, true));
+			}
+			case STIL_SN_ISARET -> {
+				// Kafadan Vuruş nişanı (yalnız Caitlyn'e gelir): başın çevresinde altın nişangâh halkası, dört çentik, ortada
+				// kızıl nokta. Çubuklar gibi ekrana hizalı ve her şeyin önünde (gövde / gökyüzü parlaklığı silmesin); hafif nabız.
+				// R'nin daralan kızıl nişangâhından rengi ve biçimiyle ayrılır.
+				Vec3 m = taban.add(0, h * 0.8, 0);
+				double r = Math.max(0.55, e.getBbWidth() * 0.9) * boyut * (1 + 0.07 * Mth.sin(t * 0.55F));
+				Vec3 sag = CanCubugu.ekranSag(c), ust = CanCubugu.ekranUst(c);
+				int altin = renk(0xFFC21E, s, false);
+				c.dortgen(ustte("halka_kalin"), m, sag, ust, -r, r, -r, r, altin);
+				double kal = r * 0.09, ic = r * 0.6, dis = r * 1.22;
+				c.dortgen(ustte("beyaz"), m, sag, ust, ic, dis, -kal, kal, altin);
+				c.dortgen(ustte("beyaz"), m, sag, ust, -dis, -ic, -kal, kal, altin);
+				c.dortgen(ustte("beyaz"), m, sag, ust, -kal, kal, ic, dis, altin);
+				c.dortgen(ustte("beyaz"), m, sag, ust, -kal, kal, -dis, -ic, altin);
+				c.dortgen(ustte("daire"), m, sag, ust, -r * 0.15, r * 0.15, -r * 0.15, r * 0.15, renk(0xFF3A20, s, false));
 			}
 			case STIL_SN_KAFA -> {
 				// Kafa Vuruşu hazır: elde altın parıltı

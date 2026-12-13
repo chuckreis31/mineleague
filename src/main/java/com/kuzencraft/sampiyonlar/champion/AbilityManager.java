@@ -233,7 +233,7 @@ public final class AbilityManager {
 		PlayerState s = yuvaDurumu(oyuncu, slot);
 		if (s == null || !s.sampiyon.tutulabilir(slot) || com.kuzencraft.sampiyonlar.mac.Izleyiciler.izleyiciMi(oyuncu)) return;
 		Baglam.calistir(oyuncu, s.sampiyon.id() + ".tusBirakildi(" + slot + ")",
-				() -> AtilmaEngeli.kullanimda(oyuncu, () -> s.sampiyon.tusBirakildi(oyuncu, s, slot)));
+				() -> KitOdunc.kapsamda(oyuncu, s, () -> AtilmaEngeli.kullanimda(oyuncu, () -> s.sampiyon.tusBirakildi(oyuncu, s, slot))));
 	}
 
 	/** Bu yuvanın tuşunun gittiği durum: ödünç kit sürerken yuvaya göre misafir ya da asıl ({@link KitOdunc.Kayit#yuvaDurumu}). */
@@ -314,14 +314,20 @@ public final class AbilityManager {
 		com.kuzencraft.sampiyonlar.stat.EsyaPasifleriBuyucu.yetenekBasliyor(oyuncu, slot); // Ebedilik, Uzak Atış, Denetim
 		Hedefleme.baslat(p.yalnizSampiyon(), p.kendine());
 		try {
+			// Nişangâh bir şampiyonun can çubuğunda / adında; uzaklık sınırı yalnız hedefli (birim seçen) yetenekte kendi nişan
+			// menziline uzar (Ar-Ge 27 tur 5: Caitlyn R). Çizgi / alan yetenekte sınır mcNisanMenzili'nde kalır: harita boyu
+			// çizgi ultide uzak rakibin gövdesine bakış kilidi verilmez (değiştirilmiş istemci nişan yardımı alamasın)
+			Nisan cubukNisani = p.cubukHedef() < 0 ? null : c.nisan(slot, s);
+			Hedefleme.cubukBaslat(oyuncu, p.cubukHedef(), cubukNisani != null && cubukNisani.tur() == Nisan.Tur.HEDEF ? cubukNisani.menzil() : 0);
 			Baglam.calistir(oyuncu, c.id() + ".kullan(" + slot + ")",
-					() -> AtilmaEngeli.kullanimda(oyuncu, () -> kullanildi[0] = c.kullan(oyuncu, s, slot, yonF)));
+					() -> KitOdunc.kapsamda(oyuncu, s, () -> AtilmaEngeli.kullanimda(oyuncu, () -> kullanildi[0] = c.kullan(oyuncu, s, slot, yonF))));
 		} finally {
 			Hedefleme.bitir();
 		}
 		if (kullanildi[0]) {
 			com.kuzencraft.sampiyonlar.mac.GeriCagir.iptal(oyuncu, "yetenek");
 			if (slot == 3) com.kuzencraft.sampiyonlar.mac.EjderRuhu.ultiKullanildi(oyuncu); // Bulut ruhu
+			if (!tekrar) KitOdunc.yuvaKullanildi(oyuncu, s, slot); // tek yuva ödüncü (Sylas): çalınan ulti atıldı
 			if (!tekrar && !serbest) { // tekrar basış (ikinci aşama) bedelsiz: yeterlilik de yukarıda yalnız ilk basışta sorulur
 				if (st != null) st.mana = Math.max(0, st.mana - manaBedeli);
 				CanBedeli.ode(oyuncu, s, slot);
@@ -354,12 +360,17 @@ public final class AbilityManager {
 			KitOdunc.asilaDa(oyuncu, a -> {
 				for (int i = 0; i < 4; i++) if (a.sayaclar[i] > 0) a.sayaclar[i]--;
 			});
+			// Tek yuva ödüncü (Sylas): misafir kitin beklemeleri de işler
+			KitOdunc.misafireDe(oyuncu, m -> {
+				for (int i = 0; i < 4; i++) if (m.sayaclar[i] > 0) m.sayaclar[i]--;
+			});
 			Donusum.tick(oyuncu, s); // öbür formun beklemeleri de işler (Parti 21)
 			com.kuzencraft.sampiyonlar.stat.EsyaPasifleriBuyucu.beklemeIlerlet(oyuncu, s.sayaclar); // Somut Mana
 			if (oyuncu.isAlive() && !oyuncu.isSpectator()) { // maçta ölü = izleyici (isAlive doğru kalır)
 				Baglam.icinde(oyuncu, () -> { // kalkan: init'teki "şampiyon tick"
 					s.sampiyon.tick(oyuncu, s);
 					KitOdunc.asilaDa(oyuncu, a -> a.sampiyon.tick(oyuncu, a)); // asıl şampiyon da yaşar (kendi pasifi, süreleri)
+					KitOdunc.misafireDe(oyuncu, m -> m.sampiyon.tick(oyuncu, m)); // tek yuva: çalınan ultinin süren işleri
 					Zamanlayici.calistir(oyuncu); // gecikmeli işler aynı bağlamda
 				});
 			} else {
@@ -370,6 +381,7 @@ public final class AbilityManager {
 		}
 		KitOdunc.tick(oyuncu); // süre + HUD paketi
 		senkronla(oyuncu, durum(oyuncu));
+		VurusDurumu.gonder(oyuncu, durum(oyuncu)); // mermi göstergesi + sol tık yuvası (yalnız değişince)
 	}
 
 	private static void hasarSonrasi(LivingEntity hedef, DamageSource kaynak, float temelHasar, float alinanHasar, boolean engellendi) {
@@ -447,6 +459,16 @@ public final class AbilityManager {
 					sayac[i] = serbest ? KitOdunc.serbestKilit(oyuncu) : od.asil.sayaclar[i];
 					maks[i] = serbest ? Math.max(1, od.ayar.serbestKilit()) : od.asil.maksSayaclar[i];
 					if (i < akt.length) akt[i] = i < asilAkt.length ? asilAkt[i] : 0;
+				}
+			} else if (od != null && od.asil == s && !od.ayar.tam()) {
+				// Tek yuva ödüncü (Sylas): HUD sahibinde, ödünç yuvanın beklemesi / süresi misafirden
+				int[] mAkt = od.misafir.sampiyon.hudAktifSureler(od.misafir);
+				akt = akt.clone();
+				for (int i = 0; i < 4; i++) {
+					if (od.yuvaDurumu(i) != od.misafir) continue;
+					sayac[i] = od.misafir.sayaclar[i];
+					maks[i] = od.misafir.maksSayaclar[i];
+					if (i < akt.length) akt[i] = i < mAkt.length ? mAkt[i] : 0;
 				}
 			}
 			List<Integer> aktListe = akt.length == 4

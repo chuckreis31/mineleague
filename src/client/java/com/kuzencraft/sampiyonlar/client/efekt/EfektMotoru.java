@@ -34,6 +34,7 @@ public final class EfektMotoru {
 	public static void init() {
 		Stiller.init();
 		Gorunum.init(); // Ar-Ge 23: birimlerin görünen durumu (halkalar, KK çubuğu, can çubuğu ekleri, sabır)
+		SonVurusGostergesi.init(); // son vuruş göstergesi (düz vuruş hasarım, sunucudan)
 		GorulduSimgesi.kaydet(); // Ar-Ge 23 A11
 		SavasYazilari.init(); // Ar-Ge 23 A4: uçan savaş sayıları
 		ClientPlayNetworking.registerGlobalReceiver(GorselPayload.TYPE, (p, ctx) -> ekle(p));
@@ -58,22 +59,60 @@ public final class EfektMotoru {
 			CIZ.poz = ctx.poseStack();
 			CIZ.kamera = kam.pos;
 			CIZ.kameraYon = kam.orientation;
-			CIZ.kesir = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+			CIZ.kesir = KatmanAnahtari.kesirDondur ? 1F : mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 			CIZ.zaman = (mc.level == null ? 0 : mc.level.getGameTime() % 100000) + CIZ.kesir;
+			KatmanAnahtari.kareBasi(); // testler: katman anahtarları ve sayaçlar (varsayılan hepsi açık)
+			CIZ.kareBasla(); // Ar-Ge 27: katkılı ışık toplamı (beyaz perde tavanı) bu karenin efektleriyle hesaplanır
+			karolariBul();
 			for (Efekt e : AKTIF) {
-				e.ciz(CIZ);
+				if (!KatmanAnahtari.cizilir(e)) continue;
+				int once = KatmanAnahtari.ilkel;
+				boolean yetenek = !(e instanceof SavasYazilari.Yazi || e instanceof Efektler.AltinYazisi || e instanceof PingGorseli);
+				if (yetenek) CIZ.baglamAc(e);
+				try {
+					e.ciz(CIZ);
+				} finally {
+					if (yetenek) CIZ.baglamKapat();
+				}
+				KatmanAnahtari.stilIlkel(e, KatmanAnahtari.ilkel - once);
 			}
+			CIZ.kareBitir();
 			Gosterge.ciz(CIZ);
-			Halkalar.ciz(CIZ); // Ar-Ge 23 A3 + A9 çekme sınırı (veri yoksa hiçbir şey)
+			if (!KatmanAnahtari.cubukKapali) Halkalar.ciz(CIZ); // Ar-Ge 23 A3 + A9 çekme sınırı (veri yoksa hiçbir şey)
 			if (mac) {
 				NexusGorseli.ciz(CIZ);
-				MinyonGorseli.ciz(CIZ);
-				SampiyonGorseli.ciz(CIZ);
+				if (!KatmanAnahtari.cubukKapali) MinyonGorseli.ciz(CIZ);
+				if (!KatmanAnahtari.cubukKapali) SampiyonGorseli.ciz(CIZ);
 				KuleGorseli.ciz(CIZ);
 				KuleUyariGorseli.ciz(CIZ);
-				MenzilHalkasi.ciz(CIZ);
+				if (!KatmanAnahtari.cubukKapali) MenzilHalkasi.ciz(CIZ);
 			}
 		});
+	}
+
+	/**
+	 * Ar-Ge 27: aynı sahibin aynı stildeki yer efektleri birbirine biniyorsa bunlar tek bir alanın karolarıdır (Yıkık Kral'ın
+	 * sis yolu, iz bırakan alanlar): her karoya takım kenarı çizilirse üst üste binen halka zinciri olur, kenar çizilmez.
+	 */
+	private static void karolariBul() {
+		List<Efektler.Yer> yerler = null;
+		for (Efekt e : AKTIF) {
+			if (e instanceof Efektler.Yer y) {
+				y.karo = false;
+				if (yerler == null) yerler = new ArrayList<>();
+				yerler.add(y);
+			}
+		}
+		if (yerler == null || yerler.size() < 2) return;
+		for (int i = 0; i < yerler.size(); i++) {
+			Efektler.Yer a = yerler.get(i);
+			for (int j = i + 1; j < yerler.size(); j++) {
+				Efektler.Yer b = yerler.get(j);
+				if (a.stil != b.stil || a.sahip != b.sahip) continue;
+				double r = a.r + b.r;
+				if (a.p.distanceToSqr(b.p) < r * r) a.karo = b.karo = true;
+			}
+		}
 	}
 
 	/** Dışarıdan efekt ekler (savaş sayıları gibi istemcide doğan efektler). */
@@ -83,6 +122,31 @@ public final class EfektMotoru {
 
 	public static int aktifSayisi() {
 		return AKTIF.size();
+	}
+
+	/**
+	 * Testler (savaş okunabilirliği): canlı efektlerin dökümü, her biri {@code {stil, tür}}; tür: 0 mermi, 1 yer/alan
+	 * (patlama, yer, kafes, sütun, düşen), 2 ışın/bağ, 3 varlığa bağlı, 4 savaş yazısı, 5 altın yazısı, 6 diğer. Salt okunur.
+	 */
+	public static List<int[]> efektDokumu() {
+		List<int[]> r = new ArrayList<>(AKTIF.size());
+		for (Efekt e : AKTIF) {
+			int tur = e instanceof Efektler.Mermi ? 0
+					: e instanceof Efektler.Patlama || e instanceof Efektler.Yer || e instanceof Efektler.Kafes || e instanceof Efektler.Sutun
+							|| e instanceof Efektler.Dusen ? 1
+					: e instanceof Efektler.Isin || e instanceof Efektler.Bag ? 2
+					: e instanceof Efektler.VarlikEfekti ? 3
+					: e instanceof SavasYazilari.Yazi ? 4
+					: e instanceof Efektler.AltinYazisi ? 5 : 6;
+			r.add(new int[] {e.stil, tur});
+		}
+		return r;
+	}
+
+	/** Testler: stil numarasını çizen sınıfın adı (şampiyonun {@code <Ad>Efektleri}; ortak stil "ORTAK"). */
+	public static String stilSahibi(int stil) {
+		StilCizici c = Stiller.bul(stil);
+		return c == Stiller.ORTAK ? "ORTAK" : c.getClass().getSimpleName();
 	}
 
 	/** Testler için: çizilen altın yazılarının metinleri ve konumları ("+20@x,y,z"). */
@@ -109,6 +173,20 @@ public final class EfektMotoru {
 		return new Vec3(s.get(i), s.get(i + 1), s.get(i + 2));
 	}
 
+	/** Testler (EfektSahiplikTest): null değilse gelen her görsel paketi buraya da eklenir (ham biçim denetimi). */
+	public static volatile List<GorselPayload> paketKaydi;
+
+	/** Testler: bu kimlikli canlı efektin sahiplik bitleri; yoksa -1. */
+	public static int sahipBitleri(int id) {
+		Efekt e = KIMLIKLI.get(id);
+		return e == null ? -1 : e.sahip;
+	}
+
+	/** Testler (EfektSahiplikTest, salt okunur): bu kimlikli canlı merminin konumu; mermi değilse ya da yoksa null. */
+	public static Vec3 mermiKonumu(int id) {
+		return KIMLIKLI.get(id) instanceof Efektler.Mermi m ? m.konum : null;
+	}
+
 	/** Testler için: beklenmeyen biçimde gelip atlanan görsel paketi sayısı. */
 	public static volatile int bozukPaket;
 
@@ -117,6 +195,7 @@ public final class EfektMotoru {
 	 * eskiden {@code IndexOutOfBoundsException} ağ işleyicisinden fırlıyordu. Günlüğe yalnız ilki yazılır.
 	 */
 	static void ekle(GorselPayload p) {
+		if (paketKaydi != null) paketKaydi.add(p);
 		try {
 			ekleIc(p);
 		} catch (IndexOutOfBoundsException | NullPointerException ex) {
@@ -176,6 +255,7 @@ public final class EfektMotoru {
 		};
 		if (yasIndis > 0 && s.size() > yasIndis) e.yas = Math.max(0, Math.round(s.get(yasIndis)));
 		e.id = p.id();
+		e.sahip = p.sahip();
 		AKTIF.add(e);
 		if (e.id > 0) KIMLIKLI.put(e.id, e);
 	}
@@ -183,6 +263,8 @@ public final class EfektMotoru {
 	/** Tüm efektlerin temeli. */
 	public abstract static class Efekt {
 		public int id;
+		/** Sahiplik bitleri ({@link GorselPayload#sahip}: takım + "kendi efektim"); istemcide doğan efektte 0. */
+		public int sahip;
 		public int yas;
 		public int omur;
 		public final int stil;
@@ -220,4 +302,6 @@ public final class EfektMotoru {
 
 		abstract void ciz(Ciz c);
 	}
+
+	static { com.kuzencraft.sampiyonlar.mac.MacDurumu.kanca("EfektMotoru.paketKaydi", () -> paketKaydi = null); } // sıfırlama defteri
 }

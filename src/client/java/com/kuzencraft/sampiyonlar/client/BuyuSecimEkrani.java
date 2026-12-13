@@ -49,11 +49,16 @@ public class BuyuSecimEkrani extends Screen {
 		minecraft.gui.setScreen(onceki);
 	}
 
-	private static List<String> secilebilirler() {
+	/** Büyü seçiminin modu (sunucudan {@code MacModuPayload}; Ar-Ge 26 aşama 4d): klasikte ARAM büyüleri listelenmez, ARAM'da kapalılar. */
+	public static volatile String mod = "klasik";
+
+	public static List<String> secilebilirler() {
 		List<String> l = new ArrayList<>();
+		com.kuzencraft.sampiyonlar.mac.MacModu m = com.kuzencraft.sampiyonlar.mac.MacModu.bul(mod);
 		for (var e : LolVeri.sihirdarBuyuleri().getAsJsonObject("buyuler").entrySet()) {
 			JsonObject b = e.getValue().getAsJsonObject();
-			if (!(b.has("secilmez") && b.get("secilmez").getAsBoolean())) l.add(e.getKey());
+			if (b.has("secilmez") && b.get("secilmez").getAsBoolean()) continue;
+			if (com.kuzencraft.sampiyonlar.mac.AramBuyuleri.uygun(b, m)) l.add(e.getKey());
 		}
 		return l;
 	}

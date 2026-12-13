@@ -38,6 +38,17 @@ public final class Statlar {
 	public Statlar catalSahibi;
 	/** Yetenekler mana / enerji harcamaz (ödünç kit; {@code StatMotoru.manaBedeli}). */
 	public boolean bedelsiz;
+	/**
+	 * Yansımaysa ({@link #yansima}) istatistiklerin canlı kaynağı (tek yuva ödüncünde sahibin statları); değilse null.
+	 * Yansımada {@link #veri} yalnız yetenek sayılarını verir; can, SG, YG, zırh, saldırı hızı ve bütün bonuslar (okuma da
+	 * yazma da) kaynaktan geçer.
+	 */
+	public Statlar yansimaKaynagi;
+	/**
+	 * Yansımada SG → YG çevirisi (LoL Sylas Gasp: YG ile ölçeklenmeyen çalınan ultide SG oranları YG oranına döner):
+	 * {@link #ad} = YG × {@code toplamAdYg}, {@link #bonusAd} = YG × {@code bonusAdYg}. NaN = çeviri yok (sahibin SG'si).
+	 */
+	public double toplamAdYg = Double.NaN, bonusAdYg = Double.NaN;
 
 	/** {@code misafir}: çatalda ödünç kitin kendi kodunun yazdığı bonus ({@link #misafirEtiketi}); çataldan dönüşte alınmaz. */
 	private record Gecici(String stat, double miktar, long bitis, String anahtar, boolean misafir) {}
@@ -54,6 +65,7 @@ public final class Statlar {
 
 	/** Okuma: şu an süren süreli bonuslar ({@code simdi} = oyun zamanı, {@link #geciciEkle} ile aynı saat). */
 	public List<GeciciGorunum> geciciler(long simdi) {
+		if (yansimaKaynagi != null) return yansimaKaynagi.geciciler(simdi);
 		List<GeciciGorunum> l = new ArrayList<>(gecici.size());
 		for (Gecici g : gecici) if (g.bitis > simdi) l.add(new GeciciGorunum(g.stat, g.anahtar, g.miktar, g.bitis - simdi));
 		return l;
@@ -82,6 +94,35 @@ public final class Statlar {
 		for (Map.Entry<String, Map<String, Double>> e : kalici.entrySet()) c.kalici.put(e.getKey(), new HashMap<>(e.getValue()));
 		c.gecici.addAll(gecici);
 		return c;
+	}
+
+	/**
+	 * Yansıma (tek yuva ödüncü, {@code champion/KitOdunc}; Sylas'ın Gasp'ı): yetenek sayıları {@code yetenekVerisi}'nden
+	 * (çalınan şampiyonun), istatistikler <b>canlı olarak</b> bu nesneden. Çataldan farkı kopya olmamasıdır: sahibin süren
+	 * eşya / seviye / bonus değişiklikleri yansımaya anında geçer, yansımaya yazılan bonus da doğrudan sahibe yazılır
+	 * (çalınan ultinin verdiği güçlendirme sahibin üstündedir). Seviye ve yetenek dereceleri {@link #yansimaEsitle} ile.
+	 */
+	public Statlar yansima(LolVeri.Sampiyon yetenekVerisi) {
+		Statlar y = new Statlar(yetenekVerisi);
+		y.yansimaKaynagi = this;
+		y.yansimaEsitle();
+		return y;
+	}
+
+	/** Yansımanın seviye alanlarını kaynağından tazeler (her tick çağrılabilir); yansıma değilse etkisiz. */
+	public void yansimaEsitle() {
+		Statlar k = yansimaKaynagi;
+		if (k == null) return;
+		seviye = k.seviye;
+		azamiSeviye = k.azamiSeviye;
+		tp = k.tp;
+		puan = k.puan;
+		sonrakiSaldiri = k.sonrakiSaldiri;
+	}
+
+	/** SG → YG çevirisi açık mı ({@link #toplamAdYg})? */
+	private boolean adYgCevirisi() {
+		return yansimaKaynagi != null && !Double.isNaN(toplamAdYg);
 	}
 
 	/** Çatalın seviye / TP'sini sahibine yazar, sahibin puanını çatala (HUD) alır; her tick çağrılabilir. Çatal değilse etkisiz. */
@@ -235,27 +276,44 @@ public final class Statlar {
 	// --- Bonuslar -------------------------------------------------------------------------------
 
 	public void kaliciAyarla(String stat, String anahtar, double miktar) {
+		if (yansimaKaynagi != null) {
+			yansimaKaynagi.kaliciAyarla(stat, anahtar, miktar);
+			return;
+		}
 		kalici.computeIfAbsent(stat, k -> new HashMap<>()).put(anahtar, miktar);
 	}
 
 	/** Süreli bonus; aynı anahtar varsa yenilenir. @param tick süre (tick) @param simdi oyun zamanı */
 	public void geciciEkle(String stat, String anahtar, double miktar, int tick, long simdi) {
+		if (yansimaKaynagi != null) {
+			yansimaKaynagi.geciciEkle(stat, anahtar, miktar, tick, simdi);
+			return;
+		}
 		gecici.removeIf(g -> g.anahtar.equals(anahtar));
 		gecici.add(new Gecici(stat, miktar, simdi + tick, anahtar, misafirEtiketi != null && misafirEtiketi.getAsBoolean()));
 	}
 
 	/** Bir kalıcı bonusun tek kaynaktan gelen payı (yoksa 0). */
 	public double kalici(String stat, String anahtar) {
+		if (yansimaKaynagi != null) return yansimaKaynagi.kalici(stat, anahtar);
 		Map<String, Double> k = kalici.get(stat);
 		Double v = k == null ? null : k.get(anahtar);
 		return v == null ? 0 : v;
 	}
 
 	public void geciciKaldir(String anahtar) {
+		if (yansimaKaynagi != null) {
+			yansimaKaynagi.geciciKaldir(anahtar);
+			return;
+		}
 		gecici.removeIf(g -> g.anahtar.equals(anahtar));
 	}
 
 	public void geciciTemizle(long simdi) {
+		if (yansimaKaynagi != null) {
+			yansimaKaynagi.geciciTemizle(simdi);
+			return;
+		}
 		Iterator<Gecici> it = gecici.iterator();
 		while (it.hasNext()) {
 			if (it.next().bitis <= simdi) it.remove();
@@ -263,13 +321,14 @@ public final class Statlar {
 	}
 
 	public double bonus(String stat) {
+		if (yansimaKaynagi != null) return yansimaKaynagi.bonus(stat);
 		double t = 0;
 		Map<String, Double> k = kalici.get(stat);
 		if (k != null) for (double v : k.values()) t += v;
 		for (Gecici g : gecici) {
 			if (g.stat.equals(stat)) t += g.miktar;
 		}
-		return t;
+		return t + AramDengesi.ek(this, stat); // ARAM: yetenek hızlandırma, sihirdar büyüsü hızı, yakın BD (klasikte 0)
 	}
 
 	/** Bir istatistiğin bütün kaynaklarını çarpımsal birleştirir: 1 − Π(1 − x). */
@@ -296,7 +355,9 @@ public final class Statlar {
 	 * Yeni kaynak: {@code geciciEkle("sebatB", anahtar, oran, tick, simdi)} ya da {@code kaliciAyarla("sebat", ...)}.
 	 */
 	public double sebat() {
-		return Math.min(1, carpimsal("sebat") + carpimsal("sebatB") + carpimsal("sebatC"));
+		if (yansimaKaynagi != null) return yansimaKaynagi.sebat();
+		double a = 1 - (1 - carpimsal("sebat")) * (1 - AramDengesi.sebat(this)); // ARAM sebatı A grubunda (klasikte 0)
+		return Math.min(1, a + carpimsal("sebatB") + carpimsal("sebatC"));
 	}
 
 	/** Yetenek hızı (LoL "Ability Haste"; istatistik kutusundaki genel değer, ulti/temel yeteneğe özel ekler hariç). */
@@ -310,6 +371,7 @@ public final class Statlar {
 	}
 
 	public double maxCan() {
+		if (yansimaKaynagi != null) return yansimaKaynagi.maxCan();
 		return veri.stat("can", seviye) + bonus("can");
 	}
 
@@ -318,25 +380,32 @@ public final class Statlar {
 	}
 
 	public double maxMana() {
+		if (yansimaKaynagi != null) return yansimaKaynagi.maxMana();
 		if (veri.kaynak == LolVeri.Kaynak.YOK || veri.kaynak == LolVeri.Kaynak.CAN) return 0;
 		// Enerji eşyalardan artmaz (LoL: Zed 200 enerji); yetenekle geçici artabilir ("maksEnerji": Akali'nin Alacakaranlık Örtüsü)
 		return veri.stat("mana", seviye) + (veri.kaynak == LolVeri.Kaynak.ENERJI ? bonus("maksEnerji") : bonus("mana"));
 	}
 
 	public double canYenileme() {
+		if (yansimaKaynagi != null) return yansimaKaynagi.canYenileme();
 		return veri.stat("canYenileme", seviye) * (1 + bonus("canYenilemeYuzde")) + bonus("canYenilemeDuz");
 	}
 
 	public double manaYenileme() {
-		if (veri.kaynak == LolVeri.Kaynak.ENERJI) return veri.stat("manaYenileme", seviye); // enerji: 5 sn'de 50, eşyasız
-		return veri.stat("manaYenileme", seviye) * (1 + bonus("manaYenilemeYuzde"));
+		if (yansimaKaynagi != null) return yansimaKaynagi.manaYenileme();
+		if (veri.kaynak == LolVeri.Kaynak.ENERJI) return veri.stat("manaYenileme", seviye) * AramDengesi.enerjiYenilenme(this); // enerji: 5 sn'de 50, eşyasız
+		return veri.stat("manaYenileme", seviye) * (1 + bonus("manaYenilemeYuzde")) + AramDengesi.manaYenilemeEki(this); // ARAM aurası
 	}
 
 	public double ad() {
+		if (adYgCevirisi()) return yansimaKaynagi.ap() * toplamAdYg;
+		if (yansimaKaynagi != null) return yansimaKaynagi.ad();
 		return veri.stat("saldiriGucu", seviye) + bonusAd();
 	}
 
 	public double bonusAd() {
+		if (adYgCevirisi()) return yansimaKaynagi.ap() * bonusAdYg;
+		if (yansimaKaynagi != null) return yansimaKaynagi.bonusAd();
 		return (bonus("ad") + fazlaKritikAd()) * (1 + bonus("bonusAdCarpan"));
 	}
 
@@ -347,22 +416,26 @@ public final class Statlar {
 
 	/** %100'ü aşan kritik şansı bonus SG'ye döner (json "fazlaKritikAd": %100 fazla başına SG; Rüzgar Kılıcı 50). */
 	public double fazlaKritikAd() {
+		if (yansimaKaynagi != null) return yansimaKaynagi.fazlaKritikAd();
 		if (!veri.var("fazlaKritikAd")) return 0;
 		return Math.max(0, hamKritik() - 1) * veri.sayi("fazlaKritikAd");
 	}
 
 	/** Şampiyonun kritik hasarı çarpanı (json "kritikHasarCarpani"; Rüzgar Kılıcı 0.95). */
 	public double kritikHasarCarpani() {
+		if (yansimaKaynagi != null) return yansimaKaynagi.kritikHasarCarpani();
 		return veri.var("kritikHasarCarpani") ? veri.sayi("kritikHasarCarpani") : 1;
 	}
 
 	/** Yetenek gücü; Büyücü Şapkası gibi eşyalar toplamı yüzdeyle artırır ("apCarpan"). */
 	public double ap() {
+		if (yansimaKaynagi != null) return yansimaKaynagi.ap();
 		return bonus("ap") * (1 + bonus("apCarpan"));
 	}
 
 	/** Zırh; zırh azaltma (Kara Satır'ın Oyması) pozitif zırhı yüzdeyle düşürür. */
 	public double zirh() {
+		if (yansimaKaynagi != null) return yansimaKaynagi.zirh();
 		double z = veri.stat("zirh", seviye) + bonus("zirh");
 		return z > 0 ? z * (1 - Math.min(1, bonus("zirhAzaltma"))) : z;
 	}
@@ -373,23 +446,27 @@ public final class Statlar {
 
 	/** Büyü direnci; büyü direnci azaltma (Ağıt Hortlağı'nın Acı Duvarı, Ak Melek'in Işık Patlaması) pozitif direnci yüzdeyle düşürür. */
 	public double buyuDirenci() {
+		if (yansimaKaynagi != null) return yansimaKaynagi.buyuDirenci();
 		double b = veri.stat("buyuDirenci", seviye) + bonus("buyuDirenci");
 		return b > 0 ? b * (1 - Math.min(1, bonus("buyuDirenciAzaltma"))) : b;
 	}
 
 	/** Bonus saldırı hızı (seviye artışı + eşyalar/etkiler), oran olarak (0,5 = %50). */
 	public double bonusSaldiriHizi() {
+		if (yansimaKaynagi != null) return yansimaKaynagi.bonusSaldiriHizi();
 		return seviyeSaldiriHizi() + bonus("saldiriHizi");
 	}
 
 	/** Seviye artışından gelen bonus saldırı hızı (oran). */
 	public double seviyeSaldiriHizi() {
+		if (yansimaKaynagi != null) return yansimaKaynagi.seviyeSaldiriHizi();
 		int n = seviye - 1;
 		return veri.sayi("saldiriHiziArtisi") * n * (0.7025 + 0.0175 * n) / 100.0;
 	}
 
 	/** Saldırı/saniye (LoL: taban + oran × bonus%; en fazla 2.5). */
 	public double saldiriHizi() {
+		if (yansimaKaynagi != null) return yansimaKaynagi.saldiriHizi();
 		// json "sabitSaldiriHizi": eşya/etki saldırı hızı ve sakatlama işlemez, yalnız seviye artışı (Dört Kurşun; bonus
 		// saldırı hızını şampiyon başka bir stata çevirir)
 		boolean sabit = veri.var("sabitSaldiriHizi");
@@ -397,37 +474,45 @@ public final class Statlar {
 		if (sabit) return hiz;
 		// Saldırı hızı sakatlama (Buz Yürek): toplam hız yüzdeyle düşer
 		hiz *= 1 - Math.min(0.9, bonus("saldiriHiziAzaltma"));
+		hiz *= AramDengesi.saldiriHizi(this); // ARAM: toplam saldırı hızı çarpanı (klasikte 1)
 		// Kılıç Yağmuru (rün) süre boyunca sınırı aşabilir ("saldiriHiziSiniri")
 		return Math.max(0.2, Math.min(2.5 + bonus("saldiriHiziSiniri"), hiz));
 	}
 
 	/** Temel saldırı gücü (seviyeye göre, eşyasız). */
 	public double temelAd() {
+		if (adYgCevirisi()) return ad() - bonusAd();
+		if (yansimaKaynagi != null) return yansimaKaynagi.temelAd();
 		return veri.stat("saldiriGucu", seviye);
 	}
 
 	/** Kritik vuruş şansı (0..1). */
 	public double kritik() {
+		if (yansimaKaynagi != null) return yansimaKaynagi.kritik();
 		return Math.max(0, Math.min(1, hamKritik()));
 	}
 
 	/** Hareket hızı (LoL birimi/sn). */
 	public double hareketHizi() {
-		return (veri.sayi("hareketHizi") + bonus("hareketDuz")) * (1 + bonus("hareket"));
+		if (yansimaKaynagi != null) return yansimaKaynagi.hareketHizi();
+		return (veri.sayi("hareketHizi") + bonus("hareketDuz")) * (1 + bonus("hareket")) * AramDengesi.hareketHizi(this); // ARAM (klasikte 1)
 	}
 
 	/** Otomatik saldırı menzili (blok). */
 	public double menzilBlok() {
+		if (yansimaKaynagi != null) return yansimaKaynagi.menzilBlok();
 		return LolVeri.blok(menzil() + bonus("menzil"));
 	}
 
 	/** Temel otomatik saldırı menzili (LoL birimi, bonussuz): formun menzili ya da json. */
 	public double menzil() {
+		if (yansimaKaynagi != null) return yansimaKaynagi.menzil();
 		return Double.isNaN(formMenzili) ? veri.sayi("menzil") : formMenzili;
 	}
 
 	/** Yakın dövüşçü mü (menzil ≤ 250; dönüşümlüde şu anki forma göre)? Eşya/rün "yakın / uzak" kuralları bunu sorar. */
 	public boolean yakin() {
+		if (yansimaKaynagi != null) return yansimaKaynagi.yakin();
 		return menzil() <= 250;
 	}
 }

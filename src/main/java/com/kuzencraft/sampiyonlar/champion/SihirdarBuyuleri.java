@@ -134,14 +134,15 @@ public final class SihirdarBuyuleri {
 		String[] v = {veri().getAsJsonArray("varsayilan").get(0).getAsString(), veri().getAsJsonArray("varsayilan").get(1).getAsString()};
 		if (s == null) return v;
 		String[] a = s.split(",");
-		if (a.length != 2 || buyu(a[0]) == null || buyu(a[1]) == null) return v;
-		return a;
+		if (a.length != 2 || buyu(a[0]) == null || buyu(a[1]) == null) a = v;
+		return com.kuzencraft.sampiyonlar.mac.AramBuyuleri.duzelt(a, SihirdarBuyuleri::buyu, v); // bu modda seçilemeyen büyü yerine varsayılan
 	}
 
 	/** Seçim ekranında seçilebilen büyü mü? (Hexflash gibi rün büyüleri json "secilmez") */
 	public static boolean secilebilir(String id) {
 		JsonObject b = buyu(id);
-		return b != null && !(b.has("secilmez") && b.get("secilmez").getAsBoolean());
+		return b != null && !(b.has("secilmez") && b.get("secilmez").getAsBoolean())
+				&& com.kuzencraft.sampiyonlar.mac.AramBuyuleri.uygun(b, com.kuzencraft.sampiyonlar.mac.AramBuyuleri.secimModu()); // json modlar/kapaliModlar
 	}
 
 	/** Yuvalarda şu an takılı büyüler: asıl seçim, Mühürsüz Büyü Kitabı'yla takılan geçici büyü onun yerine. */
@@ -364,6 +365,15 @@ public final class SihirdarBuyuleri {
 			hexflash(p, d, yuva, b, simdi);
 			return;
 		}
+		// Tuttur (ARAM): işaret sürerken ikinci basış atılmadır; bekleme sürerken de olur, kalan beklemeyi "iade" kadar kısaltır
+		if (id.equals("kar_topu") && com.kuzencraft.sampiyonlar.mac.AramBuyuleri.isaretli(p)) {
+			if ((KitleKontrol.sersemMi(p) || KitleKontrol.havadaMi(p)) || !com.kuzencraft.sampiyonlar.mac.AramBuyuleri.atil(p, b)) return;
+			long iade = Math.round(bekleme(p, id) * 20 * b.get("iade").getAsDouble());
+			d.hazir[yuva] = Math.max(simdi, d.hazir[yuva] - iade);
+			GeriCagir.iptal(p, "büyü");
+			gonder(p);
+			return;
+		}
 		boolean carpma = id.equals("carpma");
 		if (simdi < d.hazir[yuva] || carpma && d.carpmaYuk <= 0) {
 			long kalan = carpma && d.carpmaYuk <= 0 ? Math.max(d.hazir[yuva], d.carpmaSonrakiYuk) - simdi : d.hazir[yuva] - simdi;
@@ -383,6 +393,8 @@ public final class SihirdarBuyuleri {
 			case "bitkinlik" -> bitkinlik(p, b);
 			case "arindirma" -> arindirma(p);
 			case "isinlanma" -> isinlanma(p, yuva);
+			case "kar_topu" -> com.kuzencraft.sampiyonlar.mac.AramBuyuleri.karTopu(p, b);
+			case "berrak_zihin" -> com.kuzencraft.sampiyonlar.mac.AramBuyuleri.berrakZihin(p, b);
 			default -> false;
 		};
 		if (!oldu) return;

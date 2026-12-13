@@ -59,6 +59,7 @@ public class SerifNisanci extends Champion {
 	public static final int STIL_SN_KAFA = 2008;        // Kafa Vuruşu: altın yıldız flaşı (patlama)
 	public static final int STIL_SN_ATIS = 2009;        // namlu flaşı / ağ geri tepmesi dumanı (patlama)
 	public static final int STIL_SN_LAZER = 2010;       // nişan lazeri: tüfekten hedefe ince kızıl çizgi (bağ)
+	public static final int STIL_SN_ISARET = 2011;      // kapana/ağa yakalanan hedefte Kafadan Vuruş nişanı; yalnız Caitlyn görür (varlık)
 
 	private static final int BARIS = 0, KAPAN = 1, AG = 2, KOZ = 3;
 
@@ -79,8 +80,11 @@ public class SerifNisanci extends Champion {
 		}
 	}
 
-	/** Kapan/ağ ile kazanılan özel Kafa Vuruşu: bitiş zamanı ve kapan ek hasarı var mı. */
-	record Ozel(long bitis, boolean kapan) {}
+	/**
+	 * Kapan/ağ ile kazanılan özel Kafa Vuruşu: bitiş zamanı, kapan ek hasarı var mı ve hedefin üstündeki nişan işaretinin
+	 * kimliği ({@link #STIL_SN_ISARET}; yalnız Caitlyn'e gider, gönderilemediyse -1).
+	 */
+	record Ozel(long bitis, boolean kapan, int gorsel) {}
 
 	/** Uçan Kozunu Oyna kurşunu. */
 	static final class Kursun {
@@ -224,6 +228,7 @@ public class SerifNisanci extends Champion {
 		boolean kafa = ozel;
 		if (ozel) {
 			v.ozel.remove(hedef);
+			GorselEfekt.bitirYalniz(oyuncu, o.gorsel());
 		} else {
 			v.yuk += com.kuzencraft.sampiyonlar.mac.Sis.caliMi(oyuncu) ? 2 : 1;
 			if (v.yuk > esik(oyuncu, durum)) {
@@ -258,9 +263,13 @@ public class SerifNisanci extends Champion {
 
 	private void ozelVer(ServerPlayer oyuncu, PlayerState durum, Veri v, LivingEntity hedef, boolean kapan) {
 		if (durum.statlar == null) return;
-		long bitis = oyuncu.level().getGameTime() + Math.round(durum.statlar.veri.pasif.d("tuzakAgSure") * 20);
+		int sure = (int) Math.round(durum.statlar.veri.pasif.d("tuzakAgSure") * 20);
+		long bitis = oyuncu.level().getGameTime() + sure;
 		Ozel eski = v.ozel.get(hedef);
-		v.ozel.put(hedef, new Ozel(bitis, kapan || eski != null && eski.kapan() && eski.bitis() >= oyuncu.level().getGameTime()));
+		if (eski != null) GorselEfekt.bitirYalniz(oyuncu, eski.gorsel());
+		// LoL: yakalanan hedefin üstünde, uzaktan Kafadan Vuruş atılabileceğini gösteren nişan (süre = pencere)
+		int gorsel = GorselEfekt.varlikYalniz(oyuncu, STIL_SN_ISARET, hedef, 1, sure);
+		v.ozel.put(hedef, new Ozel(bitis, kapan || eski != null && eski.kapan() && eski.bitis() >= oyuncu.level().getGameTime(), gorsel));
 	}
 
 	// --- 1: Barış Yapıcı ---------------------------------------------------------------------------------------------
@@ -497,6 +506,8 @@ public class SerifNisanci extends Champion {
 		Kanal.kes(oyuncu);
 		for (Tuzak t : v.tuzaklar) GorselEfekt.bitir(oyuncu.level(), t.gorsel, t.konum);
 		v.tuzaklar.clear();
+		for (Ozel o : v.ozel.values()) GorselEfekt.bitirYalniz(oyuncu, o.gorsel());
+		v.ozel.clear();
 		if (v.kafaHazirGorsel) GorselEfekt.bitir(oyuncu.level(), v.kafaGorsel, oyuncu.position());
 	}
 
@@ -536,6 +547,13 @@ public class SerifNisanci extends Champion {
 
 	public static boolean ozelKafaVurusu(ServerPlayer oyuncu, PlayerState durum, LivingEntity hedef) {
 		return ozelVar(durum.veri(), hedef, oyuncu.level().getGameTime());
+	}
+
+	/** Test: hedefin üstündeki Kafadan Vuruş nişanının kimliği (yoksa -1). */
+	public static int isaretGorseli(ServerPlayer oyuncu, PlayerState durum, LivingEntity hedef) {
+		Veri v = durum.veri();
+		Ozel o = v.ozel.get(hedef);
+		return o != null && o.bitis() >= oyuncu.level().getGameTime() ? o.gorsel() : -1;
 	}
 
 	/** Test: kapanı oyuncunun isteğine bakmadan belirli bir noktaya kurar. */

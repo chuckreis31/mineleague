@@ -16,6 +16,9 @@
       "aciklama": "Baktığın yöne 400 birim ışınlanır (duvarların üstünden)."
     },
     "carpma": {
+      "kapaliModlar": [
+        "aram"
+      ],
       "ad": "Çarpma",
       "ikon": "minecraft:lightning_rod",
       "bekleme": 15,
@@ -93,6 +96,9 @@
       "aciklama": "Bütün kitle kontrol etkilerini (sersemletme, kökleme, yavaşlatma, susturma...) ve Tutuşturma/Bitkinlik'i kaldırır (havaya kaldırma ve bastırma hariç), 3 sn %75 sebat verir."
     },
     "isinlanma": {
+      "kapaliModlar": [
+        "aram"
+      ],
       "ad": "Işınlanma",
       "ikon": "minecraft:ender_eye",
       "bekleme": 300,
@@ -134,6 +140,35 @@
       "hiz": 0.5,
       "hizSure": 0.25,
       "aciklama": "Sıçrama beklemedeyken gelir: bas, 1-2 sn kanal (yerinde), yeniden bas ya da bekle: 200-400 birim ışınlanırsın. Bekleme 20 sn; şampiyon savaşına girince 10 sn."
+    },
+    "kar_topu": {
+      "ad": "Tuttur",
+      "ikon": "minecraft:snowball",
+      "modlar": [
+        "aram"
+      ],
+      "bekleme": 80,
+      "menzil": 1600,
+      "hasarTaban": 10,
+      "hasarSeviyeBasi": 5,
+      "isaretSure": 3,
+      "atilmaHizi": 2500,
+      "iade": 0.25,
+      "mermiGenislik": 80,
+      "mermiHizi": 1300,
+      "aciklama": "ARAM: düz bir hatta kar topu atar; isabet eden ilk düşman 15-100 gerçek hasar alır ve 3 sn işaretlenir (görünür). Yeniden basınca işaretli hedefe atılırsın: aynı hasar ve bekleme %25 azalır."
+    },
+    "berrak_zihin": {
+      "ad": "Berrak Zihin",
+      "ikon": "minecraft:lapis_lazuli",
+      "modlar": [
+        "aram"
+      ],
+      "bekleme": 240,
+      "menzil": 600,
+      "kendiOran": 0.5,
+      "dostOran": 0.25,
+      "aciklama": "ARAM: en yüksek mananın %50'sini, 600 birimdeki dostlara %25'ini geri verir."
     }
   }
 }

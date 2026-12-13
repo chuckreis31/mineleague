@@ -9,8 +9,9 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 
 /**
  * Kule hedef uyarısı (LoL'deki gibi; sunucu yalnız hedef alınan oyuncuya yollar). Kilitlenme anında bir kez özgün iki
- * darbeli uyarı sesi ({@code ModSesleri.KULE_HEDEF}) ve ekran kenarında 1 sn'de sönen kırmızı parlama; kule hedefte
- * kaldıkça kuleden sana kırmızı çizgi ({@code efekt.KuleUyariGorseli}).
+ * darbeli uyarı sesi ({@code ModSesleri.KULE_HEDEF}) ve ekranın köşelerinde amber çerçeve (kule hedefte kaldıkça sönük
+ * kalır; Ar-Ge 27 C: kırmızı hasar/düşük can kenarından ayrı biçim); kule hedefte kaldıkça kuleden sana kırmızı çizgi
+ * ({@code efekt.KuleUyariGorseli}).
  */
 public class KuleUyari implements HudElement {
 	/** Seni hedef alan kulenin varlık kimliği (-1 = yok). */
@@ -51,23 +52,43 @@ public class KuleUyari implements HudElement {
 		kuleId = -1;
 	}
 
+	/** Amber (kırmızı hasar/düşük can kenarından ve beyaz KK parlamasından ayrı ton). */
+	public static final int RENK = 0xFFB01E;
+	/** Testler için: son karede köşe çerçevesinin alfası (0 = çizilmedi). */
+	public static volatile float sonAlfa;
+
+	/**
+	 * Ekranın dört köşesinde amber köşe çerçevesi (Ar-Ge 27 C): kilitlenmede 1 sn atarak parlar, kule hedefte kaldıkça sönük
+	 * kalır. Biçimi (köşe çerçevesi) ve tonu, kenar boyunca parlayan kırmızı hasar / düşük can uyarısından
+	 * ({@link KendiDurumHud}) ayrışır; üçü birden gelince köşeler kırmızı tavana eklenmez.
+	 */
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, DeltaTracker delta) {
-		if (kuleId < 0) return;
-		float t = gecen(delta.getGameTimeDeltaPartialTick(false));
-		if (t < 0 || t > PARLAMA) return;
-		float guc = 1 - t / PARLAMA;
-		int w = g.guiWidth(), h = g.guiHeight();
-		int kalinlik = Math.max(10, Math.min(w, h) / 14), adim = 2;
-		// Kenardan içe doğru sönen kırmızı şeritler (dört kenar)
-		for (int i = 0; i < kalinlik; i += adim) {
-			float a = guc * 0.55F * (1 - (float) i / kalinlik);
-			int renk = ((int) (a * 255) << 24) | 0xE01818;
-			if ((renk >>> 24) == 0) continue;
-			g.fill(i, i, w - i, i + adim, renk);
-			g.fill(i, h - i - adim, w - i, h - i, renk);
-			g.fill(i, i + adim, i + adim, h - i - adim, renk);
-			g.fill(w - i - adim, i + adim, w - i, h - i - adim, renk);
+		if (kuleId < 0) {
+			sonAlfa = 0;
+			return;
 		}
+		float t = gecen(delta.getGameTimeDeltaPartialTick(false));
+		if (t < 0) return;
+		float a;
+		if (t <= PARLAMA) a = 0.55F + 0.4F * (float) Math.abs(Math.sin(t / PARLAMA * Math.PI * 2)); // iki atım
+		else a = 0.5F;
+		sonAlfa = a;
+		int w = g.guiWidth(), h = g.guiHeight();
+		int kol = Math.max(16, Math.min(w, h) / 7), kal = 3, pay = 3;
+		int renk = ((int) (a * 255) << 24) | RENK, golge = ((int) (a * 110) << 24) | RENK;
+		for (int kx = 0; kx < 2; kx++) {
+			for (int ky = 0; ky < 2; ky++) {
+				int x = kx == 0 ? pay : w - pay, y = ky == 0 ? pay : h - pay, sx = kx == 0 ? 1 : -1, sy = ky == 0 ? 1 : -1;
+				kose(g, x, y, sx, sy, kol, kal, renk);
+				kose(g, x + sx * kal, y + sy * kal, sx, sy, kol - kal, 2, golge); // içte yumuşak ikinci çizgi
+			}
+		}
+	}
+
+	/** {@code (x, y)} köşesinden {@code sx, sy} yönüne L biçimi. */
+	private static void kose(GuiGraphicsExtractor g, int x, int y, int sx, int sy, int kol, int kal, int renk) {
+		g.fill(Math.min(x, x + sx * kol), Math.min(y, y + sy * kal), Math.max(x, x + sx * kol), Math.max(y, y + sy * kal), renk);
+		g.fill(Math.min(x, x + sx * kal), Math.min(y + sy * kal, y + sy * kol), Math.max(x, x + sx * kal), Math.max(y + sy * kal, y + sy * kol), renk);
 	}
 }

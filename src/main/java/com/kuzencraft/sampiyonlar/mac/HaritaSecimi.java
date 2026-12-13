@@ -22,8 +22,8 @@ import net.minecraft.world.level.storage.LevelResource;
  * açılınca aynı harita); dosya yoksa varsayılan harita (SR). Her haritanın kurulum kaydı ayrıdır ({@link VadiNoktalari#dosyaAdi}):
  * seçim değişince öbür haritanın kaydına dokunulmaz.
  * <p>
- * Seçim yalnız maç yokken ve kurulum/onarım/yerleşim sürmüyorken değişir. Gerçek dünyaya yerleşim (Ar-Ge 13) yalnız varsayılan
- * haritayla ({@link #yerlesimHatasi}).
+ * Seçim yalnız maç yokken ve kurulum/onarım/yerleşim sürmüyorken değişir. Gerçek dünyaya yerleşim (Ar-Ge 13) seçili
+ * haritayla; gerçek dünyada başka haritanın yerleşimi varken yerleşim komutları durur ({@link #yerlesimHatasi}).
  */
 public final class HaritaSecimi {
 	public static final String DOSYA = "sampiyonlar_harita.json";
@@ -81,10 +81,22 @@ public final class HaritaSecimi {
 		return null;
 	}
 
-	/** Gerçek dünyaya yerleşim komutları: seçili harita varsayılan değilse hata kodu, öyleyse null. */
+	/**
+	 * Gerçek dünyaya yerleşim komutları seçili haritayla çalışır; gerçek dünyada başka bir haritanın yerleşimi varsa (bir anda
+	 * tek yerleşim, {@code Yerlesim} kaydı) hata kodu, yoksa null.
+	 */
 	public static String yerlesimHatasi(MinecraftServer server) {
 		yukle(server);
-		return HaritaTanimi.varsayilanSecili() ? null : Ceviri.kod("sampiyonlar.vadi.harita_yerlesim_yok", HaritaTanimi.hazir().kimlik());
+		String secili = com.kuzencraft.sampiyonlar.mac.yerlesim.VadiYerlesimi.kimlik(HaritaTanimi.hazir());
+		// Bekleyen (kalıpla seçilmiş) yerleşim ya da kurulmuş yerleşim: ikisi de tek; başka haritanınsa dur
+		var k = com.kuzencraft.sampiyonlar.mac.yerlesim.Yerlesim.kayit(server);
+		String baska = k != null && !java.util.Objects.equals(k.harita, secili) ? java.util.Objects.requireNonNullElse(k.harita, "") : null;
+		if (baska == null) {
+			var yer = VadiNoktalari.alanYerlesimi(server);
+			if (yer != null && !java.util.Objects.equals(yer.harita(), secili)) baska = java.util.Objects.requireNonNullElse(yer.harita(), "");
+		}
+		if (baska == null) return null;
+		return Ceviri.kod("sampiyonlar.vadi.harita_yerlesim_baska", baska.isEmpty() ? HaritaTanimi.varsayilan().kimlik() : baska);
 	}
 
 	/** {@code /vadi harita}: seçili harita ve bilinen haritalar. */

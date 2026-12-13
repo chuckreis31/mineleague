@@ -1,0 +1,35 @@
+{
+  "kenar": {
+    "kalinlikBolen": 11,
+    "toplamAlfaTavani": 0.55
+  },
+  "hasarParlamasi": {
+    "esikOran": 0.03,
+    "tamOran": 0.2,
+    "enAzGuc": 0.35,
+    "enCokAlfa": 0.5,
+    "sureTick": 12
+  },
+  "dusukCan": {
+    "oran": 0.3,
+    "periyotTick": 32,
+    "enAzAlfa": 0.22,
+    "enCokAlfa": 0.42
+  },
+  "kitleKontrolu": {
+    "parlamaTick": 8,
+    "parlamaAlfa": 0.32,
+    "gostergeAltY": 34
+  },
+  "sonMermi": {
+    "periyotTick": 36,
+    "enAzAlfa": 0.14,
+    "enCokAlfa": 0.3,
+    "kalinlikBolen": 8
+  },
+  "hasarYonu": {
+    "yaricap": 30,
+    "sureTick": 22,
+    "yayDerece": 40
+  }
+}

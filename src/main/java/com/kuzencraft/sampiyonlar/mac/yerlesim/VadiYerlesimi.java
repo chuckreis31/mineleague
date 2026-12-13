@@ -10,12 +10,61 @@ import net.minecraft.world.phys.Vec3;
  * ölçümler ({@code VadiNoktalari}) yerel kalır, dünyaya bu kayıtla çevrilir. Ayrı boyut kurulumu ({@code /vadi kur onay})
  * = {@link #AYRI_BOYUT}: köken 0, davranış bugünküyle aynı. v1'de dönüş yok (kullanıcı kararı 1): Vadi hep aynı yöne bakar.
  *
- * @param dunya boyut kimliği (ör. {@code minecraft:overworld}, {@code sampiyonlar:vadi})
- * @param kx    yerel (0,0,0)'ın dünyadaki x'i (yerel → dünya: +kx)
+ * <p>
+ * Yerleşim kendi haritasını bilir ({@link #harita}; null = setin varsayılan haritası, SR): zemin, çerçeve, maske ve paketin
+ * tepesi o haritanın tanımından ({@link #tanim}). Statik {@link #YEREL_ZEMIN}, {@link #YEREL_ALAN}, {@link #maskede(int, int)}
+ * varsayılan haritanındır (eski çağıranlar ve testler).
+ *
+ * @param dunya  boyut kimliği (ör. {@code minecraft:overworld}, {@code sampiyonlar:vadi})
+ * @param kx     yerel (0,0,0)'ın dünyadaki x'i (yerel → dünya: +kx)
+ * @param harita haritanın kimliği; varsayılan harita (ya da null) null olarak saklanır (eşitlik eski kayıtlarla aynı kalsın)
  */
-public record VadiYerlesimi(String dunya, int kx, int ky, int kz) {
+public record VadiYerlesimi(String dunya, int kx, int ky, int kz, String harita) {
 	/** Bugünkü ayrı boyut kurulumu: köken 0. */
 	public static final VadiYerlesimi AYRI_BOYUT = new VadiYerlesimi(VadiBoyutu.ANAHTAR.identifier().toString(), 0, 0, 0);
+
+	public VadiYerlesimi {
+		harita = kimlik(harita);
+	}
+
+	/** Varsayılan haritanın yerleşimi. */
+	public VadiYerlesimi(String dunya, int kx, int ky, int kz) {
+		this(dunya, kx, ky, kz, null);
+	}
+
+	/** Yerleşimde saklanan harita kimliği: varsayılan harita (ya da null) null, ek harita kendi kimliği. */
+	public static String kimlik(String harita) {
+		return harita == null || harita.equals(com.kuzencraft.sampiyonlar.mac.HaritaTanimi.varsayilan().kimlik()) ? null : harita;
+	}
+
+	public static String kimlik(com.kuzencraft.sampiyonlar.mac.HaritaTanimi t) {
+		return t == null ? null : kimlik(t.kimlik());
+	}
+
+	/** Bu yerleşimin haritasının tanımı. */
+	public com.kuzencraft.sampiyonlar.mac.HaritaTanimi tanim() {
+		return com.kuzencraft.sampiyonlar.mac.HaritaTanimi.al(harita);
+	}
+
+	/** Paketin zemin yüksekliği (yerel y). */
+	public int zemin() {
+		return tanim().zemin();
+	}
+
+	/** Haritanın yerel çerçevesi (kurulan alan; y aralığı = paketin dünyaya yazılan aralığı). */
+	public BoundingBox yerelAlan() {
+		return tanim().cerceve();
+	}
+
+	/** Köprü haritası mı ({@link com.kuzencraft.sampiyonlar.mac.HaritaTanimi#kopru})? */
+	public boolean kopru() {
+		return tanim().kopru();
+	}
+
+	/** Yerel sütun bu yerleşimin haritasının maskesinde mi? */
+	public boolean maskedeYerel(int lx, int lz) {
+		return VadiMaskesi.icinde(tanim(), lx, lz);
+	}
 
 	/**
 	 * Paketin zemin yüksekliği (yerel y): kalıp önizlemesi seçilen zemine {@code ky = zemin - YEREL_ZEMIN} ile oturtur. Setin
@@ -33,8 +82,7 @@ public record VadiYerlesimi(String dunya, int kx, int ky, int kz) {
 	 * merkezi (87.5, 68.5). Önizleme, inşa ve alan kuralları hep buradan okur; eski boyla kurulmuş yerleşimin kaldırılması
 	 * yedeğe bakar, bu değerden etkilenmez.
 	 * <p>
-	 * Gerçek dünyaya yerleşim yalnız varsayılan haritayla olur (Ar-Ge 26 §2): bu kutu ve {@link #YEREL_ZEMIN} hep varsayılan
-	 * haritanındır, seçili haritanın değil (ek haritalar yalnız ayrı Vadi boyutuna kurulur; orada alan bütün boyuttur).
+	 * Bu kutu ve {@link #YEREL_ZEMIN} varsayılan haritanındır; yerleşimin kendi haritasınınki {@link #yerelAlan()}, {@link #zemin()}.
 	 * <p>
 	 * Bu kutu <b>ölçüm çerçevesidir</b>; gerçekte kurulan / temizlenen / korunan yer kutunun içindeki maskedir
 	 * ({@link #maskede}, {@link VadiMaskesi}): haritanın gerçek dış hattı, boş iki köşe ve süs halkası dışarıda.
@@ -42,8 +90,8 @@ public record VadiYerlesimi(String dunya, int kx, int ky, int kz) {
 	public static final BoundingBox YEREL_ALAN = com.kuzencraft.sampiyonlar.mac.HaritaTanimi.varsayilan().cerceve();
 
 	/**
-	 * Tek soru noktası: yerel sütun Vadi'nin parçası mı (gerçek dünyaya kurulumda inşa edilen, temizlenen, korunan yer)?
-	 * Ayrı Vadi boyutunda sorulmaz (boyutun tamamı Vadi).
+	 * Yerel sütun varsayılan haritanın Vadi'sinin parçası mı (gerçek dünyaya kurulumda inşa edilen, temizlenen, korunan yer)?
+	 * Ayrı Vadi boyutunda sorulmaz (boyutun tamamı Vadi). Yerleşimin kendi haritası için {@link #maskedeYerel}.
 	 */
 	public static boolean maskede(int lx, int lz) {
 		return VadiMaskesi.icinde(lx, lz);
@@ -51,7 +99,7 @@ public record VadiYerlesimi(String dunya, int kx, int ky, int kz) {
 
 	/** Dünya sütunu (blok) bu yerleşimin maskesinde mi? */
 	public boolean maskedeDunya(int x, int z) {
-		return maskede(x - kx, z - kz);
+		return maskedeYerel(x - kx, z - kz);
 	}
 
 	public Vec3 dunyaya(double x, double y, double z) {
@@ -74,9 +122,9 @@ public record VadiYerlesimi(String dunya, int kx, int ky, int kz) {
 		return dunyada.offset(-kx, -ky, -kz);
 	}
 
-	/** Alanın dünyadaki kutusu ({@link #YEREL_ALAN} kaydırılmış). */
+	/** Alanın dünyadaki kutusu ({@link #yerelAlan()} kaydırılmış). */
 	public BoundingBox alan() {
-		return YEREL_ALAN.moved(kx, ky, kz);
+		return yerelAlan().moved(kx, ky, kz);
 	}
 
 	/** Ayrı Vadi boyutu kurulumu mu? */

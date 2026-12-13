@@ -66,6 +66,12 @@ import net.minecraft.world.phys.AABB;
  *   <li><b>Sınır halkası</b> ({@link VadiSiniri}): maskenin hemen dışındaki sütunlarda, yamaçtan sonra, yerel y
  *       {@link VadiSiniri#HALKA_ALT}…{@link VadiSiniri#HALKA_UST} aralığının boş hücrelerine görünmez bariyer (yedeğe girer).</li>
  * </ol>
+ * <b>Köprü haritası</b> ({@link VadiYerlesimi#kopru}, ARAM): paket yalnız çerçevenin tabanından ({@code cerceve.min} y) yazılır,
+ * her sütunda yapının dibinden ({@link VadiPaketi#yapiDibi}) başlayarak; altındaki arazi olduğu gibi kalır (dolgu yok), kenar yamacı
+ * yok. Köprü ayağı sütunları ({@link #ayakSutunu}: paketteki ayak {@code cerceve.ayak} hizasına iniyor) aşağıdaki ilk zemine
+ * kadar uzar ({@link #AYAK_SINIRI}; paketin altında ayağın son {@link #AYAK_DESENI} bloğu tekrarlanır); zemin tabanın hemen
+ * altındaysa ayak yazılmaz. Düşmeyi paketteki bariyerler önler.
+ * <p>
  * Bloklar komşu güncellemesiz konur ({@code UPDATE_SKIP_ALL_SIDEEFFECTS}: kum düşmez, su akmaz, sandık dökülmez); ışık
  * motoru değişen her bloğu kendisi yeniden hesaplar. <b>Kaldırma</b> yedeği aynı yoldan geri yazar.
  */
@@ -82,6 +88,10 @@ public final class Insaci {
 	public static final int DOLGU_SINIRI = 64;
 	/** Alanın hemen altındaki bu kadar blokta her boşluk dolar (altında yalnız yukarıdan bağlı boşluk). */
 	public static final int DOLGU_KABUK = 8;
+	/** Köprü ayağı tabandan en çok bu kadar aşağı uzar (daha derin vadide ayak havada biter). */
+	public static final int AYAK_SINIRI = 96;
+	/** Paketteki ayağın dibinin altında tekrarlanan desen boyu (blok). */
+	public static final int AYAK_DESENI = 8;
 	/** Parçanın varlıkları yüklenene kadar en çok bu kadar beklenir (tick). */
 	private static final int VARLIK_BEKLEME = 60;
 	private static final int BAYRAK = Block.UPDATE_CLIENTS | Block.UPDATE_SKIP_ALL_SIDEEFFECTS;
@@ -440,7 +450,7 @@ public final class Insaci {
 	 * aynı yere iki kez kurulursa aynı yamaç).
 	 */
 	public static double genislik(VadiYerlesimi yer, double lx, double lz) {
-		BoundingBox a = VadiYerlesimi.YEREL_ALAN;
+		BoundingBox a = yer.yerelAlan();
 		double mx = (a.minX() + a.maxX()) / 2.0, mz = (a.minZ() + a.maxZ()) / 2.0;
 		double aci = Math.atan2(lz - mz, lx - mx);
 		long tohum = (yer.kx() * 73856093L) ^ (yer.kz() * 19349663L);
@@ -449,15 +459,39 @@ public final class Insaci {
 		return (YAMAC_EN_AZ + YAMAC_EN_COK) / 2.0 + (YAMAC_EN_COK - YAMAC_EN_AZ) / 2.0 * n;
 	}
 
-	/** Yerel sütunun maskeye uzaklığı (maskede 0; {@link VadiMaskesi#uzaklik}). */
+	/** Yerel sütunun varsayılan haritanın maskesine uzaklığı (maskede 0; {@link VadiMaskesi#uzaklik}). */
 	public static double uzaklik(int lx, int lz) {
 		return VadiMaskesi.uzaklik(lx, lz);
 	}
 
-	/** Sütunun türü: alan (maske), yamaç (en geniş hâliyle) ya da dokunulmaz. */
+	/** Yerel sütunun yerleşimin haritasının maskesine uzaklığı. */
+	public static double uzaklik(VadiYerlesimi yer, int lx, int lz) {
+		return VadiMaskesi.uzaklik(yer.tanim(), lx, lz);
+	}
+
+	/** Sütunun türü: alan (maske), yamaç (en geniş hâliyle; köprü haritasında yok) ya da dokunulmaz. */
 	static byte tip(VadiYerlesimi yer, int lx, int lz) {
-		if (VadiYerlesimi.maskede(lx, lz)) return ALAN;
-		return uzaklik(lx, lz) <= genislik(yer, lx, lz) ? YAMAC : YOK;
+		if (yer.maskedeYerel(lx, lz)) return ALAN;
+		if (yer.kopru()) return YOK;
+		return uzaklik(yer, lx, lz) <= genislik(yer, lx, lz) ? YAMAC : YOK;
+	}
+
+	/**
+	 * Köprü ayağı sütunu mu: paketteki yapı çerçevenin {@code ayak} hizasına ({@code harita.json → cerceve.ayak}; ayakların
+	 * paketteki dibi) {@link #AYAK_DESENI} blok içinde iniyor. Tanımda ayak yoksa hiçbir sütun.
+	 */
+	public static boolean ayakSutunu(VadiYerlesimi yer, int lx, int lz) {
+		int a = yer.tanim().ayak();
+		if (a < 0) return false;
+		for (int y = a; y < a + AYAK_DESENI; y++) if (!VadiPaketi.blok(lx, y, lz).isAir()) return true;
+		return false;
+	}
+
+	/** Ayağın yerel y'deki bloğu: paketteki ayak, onun dibinin altında son {@link #AYAK_DESENI} bloğun tekrarı. */
+	public static BlockState ayakBlogu(VadiYerlesimi yer, int lx, int yl, int lz) {
+		int a = yer.tanim().ayak();
+		int y = yl >= a ? yl : a + Math.floorMod(yl - a, AYAK_DESENI);
+		return VadiPaketi.dunyaya(VadiPaketi.blok(lx, y, lz));
 	}
 
 	/**
@@ -466,9 +500,15 @@ public final class Insaci {
 	 * onlardan değil oyun alanının hizasından başlar (eskiden kenarda 8-12 blokluk taş hendek açılıyordu).
 	 */
 	public static int kenarYuksekligi(int lx, int lz) {
-		int[] e = VadiMaskesi.enYakin(lx, lz);
-		int z = e == null ? VadiYerlesimi.YEREL_ZEMIN : VadiPaketi.zeminY(e[0], e[1]);
-		return Math.clamp(z, VadiYerlesimi.YEREL_ZEMIN - 1, VadiYerlesimi.YEREL_ZEMIN + 2);
+		return kenarYuksekligi(new VadiYerlesimi(VadiYerlesimi.AYRI_BOYUT.dunya(), 0, 0, 0), lx, lz);
+	}
+
+	/** {@link #kenarYuksekligi(int, int)}, yerleşimin haritasıyla. */
+	public static int kenarYuksekligi(VadiYerlesimi yer, int lx, int lz) {
+		int[] e = VadiMaskesi.enYakin(yer.tanim(), lx, lz);
+		int zemin = yer.zemin();
+		int z = e == null ? zemin : VadiPaketi.zeminY(e[0], e[1]);
+		return Math.clamp(z, zemin - 1, zemin + 2);
 	}
 
 	/**
@@ -484,18 +524,35 @@ public final class Insaci {
 		VadiYerlesimi yer = j.yer;
 		int kx = yer.kx(), ky = yer.ky(), kz = yer.kz();
 		int minY = level.getMinY(), maxY = level.getMaxY();
-		int paketUst = ky + VadiPaketi.YEREL_UST;
+		int paketUst = ky + yer.yerelAlan().maxY(), taban = yer.yerelAlan().minY();
+		boolean kopru = yer.kopru();
 		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
 		for (int i = 0; i < 256; i++) {
 			int wx = (pi.cx << 4) + (i & 15), wz = (pi.cz << 4) + (i >> 4);
 			int lx = wx - kx, lz = wz - kz;
 			byte t = tip(yer, lx, lz);
 			pi.tip[i] = t;
-			pi.halka[i] = VadiSiniri.bariyerSutunu(lx, lz); // doğal giriş sütunlarına bariyer konmaz
+			pi.halka[i] = VadiSiniri.bariyerSutunu(yer.tanim(), lx, lz); // doğal giriş sütunlarına bariyer konmaz
 			pi.alt[i] = 1;
 			pi.ust[i] = 0;
 			if (t == YOK) continue;
 			int tepe = ch.getHeight(Heightmap.Types.WORLD_SURFACE, wx & 15, wz & 15); // en üst dolu blok (yoksa minY-1)
+			if (t == ALAN && kopru) {
+				// Köprü: yapının dibinden yazılır (boş sütunda oyun zemininin üstü temizlenir), altı arazi; ayak zemine uzar
+				boolean ayak = ayakSutunu(yer, lx, lz);
+				int dip = ayak ? taban : VadiPaketi.yapiDibi(lx, lz, taban);
+				if (dip < 0) dip = yer.zemin() + 1;
+				int alt = ky + dip;
+				if (ayak) {
+					int y = ky + taban - 1, sinir = Math.max(minY, ky + taban - AYAK_SINIRI);
+					while (y >= sinir && !zeminMi(ch.getBlockState(p.set(wx, y, wz)))) y--;
+					alt = y + 1;
+				}
+				pi.hedef[i] = ky + dip; // paketin yazıldığı ilk y (altı ayak)
+				pi.alt[i] = alt;
+				pi.ust[i] = Math.max(paketUst, tepe);
+				continue;
+			}
 			if (t == ALAN) {
 				// Altındaki boşluk: üst DOLGU_KABUK blokta her boşluk (ince tavanlı mağara da), altında yukarıdan inen boşluk dizisi
 				int sinir = Math.max(minY, ky - DOLGU_SINIRI), en = ky;
@@ -518,10 +575,10 @@ public final class Insaci {
 					break;
 				}
 			}
-			int kenar = ky + kenarYuksekligi(lx, lz);
+			int kenar = ky + kenarYuksekligi(yer, lx, lz);
 			boolean siviVar = sivi > zemin;
 			double w = siviVar ? genislik(yer, lx, lz) : yamacGenisligi(yer, lx, lz, zemin - kenar);
-			double d = uzaklik(lx, lz);
+			double d = uzaklik(yer, lx, lz);
 			if (d > w) { // yamacın dışında: dokunulmaz
 				pi.tip[i] = YOK;
 				continue;
@@ -551,7 +608,7 @@ public final class Insaci {
 			pi.altMalzeme[i] = altKatman(pi.ustMalzeme[i]);
 		}
 		// Sınır halkası: yedeğin aralığı halkanın aralığını da kapsar (kaldırınca bariyerler gider)
-		int[] ha = VadiSiniri.aralik(level, ky);
+		int[] ha = VadiSiniri.aralik(level, yer);
 		for (int i = 0; i < 256; i++) {
 			pi.yamacAlt[i] = pi.alt[i];
 			pi.yamacUst[i] = pi.ust[i];
@@ -698,7 +755,7 @@ public final class Insaci {
 
 	private static void sutunKur(Is j, ParcaIsi pi, LevelChunk ch, int i) {
 		zeminKur(j, pi, ch, i);
-		if (pi.halka[i]) j.blok += VadiSiniri.sutunDoldur(j.level, ch, (pi.cx << 4) + (i & 15), (pi.cz << 4) + (i >> 4), j.yer.ky());
+		if (pi.halka[i]) j.blok += VadiSiniri.sutunDoldur(j.level, ch, (pi.cx << 4) + (i & 15), (pi.cz << 4) + (i >> 4), j.yer);
 	}
 
 	/** Sütunun alanı ya da yamacı (halka ondan sonra). */
@@ -711,12 +768,21 @@ public final class Insaci {
 		BlockState hava = Blocks.AIR.defaultBlockState(), tas = Blocks.STONE.defaultBlockState();
 		if (t == ALAN) {
 			int lx = wx - kx, lz = wz - kz;
-			for (int y = pi.alt[i]; y < ky; y++) {
-				if (altiDoldur(ch.getBlockState(p.set(wx, y, wz)))) koy(j, ch, p, tas); // arazinin kendi taşı/cevheri kalır
+			int bas = ky + j.yer.yerelAlan().minY();
+			if (j.yer.kopru()) {
+				bas = pi.hedef[i];
+				for (int y = pi.alt[i]; y < bas; y++) { // ayak (paketteki havası yazılmaz: arazi/ağaç yerinde)
+					BlockState s = ayakBlogu(j.yer, lx, y - ky, lz);
+					if (!s.isAir()) koy(j, ch, p.set(wx, y, wz), s);
+				}
+			} else {
+				for (int y = pi.alt[i]; y < bas; y++) {
+					if (altiDoldur(ch.getBlockState(p.set(wx, y, wz)))) koy(j, ch, p, tas); // arazinin kendi taşı/cevheri kalır
+				}
 			}
-			int paketUst = ky + VadiPaketi.YEREL_UST;
+			int paketUst = ky + j.yer.yerelAlan().maxY();
 			int budama = VadiPaketi.budamaZemini(lx, lz);
-			for (int y = ky; y <= paketUst; y++) {
+			for (int y = bas; y <= paketUst; y++) {
 				BlockState paketteki = VadiPaketi.blok(lx, y - ky, lz);
 				BlockState s = VadiPaketi.yerlesimBlogu(lx, y - ky, lz, budama);
 				koy(j, ch, p.set(wx, y, wz), s);
@@ -792,8 +858,8 @@ public final class Insaci {
 	/** Halka sütununda yedeğin dışında kalan bariyerler (yedeksiz eklenmiş halka: eski yerleşime maç başı onarımı koydu). */
 	private static void halkaTemizle(Is j, ParcaIsi pi, LevelChunk ch, int i) {
 		int wx = (pi.cx << 4) + (i & 15), wz = (pi.cz << 4) + (i >> 4);
-		if (!VadiMaskesi.halkada(wx - j.yer.kx(), wz - j.yer.kz())) return;
-		j.blok += VadiSiniri.sutunTemizle(j.level, ch, wx, wz, j.yer.ky(), pi.yedek.alt()[i], pi.yedek.ust()[i]);
+		if (!VadiMaskesi.halkada(j.yer.tanim(), wx - j.yer.kx(), wz - j.yer.kz())) return;
+		j.blok += VadiSiniri.sutunTemizle(j.level, ch, wx, wz, j.yer, pi.yedek.alt()[i], pi.yedek.ust()[i]);
 	}
 
 	private static void varliklariGeriYaz(Is j, ParcaIsi pi) {
@@ -875,7 +941,7 @@ public final class Insaci {
 		double x0 = a.minX() - pay, x1 = a.maxX() + 1 + pay, z0 = a.minZ() - pay, z1 = a.maxZ() + 1 + pay;
 		double x = p.getX(), z = p.getZ();
 		if (x < x0 || x > x1 || z < z0 || z > z1) return false;
-		if (uzaklik(net.minecraft.util.Mth.floor(x) - yer.kx(), net.minecraft.util.Mth.floor(z) - yer.kz()) > pay) return false;
+		if (uzaklik(yer, net.minecraft.util.Mth.floor(x) - yer.kx(), net.minecraft.util.Mth.floor(z) - yer.kz()) > pay) return false;
 		double sol = x - x0, sag = x1 - x, on = z - z0, arka = z1 - z;
 		double m = Math.min(Math.min(sol, sag), Math.min(on, arka));
 		if (m == sol) x = x0 - 2;

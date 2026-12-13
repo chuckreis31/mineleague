@@ -283,6 +283,24 @@ public final class VadiNoktalari {
 		return l;
 	}
 
+	/** Hazır haritanın bir özellik yuvası, dünyada ({@link #yuvaNoktalari}). */
+	public record YuvaNoktasi(String takim, int no, Us us) {}
+
+	/**
+	 * Hazır haritanın bu türdeki yuvaları dünyada (y = tanımın zemini; gerçek zemini kullanan arar). Dünya dosyasında karşılığı
+	 * yok; hazır harita değilse boş (özellik kapalı). ARAM sağlık paketi ve üs kapısı kullanır.
+	 */
+	public List<YuvaNoktasi> yuvaNoktalari(String tur) {
+		List<YuvaNoktasi> l = new ArrayList<>();
+		if (!hazirHarita()) return l;
+		HaritaTanimi t = tanim();
+		for (HaritaTanimi.Yuva y : t.yuvalar(tur)) {
+			if (y.x == null || y.z == null) continue;
+			l.add(new YuvaNoktasi(y.takim, y.no == null ? 0 : y.no, dunyaya(new Us(y.x, t.zemin(), y.z, 0))));
+		}
+		return l;
+	}
+
 	/** Hız yolu şeridi ({@link HizYolu}): koridorun iki ucunda, nexustan {@code bas..son} blok arası, {@code genislik} blok. */
 	public static final class Serit {
 		public String koridor;
@@ -467,15 +485,23 @@ public final class VadiNoktalari {
 	}
 
 	/**
-	 * Gerçek dünyaya yerleşimin ({@link VadiAlani}) kaydı: yerleşim yalnız varsayılan haritada olur, ek harita seçiliyken de
-	 * varsayılanın yerleşim alanı korunur.
+	 * Vadi alanını ({@link VadiAlani}) tanımlayan kayıt: gerçek dünyaya yerleştirilmiş harita (bir anda tek yerleşim:
+	 * {@code Yerlesim}; önce seçili harita, sonra öbürleri; seçim değişse de alanı korunur); yoksa seçili haritanın kaydı
+	 * (ayrı boyut: boyutun tamamı Vadi).
 	 */
 	private static VadiNoktalari alanKaydi(MinecraftServer server, VadiNoktalari secili) {
-		if (HaritaTanimi.varsayilanSecili()) return secili;
-		return oku(server.getWorldPath(LevelResource.ROOT).resolve(dosyaAdi(HaritaTanimi.varsayilan())));
+		if (secili.yerlestirildi) return secili;
+		Path kok = server.getWorldPath(LevelResource.ROOT);
+		for (String k : HaritaTanimi.kimlikler()) {
+			HaritaTanimi t = HaritaTanimi.al(k);
+			if (t == HaritaTanimi.hazir() || !Files.exists(kok.resolve(dosyaAdi(t)))) continue;
+			VadiNoktalari o = oku(kok.resolve(dosyaAdi(t)));
+			if (o.yerlestirildi) return o;
+		}
+		return secili;
 	}
 
-	/** Sunucunun Vadi alanını tanımlayan yerleşim ({@link VadiAlani}; ek harita seçiliyken de varsayılan haritanınki). */
+	/** Sunucunun Vadi alanını tanımlayan yerleşim ({@link VadiAlani}; bkz. {@link #alanKaydi}). */
 	public static VadiYerlesimi alanYerlesimi(MinecraftServer server) {
 		return alanKaydi(server, get(server)).alanYerlesimi();
 	}
@@ -498,7 +524,7 @@ public final class VadiNoktalari {
 
 	/** Haritanın dünyadaki yeri: {@link #boyut} (null = ana dünya) ve köken. Hiç yerleştirilmemiş haritada köken 0. */
 	public VadiYerlesimi yerlesim() {
-		return new VadiYerlesimi(boyut == null ? Level.OVERWORLD.identifier().toString() : boyut, kx, ky, kz);
+		return new VadiYerlesimi(boyut == null ? Level.OVERWORLD.identifier().toString() : boyut, kx, ky, kz, harita);
 	}
 
 	/**

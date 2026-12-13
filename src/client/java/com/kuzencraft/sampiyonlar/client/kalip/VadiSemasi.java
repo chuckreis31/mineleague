@@ -23,20 +23,24 @@ final class VadiSemasi {
 	/** Koridorlar (ust, orta, alt): maviden kırmızıya yerel (x, z) noktaları. */
 	final List<List<Vec3>> koridorlar = new ArrayList<>();
 	final List<Isaret> isaretler = new ArrayList<>();
-	/** Alanın yerel kutusu ({@link VadiYerlesimi#YEREL_ALAN}). */
-	final BoundingBox alan = VadiYerlesimi.YEREL_ALAN;
+	/** Alanın yerel kutusu (haritanın çerçevesi). */
+	final BoundingBox alan;
+	final com.kuzencraft.sampiyonlar.mac.HaritaTanimi tanim;
 
 	private static VadiSemasi tek;
 
+	/** Kalıbın haritasının şeması ({@link KalipModu#tanim}; harita değişince yeniden kurulur). */
 	static VadiSemasi al() {
-		if (tek == null) tek = new VadiSemasi();
+		var t = KalipModu.tanim();
+		if (tek == null || tek.tanim != t) tek = new VadiSemasi(t);
 		return tek;
 	}
 
-	private VadiSemasi() {
-		// Kalıp = gerçek dünyaya yerleşim: yalnız varsayılan harita (Ar-Ge 26 §2)
-		if (!com.kuzencraft.sampiyonlar.mac.HaritaTanimi.varsayilan().var()) return; // hazır harita yok: boş şema (kalıp zaten açılmaz)
-		VadiNoktalari n = VadiNoktalari.vadiHaritasi(com.kuzencraft.sampiyonlar.mac.HaritaTanimi.varsayilan());
+	private VadiSemasi(com.kuzencraft.sampiyonlar.mac.HaritaTanimi ht) {
+		tanim = ht;
+		alan = ht.cerceve();
+		if (!ht.var()) return; // hazır harita yok: boş şema (kalıp zaten açılmaz)
+		VadiNoktalari n = VadiNoktalari.vadiHaritasi(ht);
 		for (String ad : VadiNoktalari.KORIDOR_ADLARI) koridorlar.add(n.koridorYerel(ad));
 		isaretler.add(new Isaret(n.mavi.x, n.mavi.z, Takimlar.MAVI, Tur.US));
 		isaretler.add(new Isaret(n.kirmizi.x, n.kirmizi.z, Takimlar.KIRMIZI, Tur.US));
@@ -54,12 +58,12 @@ final class VadiSemasi {
 
 	/** Alanın yerel merkezi (blok): kalıbın merkezi bakılan noktaya bu yerel nokta oturur. */
 	static int merkezX() {
-		BoundingBox a = VadiYerlesimi.YEREL_ALAN;
+		BoundingBox a = KalipModu.yerelAlan();
 		return a.minX() + a.getXSpan() / 2;
 	}
 
 	static int merkezZ() {
-		BoundingBox a = VadiYerlesimi.YEREL_ALAN;
+		BoundingBox a = KalipModu.yerelAlan();
 		return a.minZ() + a.getZSpan() / 2;
 	}
 }

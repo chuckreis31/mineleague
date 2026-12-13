@@ -222,7 +222,9 @@ public class Sampiyonlar implements ModInitializer {
 		com.kuzencraft.sampiyonlar.champion.Olumsuzluk.init(); // ölümsüzlerin altın can çubuğu herkese
 		com.kuzencraft.sampiyonlar.champion.CubukBilgisi.init(); // can çubuğunda seviye + kaynak (sis süzgeçli)
 		com.kuzencraft.sampiyonlar.stat.BirimGorunumu.init(); // Ar-Ge 23: birimlerin görünen durumu (sis süzgeçli)
+		com.kuzencraft.sampiyonlar.stat.SonVurus.init(); // son vuruş göstergesi (sis süzgeçli)
 		com.kuzencraft.sampiyonlar.stat.SavasSayilari.init(); // Ar-Ge 23 A4: uçan savaş sayıları
+		com.kuzencraft.sampiyonlar.stat.HasarYonu.init(); // Ar-Ge 27 C: hasar parlaması + yön (yalnız alan oyuncuya)
 		com.kuzencraft.sampiyonlar.stat.IstatistikBilgisi.init(); // istatistik kutusu: kendi + incelenen birim (sis süzgeçli)
 		com.kuzencraft.sampiyonlar.stat.EtkiListesi.init(); // etki çubuğu: güçlendirme/zayıflatma (Ar-Ge 23 A1)
 		com.kuzencraft.sampiyonlar.mac.TabEkBilgisi.init(); // Tab: rünler, kule ve larva sayısı (Ar-Ge 23 A10)

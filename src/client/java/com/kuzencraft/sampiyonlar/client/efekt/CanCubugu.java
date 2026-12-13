@@ -26,8 +26,14 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class CanCubugu {
 	public static final int ZEMIN = 0x101014;
-	public static final int DOST = 0x4E9BFF;
-	public static final int RAKIP = 0xFF4E4E;
+	/** Varsayılan paletin takım renkleri ({@link com.kuzencraft.sampiyonlar.client.TakimRengi}); çizim {@link #dost()} / {@link #rakip()} kullanır. */
+	public static final int DOST = com.kuzencraft.sampiyonlar.client.TakimRengi.DOST;
+	public static final int RAKIP = com.kuzencraft.sampiyonlar.client.TakimRengi.RAKIP;
+	/**
+	 * Çizilen çubuğun saydamlığı (1 = katı): şampiyon bloğunun altında kalan minyon çubuğu soluk çizilir (Ar-Ge 27, sorun 4).
+	 * Çizici çağrıdan önce kurar, sonra 1'e döndürür; {@link KkCubugu} ve Ağır Yara simgesi de uyar.
+	 */
+	static float alfa = 1F;
 	/** Hasar verilemeyen (ölümsüz) birimin çubuğu: dost da rakip de altın görür (LoL). */
 	public static final int ALTIN = 0xFFC83C;
 	/** Kaynak çubuğunun kalınlığı (can çubuğunun kalınlığına oranı). */
@@ -76,6 +82,16 @@ public final class CanCubugu {
 		return olumsuz.contains(e.getId());
 	}
 
+	/** Dost rengi (ortak palet: {@code TakimRengi.dostRengi}). */
+	public static int dost() {
+		return com.kuzencraft.sampiyonlar.client.TakimRengi.dostRengi();
+	}
+
+	/** Rakip rengi (ortak palet; renk körü ayarında turuncu: {@code TakimRengi.rakipRengi}). */
+	public static int rakip() {
+		return com.kuzencraft.sampiyonlar.client.TakimRengi.rakipRengi();
+	}
+
 	/** Testler için: çizilen çağrılmış birim ({@code Yoldas}) çubuğu sayısı (birikir). */
 	public static volatile int yoldasCizilen;
 
@@ -87,10 +103,10 @@ public final class CanCubugu {
 		var t = e.getTeam();
 		if (t != null && (com.kuzencraft.sampiyonlar.champion.Takimlar.MAVI.equals(t.getName())
 				|| com.kuzencraft.sampiyonlar.champion.Takimlar.KIRMIZI.equals(t.getName()))) {
-			return com.kuzencraft.sampiyonlar.client.TakimRengi.dost(t.getName()) ? DOST : RAKIP;
+			return com.kuzencraft.sampiyonlar.client.TakimRengi.dost(t.getName()) ? dost() : rakip();
 		}
 		var ben = net.minecraft.client.Minecraft.getInstance().player;
-		return t != null && ben != null && t == ben.getTeam() ? DOST : RAKIP;
+		return t != null && ben != null && t == ben.getTeam() ? dost() : rakip();
 	}
 
 	/** Birimin çubuk rengi: ölümsüzse altın, değilse {@code normal}. */
@@ -120,6 +136,18 @@ public final class CanCubugu {
 			if (tur.equals("baron")) return kutu * 0.46;
 		}
 		return kutu;
+	}
+
+	/** Ekranın sağı (dünya yönü): çubuklar ve ekleri yazılar gibi ekrana hizalı çizilir (kameranın dönüşünden). */
+	public static Vec3 ekranSag(Ciz c) {
+		org.joml.Vector3f v = c.kameraYon.transform(new org.joml.Vector3f(1, 0, 0));
+		return new Vec3(v.x, v.y, v.z);
+	}
+
+	/** Ekranın yukarısı (dünya yönü). */
+	public static Vec3 ekranUst(Ciz c) {
+		org.joml.Vector3f v = c.kameraYon.transform(new org.joml.Vector3f(0, 1, 0));
+		return new Vec3(v.x, v.y, v.z);
 	}
 
 	/**
@@ -161,18 +189,13 @@ public final class CanCubugu {
 	 * (çentik ve infaz çizgisi kendi dilimini alır); infaz çizgisi çerçevenin üstüne/altına taşan ayrı dörtgenlerle uzar.
 	 */
 	public static void ciz(Ciz c, Vec3 tepe, float uzun, float kalin, float oran, int rgb, int centik, Ek ek) {
-		Vec3 bakis = tepe.subtract(c.kamera);
-		Vec3 sag = new Vec3(-bakis.z, 0, bakis.x);
-		if (sag.lengthSqr() < 1.0E-6) return;
-		sag = sag.normalize();
-		// Ekranda dik: kameraya dönük düzlemin "yukarısı"
-		Vec3 ust = sag.cross(bakis).normalize();
-		if (ust.y < 0) ust = ust.scale(-1);
+		// Ekrana hizalı (Ar-Ge 27 tur 2): çubuk yazıyla aynı eksende, yukarıdan/aşağıdan bakınca çapraz dönmez
+		Vec3 sag = CanCubugu.ekranSag(c), ust = CanCubugu.ekranUst(c);
 		var rt = ustte("beyaz");
-		int koyu = renk(ZEMIN, 1, false), dolu = renk(rgb, 1, false);
+		int koyu = renk(ZEMIN, alfa, false), dolu = renk(rgb, alfa, false);
 		double yarim = uzun / 2.0, y = kalin / 2.0, kenar = kalin * 0.3;
 		oran = Math.max(0, Math.min(1, oran));
-		double ince = Math.max(0.012, bakis.length() * 0.0012) / 2;
+		double ince = Math.max(0.012, tepe.distanceTo(c.kamera) * 0.0012) / 2;
 		double infazX = ek.infaz() > 0 && ek.infaz() < 1 ? uzun * ek.infaz() : -1;
 		double infazYari = ince * 1.6, tas = kalin * 0.45;
 		// Çerçeve: üst, alt (köşeler dahil), sol, sağ; infaz çizgisi çerçevenin dışına ayrı dörtgenlerle taşar
@@ -180,7 +203,7 @@ public final class CanCubugu {
 		c.dortgen(rt, tepe, sag, ust, -yarim - kenar, yarim + kenar, -y - kenar, -y, koyu);
 		c.dortgen(rt, tepe, sag, ust, -yarim - kenar, -yarim, -y, y, koyu);
 		c.dortgen(rt, tepe, sag, ust, yarim, yarim + kenar, -y, y, koyu);
-		int beyaz = renk(INFAZ, 1, false);
+		int beyaz = renk(INFAZ, alfa, false);
 		if (infazX >= 0) {
 			c.dortgen(rt, tepe, sag, ust, infazX - infazYari - yarim, infazX + infazYari - yarim, y + kenar, y + kenar + tas, beyaz);
 			c.dortgen(rt, tepe, sag, ust, infazX - infazYari - yarim, infazX + infazYari - yarim, -y - kenar - tas, -y - kenar, beyaz);
@@ -189,7 +212,7 @@ public final class CanCubugu {
 		double bitis = uzun * oran;
 		double[] sinir = new double[5];
 		float[] eko = {ek.iz(), ek.kalkan(), ek.buyu(), ek.fiziksel()};
-		int[] ekRenk = {renk(IZ, 1, false), renk(KALKAN, 1, false), renk(BUYU_KALKANI, 1, false), renk(FIZIKSEL_KALKAN, 1, false)};
+		int[] ekRenk = {renk(IZ, alfa, false), renk(KALKAN, alfa, false), renk(BUYU_KALKANI, alfa, false), renk(FIZIKSEL_KALKAN, alfa, false)};
 		double x = bitis;
 		sinir[0] = x;
 		for (int i = 0; i < 4; i++) {
@@ -291,9 +314,11 @@ public final class CanCubugu {
 	/**
 	 * Birimin can çubuğu: eriyen iz, kalkan türleri, izleyenin infaz eşiği (sunucudan), Ağır Yara simgesi (sağda) ve KK
 	 * çubuğu (altta, {@link KkCubugu}). Görünüm verisi yoksa iz ve (istemcideki) emilim kalkanı eklenir.
-	 * @param kaynak altında kaynak çubuğu çizildi mi (KK çubuğu onun altına iner)
+	 * @param kaynak altında kaynak çubuğu çizildi mi (KK çubuğu onun altına iner) @param kkYaziK KK durum adının yazı ölçeği
+	 * (0 = yalnız süre çubuğu, ad yazılmaz: minyon)
 	 */
-	public static void birimCiz(Ciz c, LivingEntity e, Vec3 tepe, float uzun, float kalin, float oran, int rgb, int centik, boolean kaynak) {
+	public static void birimCiz(Ciz c, LivingEntity e, Vec3 tepe, float uzun, float kalin, float oran, int rgb, int centik, boolean kaynak,
+			float kkYaziK) {
 		var s = Gorunum.satir(e);
 		float max = Math.max(1, e.getMaxHealth()), can = oran * max;
 		float kalkan = s != null ? s.kalkan() : Math.max(0, e.getAbsorptionAmount());
@@ -303,8 +328,9 @@ public final class CanCubugu {
 		Ek ek = new Ek(Math.max(0, iz - oran) * max / toplam, kalkan / toplam, buyu / toplam, fiz / toplam,
 				s == null ? 0 : s.infaz() / 1000F * max / toplam);
 		ciz(c, tepe, uzun, kalin, can / toplam, rgb, centik <= 1 ? 0 : Math.round(centik * toplam / max), ek);
+		KatmanAnahtari.cubuk(c, tepe, uzun, kalin); // testler: ekrandaki çubuk dikdörtgeni (salt okunur)
 		if (s != null && s.var(com.kuzencraft.sampiyonlar.network.GorunumPayload.AGIR_YARA)) agirYara(c, tepe, uzun, kalin);
-		if (s != null) KkCubugu.ciz(c, s, tepe, uzun, kalin, kaynak);
+		if (s != null) KkCubugu.ciz(c, s, tepe, uzun, kalin, kaynak, kkYaziK);
 	}
 
 	/** Testler için: çizilen Ağır Yara simgesi sayısı (birikir). */
@@ -312,14 +338,10 @@ public final class CanCubugu {
 
 	/** Ağır Yara (A6): çubuğun sağında koyu kırmızı kalp (LoL'deki kırık kalp simgesinin özgün karşılığı). */
 	static void agirYara(Ciz c, Vec3 tepe, float uzun, float kalin) {
-		Vec3 bakis = tepe.subtract(c.kamera);
-		Vec3 sag = new Vec3(-bakis.z, 0, bakis.x);
-		if (sag.lengthSqr() < 1.0E-6) return;
-		sag = sag.normalize();
-		Vec3 ust = sag.cross(bakis).normalize();
-		if (ust.y < 0) ust = ust.scale(-1);
+		// Ekrana hizalı (Ar-Ge 27 tur 2): çubuk yazıyla aynı eksende, yukarıdan/aşağıdan bakınca çapraz dönmez
+		Vec3 sag = CanCubugu.ekranSag(c), ust = CanCubugu.ekranUst(c);
 		double boy = kalin * 1.9, x0 = uzun / 2.0 + kalin * 0.55;
-		c.dortgen(ustte("kalp"), tepe, sag, ust, x0, x0 + boy, -boy / 2, boy / 2, renk(0xC81E1E, 1, false));
+		c.dortgen(ustte("kalp"), tepe, sag, ust, x0, x0 + boy, -boy / 2, boy / 2, renk(0xC81E1E, alfa, false));
 		agirYaraCizilen++;
 	}
 
@@ -330,17 +352,13 @@ public final class CanCubugu {
 	 * @param tepe, uzun, kalin can çubuğununkiler @param oran kalan kaynak (0..1) @param rgb dolgu rengi @param parla dolu parıltısı
 	 */
 	public static void kaynakCiz(Ciz c, Vec3 tepe, float uzun, float kalin, float oran, int rgb, boolean parla) {
-		Vec3 bakis = tepe.subtract(c.kamera);
-		Vec3 sag = new Vec3(-bakis.z, 0, bakis.x);
-		if (sag.lengthSqr() < 1.0E-6) return;
-		sag = sag.normalize();
-		Vec3 ust = sag.cross(bakis).normalize();
-		if (ust.y < 0) ust = ust.scale(-1);
+		// Ekrana hizalı (Ar-Ge 27 tur 2): çubuk yazıyla aynı eksende, yukarıdan/aşağıdan bakınca çapraz dönmez
+		Vec3 sag = CanCubugu.ekranSag(c), ust = CanCubugu.ekranUst(c);
 		var rt = ustte("beyaz");
 		// Dolu ve parlayan: dolgu türün açık tonu (beyaza yarı yolda), çerçeve beyaz
 		int acik = parla ? ((((rgb >> 16 & 0xFF) + 0xFF) / 2) << 16) | ((((rgb >> 8 & 0xFF) + 0xFF) / 2) << 8) | (((rgb & 0xFF) + 0xFF) / 2) : rgb;
-		int koyu = renk(ZEMIN, 1, false), dolu = renk(acik, 1, false);
-		int cerceve = parla ? renk(0xF4F8FF, 1, false) : koyu;
+		int koyu = renk(ZEMIN, alfa, false), dolu = renk(acik, alfa, false);
+		int cerceve = parla ? renk(0xF4F8FF, alfa, false) : koyu;
 		double yarim = uzun / 2.0, kenar = kalin * 0.3;
 		double y1 = -kalin / 2.0 - kenar, y0 = y1 - kalin * KAYNAK_ORAN;
 		c.dortgen(rt, tepe, sag, ust, -yarim - kenar, yarim + kenar, y0 - kenar, y0, cerceve);

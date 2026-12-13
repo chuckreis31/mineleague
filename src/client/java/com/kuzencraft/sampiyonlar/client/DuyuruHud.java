@@ -18,15 +18,19 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
 /**
- * Maç duyuruları (LoL duyurucusu gibi; sunucu {@code mac.Duyurular}): ekranın üst ortasında kısa süreli büyük başlık,
- * solunda öldürenin, sağında ölenin portresi, altında adlar. Renk göreli: kazançlı takım senin takımınsa mavi, değilse
- * kırmızı ({@link TakimRengi}). Duyurular sırayla gösterilir (en fazla {@link #KUYRUK} bekler), her biri başlarken
+ * Maç duyuruları (LoL duyurucusu gibi; sunucu {@code mac.Duyurular}): ekranın üst kenarında, Nexus çubuklarının hemen
+ * altında kısa süreli dar şerit (Ar-Ge 27 C: savaşın olduğu orta bölgeyi kapatmaz): ortada başlık, altında küçük adlar,
+ * solunda öldürenin, sağında ölenin portresi. Renk göreli: kazançlı takım senin takımınsa dost rengi (mavi), değilse rakip
+ * rengi (kırmızı; renk körü paletinde turuncu: {@link TakimRengi}). Duyurular sırayla gösterilir (en fazla {@link #KUYRUK} bekler), her biri başlarken
  * spikerin o satırını oyunun dilinde okur ({@link Spiker}; satırı olmayan duyuruda vanilya işaret sesi).
  */
 public class DuyuruHud implements HudElement {
 	private static final int KUYRUK = 4;
-	private static final int MAVI = 0x55AAFF, KIRMIZI = 0xFF5555;
-	private static final int PORTRE = 24;
+	private static final int PORTRE = 16;
+	/** Başlık ölçeği (normal / ace ve beşli öldürme) ve ad satırının ölçeği. */
+	private static final float BASLIK = 1.25F, BASLIK_BUYUK = 1.5F, ALT = 0.75F;
+	/** Testler için: son çizilen şeridin ekrandaki kutusu {sol, üst, sağ, alt} (GUI birimi). */
+	public static volatile int[] sonKutu = new int[4];
 
 	private static final ArrayDeque<DuyuruPayload> BEKLEYEN = new ArrayDeque<>();
 	private static DuyuruPayload simdiki;
@@ -97,38 +101,43 @@ public class DuyuruHud implements HudElement {
 		float gorunur = Math.max(0, Math.min(1, Math.min(t / 4F, (d.sure() - t) / 8F)));
 		if (gorunur <= 0.02F) return;
 		boolean dost = TakimRengi.dost(d.takim());
-		int renk = dost ? MAVI : KIRMIZI, karsi = dost ? KIRMIZI : MAVI;
+		int renk = TakimRengi.iliskiRengi(dost), karsi = TakimRengi.iliskiRengi(!dost);
 		Font f = mc.font;
 		String baslik = baslik(mc, d, dost), alt = alt(d);
 		int a = (int) (gorunur * 255);
 
-		float buyuk = d.tur().equals("ace") || d.tur().equals("coklu") && d.sayi() >= 5 ? 2.6F : 2.1F;
+		float buyuk = d.tur().equals("ace") || d.tur().equals("coklu") && d.sayi() >= 5 ? BASLIK_BUYUK : BASLIK;
 		// Açılışta hafif büyüyüp yerine oturur
-		float olcek = buyuk * (t < 4 ? 1.25F - 0.25F * t / 4F : 1F);
-		int cx = g.guiWidth() / 2, cy = Math.max(40, g.guiHeight() / 5);
-		cy = Math.max(cy, IzleyiciHud.altKenar() + PORTRE / 2 + 6); // izleyici şeridinin altına (Ar-Ge 23 A15)
-		int baslikW = (int) (f.width(baslik) * buyuk);
+		float olcek = buyuk * (t < 4 ? 1.15F - 0.15F * t / 4F : 1F);
+		int cx = g.guiWidth() / 2;
+		// Üst kenar: Nexus çubuklarının / objektif şeridinin ve izleyici şeridinin hemen altı (Ar-Ge 23 A15)
+		int ust = Math.max(MacHud.ustBitis, IzleyiciHud.altKenar()) + 3;
+		int baslikW = (int) Math.ceil(f.width(baslik) * buyuk), altW = alt.isEmpty() ? 0 : (int) Math.ceil(f.width(alt) * ALT);
 		boolean solP = !d.oldurenSampiyon().isEmpty(), sagP = !d.kurbanSampiyon().isEmpty();
+		int icerik = Math.max(baslikW, altW);
 		// Bant başlığa göre simetrik: tek portre olsa da iki yanda yer açılır
-		int bant = Math.max(baslikW, f.width(alt)) + 24 + (solP || sagP ? 2 * (PORTRE + 10) : 0);
-		int ust = cy - PORTRE / 2 - 4, alt0 = cy + PORTRE / 2 + 12;
+		int bant = icerik + 12 + (solP || sagP ? 2 * (PORTRE + 6) : 0);
+		int baslikH = (int) Math.ceil(9 * buyuk), yuk = Math.max(PORTRE + 4, baslikH + (alt.isEmpty() ? 0 : 7) + 5);
+		int alt0 = ust + yuk;
+		sonKutu = new int[] {cx - bant / 2, ust, cx + bant / 2, alt0};
 		// Koyu yarı saydam bant + takım rengi kenar çizgileri
 		g.fill(cx - bant / 2, ust, cx + bant / 2, alt0, ((int) (gorunur * 0x90) << 24));
 		g.fill(cx - bant / 2, ust - 1, cx + bant / 2, ust, (a << 24) | renk);
 		g.fill(cx - bant / 2, alt0, cx + bant / 2, alt0 + 1, (a << 24) | renk);
 
-		// Başlık (büyük, gölgeli)
+		// Başlık (gölgeli), altında küçük adlar
+		int by = ust + 3;
 		g.pose().pushMatrix();
-		g.pose().translate(cx, cy - 4);
+		g.pose().translate(cx, by + baslikH / 2F);
 		g.pose().scale(olcek, olcek);
 		g.text(f, baslik, -f.width(baslik) / 2, -4, (a << 24) | renk, true);
 		g.pose().popMatrix();
-		if (!alt.isEmpty()) g.centeredText(f, alt, cx, cy + PORTRE / 2 - 2, (a << 24) | 0xFFFFFF);
+		if (!alt.isEmpty()) AltPanel.kucukYazi(g, f, alt, cx - f.width(alt) * ALT / 2, by + baslikH + 1, ALT, (a << 24) | 0xFFFFFF, true);
 
 		// Portreler: solda öldüren (kazançlı takım rengi çerçeve), sağda ölen (soluk, karşı renk çerçeve)
-		int px = cx - baslikW / 2 - 12 - PORTRE, py = cy - PORTRE / 2 - 2;
-		if (solP) portre(g, d.oldurenSampiyon(), px, py, renk, a, 0xFFFFFF);
-		if (sagP) portre(g, d.kurbanSampiyon(), cx + baslikW / 2 + 12, py, karsi, a, 0x8A8A8A);
+		int py = ust + (yuk - PORTRE) / 2;
+		if (solP) portre(g, d.oldurenSampiyon(), cx - icerik / 2 - 6 - PORTRE, py, renk, a, 0xFFFFFF);
+		if (sagP) portre(g, d.kurbanSampiyon(), cx + icerik / 2 + 6, py, karsi, a, 0x8A8A8A);
 	}
 
 	private static void portre(GuiGraphicsExtractor g, String sampiyon, int x, int y, int cerceve, int a, int ton) {

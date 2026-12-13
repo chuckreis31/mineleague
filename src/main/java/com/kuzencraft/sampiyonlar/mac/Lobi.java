@@ -250,7 +250,7 @@ public final class Lobi {
 		return new LobiPayload(true, false, yetkili(p), satirlar,
 				gelen == null ? "" : ad(sv, gelen.kaynak), gelen == null ? 0 : kalanSn(gelen, simdi),
 				giden == null ? "" : ad(sv, giden.hedef), giden == null ? 0 : kalanSn(giden, simdi),
-				m == null ? "" : m.kod, m != null && m.hata);
+				m == null ? "" : m.kod, m != null && m.hata, HaritaTanimi.hazir().kimlik(), List.copyOf(HaritaTanimi.kimlikler()), MacModu.secili().kimlik);
 	}
 
 	private static int kalanSn(Istek i, int simdi) {
@@ -333,6 +333,12 @@ public final class Lobi {
 				kapat(sv, true);
 				return null;
 			}
+			case LobiIslemPayload.HARITA -> { // Ar-Ge 26 aşama 4d: lobide harita seçimi (/vadi harita ile aynı kural)
+				return HaritaSecimi.sec(sv, x.hedef());
+			}
+			case LobiIslemPayload.MOD -> { // lobide mod seçimi (/vadi mod ile aynı kural)
+				return MacModu.sec(x.hedef());
+			}
 			default -> {
 				return Ceviri.kod("sampiyonlar.lobi.gecersiz");
 			}
@@ -369,6 +375,7 @@ public final class Lobi {
 		String takim = takimi(p);
 		if (takim == null) return Ceviri.kod("sampiyonlar.lobi.rol_takimsiz");
 		if (Roller.bul(rol) == null) return Ceviri.kod("sampiyonlar.rol.bilinmeyen");
+		if (!Botlar.rolGecerli(rol)) return Ceviri.kod("sampiyonlar.rol.aram_orman"); // ARAM: orman yok (Ar-Ge 26)
 		MinecraftServer sv = p.level().getServer();
 		ServerPlayer tutan = rolTutan(sv, takim, rol, p);
 		if (tutan != null) return Ceviri.kod("sampiyonlar.lobi.rol_alinmis", Ceviri.ref("sampiyonlar.rol." + rol), tutan.getScoreboardName());
@@ -391,8 +398,8 @@ public final class Lobi {
 		String takim = takimi(p);
 		if (takim == null) return;
 		String rol = Roller.rol(p);
-		if (rol.isEmpty() || Roller.bul(rol) == null || rolTutan(sv, takim, rol, p) != null) {
-			for (String r : Botlar.ROL_SIRASI) {
+		if (rol.isEmpty() || Roller.bul(rol) == null || !Botlar.rolGecerli(rol) || rolTutan(sv, takim, rol, p) != null) {
+			for (String r : Botlar.rolSirasi()) {
 				if (rolTutan(sv, takim, r, p) == null) {
 					Roller.sec(p, r);
 					break;

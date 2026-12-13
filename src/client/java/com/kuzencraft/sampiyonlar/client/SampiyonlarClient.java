@@ -192,6 +192,11 @@ public class SampiyonlarClient implements ClientModInitializer {
 		com.kuzencraft.sampiyonlar.champion.Kalinti.istemciSecilebilir = k -> k.sahibiIstemcide(Minecraft.getInstance().player);
 		ClientPlayNetworking.registerGlobalReceiver(com.kuzencraft.sampiyonlar.network.BuyuDurumPayload.TYPE,
 				(payload, context) -> BuyuHud.durum = payload);
+		ClientPlayNetworking.registerGlobalReceiver(com.kuzencraft.sampiyonlar.network.MacModuPayload.TYPE,
+				(payload, context) -> {
+					BuyuSecimEkrani.mod = payload.mod();
+					IstemciDurumu.modUygula(payload.mod(), context.client().hasSingleplayerServer()); // ARAM katmanı (ayrılmış sunucu)
+				});
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Sampiyonlar.id("buyu_hud"), izleyiciyeGizli(new BuyuHud()));
 		ClientPlayNetworking.registerGlobalReceiver(com.kuzencraft.sampiyonlar.network.RunDurumPayload.TYPE,
 				(payload, context) -> RunHud.durum = payload);
@@ -225,6 +230,10 @@ public class SampiyonlarClient implements ClientModInitializer {
 		ClientPlayNetworking.registerGlobalReceiver(com.kuzencraft.sampiyonlar.network.KuleUyariPayload.TYPE,
 				(payload, context) -> KuleUyari.al(payload));
 		HudElementRegistry.addLast(Sampiyonlar.id("kule_uyari"), new KuleUyari());
+		KendiDurumHud.init(); // Ar-Ge 27 C: hasar parlaması, düşük can, KK göstergesi, hasar yönü
+		CephaneHud.init(); // mermi göstergesi + sol tık yuvası (champion/VurusDurumu)
+		ClientPlayNetworking.registerGlobalReceiver(com.kuzencraft.sampiyonlar.network.GorunumEkraniPayload.TYPE,
+				(payload, context) -> context.client().gui.setScreen(new GorunumAyarEkrani())); // /mineleague gorunum
 		DuyuruHud.kaydet(); // maç duyuruları (üst orta başlık + portreler + ses)
 		ClientPlayNetworking.registerGlobalReceiver(com.kuzencraft.sampiyonlar.network.StatPayload.TYPE, (payload, context) -> stat = payload);
 		com.kuzencraft.sampiyonlar.stat.OtomatikSaldiri.SampiyonVarMi.kaynak = () -> stat.aktif();
@@ -442,11 +451,26 @@ public class SampiyonlarClient implements ClientModInitializer {
 					normalNisanYuva = -1;
 				} else if (normalBuyuYuva >= 0) {
 					if (ClientPlayNetworking.canSend(com.kuzencraft.sampiyonlar.network.BuyuPayload.TYPE)) {
-						ClientPlayNetworking.send(new com.kuzencraft.sampiyonlar.network.BuyuPayload(normalBuyuYuva, ""));
+						ClientPlayNetworking.send(new com.kuzencraft.sampiyonlar.network.BuyuPayload(normalBuyuYuva, "",
+								com.kuzencraft.sampiyonlar.client.efekt.CubukNisani.hedefId()));
 					}
 					normalBuyuYuva = -1;
 				}
 				Gosterge.aktif = null;
+				saldiriBekle = 3;
+			}
+			return;
+		}
+		// Sol tık yeteneğe dönüştüyse (Büyük Final kanalında kurşun: Champion.solTikYuvasi) her basış o yuvanın tuşu gibi
+		// yetenek paketi yollar, düz vuruş yollanmaz (çift atış yok; sunucu kanalda düz vuruşu zaten reddeder). Basılı tutmak
+		// yinelemez (R'ye tek tek basmak gibi).
+		int solTik = CephaneHud.solTikYuvasi();
+		if (solTik >= 0 && modEtkin()) {
+			int t = 0;
+			while (mc.options.keyAttack.consumeClick()) t++;
+			if (t > 0) {
+				gonder(p, solTik);
+				solTikYetenek++;
 				saldiriBekle = 3;
 			}
 			return;
@@ -466,6 +490,14 @@ public class SampiyonlarClient implements ClientModInitializer {
 			hedef = VurusHissi.nisandaki(p, yakin ? Math.max(menzil, 2.6) + com.kuzencraft.sampiyonlar.stat.OtomatikSaldiri.MENZIL_PAYI + 2.5 : menzil + 1.5, yalniz);
 		}
 		if (hedef == null && !yakin) hedef = nisandaki(p, menzil + 1.5, yalniz);
+		// Can çubuğuna bakış: nişangâhta gövde yoksa, üstünde durduğu baş üstü çubuğunun sahibi (rakipse; şampiyon bloğu önce,
+		// sonra minyon / canavar / yapı çubuğu: son vuruş kolaylaşır). Menzili ve görüşü sunucu denetler
+		// (OtomatikSaldiri.hedefOlabilir); yakın dövüşte menzil dışı tık sessizce kaybolmaz. Dostun çubuğu rakibinkinin
+		// önünde dursa da rakip seçilir (CubukNisani.rakipVarlik: en yakın rakip, şampiyon sınıfı önce).
+		if (hedef == null) {
+			final boolean yalnizSampiyon = yalniz;
+			hedef = com.kuzencraft.sampiyonlar.client.efekt.CubukNisani.rakipVarlik(x -> !yalnizSampiyon || istemciSampiyonMu(x));
+		}
 		if (hedef == null) {
 			if (yalniz && mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult er
 					&& er.getEntity() instanceof net.minecraft.world.entity.LivingEntity) {
@@ -513,7 +545,8 @@ public class SampiyonlarClient implements ClientModInitializer {
 
 	private static void esyaKullan(int yuva) {
 		ClientPlayNetworking.send(new com.kuzencraft.sampiyonlar.network.DukkanPayload(
-				com.kuzencraft.sampiyonlar.network.DukkanPayload.KULLAN, "", yuva));
+				com.kuzencraft.sampiyonlar.network.DukkanPayload.KULLAN, "", yuva,
+				com.kuzencraft.sampiyonlar.client.efekt.CubukNisani.hedefId()));
 	}
 
 	/** Testler için: {@link #vanilyaYut}'un yuttuğu vanilya tuş basışı sayısı. */
@@ -654,7 +687,8 @@ public class SampiyonlarClient implements ClientModInitializer {
 					if (oyuncu != null) oyuncu.sendOverlayMessage(Component.translatable("sampiyonlar.istemci.yetenek_iptal"));
 				} else if (!basili) {
 					buyuBekleyen = -1;
-					ClientPlayNetworking.send(new com.kuzencraft.sampiyonlar.network.BuyuPayload(i, ""));
+					ClientPlayNetworking.send(new com.kuzencraft.sampiyonlar.network.BuyuPayload(i, "",
+						com.kuzencraft.sampiyonlar.client.efekt.CubukNisani.hedefId()));
 				}
 			}
 			AtisAyari.Mod bMod = buyuModu(i);
@@ -672,7 +706,8 @@ public class SampiyonlarClient implements ClientModInitializer {
 					buyuBekleyen = i;
 					break;
 				}
-				ClientPlayNetworking.send(new com.kuzencraft.sampiyonlar.network.BuyuPayload(i, ""));
+				ClientPlayNetworking.send(new com.kuzencraft.sampiyonlar.network.BuyuPayload(i, "",
+						com.kuzencraft.sampiyonlar.client.efekt.CubukNisani.hedefId()));
 			}
 		}
 		for (int tik = TusOku.basis(BUYU_SECIM_TUSU); tik > 0; tik--) {
@@ -908,6 +943,8 @@ public class SampiyonlarClient implements ClientModInitializer {
 	/** Yeteneği sunucuya gönderir (WASD yönüyle, atılmalar için). */
 	/** Testler için: gönderilen yetenek paketi sayısı (basılı tuş tek paket: H6). */
 	public static volatile int yetenekPaketi;
+	/** Testler için: yetenek paketine dönüşen sol tık sayısı ({@link CephaneHud#solTikYuvasi}). */
+	public static volatile int solTikYetenek;
 	/** Testler için: gönderilen derece artırma paketi sayısı. */
 	public static volatile int derecePaketi;
 
@@ -921,7 +958,8 @@ public class SampiyonlarClient implements ClientModInitializer {
 		Vec3 y = hareketYonu(oyuncu);
 		int bayraklar = (yalnizSampiyonEtkin() ? YetenekKullanPayload.BAYRAK_YALNIZ_SAMPIYON : 0)
 				| (kendine ? YetenekKullanPayload.BAYRAK_KENDINE : 0);
-		ClientPlayNetworking.send(new YetenekKullanPayload(slot, (float) y.x, (float) y.z, bayraklar));
+		ClientPlayNetworking.send(new YetenekKullanPayload(slot, (float) y.x, (float) y.z, bayraklar,
+				kendine ? -1 : com.kuzencraft.sampiyonlar.client.efekt.CubukNisani.hedefId()));
 	}
 
 	static Minecraft mc() {

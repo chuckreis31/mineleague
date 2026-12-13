@@ -145,7 +145,7 @@ public final class VadiHaritasi {
 			kaynak.sendFailure(Component.translatable("sampiyonlar.vadi.hazir_yok"));
 			return 0;
 		}
-		kaynak.sendSuccess(() -> Component.translatable("sampiyonlar.vadi.kur_bilgi").append("\n").append(atif()), false);
+		kaynak.sendSuccess(() -> Component.translatable(HaritaTanimi.hazir().metin("sampiyonlar.vadi.kur_bilgi")).append("\n").append(atif()), false);
 		return 1;
 	}
 
@@ -161,7 +161,7 @@ public final class VadiHaritasi {
 			kaynak.sendFailure(com.kuzencraft.sampiyonlar.Ceviri.coz(hata));
 			return 0;
 		}
-		kaynak.sendSuccess(() -> Component.translatable("sampiyonlar.vadi.kuruluyor"), true);
+		kaynak.sendSuccess(() -> Component.translatable(HaritaTanimi.hazir().metin("sampiyonlar.vadi.kuruluyor")), true);
 		return 1;
 	}
 
@@ -311,7 +311,7 @@ public final class VadiHaritasi {
 		NexusEngeli.yenile(server);
 		long sn = (System.currentTimeMillis() - j.baslangic) / 1000;
 		Sampiyonlar.LOGGER.info("VadiHaritasi: bitti, {} parça, {} sn", j.parcalar.size(), sn);
-		j.kaynak.sendSuccess(() -> Component.translatable("sampiyonlar.vadi.kuruldu_harita", j.parcalar.size(), sn).append("\n").append(atif()), true);
+		j.kaynak.sendSuccess(() -> Component.translatable(HaritaTanimi.hazir().metin("sampiyonlar.vadi.kuruldu_harita"), j.parcalar.size(), sn).append("\n").append(atif()), true);
 		// Kuranı mavi üsse götür (geldiği yer kaydedilir: /vadi don ile döner)
 		if (j.kaynak.getEntity() instanceof ServerPlayer oyuncu && !Mac.mactaMi(oyuncu)) {
 			VadiBoyutu.girisKaydet(oyuncu, j.level);

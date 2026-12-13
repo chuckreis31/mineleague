@@ -1,35 +1,50 @@
 package com.kuzencraft.sampiyonlar.client.efekt;
 
-import com.kuzencraft.sampiyonlar.Sampiyonlar;
+import com.google.gson.JsonObject;
+import com.kuzencraft.sampiyonlar.client.GorunumAyari;
 import com.kuzencraft.sampiyonlar.client.VurusHissi;
 import com.kuzencraft.sampiyonlar.network.SavasSayisiPayload;
 import com.kuzencraft.sampiyonlar.network.VurusPayload;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 /**
  * Uçan savaş sayıları (Ar-Ge 23 A4), istemci: sunucudan ({@code stat/SavasSayilari}) gelen olaylar {@link EfektMotoru}'na
- * altın yazısı düzeninde yazı efekti olur. Renkler: fiziksel turuncu, büyü mor, gerçek beyaz, iyileşme yeşil ("+"); kritik
- * büyük ve "!" işaretli (vuruş hissinin {@code KRITIK} sonucundan: yalnız vurana gelir). Alınan hasar "-" önekli, biraz küçük.
- * İstemci ayarı: {@code config/sampiyonlar_savas_sayilari.txt} ("0" = kapalı), {@link #degistir}.
+ * yazı efekti olur. Renkler: fiziksel turuncu, büyü mor, gerçek beyaz, iyileşme yeşil ("+"); kritik büyük ve "!" işaretli
+ * (vuruş hissinin {@code KRITIK} sonucundan: yalnız vurana gelir). Alınan hasar "-" önekli, biraz küçük.
+ * <p>
+ * Ar-Ge 27 (sorun 7; sayılar {@code gorunum.json → savasSayilari → mc*}): aynı hedef + aynı tür (+ kritik / alınan) kısa
+ * pencerede ({@code mcBirlesmeTick}) gelen vuruşlar tek sayıda toplanır, sayı büyüyerek güncellenir; ekranda aynı anda en
+ * çok {@code mcEnCok} yazı (dolunca en küçük / en eski yazının yeri yeni sayıya geçer); boy ekranda sabit (uzaklıktan
+ * bağımsız), miktarla küçük-büyük, kritik belirgin; yana kayma hedef başına sırayla (0, +1, -1, +2, -2), rastgele değil.
+ * Aç/kapa: {@code GorunumAyari.savasYazilari}.
  */
 public final class SavasYazilari {
 	public static final int FIZIKSEL = 0xFF9A3C, BUYU = 0xB884FF, GERCEK = 0xFFFFFF, IYILESME = 0x5CE65C, KRITIK = 0xFF5A1E;
-	private static final int OMUR = com.kuzencraft.sampiyonlar.stat.BirimGorunumu.ayar().getAsJsonObject("savasSayilari").get("omurTick").getAsInt();
+	private static final JsonObject AYAR = com.kuzencraft.sampiyonlar.stat.BirimGorunumu.ayar().getAsJsonObject("savasSayilari");
+	private static final int OMUR = AYAR.get("omurTick").getAsInt();
+	private static final int BIRLESME = AYAR.get("mcBirlesmeTick").getAsInt(), EN_COK = AYAR.get("mcEnCok").getAsInt();
+	private static final float BOY = AYAR.get("mcBoy").getAsFloat(), EN_KUCUK = AYAR.get("mcEnKucukOlcek").getAsFloat(),
+			EN_BUYUK = AYAR.get("mcEnBuyukOlcek").getAsFloat(), ORTA = AYAR.get("mcOrtaMiktar").getAsFloat(),
+			KRITIK_OLCEK = AYAR.get("mcKritikOlcek").getAsFloat(), ALDIM_OLCEK = AYAR.get("mcAldimOlcek").getAsFloat(),
+			YAN_ADIM = AYAR.get("mcYanAdim").getAsFloat(), YUKSELME = AYAR.get("mcYukselme").getAsFloat();
+	/** Yana kayma sırası (yazı boyu × {@code mcYanAdim} katı). */
+	private static final int[] YAN = {0, 1, -1, 2, -2};
 
-	private static Boolean acik;
 	private static int sonVurus = -1;
-	/** Testler için: son eklenen yazılar ("metin@renk"). */
+	/** Testler için: gelen olaylar ("metin@renk", birleştirmeden önce; sunucunun gönderdiği tek tek sayılar). */
 	public static final List<String> SON = new ArrayList<>();
+	/** Canlı (ekrandaki) yazılar; en çok {@code mcEnCok}. */
+	private static final List<Yazi> CANLI = new ArrayList<>();
+	/** Hedef başına sıradaki yana kayma yuvası. */
+	private static final Map<Integer, Integer> YUVA = new HashMap<>();
 
 	private SavasYazilari() {}
 
@@ -38,35 +53,25 @@ public final class SavasYazilari {
 	}
 
 	public static boolean acik() {
-		if (acik == null) {
-			acik = true;
-			try {
-				Path d = dosya();
-				if (Files.exists(d)) acik = !"0".equals(Files.readString(d, StandardCharsets.UTF_8).trim());
-			} catch (IOException ignored) {
-				// okunamazsa varsayılan: açık
-			}
-		}
-		return acik;
+		return GorunumAyari.get().savasYazilari;
 	}
 
-	/** Aç/kapa ve hatırla (tuş/ayar ekranı bağlanınca buradan). */
+	/** Aç/kapa ve hatırla ({@code GorunumAyari}). */
 	public static void degistir() {
-		acik = !acik();
-		try {
-			Files.writeString(dosya(), acik ? "1" : "0", StandardCharsets.UTF_8);
-		} catch (IOException e) {
-			Sampiyonlar.LOGGER.warn("sampiyonlar_savas_sayilari.txt yazılamadı", e);
-		}
+		GorunumAyari.get().savasYazilari = !acik();
+		GorunumAyari.kaydet();
 	}
 
-	/** Testler: ayarı dosyaya yazmadan değiştir. */
+	/** Testler: ayarı diske yazmadan değiştir. */
 	public static void ayarla(boolean a) {
-		acik = a;
+		GorunumAyari.get().savasYazilari = a;
 	}
 
-	private static Path dosya() {
-		return FabricLoader.getInstance().getConfigDir().resolve("sampiyonlar_savas_sayilari.txt");
+	/** Testler: ekrandaki (canlı) yazıların metinleri ("metin@renk"). */
+	public static List<String> canli() {
+		List<String> l = new ArrayList<>();
+		for (Yazi y : CANLI) if (y.canli()) l.add(y.metin + "@" + Integer.toHexString(y.rgb));
+		return l;
 	}
 
 	static void geldi(SavasSayisiPayload p) {
@@ -79,10 +84,10 @@ public final class SavasYazilari {
 		sonVurus = VurusHissi.sayac;
 		int kritikHedef = yeniVurus && VurusHissi.sonSonuc == VurusPayload.KRITIK ? VurusHissi.sonHedef : -1;
 		if (SON.size() > 64) SON.clear();
-		int sira = 0;
+		CANLI.removeIf(y -> !y.canli());
 		for (SavasSayisiPayload.Olay o : p.olaylar()) {
 			Entity e = mc.level.getEntity(o.hedef());
-			Vec3 yer = e != null ? e.position().add(0, e.getBbHeight() * 0.85, 0) : new Vec3(o.x(), o.y(), o.z());
+			Vec3 yer = e != null ? e.position().add(0, e.getBbHeight() * 0.6, 0) : new Vec3(o.x(), o.y(), o.z());
 			boolean kritik = !o.aldim() && o.tur() == SavasSayisiPayload.FIZIKSEL && o.hedef() == kritikHedef;
 			int renk = switch (o.tur()) {
 				case SavasSayisiPayload.BUYU -> BUYU;
@@ -90,45 +95,120 @@ public final class SavasYazilari {
 				case SavasSayisiPayload.IYILESME -> IYILESME;
 				default -> kritik ? KRITIK : FIZIKSEL;
 			};
-			String metin = o.tur() == SavasSayisiPayload.IYILESME ? "+" + o.miktar() : o.aldim() ? "-" + o.miktar() : String.valueOf(o.miktar());
-			if (kritik) metin = metin + "!";
-			float olcek = kritik ? 1.45F : o.aldim() ? 0.8F : 1F;
-			// Aynı tick'teki sayılar üst üste binmesin: sırayla yana kaydır
-			double yan = (sira++ % 3 - 1) * 0.35 + (java.util.concurrent.ThreadLocalRandom.current().nextDouble() - 0.5) * 0.3;
-			EfektMotoru.ekle(new Yazi(yer, metin, renk, olcek, yan));
-			SON.add(metin + "@" + Integer.toHexString(renk));
+			SON.add(metin(o.tur(), o.aldim(), kritik, o.miktar()) + "@" + Integer.toHexString(renk));
+			ekle(o.hedef(), o.tur(), o.aldim(), kritik, o.miktar(), yer, renk);
 		}
 	}
 
-	/** Yükselip kayan, sonra sönen sayı (altın yazısının düzeni). */
-	static final class Yazi extends EfektMotoru.Efekt {
-		final Vec3 p;
-		final String metin;
-		final int rgb;
-		final float olcek;
-		final double yan;
+	private static String metin(int tur, boolean aldim, boolean kritik, int miktar) {
+		String m = tur == SavasSayisiPayload.IYILESME ? "+" + miktar : aldim ? "-" + miktar : String.valueOf(miktar);
+		return kritik ? m + "!" : m;
+	}
 
-		Yazi(Vec3 p, String metin, int rgb, float olcek, double yan) {
+	/**
+	 * Bir sayı: aynı anahtarlı canlı yazı pencere içindeyse ona eklenir; değilse yeni yazı (yer yoksa en zayıf yazının yeri).
+	 * Paket alıcısı ve testler çağırır.
+	 */
+	public static void ekle(int hedef, int tur, boolean aldim, boolean kritik, int miktar, Vec3 yer, int renk) {
+		CANLI.removeIf(y -> !y.canli());
+		for (Yazi y : CANLI) {
+			if (y.hedef == hedef && y.tur == tur && y.aldim == aldim && y.kritik == kritik && y.yas - y.guncel <= BIRLESME) {
+				y.miktar += miktar;
+				y.metin = metin(tur, aldim, kritik, y.miktar);
+				y.guncel = y.yas;
+				y.p = yer;
+				y.olcek = olcek(y.miktar, kritik, aldim);
+				// Büyüyerek güncellenir: kısa vuruş hissi yeniden, ömür yenilenir (yükselme sürer)
+				y.vurgu = y.yas;
+				y.omur = Math.max(y.omur, y.yas + OMUR * 2 / 3);
+				birlesen++;
+				return;
+			}
+		}
+		Yazi y;
+		if (CANLI.size() >= EN_COK) {
+			// En zayıf: küçük ve yaşlı (kritik korunur)
+			y = CANLI.get(0);
+			double enAz = Double.MAX_VALUE;
+			for (Yazi a : CANLI) {
+				double puan = a.miktar * (a.kritik ? 3 : 1) * (1.15 - a.yas / (double) Math.max(1, a.omur));
+				if (puan < enAz) {
+					enAz = puan;
+					y = a;
+				}
+			}
+			y.yas = 0;
+			y.omur = OMUR;
+			dusen++;
+		} else {
+			y = new Yazi();
+			CANLI.add(y);
+			EfektMotoru.ekle(y);
+		}
+		int yuva = YUVA.merge(hedef, 1, Integer::sum) - 1;
+		if (YUVA.size() > 256) YUVA.clear();
+		y.hedef = hedef;
+		y.tur = tur;
+		y.aldim = aldim;
+		y.kritik = kritik;
+		y.miktar = miktar;
+		y.metin = metin(tur, aldim, kritik, miktar);
+		y.rgb = renk;
+		y.p = yer;
+		y.olcek = olcek(miktar, kritik, aldim);
+		y.yan = YAN[yuva % YAN.length];
+		y.guncel = 0;
+		y.vurgu = 0;
+	}
+
+	/** Testler: birleşen ve yer açmak için düşen yazı sayısı (birikir). */
+	public static int birlesen, dusen;
+
+	/** Miktara göre boy: {@code mcOrtaMiktar} = 1, logaritmik, [mcEnKucukOlcek, mcEnBuyukOlcek]; kritik ve alınan çarpanlı. */
+	static float olcek(int miktar, boolean kritik, boolean aldim) {
+		double l = Math.log(Math.max(1, miktar) / ORTA) / Math.log(2);
+		float o = (float) Math.max(EN_KUCUK, Math.min(EN_BUYUK, 1 + 0.16 * l));
+		if (kritik) o *= KRITIK_OLCEK;
+		if (aldim) o *= ALDIM_OLCEK;
+		return o;
+	}
+
+	/** Testler: canlı yazıları ve hedef yuvalarını sil. */
+	public static void temizle() {
+		for (Yazi y : CANLI) y.omur = Math.min(y.omur, y.yas);
+		CANLI.clear();
+		YUVA.clear();
+	}
+
+	/** Yükselip kayan, sonra sönen sayı; boyu ekranda sabit ({@link GostergeYerlesimi#yaziK}). */
+	static final class Yazi extends EfektMotoru.Efekt {
+		Vec3 p = Vec3.ZERO;
+		String metin = "";
+		int rgb, hedef, tur, miktar, yan, guncel, vurgu;
+		boolean aldim, kritik;
+		float olcek = 1;
+
+		Yazi() {
 			super(0, OMUR);
-			this.p = p;
-			this.metin = metin;
-			this.rgb = rgb;
-			this.olcek = olcek;
-			this.yan = yan;
 		}
 
 		@Override
 		void ciz(Ciz c) {
 			float o = oran(c);
-			float sonme = o < 0.55F ? 1 : 1 - (o - 0.55F) / 0.45F;
+			float sonme = o < 0.6F ? 1 : 1 - (o - 0.6F) / 0.4F;
 			int alfa = Math.round(255 * sonme);
 			if (alfa < 10) return;
-			// İlk anda büyük çıkar (vuruş hissi), sonra normal boya iner; yana kayar, yükselir
-			float buyu = olcek * (0.85F + 0.45F * Math.max(0, 1 - o * 6));
-			Vec3 bakis = p.subtract(c.kamera);
-			Vec3 sag = new Vec3(-bakis.z, 0, bakis.x);
-			sag = sag.lengthSqr() < 1.0E-6 ? Vec3.ZERO : sag.normalize();
-			c.yazi(p.add(sag.scale(yan * (0.4 + o))).add(0, 0.8 * Math.sqrt(o), 0), metin, alfa << 24 | rgb, buyu);
+			GostergeYerlesimi.kare(c);
+			double z = GostergeYerlesimi.derinlik(c, p);
+			if (z < 0.3) return;
+			// İlk anda (ve her birleşmede) büyük çıkar, sonra normal boya iner
+			float vurus = Math.max(0, 1 - (t(c) - vurgu) / 5F);
+			float k = GostergeYerlesimi.yaziK(z, BOY * olcek * (1 + 0.3F * vurus));
+			// Ekranda: yuvasına göre yana, ömrü boyunca yukarı (harf boyu katı)
+			double harf = 8 * k;
+			Vec3 yer = p.add(GostergeYerlesimi.sag.scale(yan * YAN_ADIM * harf * 2.2))
+					.add(GostergeYerlesimi.yukari.scale(YUKSELME * harf * Math.sqrt(t(c) / (double) OMUR)));
+			GostergeYerlesimi.yazi(c, yer, Component.literal(metin).getVisualOrderText(), alfa << 24 | rgb, k, 0, true);
 		}
 	}
 }

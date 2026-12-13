@@ -200,7 +200,7 @@ public final class BotTakim {
 				g = new Gorev(epikSaldiri ? GorevTuru.HEDEF : GorevTuru.TOPLAN, rolKoridor, epik.position(), epik);
 			} else if (grupKoridor != null && grupUyesi(z)) {
 				g = new Gorev(grupToplandi ? GorevTuru.HEDEF : GorevTuru.TOPLAN, grupKoridor, null, grupToplandi && grupHedef != null ? grupHedef.varlik() : null);
-			} else if (evre == Evre.ORTA && !"orman".equals(z.rol)) {
+			} else if (evre == Evre.ORTA && !z.ormanci()) {
 				g = new Gorev(GorevTuru.IT, rolKoridor, null, null);
 			}
 			if (g == null) g = new Gorev(GorevTuru.KORIDOR, rolKoridor, null, null);
@@ -547,6 +547,7 @@ public final class BotTakim {
 	 * oradan iter); yıkık inhibitör yoksa (inhibitörsüz harita) üçü de.
 	 */
 	private static List<String> usKoridorlari(String rakip) {
+		if (MacModu.aram()) return List.of("orta"); // ARAM: tek koridor (Ar-Ge 26)
 		List<String> hepsi = List.of("orta", "alt", "ust"), acik = new ArrayList<>();
 		for (String k : hepsi) if (Yapilar.inhibitorKalan(rakip, k) >= 0) acik.add(k);
 		return acik.isEmpty() ? hepsi : acik;

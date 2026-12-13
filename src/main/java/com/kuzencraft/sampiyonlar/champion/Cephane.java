@@ -22,6 +22,8 @@ public final class Cephane {
 	private int kismiDolum;
 	/** Dolumun biteceği tick (-1: dolum yok). */
 	private long dolumBitis = -1;
+	/** Süren dolumun toplam süresi (tick; HUD'daki dolan çubuk). */
+	private int dolumSuresi;
 	/** Son vuruş tick'i (kısmi dolum beklemesi buradan sayılır). */
 	private long sonAtis = Long.MIN_VALUE / 2;
 	/** Bu şarjörden atılan son merminin sırası (1 = ilk; {@link #harca} sonrası okunur). */
@@ -52,9 +54,13 @@ public final class Cephane {
 			kalan = kapasite;
 			dolumBitis = -1;
 		}
-		if (dolumBitis < 0 && kalan <= 0) dolumBitis = sonAtis + bosDolum <= simdi ? simdi : sonAtis + bosDolum;
+		if (dolumBitis < 0 && kalan <= 0) {
+			dolumBitis = sonAtis + bosDolum <= simdi ? simdi : sonAtis + bosDolum;
+			dolumSuresi = bosDolum;
+		}
 		if (dolumBitis < 0 && kalan < kapasite && bekleme > 0 && simdi - sonAtis >= bekleme) {
 			dolumBitis = sonAtis + bekleme + kismiDolum;
+			dolumSuresi = kismiDolum;
 			if (simdi >= dolumBitis) {
 				kalan = kapasite;
 				dolumBitis = -1;
@@ -79,7 +85,10 @@ public final class Cephane {
 		kalan--;
 		sonAtis = simdi;
 		dolumBitis = -1;
-		if (kalan <= 0) dolumBitis = simdi + bosDolum;
+		if (kalan <= 0) {
+			dolumBitis = simdi + bosDolum;
+			dolumSuresi = bosDolum;
+		}
 		return sonSira;
 	}
 
@@ -125,6 +134,11 @@ public final class Cephane {
 	public boolean doluyor(long simdi) {
 		guncelle(simdi);
 		return dolumBitis >= 0 && dolumBitis > simdi;
+	}
+
+	/** Süren dolumun toplam süresi (tick; dolum yoksa 0; HUD'daki dolan çubuk). */
+	public int dolumToplam(long simdi) {
+		return doluyor(simdi) ? Math.max(1, dolumSuresi) : 0;
 	}
 
 	/** Dolumun bitmesine kalan tick (dolum yoksa 0; HUD). */

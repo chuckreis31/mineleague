@@ -423,3 +423,19 @@ test('tek dosya paketi maç da alır', async () => {
 	assert.equal(macSayisi(env), 1);
 	assert.equal((await modul.default.fetch(oku('/mac/ozet'), env, ctx())).status, 200);
 });
+
+test('isteğe bağlı mod: "aram" saklanır, yoksa alan yok, başka değer reddedilir (Ar-Ge 26 aşama 4)', () => {
+	const klasik = macDogrula(gecerliMac());
+	assert.equal(klasik.ok, true);
+	assert.equal('mod' in klasik.kayit, false);
+	const g = gecerliMac();
+	g.veri.mod = 'aram';
+	const aram = macDogrula(g);
+	assert.equal(aram.ok, true);
+	assert.equal(aram.kayit.mod, 'aram');
+	const k = gecerliMac();
+	k.veri.mod = 'klasik';
+	const r = macDogrula(k);
+	assert.equal(r.ok, false);
+	assert.equal(r.alan, 'mod');
+});

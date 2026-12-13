@@ -253,7 +253,7 @@ public class KralMuhafizi extends Champion {
 			int sv = durum.statlar == null ? 18 : durum.statlar.seviye;
 			// LoL 26.22: %1.5, 2-6. seviye +0.2, 7-13 +0.8, 14-18 +0.4 puan (18'de %10.1)
 			double yuzde = com.kuzencraft.sampiyonlar.stat.LolVeri.kirilmali(ps.d("yuzdeSv1"), ps.dizi("yuzdeArtislari"), sv);
-			oyuncu.heal((float) (oyuncu.getMaxHealth() * yuzde * azimAralik / (ps.d("periyot") * 20)));
+			com.kuzencraft.sampiyonlar.champion.Destek.kendiniIyilestir(oyuncu, (float) (oyuncu.getMaxHealth() * yuzde * azimAralik / (ps.d("periyot") * 20))); // ARAM denge çarpanı
 		}
 	}
 

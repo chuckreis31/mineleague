@@ -138,7 +138,8 @@ public final class StatMotoru {
 		if (!ServerPlayNetworking.canSend(p, StatPayload.TYPE)) return;
 		Statlar st = s.statlar;
 		List<Integer> bedel = new ArrayList<>(4);
-		for (int i = 0; i < 4; i++) bedel.add((int) Math.round(manaBedeli(s, i)));
+		var od = com.kuzencraft.sampiyonlar.champion.KitOdunc.kayit(p); // tek yuva ödüncü (Sylas): ödünç yuvanın bedeli misafirden (0)
+		for (int i = 0; i < 4; i++) bedel.add((int) Math.round(manaBedeli(od != null && !od.ayar.tam() ? od.yuvaDurumu(i) : s, i)));
 		List<Integer> derece = new ArrayList<>(4);
 		for (int d : st.derece) derece.add(d);
 		if (st.catalSahibi != null) derece.set(3, st.catalSahibi.derece[3]); // ödünç kit: ulti sahibinin

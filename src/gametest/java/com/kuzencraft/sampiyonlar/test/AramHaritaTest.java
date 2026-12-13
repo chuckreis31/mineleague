@@ -18,15 +18,18 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.LevelResource;
 
 /**
- * Ar-Ge 26 aşama 2: ARAM gri kutusu ({@code harita_aram.json} + {@code aram.bin}, jar'da) gerçek bir ek harita olarak kurulur.
- * Tanım ölçüleri (LoL Howling Abyss, {@code docs/arge/26_ekler/aram_olculeri.md}), {@code /vadi harita aram} + {@code /vadi kur onay}
+ * Ar-Ge 26: ARAM haritası ({@code harita_aram.json} + {@code aram.bin}, jar'da) gerçek bir ek harita olarak kurulur. 11.12.2026'dan
+ * beri paket hazır harita: Howling Abyss (ChaosCrafter, izinli), {@code araclar/harita_olcekle.py} ile 5/8 ölçekte (zemin y=80).
+ * Tanım ölçüleri (LoL, {@code docs/arge/26_ekler/aram_olculeri.md}), {@code /vadi harita aram} + {@code /vadi kur onay}
  * ile paketin Vadi boyutuna (SR'den uzak yerel x ≈ 1280) kurulması, kurulum kaydının kendi dosyasında olması, kurulu blokların
- * plandaki yerinde olması (üs platosu, koridor, duvar, işaretler) ve varsayılana dönüş. Kuşbakışı + göz hizası kareleri:
- * {@code aram-*} (paketin kendisinden; gri kutu kurulumunun kareleri GriKutuInsaTest'te).
+ * yerinde olması (nexus, kule tepeleri, köprü zemini, uçurum), köprü dışında arazi olmaması (11.12.2026: karlı alan kaldırıldı),
+ * ortadaki boşluğun görünmez duvarı ve varsayılana dönüş. Kuşbakışı + göz hizası kareleri: {@code aram-*}.
  */
 @Katman(Katman.ORTA)
 public class AramHaritaTest extends TestTabani {
 	private static final String ARAM = "aram";
+	/** Köprü kulesinden yürünür köprünün kenarındaki oyuncunun merkezine yatay uzaklık (blok; {@link #kurulum} bloklardan doğrular). */
+	private static final double KENAR = 12.2;
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
@@ -69,7 +72,21 @@ public class AramHaritaTest extends TestTabani {
 		kontrol("nexuslar arası 225 blok (LoL 12595 birim / 56)", nexusArasi, Math.abs(nexusArasi - 225) < 1.5);
 		double disZ = 0;
 		for (var y : t.yapilar()) if (y.tur.equals("dis") && y.takim.equals("mavi")) disZ = y.z;
-		kontrol("mavi dış kule nexustan 76 blok", disZ - mn.z, Math.abs(disZ - mn.z - 76.1) < 1.5);
+		// Haritanın kendi dış kulesi LoL'dekinden (76,1) 6 blok önde; yapı yeri kule bloklarıyla aynı yerde olmalı
+		kontrol("mavi dış kule nexustan 82 blok (haritanın kulesi)", disZ - mn.z, Math.abs(disZ - mn.z - 82.0) < 1.0);
+		// Köprü kuleleri koridoru kapatır (kullanıcı, 12.12.2026: "ikinci kulelerin menzili koridoru kapatmaya yetmiyor"):
+		// köprünün kenarından yürüyen (kuleden KENAR blok yanda; kurulumda bloklardan ölçülür) kulenin en az 10 blok önünde vurulur.
+		// LoL'ün düz 750 birimlik dairesiyle bu pencere yalnız 6 bloktu.
+		double enAz = Double.MAX_VALUE;
+		boolean seritler = true;
+		for (HaritaTanimi.Yapi y : t.yapilar()) {
+			if (!y.tur.equals("dis") && !y.tur.equals("inhibKule")) continue;
+			double menzil = y.menzilBlok == null ? com.kuzencraft.sampiyonlar.mac.Kule.lolMenzili() : y.menzilBlok;
+			enAz = Math.min(enAz, Math.sqrt(Math.max(0, Math.pow(menzil + 0.3, 2) - KENAR * KENAR)));
+			seritler &= y.serit != null && y.serit.length == 3 && y.serit[1] <= -KENAR && y.serit[2] >= KENAR;
+		}
+		kontrol("köprü kuleleri kenardan yürüyeni en az 10 blok önde vurur (dış + inhibitör kulesi)", enAz, enAz >= 10);
+		kontrol("köprü kulelerinin şeridi yürünür köprüyü kapsar", seritler, seritler);
 		kontrol("sağlık paketi yuvaları 4", t.yuvalar("saglikPaketi").size(), t.yuvalar("saglikPaketi").size() == 4);
 		kontrol("SR'den uzak yerel alan (x ≥ 1024)", t.cerceve(), t.cerceve().minX() >= 1024);
 		kontrol("minimap dokusu haritaya özgü", t.minimapDoku(), "textures/gui/minimap_aram.png".equals(t.minimapDoku()));
@@ -101,34 +118,72 @@ public class AramHaritaTest extends TestTabani {
 					+ Files.exists(x.getWorldPath(LevelResource.ROOT).resolve("sampiyonlar_vadi_" + ARAM + ".json"))
 					+ " " + Files.exists(x.getWorldPath(LevelResource.ROOT).resolve("sampiyonlar_vadi.json"));
 		});
-		kontrol("kayıt kendi dosyasında, noktalar tanımdan (SR kaydı yok)", kayit, kayit.equals("aram true 1280.5,13.0,-135.5 yapı 10 true false"));
+		kontrol("kayıt kendi dosyasında, noktalar tanımdan (SR kaydı yok)", kayit, kayit.equals("aram true 1280.5,81.0,-135.5 yapı 10 true false"));
 
-		// Kurulan bloklar plandaki yerinde: üs platosu (zemin 10 + 2), koridor (zemin 10), iki yanda duvar, ortada işaret yok
+		// Kurulan bloklar yerinde: nexus işareti (beacon), dış kule tepeleri, köprü zemini (y 80) ve üstü açık, köprü dışı uçurum
 		String bloklar = s.computeOnServer(x -> {
 			ServerLevel l = VadiBoyutu.seviye(x);
-			return ad(l, 1280, 12, -140) + " " + ad(l, 1280, 13, -140) + " | " + ad(l, 1280, 10, 0) + " " + ad(l, 1280, 11, 0) + " "
-					+ ad(l, 1280, 13, 0) + " | " + ad(l, 1300, 10, 0) + " " + ad(l, 1300, 12, 0) + " | " + ad(l, 1260, 12, 0);
+			return ad(l, 1280, 81, -113) + " " + ad(l, 1280, 81, 112) + " | " + ad(l, 1280, 86, -31) + " " + ad(l, 1280, 86, 30)
+					+ " | " + (ad(l, 1280, 80, 0).equals("air") ? "bos" : "zemin") + " " + ad(l, 1280, 82, 0) + " " + ad(l, 1280, 83, 0)
+					+ " | " + ad(l, 1340, 85, 0);
 		});
-		kontrol("üs platosu, koridor, açık hava, duvar", bloklar,
-				bloklar.startsWith("polished_andesite air | light_gray_concrete air air | stone ") && bloklar.contains(" | stone"));
-		// Sağlık paketi işareti (mavi, dış kulenin önü): plan (−20,4; v 9,1) → dünya (1270,9; −20,4)
-		String paketBlok = s.computeOnServer(x -> ad(VadiBoyutu.seviye(x), 1270, 10, -21));
-		kontrol("sağlık paketi zemin işareti", paketBlok, paketBlok.equals("lime_concrete"));
-		// Simetri: koridorun iki ucundaki aynı sütunlar aynı blok (z ↔ −1−z)
+		kontrol("nexus, kule tepesi, köprü zemini, uçurum", bloklar,
+				bloklar.equals("beacon beacon | chiseled_stone_bricks chiseled_stone_bricks | zemin air air | air"));
+		// 11.12.2026: köprünün çevresindeki karlı arazi yok (yalnız köprü, üsler ve ayaklar); düşülen yerlerde görünmez duvar
+		String arazi = s.computeOnServer(x -> {
+			ServerLevel l = VadiBoyutu.seviye(x);
+			int dolu = 0, kopruAlti = 0;
+			for (int y = 0; y < 120; y++) {
+				for (int[] k : new int[][] {{1340, 0}, {1200, -60}, {1380, 120}, {1280, -185}}) if (!l.getBlockState(new BlockPos(k[0], y, k[1])).isAir()) dolu++;
+			}
+			for (int y = 33; y < 75; y++) if (!l.getBlockState(new BlockPos(1280, y, 0)).isAir()) kopruAlti++;
+			boolean orta = false;
+			for (int y = 78; y <= 87; y++) orta |= l.getBlockState(new BlockPos(1290, y, 0)).is(net.minecraft.world.level.block.Blocks.BARRIER);
+			return dolu + " " + kopruAlti + " " + (orta ? "bariyer" : "acik");
+		});
+		kontrol("köprü dışı arazi yok, köprünün altı boş, ortadaki boşlukta bariyer", arazi, arazi.equals("0 0 bariyer"));
+		// Köprünün yürünür eni iki kulenin hizasında (zemin katı, üstünde iki blok boş): x 1268..1292 → kule (1280,5) kenardaki
+		// oyuncunun merkezine (blok kenarından 0,3 içeride) 12,2 blok; katalog() kule menzilini bununla ölçer
+		String en = s.computeOnServer(x -> {
+			ServerLevel l = VadiBoyutu.seviye(x);
+			StringBuilder sb = new StringBuilder();
+			for (int zz : new int[] {-63, -31, 30, 62}) {
+				int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;
+				for (int xx = 1255; xx <= 1305; xx++) {
+					boolean yurunur = false;
+					for (int y = 80; y <= 81; y++) {
+						yurunur |= !l.getBlockState(new BlockPos(xx, y, zz)).getCollisionShape(l, new BlockPos(xx, y, zz)).isEmpty()
+								&& l.getBlockState(new BlockPos(xx, y + 1, zz)).getCollisionShape(l, new BlockPos(xx, y + 1, zz)).isEmpty()
+								&& l.getBlockState(new BlockPos(xx, y + 2, zz)).getCollisionShape(l, new BlockPos(xx, y + 2, zz)).isEmpty();
+					}
+					if (!yurunur) continue;
+					min = Math.min(min, xx);
+					max = Math.max(max, xx);
+				}
+				sb.append(min).append('-').append(max).append(' ');
+			}
+			return sb.toString().trim();
+		});
+		kontrol("köprünün yürünür eni kulelerin hizasında x 1268..1292 (kule menzili ölçüsünün dayanağı)", en,
+				en.equals("1268-1292 1268-1292 1268-1292 1268-1292"));
+		// Simetri (z ↔ −1−z): dolu/boş aynı; süs (mavide kar, kırmızıda mor) ve renkler sayılmaz (fark satırda yazılır)
 		String ayna = s.computeOnServer(x -> {
 			ServerLevel l = VadiBoyutu.seviye(x);
-			int fark = 0;
+			int fark = 0, hepsi = 0;
 			for (int xx = 1250; xx <= 1310; xx += 3) {
 				for (int zz = 0; zz < 150; zz += 3) {
-					for (int y = 9; y <= 14; y++) {
-						String a = ad(l, xx, y, zz), b = ad(l, xx, y, -1 - zz);
-						if (!a.equals(b) && !(a.endsWith("_concrete") && b.endsWith("_concrete"))) fark++;
+					for (int y = 80; y <= 92; y++) {
+						boolean a = l.getBlockState(new BlockPos(xx, y, zz)).isAir(), b = l.getBlockState(new BlockPos(xx, y, -1 - zz)).isAir();
+						hepsi++;
+						if (a != b) fark++;
 					}
 				}
 			}
-			return String.valueOf(fark);
+			return fark + "/" + hepsi;
 		});
-		kontrol("kurulu harita ayna simetrik (renk dışı)", ayna, ayna.equals("0"));
+		satir("ayna farkı " + ayna);
+		int fark = Integer.parseInt(ayna.split("/")[0]), hepsi = Integer.parseInt(ayna.split("/")[1]);
+		kontrol("kurulu harita ayna simetrik (dolu/boş, %5'ten az fark)", ayna, fark * 20 < hepsi);
 
 		// Kareler: kuşbakışı tarama (minimap için) + göz hizası
 		s.runOnServer(x -> {
@@ -140,7 +195,8 @@ public class AramHaritaTest extends TestTabani {
 			mc.options.renderDistance().set(12);
 			if (!mc.gui.hud.isHidden()) mc.gui.hud.toggle();
 		});
-		String[][] bakislar = {{"us", "1280.5 16 -135.5 0 10"}, {"orta", "1280.5 12.6 -3 0 4"}, {"yandan", "1350.5 75 0 90 50"}};
+		String[][] bakislar = {{"us", "1280.5 84 -135.5 0 10"}, {"orta", "1280.5 83 -3 0 4"}, {"yandan", "1360.5 110 0 90 35"},
+				{"uctan", "1280.5 105 -170 0 25"}, {"kirmizi", "1280.5 84 135.5 180 10"}};
 		for (String[] b : bakislar) {
 			s.runCommand("gamemode spectator @p");
 			s.runCommand("execute in sampiyonlar:vadi run tp @p " + b[1]);

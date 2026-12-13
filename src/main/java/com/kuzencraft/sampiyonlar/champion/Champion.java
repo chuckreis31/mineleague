@@ -319,6 +319,23 @@ public abstract class Champion {
 		return null;
 	}
 
+	/**
+	 * Şarjörün son mermisi özel mi (Dört Kurşun'un 4. kurşunu hep kritik)? true ise HUD son mermiyi ayrı renkte çizer ve
+	 * sıradaki mermi o iken ekranın iki yanı hafifçe kızarır ({@code client/CephaneHud}, {@code client/KendiDurumHud}).
+	 */
+	public boolean sonMermiOzel() {
+		return false;
+	}
+
+	/**
+	 * Sol tık (normal vuruş tuşu) şu an düz vuruş yerine bu yeteneği yeniden kullanır mı (ör. Büyük Final kanalında kurşun);
+	 * -1 = hayır. İstemciye {@link VurusDurumu} ile gider; sol tık o yuvanın tuşuna basılmış gibi yetenek paketi yollar
+	 * (aynı {@code PaketSiniri} sınırı, sunucuda aynı denetimler). Botlar bunu kullanmaz.
+	 */
+	public int solTikYuvasi(ServerPlayer oyuncu, PlayerState durum) {
+		return -1;
+	}
+
 	/** Bu normal vuruş her durumda kritik mi (Dört Kurşun'un 4. kurşunu)? Kritik hasarı eşya/şampiyon çarpanıyla hesaplanır. */
 	public boolean zorunluKritik(ServerPlayer oyuncu, PlayerState durum, LivingEntity hedef) {
 		return false;

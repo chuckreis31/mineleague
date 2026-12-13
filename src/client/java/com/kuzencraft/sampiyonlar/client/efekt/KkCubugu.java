@@ -32,10 +32,27 @@ public final class KkCubugu {
 		return "sampiyonlar.savas.kk." + t[tur].name().toLowerCase(Locale.ROOT);
 	}
 
+	/** Birimin şu an KK çubuğu var mı (bloğun yüksekliği buna göre; {@link #ciz} ile aynı koşul). */
+	static boolean var(GorunumPayload.Satir s, float kesir) {
+		return s != null && anahtar(s.kk()) != null && Gorunum.kk(s, kesir) != null;
+	}
+
 	/**
-	 * @param tepe, uzun, kalin can çubuğununkiler @param kaynak altında kaynak çubuğu var mı
+	 * KK bölümünün can (ve kaynak) çubuğunun alt çerçevesinden aşağı uzanımı (blok): boşluk, süre çubuğu, varsa durum adı.
+	 * Şampiyon bloğunun yerleşimi ({@code SampiyonGorseli}) bununla ölçer.
 	 */
-	static void ciz(Ciz c, GorunumPayload.Satir s, Vec3 tepe, float uzun, float kalin, boolean kaynak) {
+	static double yukseklik(float kalin, float yaziK) {
+		double h = kalin * 0.65 + kalin * 0.5 + kalin * 0.36;
+		return yaziK > 0 ? h + kalin * 0.15 + 10 * yaziK : h;
+	}
+
+	/**
+	 * Can çubuğunun altında daralan süre çubuğu ve hemen altında küçük durum adı (Ar-Ge 27: çubuk bloğunun parçası, çubukla
+	 * birlikte kayar; eskiden uzaklıkla büyüyen büyük dünya yazısıydı, kalabalıkta birbirinin üstüne biniyordu).
+	 * @param tepe, uzun, kalin can çubuğununkiler @param kaynak altında kaynak çubuğu var mı @param yaziK durum adının yazı
+	 * ölçeği (0 = ad yok)
+	 */
+	static void ciz(Ciz c, GorunumPayload.Satir s, Vec3 tepe, float uzun, float kalin, boolean kaynak, float yaziK) {
 		long kare = (long) Math.floor(c.zaman * 1000);
 		if (kare != sonKare) {
 			sonKare = kare;
@@ -44,17 +61,14 @@ public final class KkCubugu {
 		float[] kk = Gorunum.kk(s, c.kesir);
 		String anahtar = anahtar(s.kk());
 		if (kk == null || anahtar == null) return;
-		Vec3 bakis = tepe.subtract(c.kamera);
-		Vec3 sag = new Vec3(-bakis.z, 0, bakis.x);
-		if (sag.lengthSqr() < 1.0E-6) return;
-		sag = sag.normalize();
-		Vec3 ust = sag.cross(bakis).normalize();
-		if (ust.y < 0) ust = ust.scale(-1);
+		// Ekrana hizalı (Ar-Ge 27 tur 2): çubuk yazıyla aynı eksende, yukarıdan/aşağıdan bakınca çapraz dönmez
+		Vec3 sag = CanCubugu.ekranSag(c), ust = CanCubugu.ekranUst(c);
 		var rt = ustte("beyaz");
 		double ust0 = -CanCubugu.altKenar(kalin, kaynak) - kalin * 0.65; // vurgu şeridinin (SampiyonTanima.SERIT) altında
 		double h = kalin * 0.5, yarim = uzun * 0.42, kenar = kalin * 0.18;
 		double y1 = ust0, y0 = ust0 - h;
-		int koyu = renk(ZEMIN, 1, false), dolu = renk(DOLGU, 1, false);
+		float a = CanCubugu.alfa;
+		int koyu = renk(ZEMIN, a, false), dolu = renk(DOLGU, a, false);
 		// Çerçeve (üst, alt, sol, sağ) + dolu / boş: üst üste binmez
 		c.dortgen(rt, tepe, sag, ust, -yarim - kenar, yarim + kenar, y1, y1 + kenar, koyu);
 		c.dortgen(rt, tepe, sag, ust, -yarim - kenar, yarim + kenar, y0 - kenar, y0, koyu);
@@ -65,7 +79,11 @@ public final class KkCubugu {
 		if (bitis < yarim) c.dortgen(rt, tepe, sag, ust, bitis, yarim, y0, y1, koyu);
 		String ad = I18n.get(anahtar);
 		CIZILEN.add(ad);
-		Vec3 yazi = tepe.add(ust.scale(y0 - kenar - kalin * 0.5));
-		c.yazi(yazi, ad, 0xFFFFFFFF, 0.62F * Math.max(1, uzun / 1.3F));
+		if (yaziK <= 0) return;
+		// Ad: süre çubuğunun hemen altında, koyu zeminli küçük yazı (efektlerin üstünde de okunsun)
+		double ustKenar = y0 - kenar - kalin * 0.15;
+		Vec3 alt = tepe.add(ust.scale(ustKenar - 9 * yaziK));
+		int metin = Math.round(255 * a) << 24 | 0xFFFFFF, zemin = Math.round(0x90 * a) << 24;
+		GostergeYerlesimi.yazi(c, alt, net.minecraft.network.chat.Component.literal(ad).getVisualOrderText(), metin, yaziK, zemin, false);
 	}
 }

@@ -136,7 +136,9 @@ export const kullaniciAjaniGecerliMi = (ua) => typeof ua === 'string' && UA_RE.t
 
 // ---- Maç verisi şeması (docs/arge/12_mac_verisi_toplama.md §6; burada olmayan alan reddedilir) ------------------
 const TAKIMLAR = ['mavi', 'kirmizi'];
-const MAC_VERI_ALANLARI = ['bicim', 'modSurumu', 'mcSurumu', 'gun', 'sureSn', 'kazanan', 'insanSayisi', 'botSayisi', 'botZorluk', 'sunucu', 'takimlar', 'oyuncular', 'olaylar'];
+const MAC_VERI_ALANLARI = ['bicim', 'modSurumu', 'mcSurumu', 'gun', 'sureSn', 'kazanan', 'insanSayisi', 'botSayisi', 'botZorluk', 'sunucu', 'takimlar', 'oyuncular', 'olaylar', 'mod'];
+// İsteğe bağlı (Ar-Ge 26 aşama 4): yalnız ARAM maçında "mod": "aram"; yoksa saklanan kayıtta da yok.
+const MAC_MODLARI = ['aram'];
 const TAKIM_ALANLARI = ['oldurme', 'kule', 'inhibitor', 'ejder', 'baron'];
 const OYUNCU_ALANLARI = [
 	'bot', 'takim', 'kazandi', 'sampiyon', 'rol', 'seviye', 'oldurme', 'olum', 'asist', 'minyon', 'altin',
@@ -149,7 +151,7 @@ const OLAY_ALANLARI = {
 	oldurme: ['sn', 'tur', 'takim', 'olen', 'olduren', 'asist'],
 };
 // Değeri null olabilen alanlar yoksa null sayılır (Gson varsayılanı null alanı hiç yazmaz); diğer bütün alanlar zorunlu.
-const NULL_OLABILIR = ['botZorluk', 'takim', 'koridor', 'olduren'];
+const NULL_OLABILIR = ['botZorluk', 'takim', 'koridor', 'olduren', 'mod'];
 
 const MAC_SURUM_RE = /^\d+\.\d+\.\d+([-+.][0-9A-Za-z.-]{1,20})?$/;
 const MC_SURUM_RE = /^[0-9A-Za-z.+-]{1,16}$/;
@@ -306,6 +308,10 @@ export function macDogrula(govde) {
 		veri.takimlar = { mavi: takimDenetle(t.mavi, 'takimlar.mavi'), kirmizi: takimDenetle(t.kirmizi, 'takimlar.kirmizi') };
 		veri.oyuncular = dizi(v.oyuncular, 20, 'oyuncular', 1).map((o, i) => oyuncuDenetle(o, `oyuncular[${i}]`));
 		veri.olaylar = dizi(v.olaylar, 400, 'olaylar').map((o, i) => olayDenetle(o, `olaylar[${i}]`));
+		if (v.mod !== null) {
+			if (!MAC_MODLARI.includes(v.mod)) red('gecersiz_alan', 'mod');
+			veri.mod = v.mod;
+		}
 		return { ok: true, kayit: veri };
 	} catch (e) {
 		if (e instanceof MacHatasi) return { ok: false, hata: e.hata, ...(e.alan ? { alan: e.alan } : {}) };

@@ -17,7 +17,7 @@ public class MacHud implements HudElement {
 	/** Bu karede üstteki parçaların (sağ üst şerit, Nexus çubukları, objektif şeridi) alt kenarı: izleyici şeridi altına çizilir. */
 	public static int ustBitis = 16;
 
-	private static final int MAVI = 0xFF4A8AFF, KIRMIZI = 0xFFFF4A4A, ALTIN = 0xFFFFD060, BEYAZ = 0xFFFFFFFF;
+	private static final int ALTIN = 0xFFFFD060, BEYAZ = 0xFFFFFFFF;
 
 	private static void nexusCubugu(GuiGraphicsExtractor g, Font f, String ad, int yuzde, int x, int y, int renk) {
 		int w = 80;
@@ -43,6 +43,8 @@ public class MacHud implements HudElement {
 		if (d.asama() == 0 || mc.player == null || !Gorus.macBenim()) return;
 		Font f = mc.font;
 		int orta = g.guiWidth() / 2;
+		// Göreli takım renkleri (dost mavi, rakip kırmızı; renk körü paletinde turuncu: TakimRengi)
+		final int dostRenk = 0xFF000000 | TakimRengi.dostRengi(), rakipRenk = 0xFF000000 | TakimRengi.rakipRengi();
 		ustBitis = 16; // sağ üst şeridin altı
 		boolean benMavi = TakimRengi.benim() != 1;
 		int dostSkor = benMavi ? d.maviSkor() : d.kirmiziSkor(), rakipSkor = benMavi ? d.kirmiziSkor() : d.maviSkor();
@@ -61,11 +63,11 @@ public class MacHud implements HudElement {
 			g.fill(x, y, x + w, y + 13, 0xD0060A0E);
 			g.fill(x, y + 13, x + w, y + 14, AltPanel.KENAR);
 			int tx = x + 5, ty = y + 3;
-			g.text(f, a, tx, ty, MAVI, true);
+			g.text(f, a, tx, ty, dostRenk, true);
 			tx += f.width(a);
 			g.text(f, vs, tx, ty, 0xFFA0A0A0, true);
 			tx += f.width(vs);
-			g.text(f, b, tx, ty, KIRMIZI, true);
+			g.text(f, b, tx, ty, rakipRenk, true);
 			tx += f.width(b) + ara;
 			if (!kda.isEmpty()) {
 				g.fill(tx - ara / 2, ty, tx - ara / 2 + 1, ty + 8, 0x50FFFFFF);
@@ -83,8 +85,8 @@ public class MacHud implements HudElement {
 		if (!TabEkrani.acik() && d.asama() >= 2) {
 			// Dar ekranda şerit çubuklara biniyorsa çubuklar şeridin altına iner
 			int ny = seritSol < orta + 3 + 80 + 4 ? 20 : 4;
-			nexusCubugu(g, f, "Nexus", benMavi ? d.maviNexus() : d.kirmiziNexus(), orta - 3 - 80, ny, MAVI);
-			nexusCubugu(g, f, "Nexus", benMavi ? d.kirmiziNexus() : d.maviNexus(), orta + 3, ny, KIRMIZI);
+			nexusCubugu(g, f, "Nexus", benMavi ? d.maviNexus() : d.kirmiziNexus(), orta - 3 - 80, ny, dostRenk);
+			nexusCubugu(g, f, "Nexus", benMavi ? d.kirmiziNexus() : d.maviNexus(), orta + 3, ny, rakipRenk);
 			// Objektif zamanlayıcıları (ejderha, Baron, ...): Nexus çubuklarının altında kısa hâli; Tab'da ayrıntılı
 			int obj = d.asama() == 2 ? ObjektifHud.ustSerit(g, f, orta, ny + 11) : 0;
 			ustBitis = Math.max(ustBitis, ny + 11 + obj); // izleyici şeridi bunun altına (Ar-Ge 23 A15)

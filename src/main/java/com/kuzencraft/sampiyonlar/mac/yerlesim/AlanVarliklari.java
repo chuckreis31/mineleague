@@ -135,7 +135,7 @@ public final class AlanVarliklari {
 	/** Sütun Vadi'nin dışında mı (maske, yamaç ve sınır halkasından uzak)? */
 	public static boolean disarida(VadiYerlesimi yer, int x, int z) {
 		int lx = x - yer.kx(), lz = z - yer.kz();
-		return !VadiYerlesimi.maskede(lx, lz) && VadiMaskesi.uzaklik(lx, lz) > Insaci.YAMAC_EN_COK + 2;
+		return !yer.maskedeYerel(lx, lz) && VadiMaskesi.uzaklik(yer.tanim(), lx, lz) > Insaci.YAMAC_EN_COK + 2;
 	}
 
 	/**

@@ -164,7 +164,7 @@ public class KaraMelek extends Champion {
 		if (kayip <= 0 || durum.statlar == null || !emilir(e)) return;
 		double lol = Hasar.lolOlcekli(e) ? kayip : kayip * Hasar.VANILLA_OLCEK;
 		var p = durum.statlar.veri.pasif;
-		oyuncu.heal((float) (lol * p.d("iyilesme")));
+		com.kuzencraft.sampiyonlar.champion.Destek.kendiniIyilestir(oyuncu, (float) (lol * p.d("iyilesme"))); // ARAM denge çarpanı
 		if (durum.sayaclar[GOLGE] > 0) {
 			durum.sayaclar[GOLGE] = Math.max(0, durum.sayaclar[GOLGE] - (int) Math.round(durum.maksSayaclar[GOLGE] * p.d("wBeklemeAzaltma")));
 		}

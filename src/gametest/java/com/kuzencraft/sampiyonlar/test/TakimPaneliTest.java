@@ -147,7 +147,8 @@ public class TakimPaneliTest extends TestTabani {
 		kontrol("tab acik: takim paneli tablonun ustune cizilmez", Integer.toHexString(tabRenk), tabRenk != DOST_HALKA);
 	}
 
-	private static final int DOST_HALKA = 0x4A9AFF;
+	/** Halka rengi ortak paletten (Ar-Ge 27: TakimRengi). */
+	private static final int DOST_HALKA = com.kuzencraft.sampiyonlar.client.TakimRengi.dostRengi() & 0xFFFFFF;
 
 	/**
 	 * Portrenin üst %30'unda ekran parlaklığının doku parlaklığına göre eğimi: 1 = örtüsüz, 0 = düz renk (tanınmaz).

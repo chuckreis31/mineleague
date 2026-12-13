@@ -29,6 +29,7 @@
 		"KomutDiliMixin",
 		"KomutDiliYenileMixin",
 		"LivingEntityHasarMixin",
+		"NisanBakisMixin",
 		"IyilesmeSayisiMixin",
 		"OluKameraMixin",
 		"OlumOzetiMixin",

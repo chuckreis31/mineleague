@@ -152,6 +152,17 @@ public final class Destek {
 	}
 
 	/**
+	 * Şampiyonun kendi pasif/yetenek can yenilemesi (miktar hedefin ölçeğinde; eskiden doğrudan {@code heal}): ARAM'da şampiyonun
+	 * denge çarpanı ({@code aram/denge.json → iyilestirme}; aura kendine iyileştirmeyi azaltmaz) uygulanır
+	 * ({@link com.kuzencraft.sampiyonlar.stat.AramDengesi#destekCarpani}). Klasikte çarpan 1: davranış eskisiyle aynı
+	 * (eşya/rün çarpanları bu yolda eskiden de yoktu, eklenmedi).
+	 */
+	public static void kendiniIyilestir(net.minecraft.server.level.ServerPlayer p, float miktar) {
+		double c = com.kuzencraft.sampiyonlar.stat.AramDengesi.destekCarpani(p, p, false);
+		p.heal(c == 1 ? miktar : (float) (miktar * c));
+	}
+
+	/**
 	 * @param parcacik false: kalp parçacığı yok (sık tekrarlanan kendine iyileşme, ör. Deli Hekim'in Azami Doz'u: yarım saniyede
 	 *                 bir göz hizasında çıkan kalpler birinci şahısta ekranı kapatıyordu)
 	 */

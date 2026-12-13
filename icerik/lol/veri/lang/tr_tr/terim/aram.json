@@ -1,0 +1,20 @@
+{
+	"sampiyonlar.aram.dukkan_kapali": "ARAM: dükkân üsten çıkınca ya da savaşa girince kapanır, yalnız ölünce açılır.",
+	"sampiyonlar.aram.geri_cagirma_yok": "ARAM'da geri çağırma yok.",
+	"sampiyonlar.aram.kar_topu_isabet": "Tuttur isabet etti: yeniden basınca atılırsın.",
+	"sampiyonlar.aram.secim.basladi": "ARAM seçimi başladı: kartlarından birini seç (%s sn). Seçmediklerin takımının kulübesine gider.",
+	"sampiyonlar.aram.secim.baslik": "ARAM: kartlarından birini seç",
+	"sampiyonlar.aram.secim.baslik_son": "Son hazırlık: kulübeden değişebilirsin",
+	"sampiyonlar.aram.secim.bekle": "Yeniden değişmek için %s sn bekle.",
+	"sampiyonlar.aram.secim.bekleme": "Değişim beklemesi: %s sn",
+	"sampiyonlar.aram.secim.bekliyor": "BEKLE",
+	"sampiyonlar.aram.secim.birakilmaz": "ARAM'da şampiyon bırakılamaz; kartlarından ya da kulübeden birini seç.",
+	"sampiyonlar.aram.secim.kartin": "KARTIN",
+	"sampiyonlar.aram.secim.kartin_degil": "%s senin kartların arasında değil.",
+	"sampiyonlar.aram.secim.kilitli": "%s bir takım arkadaşının kartı; son hazırlıkta açılır.",
+	"sampiyonlar.aram.secim.kilitli_kart": "KİLİTLİ",
+	"sampiyonlar.aram.secim.kulube": "Kulübe",
+	"sampiyonlar.aram.secim.kulubede_yok": "%s takımının kulübesinde değil.",
+	"sampiyonlar.aram.secim.sonlandirma": "Son hazırlık (%s sn): %s sn sonra kulübedeki her şampiyon takımına açılır.",
+	"sampiyonlar.aram.secim.zaten": "Bu şampiyon zaten sende."
+}

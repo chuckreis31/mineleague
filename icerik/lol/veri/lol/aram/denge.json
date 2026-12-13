@@ -1,0 +1,286 @@
+{
+  "yama": "V26.24",
+  "sampiyonlar": {
+    "agit_hortlagi": {
+      "alinanHasar": 1.05,
+      "verilenHasar": 0.93
+    },
+    "ak_melek": {
+      "alinanHasar": 1.1,
+      "verilenHasar": 0.95
+    },
+    "alev_lordu": {
+      "alinanHasar": 1.1,
+      "verilenHasar": 0.95,
+      "yetenekHizlandirma": -10
+    },
+    "bosluk_avcisi": {
+      "alinanHasar": 0.9,
+      "iyilestirme": 1.2,
+      "sebat": 1.2,
+      "verilenHasar": 1.1
+    },
+    "bosluk_gezgini": {
+      "alinanHasar": 0.9,
+      "saldiriHizi": 1.025,
+      "verilenHasar": 1
+    },
+    "bosluk_kahini": {
+      "alinanHasar": 1.1,
+      "verilenHasar": 0.9
+    },
+    "buz_okcusu": {
+      "alinanHasar": 1,
+      "verilenHasar": 1.05
+    },
+    "buz_trolu": {
+      "alinanHasar": 1.05,
+      "iyilestirme": 1
+    },
+    "cekic_mucit": {
+      "verilenHasar": 1.05
+    },
+    "cifte_tabanca": {
+      "alinanHasar": 0.95,
+      "sebat": 1.2,
+      "verilenHasar": 1.05,
+      "yetenekHizlandirma": 10
+    },
+    "deli_hekim": {
+      "alinanHasar": 1.05,
+      "iyilestirme": 0.9,
+      "verilenHasar": 0.9
+    },
+    "demir_boynuz": {
+      "alinanHasar": 1.05,
+      "iyilestirme": 0.8,
+      "verilenHasar": 0.95
+    },
+    "demir_mucit": {
+      "alinanHasar": 1,
+      "verilenHasar": 1
+    },
+    "demir_yumruk": {
+      "alinanHasar": 0.95,
+      "verilenHasar": 1.05
+    },
+    "denge_bekcisi": {
+      "alinanHasar": 1.05,
+      "verilenHasar": 0.95
+    },
+    "derin_dalgic": {
+      "alinanHasar": 1.1,
+      "verilenHasar": 0.95
+    },
+    "diken_bahcivan": {
+      "alinanHasar": 1.05,
+      "verilenHasar": 0.9,
+      "yetenekHizlandirma": -10
+    },
+    "disli_profesor": {
+      "alinanHasar": 1.1,
+      "verilenHasar": 0.9
+    },
+    "dort_kursun": {
+      "alinanHasar": 1.05,
+      "verilenHasar": 0.95
+    },
+    "doymaz_canavar": {
+      "alinanHasar": 1.1,
+      "verilenHasar": 1
+    },
+    "duman_ninja": {
+      "alinanHasar": 0.95,
+      "enerjiYenilenme": 1.2,
+      "sebat": 1.2,
+      "verilenHasar": 1
+    },
+    "egilmez_mizrak": {
+      "alinanHasar": 1,
+      "verilenHasar": 1
+    },
+    "fener_ustasi": {
+      "alinanHasar": 0.97,
+      "verilenHasar": 1.05
+    },
+    "fitil_cini": {
+      "alinanHasar": 1.2,
+      "verilenHasar": 0.92,
+      "yetenekHizlandirma": -20
+    },
+    "gece_avcisi": {
+      "alinanHasar": 0.95,
+      "verilenHasar": 1
+    },
+    "golge_ustasi": {
+      "alinanHasar": 0.95,
+      "enerjiYenilenme": 1.2,
+      "sebat": 1.2,
+      "verilenHasar": 1.05
+    },
+    "gunes_muhafizi": {
+      "alinanHasar": 1.05,
+      "verilenHasar": 0.95
+    },
+    "hancer_dansci": {
+      "alinanHasar": 1,
+      "sebat": 1.2,
+      "verilenHasar": 1,
+      "yetenekHizlandirma": 10
+    },
+    "hilal_mizrak": {
+      "verilenHasar": 0.95
+    },
+    "isik_buyucusu": {
+      "alinanHasar": 1.1,
+      "kalkan": 0.9,
+      "verilenHasar": 0.9
+    },
+    "kanli_balta": {
+      "alinanHasar": 1,
+      "verilenHasar": 1.05
+    },
+    "kara_buyucu": {
+      "alinanHasar": 1.1,
+      "verilenHasar": 0.93
+    },
+    "kara_melek": {
+      "alinanHasar": 1.1,
+      "verilenHasar": 0.95
+    },
+    "kasif": {
+      "alinanHasar": 1,
+      "verilenHasar": 1
+    },
+    "kilic_ustasi": {
+      "alinanHasar": 1,
+      "verilenHasar": 1
+    },
+    "kor_kesis": {
+      "alinanHasar": 0.95,
+      "enerjiYenilenme": 1.2,
+      "iyilestirme": 1.1,
+      "kalkan": 1.2,
+      "verilenHasar": 1.05
+    },
+    "kor_kiz": {
+      "alinanHasar": 1.05,
+      "kalkan": 0.9,
+      "verilenHasar": 0.95
+    },
+    "korsan_kralice": {
+      "alinanHasar": 1.05,
+      "verilenHasar": 0.95
+    },
+    "kral_muhafizi": {
+      "alinanHasar": 0.95
+    },
+    "kum_bilgesi": {
+      "alinanHasar": 1.05,
+      "verilenHasar": 0.9
+    },
+    "kurt_avci": {
+      "alinanHasar": 0.95,
+      "iyilestirme": 1,
+      "verilenHasar": 1.05
+    },
+    "lanetli_mumya": {
+      "alinanHasar": 1
+    },
+    "mantra_bilgesi": {
+      "alinanHasar": 1,
+      "verilenHasar": 1
+    },
+    "minik_topcu": {
+      "alinanHasar": 0.95,
+      "verilenHasar": 1.05
+    },
+    "nehir_oburu": {
+      "alinanHasar": 1.05
+    },
+    "olmez_savasci": {
+      "alinanHasar": 0.9,
+      "iyilestirme": 1.2,
+      "verilenHasar": 1.1
+    },
+    "olumsuz_komutan": {
+      "alinanHasar": 1.1,
+      "verilenHasar": 0.9,
+      "yetenekHizlandirma": -10
+    },
+    "orumcek_kralice": {
+      "alinanHasar": 0.9,
+      "sebat": 1.1,
+      "verilenHasar": 1.05
+    },
+    "peri_cadisi": {
+      "kalkan": 1,
+      "verilenHasar": 1
+    },
+    "pusu_aslani": {
+      "alinanHasar": 0.92,
+      "sebat": 1.2,
+      "verilenHasar": 1.05
+    },
+    "ring_patronu": {
+      "alinanHasar": 1.1,
+      "verilenHasar": 1
+    },
+    "roketci": {
+      "alinanHasar": 1.05,
+      "verilenHasar": 0.9
+    },
+    "ruzgar_kilici": {
+      "saldiriHizi": 1.025
+    },
+    "ruzgar_perisi": {
+      "alinanHasar": 1.05,
+      "iyilestirme": 0.9,
+      "kalkan": 1,
+      "verilenHasar": 0.95
+    },
+    "sancak_prensi": {
+      "alinanHasar": 1,
+      "verilenHasar": 1
+    },
+    "serif_nisanci": {
+      "alinanHasar": 1,
+      "verilenHasar": 1
+    },
+    "sis_nisancisi": {
+      "alinanHasar": 1.05,
+      "verilenHasar": 0.92
+    },
+    "tilki_buyucu": {
+      "alinanHasar": 1,
+      "iyilestirme": 0.9,
+      "verilenHasar": 1
+    },
+    "vahsi_cadi": {
+      "verilenHasar": 1.1
+    },
+    "yeminli_mizrak": {
+      "alinanHasar": 1,
+      "verilenHasar": 1.05
+    },
+    "yildiz_sifacisi": {
+      "alinanHasar": 1,
+      "iyilestirme": 1,
+      "verilenHasar": 1,
+      "yetenekHizlandirma": 10
+    },
+    "zaman_bukucu": {
+      "alinanHasar": 1,
+      "sebat": 1.2,
+      "verilenHasar": 1.1
+    },
+    "zehirli_izci": {
+      "alinanHasar": 1.1,
+      "verilenHasar": 0.95,
+      "yetenekHizlandirma": -15
+    },
+    "zincir_bekcisi": {
+      "alinanHasar": 1.05
+    }
+  }
+}

@@ -280,12 +280,22 @@ public class Kule extends VadiYapisi {
 
 	@Override
 	public double zirh() {
-		return Math.max(0, super.zirh() + siperBonusu() - asinmaDirenci("zirh"));
+		return Math.max(0, tabloDirenci(super.zirh()) + siperBonusu() - asinmaDirenci("zirh"));
 	}
 
 	@Override
 	public double buyuDirenci() {
-		return Math.max(0, super.buyuDirenci() + siperBonusu() - asinmaDirenci("buyuDirenci"));
+		return Math.max(0, tabloDirenci(super.buyuDirenci()) + siperBonusu() - asinmaDirenci("buyuDirenci"));
+	}
+
+	/**
+	 * ARAM (Turret → Howling Abyss): dış kulenin zırhı ve büyü direnci 12:00'de 40'a iner. Tür kaydında {@code zirhTablosu}
+	 * ([[sn, değer], ...], ikisine birden) varsa o anki değer, yoksa (klasik) kurulumdaki değer.
+	 */
+	private double tabloDirenci(double kurulu) {
+		if (level().isClientSide()) return kurulu;
+		JsonObject v = veri();
+		return v.has("zirhTablosu") ? LolVeri.zamanTablosu(v.getAsJsonArray("zirhTablosu"), Mac.oyunSuresi() / 20.0) : kurulu;
 	}
 
 	@Override

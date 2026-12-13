@@ -54,7 +54,7 @@ public class LobiEkrani extends Screen {
 	private final List<Alan> alanlar = new ArrayList<>();
 	/** Yöneticinin taşımak için seçtiği oyuncu (null = yok). */
 	private String secili;
-	private Button izleyiciOl, kapat, zorlukDugmesi, doldur, baslat, iptal, kabul, ret;
+	private Button izleyiciOl, kapat, zorlukDugmesi, doldur, baslat, iptal, kabul, ret, haritaDugmesi, modDugmesi;
 	private int altY;
 
 	public LobiEkrani() {
@@ -128,8 +128,27 @@ public class LobiEkrani extends Screen {
 
 	// --- Ekran ---------------------------------------------------------------------------------------------
 
+	/** Seçili haritanın görünen adı (Ar-Ge 26 aşama 4d; dil anahtarı yoksa kimlik). */
+	static String haritaAdi(String kimlik) {
+		String a = "sampiyonlar.lobi.harita_adi." + kimlik;
+		String m = I18n.get(a);
+		return m.equals(a) ? kimlik : m;
+	}
+
+	/** Listede {@code simdi}'den sonraki öğe (sona gelince başa döner). */
+	static String sonraki(List<String> l, String simdi) {
+		if (l.isEmpty()) return simdi;
+		int i = l.indexOf(simdi);
+		return l.get((i + 1) % l.size());
+	}
+
 	@Override
 	protected void init() {
+		// Harita ve mod (Ar-Ge 26 aşama 4d): herkes görür, yalnız yönetici tıklayınca sıradakine geçer (sunucu da denetler)
+		haritaDugmesi = addRenderableWidget(Button.builder(Component.empty(),
+				b -> gonder(LobiIslemPayload.HARITA, sonraki(durum.haritalar(), durum.harita()), 0)).bounds(0, 0, 80, 13).build());
+		modDugmesi = addRenderableWidget(Button.builder(Component.empty(),
+				b -> gonder(LobiIslemPayload.MOD, "aram".equals(durum.mod()) ? "klasik" : "aram", 0)).bounds(0, 0, 80, 13).build());
 		izleyiciOl = addRenderableWidget(Button.builder(Component.translatable("sampiyonlar.lobi.izleyici_ol"),
 				b -> gonder(LobiIslemPayload.IZLEYICI_OL, "", 0)).bounds(0, 0, 80, 20).build());
 		zorlukDugmesi = addRenderableWidget(Button.builder(Component.empty(), b -> zorluk = (zorluk + 1) % 3).bounds(0, 0, 80, 20).build());
@@ -152,7 +171,15 @@ public class LobiEkrani extends Screen {
 		izleyiciOl.visible = benimBolumum() != LobiPayload.IZLEYICI;
 		zorlukDugmesi.setMessage(Component.translatable("sampiyonlar.lobi.zorluk", zorlukAdi()));
 		zorlukDugmesi.visible = doldur.visible = baslat.visible = iptal.visible = yetkili;
+		haritaDugmesi.setMessage(Component.translatable("sampiyonlar.lobi.harita", haritaAdi(durum.harita())));
+		modDugmesi.setMessage(Component.translatable("sampiyonlar.lobi.mod", Component.translatable("sampiyonlar.mod." + durum.mod())));
+		haritaDugmesi.active = yetkili && durum.haritalar().size() > 1;
+		modDugmesi.active = yetkili;
 		List<Button> l = new ArrayList<>();
+		// Harita ve mod üst köşelerde (alt düğme sıraları değişmez); yönetici olmayan için yalnız gösterge
+		for (Button b : new Button[] {haritaDugmesi, modDugmesi}) b.setWidth(Math.max(50, this.font.width(b.getMessage()) + 12));
+		haritaDugmesi.setPosition(4, 2);
+		modDugmesi.setPosition(this.width - 4 - modDugmesi.getWidth(), 2);
 		for (Button b : new Button[] {izleyiciOl, zorlukDugmesi, doldur, baslat, iptal, kapat}) {
 			if (!b.visible) continue;
 			b.setWidth(Math.max(50, this.font.width(b.getMessage()) + 12));
@@ -376,10 +403,11 @@ public class LobiEkrani extends Screen {
 
 	/**
 	 * Rol (koridor) çubuğu: "Rolün:" + 5 rol. Benim rolüm vurgulu; takımdaki başka bir insanın rolü sönük (ipucu: kimin);
-	 * botun rolü seçilebilir (bot boş role geçer). Seçimi sunucu denetler.
+	 * botun rolü seçilebilir (bot boş role geçer). Seçimi sunucu denetler. ARAM'da orman yok (Ar-Ge 26): düğmesi gizli.
 	 */
 	private void rolCubugu(GuiGraphicsExtractor g, int mx, int my, int y, String ben, int benim) {
 		var roller = com.kuzencraft.sampiyonlar.mac.Roller.HEPSI;
+		if ("aram".equals(durum.mod())) roller = roller.stream().filter(r -> !"orman".equals(r.id())).toList();
 		String benimRol = "";
 		Map<String, String> insanda = new HashMap<>();
 		for (LobiPayload.Satir s : bolumdekiler(benim)) {

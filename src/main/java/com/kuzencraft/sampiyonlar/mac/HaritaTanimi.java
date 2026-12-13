@@ -27,7 +27,8 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
  * <b>Çok harita (Ar-Ge 26 §2):</b> {@code harita.json} setin <b>varsayılan</b> haritasıdır ({@link #varsayilan()}, SR). Ek haritalar
  * aynı klasörde {@code harita_<kimlik>.json} (kendi paket/maske/minimap adlarıyla; {@link #al}); listede görünmeleri için
  * {@code haritalar.json → ekler}. Sunucu bir anda tek haritayı <b>seçili</b> tutar ({@link HaritaSecimi}); {@link #hazir()} seçili
- * haritanın tanımıdır, maç kuralları ve kurulum hep onu okur. Gerçek dünyaya yerleşim (Ar-Ge 13) yalnız varsayılan haritayla çalışır.
+ * haritanın tanımıdır, maç kuralları ve kurulum hep onu okur. Gerçek dünyaya yerleşim (Ar-Ge 13) seçili haritayla çalışır; bir anda tek
+ * yerleşim olur ({@code VadiYerlesimi#harita} hangi haritanın olduğunu bilir).
  * Ek haritaların yerel koordinatları varsayılanınkiyle çakışmaz (aynı Vadi boyutuna, ayrı yere kurulur; kurulum paket alanının
  * çevresinde {@code VadiHaritasi.TEMIZLIK_PAYI} parça temizler).
  */
@@ -48,6 +49,13 @@ public final class HaritaTanimi {
 	public static final class Cerceve {
 		public int[] min, max;
 		public int zemin;
+		/**
+		 * Köprü haritası (ARAM, Howling Abyss): gerçek dünyaya kurulumda paket {@code min} y'den yazılır, sütunun yapısının altı
+		 * doğal arazi kalır (dolgu, kenar yamacı yok), köprü ayakları zemine uzar ({@code Insaci}). Yoksa (SR) zemin haritası.
+		 */
+		public Boolean kopru;
+		/** Köprü haritasında ayakların paketteki dibi (yerel y; bu hizaya inen sütun gerçek dünyada zemine uzar). Yoksa ayak yok. */
+		public Integer ayak;
 	}
 
 	/** Minimap dokusu: kapsadığı yerel alan {x0, z0, x1, z1}, doku yolu ({@code sampiyonlar:} altında), dönüşüm adı. */
@@ -108,6 +116,8 @@ public final class HaritaTanimi {
 	public static final class Yuva {
 		public String tur, takim, koridor;
 		public Double x, z, bas, son, genislik;
+		/** Aynı türden yuvaların sırası (ARAM: saglikPaketi 0 = dış kulenin önü; usKapisiCikis 0 = inhibitör kulesinin önü). */
+		public Integer no;
 	}
 
 	// json alanları (Gson doldurur)
@@ -129,6 +139,8 @@ public final class HaritaTanimi {
 	private Map<String, List<Nokta>> yengecYollari;
 	/** Gerçek dünyaya kurulan Vadi'nin sınır halkasındaki kalıcı açıklıklar: yerel {x0, z0, x1, z1} (dahil). Yoksa açıklık yok. */
 	private List<int[]> dogalGirisler;
+	/** Bu haritanın varsayılan maç modu ({@link MacModu}; yoksa "klasik"). ARAM haritası "aram" yazar. */
+	private String mod;
 
 	private transient boolean var;
 	private transient BoundingBox cerceveKutusu;
@@ -199,7 +211,7 @@ public final class HaritaTanimi {
 		secili = kimlik == null || kimlik.equals(varsayilan().kimlik) ? null : kimlik;
 	}
 
-	/** Seçili harita varsayılan mı (gerçek dünyaya yerleşim yalnız onunla)? */
+	/** Seçili harita varsayılan mı? */
 	public static boolean varsayilanSecili() {
 		return hazir() == varsayilan();
 	}
@@ -263,6 +275,31 @@ public final class HaritaTanimi {
 		return kimlik;
 	}
 
+	/**
+	 * Harita adı geçen görünen metnin çeviri anahtarı (Ar-Ge 26 §5.1: giriş, koruma, kurulum mesajları): varsayılan haritada
+	 * (ve tanımsızda) anahtarın kendisi, ek haritada {@code <anahtar>.<kimlik>}. Ek haritanın metinlerini içerik seti tanımlar
+	 * ({@code src/main/veri/icerik_anahtarlari.txt}); harita adı motor koduna yazılmaz.
+	 */
+	public String metin(String anahtar) {
+		return !var || this == varsayilan() ? anahtar : anahtar + "." + kimlik;
+	}
+
+	/**
+	 * Vadi alanındaki haritanın tanımı (alan mesajları için): gerçek dünyaya yerleşmiş haritanınki; ayrı Vadi boyutunda ya da alan
+	 * yokken seçili harita ({@link #hazir()}).
+	 */
+	public static HaritaTanimi alandaki(net.minecraft.server.MinecraftServer server) {
+		com.kuzencraft.sampiyonlar.mac.yerlesim.VadiYerlesimi y = com.kuzencraft.sampiyonlar.mac.yerlesim.VadiAlani.sunucuYerlesimi(server);
+		if (y == null || y.ayriBoyut()) return hazir();
+		HaritaTanimi t = y.tanim();
+		return t.var ? t : hazir();
+	}
+
+	/** Varsayılan maç modu kimliği ("klasik" ya da "aram"; tanımda yoksa "klasik"). */
+	public String mod() {
+		return mod == null || mod.isBlank() ? "klasik" : mod;
+	}
+
 	/** Paket dosyasının jar yolu ({@code /data/sampiyonlar/vadi_haritasi/sr.bin}); tanım yoksa null. */
 	public String paketYolu() {
 		return paket == null ? null : KLASOR + paket;
@@ -289,6 +326,16 @@ public final class HaritaTanimi {
 	/** Yerleşim çerçevesi (gerçek dünyaya kurulan alanın yerel kutusu; eski {@code VadiYerlesimi.YEREL_ALAN}). */
 	public BoundingBox cerceve() {
 		return cerceveKutusu;
+	}
+
+	/** Köprü haritası mı ({@link Cerceve#kopru}; gerçek dünyaya kurulum kuralı)? */
+	public boolean kopru() {
+		return cerceve != null && Boolean.TRUE.equals(cerceve.kopru);
+	}
+
+	/** Köprü ayaklarının paketteki dibi ({@link Cerceve#ayak}); yoksa -1. */
+	public int ayak() {
+		return cerceve == null || cerceve.ayak == null ? -1 : cerceve.ayak;
 	}
 
 	/** Paketin zemin yüksekliği (yerel y; eski {@code VadiYerlesimi.YEREL_ZEMIN}). */

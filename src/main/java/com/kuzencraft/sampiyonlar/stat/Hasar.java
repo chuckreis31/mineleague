@@ -217,6 +217,7 @@ public final class Hasar {
 		son *= (float) EsyaPasifleriFiziksel.cikisCarpani(kaynak, hedef, otomatik && procDerinlik == 0); // Devlerin Düşüşü, Büyütme
 		son *= (float) EsyaPasifleriBuyucu.carpan(kaynak, hedef, miktar, tur, otomatik, procDerinlik > 0); // Savunmasız, Uzak Atış, Boşluk, Somut Mana; Ruh Emme, Ebedilik
 		son *= (float) EsyaPasifleriDovuscu.cikisCarpani(kaynak, hedef, tur, otomatik, procDerinlik > 0); // Odak (Ejder Mızrağı), Bozgun (Derinlik Maskesi)
+		son *= (float) AramDengesi.hasarCarpani(kaynak, hedef, tur, otomatik && procDerinlik == 0); // ARAM: şampiyon dengesi, aura (klasikte 1)
 		// Baron Eli: güçlü yakın/büyücü minyon alan/süreli/ek hasardan %15 az alır
 		if (tur != Tur.GERCEK && hedef instanceof com.kuzencraft.sampiyonlar.mac.Minyon m) son *= (float) com.kuzencraft.sampiyonlar.mac.BaronEliMinyon.alanCarpani(m, otomatik && procDerinlik == 0);
 		Statlar hs0 = statlar(hedef);
@@ -260,6 +261,7 @@ public final class Hasar {
 		}
 		float kayip = yakalanan >= 0 ? yakalanan : Math.max(0, once - (hedef.getHealth() + hedef.getAbsorptionAmount()));
 		SavasSayilari.hasar(kaynak, hedef, kayip, tur); // Ar-Ge 23 A4: uçan savaş sayısı (veren + alan)
+		HasarYonu.hasar(kaynak, hedef, kayip); // Ar-Ge 27 C: hasar parlaması + yön (görünen kaynak)
 		canCal(kaynak, hedef, kayip, otomatik);
 		com.kuzencraft.sampiyonlar.mac.MacSonu.hasar(kaynak, hedef, kayip); // maç sonu: verilen / alınan hasar
 		EsyaPasifleri.hasarVerildi(kaynak, hedef, kayip, tur, otomatik, procDerinlik > 0);
@@ -328,7 +330,7 @@ public final class Hasar {
 	private static void canCal(ServerPlayer kaynak, LivingEntity hedef, float kayip, boolean otomatik) {
 		Statlar ks = statlar(kaynak);
 		if (ks == null || kayip <= 0 || hedef instanceof Yapi) return;
-		double oran = ks.bonus("tumCanCalma") + (otomatik ? ks.bonus("canCalma") : 0);
+		double oran = (ks.bonus("tumCanCalma") + (otomatik ? ks.bonus("canCalma") : 0)) * AramDengesi.canCalmaCarpani(kaynak, hedef); // ARAM: minyona −%40
 		if (oran <= 0) return;
 		double lol = lolOlcekli(hedef) ? kayip : kayip * VANILLA_OLCEK;
 		double eksik = kaynak.getMaxHealth() - kaynak.getHealth();
@@ -367,6 +369,7 @@ public final class Hasar {
 		miktar *= EsyaPasifleriBuyucu.gelenCarpan(hedef); // Savunmasız (Hükümdar Fermanı): her kaynaktan
 		miktar *= EsyaPasifleriDestek.gelenCarpan(hedef); // Kan Şarkısı zayıflığı
 		miktar = EsyaPasifleriTank.yonlendir(kaynak, hedef, miktar, tur); // Şövalye Andı
+		miktar *= AramDengesi.alinanCarpani(hedef); // ARAM: alan şampiyonun dengesi (klasikte 1)
 		// Baron Eli: güçlü yakın minyon minyonlardan %85 az hasar alır
 		if (tur != Tur.GERCEK && hedef instanceof com.kuzencraft.sampiyonlar.mac.Minyon m) miktar *= com.kuzencraft.sampiyonlar.mac.BaronEliMinyon.minyonCarpani(m, kaynak);
 		Statlar hs = statlar(hedef);
@@ -413,6 +416,7 @@ public final class Hasar {
 		}
 		float kayip = yakalanan >= 0 ? yakalanan : Math.max(0, once - (hedef.getHealth() + hedef.getAbsorptionAmount()));
 		SavasSayilari.hasar(kaynak, hedef, kayip, tur); // Ar-Ge 23 A4: uçan savaş sayısı (alan oyuncu)
+		HasarYonu.hasar(kaynak, hedef, kayip); // Ar-Ge 27 C: hasar parlaması + yön (görünen kaynak)
 		if (hedef instanceof ServerPlayer hp) EsyaPasifleri.hasarAlindi(hp, kaynak, kayip, tur, true);
 		com.kuzencraft.sampiyonlar.mac.MacSonu.alinan(hedef, kayip); // maç sonu: alınan hasar
 		if (hedef instanceof ServerPlayer hp) Runler.hasarAlindi(hp, kaynak, kayip, tur, true);

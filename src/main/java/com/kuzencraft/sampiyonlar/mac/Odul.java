@@ -60,16 +60,17 @@ public final class Odul {
 		if (sayilan > 0) s.odulBekleyen += sayilan / d("oldurmeOrani");
 	}
 
-	/** Minyon/canavar altını (GV) kazanıldı. */
+	/** Minyon/canavar altını (GV) kazanıldı (ARAM: {@code gvSayilir} false, birikime girmez). */
 	public static void gvKazanci(Istatistik s, double altin) {
-		if (altin <= 0) return;
+		if (altin <= 0 || v().has("gvSayilir") && !v().get("gvSayilir").getAsBoolean()) return;
 		s.odulBekleyen += altin / (s.odulBirikim < 0 ? d("gvOraniEksi") : d("gvOrani"));
 	}
 
 	/** Şampiyon öldü: ödeme yapıldıktan sonra birikimi düşürür. {@code dagitilan}: öldürene + asistçilere giden altın. */
 	public static void olum(Istatistik s, int kurbanSeviye, double dagitilan) {
 		double k = kapatma(s);
-		if (k > 0) {
+		// ARAM (olumdeSilinir false): kapatma altını silinmez, dağıtılan altınla düşer (wiki ARAM: "−1 bounty gold : 4 gold distributed")
+		if (k > 0 && !(v().has("olumdeSilinir") && !v().get("olumdeSilinir").getAsBoolean())) {
 			// Kapatma altını silinir; 700'ü aşan kısım ("uzatılmış ödül") sonraki ölüme kalır
 			double fazla = k - d("enFazlaEk");
 			s.odulBirikim = fazla > 0 ? d("tampon") + fazla : 0;
@@ -113,10 +114,34 @@ public final class Odul {
 		s.sonSampiyonSavasi = tick;
 	}
 
-	/** Savaştan {@code savasDisi} sn sonra bekleyen birikimi işle. */
+	/** Savaştan {@code savasDisi} sn sonra bekleyen birikimi işle (ARAM: {@code birikimTavani}nda durur, "up to 600 more than base"). */
 	public static void tick(Istatistik s, int tick) {
 		if (s.odulBekleyen == 0 || tick - s.sonSampiyonSavasi < d("savasDisi") * 20) return;
 		s.odulBirikim += s.odulBekleyen;
 		s.odulBekleyen = 0;
+		if (v().has("birikimTavani")) s.odulBirikim = Math.min(s.odulBirikim, d("tampon") + d("birikimTavani"));
+	}
+
+	// --- ARAM ödül kuralları (aram.json → katman.ekonomi.odul; klasikte anahtarlar yok, çarpanlar 1) ---------------------------
+
+	/**
+	 * Öldürme ve asist ödülünün çarpanı: erken oyunda süreye göre ({@code zamanCarpani} [[sn, oran], ...]; wiki ARAM "All bounties
+	 * are reduced to 50% – 100% (based on Game Time)") × ilk kanda {@code ilkKanCarpani} ("First Blood generates 50% more gold
+	 * toward the kill and assist bounties"). Klasikte 1 (ilk kan orada {@code ekonomi.ilkKan} sabit eki).
+	 */
+	public static double aramCarpani(int oyunTick, boolean ilkKan) {
+		double c = v().has("zamanCarpani") ? LolVeri.zamanTablosu(v().getAsJsonArray("zamanCarpani"), oyunTick / 20.0) : 1;
+		if (ilkKan && v().has("ilkKanCarpani")) c *= d("ilkKanCarpani");
+		return c;
+	}
+
+	/**
+	 * Asistçilere bölünecek havuz. Klasik: ödülün {@code asistOrani}'ı, tabanın o kadarıyla sınırlı, erken oyunda
+	 * {@link #asistCarpani}. ARAM ({@code asistHavuzu}): her zaman sabit havuz × {@link #aramCarpani} ("Assists always generate
+	 * an additional 90, split among all assisting allies").
+	 */
+	public static double asistHavuzu(int odul, int taban, double asistOrani, int oyunTick, boolean ilkKan) {
+		if (v().has("asistHavuzu")) return d("asistHavuzu") * aramCarpani(oyunTick, ilkKan);
+		return Math.min(odul * asistOrani, taban * asistOrani) * asistCarpani(oyunTick);
 	}
 }

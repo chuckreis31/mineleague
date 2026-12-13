@@ -6,6 +6,117 @@ Yayın sürümleri `-alpha` ekiyle yüklenir (ör. `0.35.0-alpha`).
 
 ## [Yayımlanmamış]
 
+## [0.74.0] — 2026-12-13
+### Eklendi
+- **Mermi göstergesi (Jhin, Graves):** yetenek sırasının üstünde kalan mermiler simgeyle görünür; şarjör dolarken
+  "Yenileniyor N sn" yazısı ve dolan bir çubuk çıkar. Jhin'in dördüncü (kritik) mermisi sıradayken ekranın iki yanında hafif
+  kırmızı bir uyarı belirir (görünüm ayarlarından kapatılır: "Son mermi uyarısı", varsayılan açık). Jhin'in ultisinde
+  (Büyük Final) atışlar sol tıkla yapılır.
+- **Son vuruş göstergesi:** bir düz vuruşunla ölecek kadar canı kalan rakip minyonun can çubuğu beyaz olur (LoL'deki gibi;
+  minyon zırhı, ölümcüllük, eşyaların kalıcı isabet hasarı ve destek eşyasının infazı hesaba girer, kritik ve geçici
+  güçlendirmeler girmez). Süper minyonda ve orman canavarlarında yok. Yalnız sende görünür; görünüm ayarlarından kapatılır
+  ("Son vuruş göstergesi", varsayılan açık).
+- **ARAM botları paket toplar, Kar Topu atar:** ARAM'da canı azalan bot yakındaki hazır sağlık paketine gider (paket rakip
+  kulesinin altındaysa, yolda rakip varsa ya da canı yerindeyse gitmez). Botlar Sıçrama + Tuttur alır, rakibe Kar Topu atar;
+  isabetten sonra yalnız canı yerindeyse, hedef kule altında değilse ve sayıca az değilse ona atılır. Ölünce alışveriş yapar,
+  ARAM'da işe yaramayan orman ve totem eşyalarını almaz.
+- **Yeni şampiyon: Sylas (75.):** zincirlerini silaha çeviren büyücü. Kırbaç Zincir (kesişen iki zincir, ardından patlama),
+  Kral Katili (hedefe atılıp vurur, yaralıyken daha çok iyileşir), Firar / Kaçır (atılma; tekrar basınca zincirle düşmana
+  çekilip havaya kaldırır), pasifte her yetenekten sonra zincir savuran güçlü vuruşlar. Ultisi Gasp rakip bir şampiyonun
+  ultisini çalar: 90 sn içinde bir kez, Sylas'ın kendi gücüyle kullanılır. 3B model, ikonlar ve skin özgün.
+- **Mermi ve ışında takım işareti (Ar-Ge 27, altıncı tur):** yön atışı mermilerinin çevresinde ince bir halka, ışınların iki
+  yanında ince bir şerit kimin olduğunu gösterir: dostunki mavi ve düz, rakibinki kırmızı ve kesikli (renk körü ayarında turuncu).
+  Normal vuruşta ve hedefe kilitli mermide işaret yok. Uzayan ışında şerit ışınla birlikte uzar. Görünüm ayarlarında kendi
+  aç/kapa satırı var ("Mermi ve ışında takım işareti", varsayılan açık); "takım renkli alan kenarı" ayarı yalnız yer alanının
+  kenarını yönetir (onu daha önce kapatan oyuncu işaretleri yeniden görür, istemezse yeni satırdan kapatır).
+- **Nexusun baş üstünde can çubuğu:** kule ve inhibitördeki gibi, takım renginde ve can azaldıkça kısalır; nişangâh
+  çubuktayken tıklayınca Nexus'a vurulur.
+### Düzeltildi
+- **Üst üste binen yetenek alanları zemini boyuyor:** aynı yere binen birkaç alan yeteneğinin toplam koyuluğuna tavan kondu;
+  kalabalık savaşta zemin artık tek renge boyanmıyor. Rakibin alanı dostunkinden daha az solar, takım kenarı hiç solmaz.
+- **Saydam dostun silahı:** kameraya çok yakın dost yarı saydam çizilirken elindeki silah katı kalıyordu; silah da artık
+  gövdeyle aynı saydamlıkta.
+- **ARAM'da Sihirdar Vadisi adı:** Uluyan Uçurum'a girişte, alan uyarılarında, `/vadi durum` ve `/vadi git` mesajlarında,
+  kurulumda ve yerleştirme kalıbında artık haritanın kendi adı ("Uluyan Uçurum" / "the Howling Abyss") yazıyor.
+- **ARAM kuleleri LoL'deki gibi güçlenir:** kulelerin zırhı ve büyü direnci ilk 8 dakikada artar (dış ve nexus kulesi 60 → 81,
+  inhibitör kulesi 63 → 84; dış kule 12:00'de yine 40'a iner). İnhibitör ve nexus kulesinin saldırı gücü dakikada +15 yerine
+  +12 artar, en yükseğe 15:00'te ulaşır.
+- **ARAM ödülleri LoL'deki gibi:** şampiyon ödülü 180'den başlar, öldürme ve asist altınıyla birikir (en çok +600), ölünce
+  sıfırlanmaz, adım adım düşer; asist her zaman 90 altın getirir (asistçilere bölünür); ilk kan ödülü %50 artırır; oyunun ilk
+  dakikalarında bütün ödüller yarıdan başlar, 3:30'da tama çıkar. Minyon deneyimi (64/32/94/100) ve süper minyon altını (45)
+  ARAM değerlerinde.
+- **ARAM'da totem yok:** LoL'deki gibi totem yuvası boş başlar; Gizli Totem, Kâhin Merceği, Uzak Görüş ve Kontrol Totemi
+  dükkânda alınamaz.
+- **ARAM dükkânı ayrılmış sunucuda:** sunucuya bağlı oyuncunun dükkânı ve eşya listesi ARAM maçında ARAM verisini gösterir
+  (önce yalnız tek oyunculu dünyada doğruydu).
+
+## [0.73.0] — 2026-12-13
+### Eklendi
+- **Can çubuğuna bakarak nişan, uzun menzil:** elinde 40 bloktan uzun menzilli hedefli bir yetenek hazırsa (ör. Caitlyn'in
+  Kozunu Oyna'sı, 62 blok) rakip şampiyonların adı ve can çubuğu o menzile dek görünür ve çubuğa bakarak yetenek atılabilir.
+  Menzil dışındaki rakibe yine atılamaz.
+- **Duvar arkasındaki rakibe hedefli yetenek:** takımının gördüğü ama arada duvar olduğu için senin göremediğin rakip, menzili
+  ona yeten hedefli yeteneğin hazırken soluk bir ad/can çubuğuyla belirir; ona bakarak hedefli yetenek ve sihirdar büyüsü
+  atılır (LoL'deki gibi: görüş varsa duvar engel değil). Sisteki, çalıdaki ya da görünmez rakip hiç belirmez, hedef alınamaz.
+  Normal vuruş duvar arkasına gitmez; çizgi yetenekler soluk çubuğa bakarken baktığın yöne gider (duvara gömülmez).
+### Düzeltildi
+- **Çubuk nişanında rakip önceliği:** nişangâhın altında dostun ve rakibin çubuğu üst üsteyken normal vuruş artık rakibi seçer
+  (öndeki dost minyonun çubuğu yüzünden tık boşa gitmez); minyon, canavar ve kule çubuklarında hedefli yetenek de önce rakibi alır.
+- **Eşya etkinlerinde çubuk nişanı:** hedefli eşya etkinleri (Kıvılcım Kılıcı'nın Şimşek'i, Arındırıcı Lütuf, Şövalye Andı)
+  nişangâh hedefin can çubuğundayken de onu seçer.
+
+## [0.72.0] — 2026-12-13
+### Eklendi
+- **Can çubuğuna bakarak nişan:** nişangâh bir şampiyonun baş üstü yazısının / can çubuğunun üstündeyken hedefli yetenekler,
+  sihirdar büyüleri ve normal vuruş o şampiyonu seçer; rakibin çubuğuna bakarken atılan çizgi yetenek başının üstünden geçmez,
+  gövdesine gider. Nişangâhta bir gövde varsa öncelik yine ondadır. Yalnız görülen şampiyonda çalışır (sis kuralı aynı).
+- **Minyon, canavar ve kule çubuğuna bakarak nişan:** nişangâh bir minyonun, orman canavarının (epikler dahil), çağrılan
+  birimin ya da kule / inhibitörün can çubuğundayken tıklayınca ona vurulur (son vuruş kolaylaşır); Çarp gibi hedefli büyü ve
+  yetenekler de onu seçer. Şampiyonun adı/çubuğu her zaman önce gelir. Bu çubuklarda çizgi yetenek yön değiştirmez: minyon
+  dalgasının arkasındaki şampiyona atılan yetenek minyona sapmaz.
+- **Caitlyn, Kafadan Vuruş nişanı:** Yordle Kapanı'na basan ya da 90 Kalibre Ağ'a yakalanan hedefin başında altın bir nişangâh
+  belirir (yalnız Caitlyn görür): uzaktan, yük harcamadan Kafadan Vuruş atılabilecek süre boyunca durur, vurunca kalkar.
+
+### Düzeltildi
+- **Sihirdar Vadisi: üs ağzındaki kuleler koridoru kapatıyor (Ar-Ge 27, dördüncü tur):** alt koridorun iki inhibitör kulesiyle
+  mavinin üst inhibitör kulesinin menzili, kule ile üs duvarının ucu arasında 1-2,5 blokluk bir boşluk bırakıyordu: koridordan
+  kuleye vurulmadan inhibitörün yanına yürünüyordu. Bu üç kulenin menzili koridor boyunca biraz uzatıldı (diğer yönlerde LoL'ün
+  750 birimi kalır; menzil göstergesi de aynı şekli çizer). Diğer bütün koridor kuleleri ölçüldü, kendi koridorlarını zaten kapatıyor.
+- **Savaşta efektler daha okunur (Ar-Ge 27, dördüncü tur):** kameranın dibindeki takım tozu artık kameraya yaklaştıkça
+  seyrelir ve küçülür, uzaktaki toz aynı kalır. Kameranın içinde ya da hemen yanında durduğu büyük yer alanları (Kayle'nin
+  kalkanı, Ziggs'in ultisi gibi) ekranı kaplayınca dolgusu incelir; alanın takım renkli kenarı yerinde ve net kalır. Gökyüzüne
+  yükselen ışık sütunları (Viktor'un yıldırımı gibi) artık bembeyaz değil, kendi renginde görünür. Ayarlar
+  `gorunum.json → efektOkunurlugu`.
+- **Baş üstü yazılar sağa sola kaymıyor (Ar-Ge 27, ikinci tur):** şampiyonun adı ve can çubuğu artık kendi sütununda kalır
+  (yalnız yukarı çıkar), yerini ancak gerçekten çakışınca değiştirir ve yeni yerine yumuşakça geçer. Eskiden her karede
+  yeniden yerleşiyor, kalabalıkta sürekli yana sıçrıyordu.
+- **Can çubuğu yazıyla aynı hizada:** çubuk, seviye kutusu ve kitle kontrolü çubuğu ekrana hizalı çizilir; yukarıdan bakınca
+  ya da ekranın kenarında çubuk çapraz dönmez. Şampiyon adı çubuğa yapışmaz (arada boşluk). Kule/inhibitör çubukları da öyle.
+- **ARAM'da ikinci kule köprüyü kapatıyor:** inhibitör kulesi dış kule gibi köprüye göre ayarlı menzil aldı (17,4 blok; LoL'ün
+  750 birimi düz dairede köprünün kenarından yürüyen kulenin yalnız 6 blok önünde vuruluyordu, şimdi 12,8 blok).
+
+
+## [0.71.0] — 2026-12-12
+### Değişti
+- **Savaş okunabilirliği (Ar-Ge 27, birinci tur):** kalabalık savaşta ekran artık beyaza boğulmuyor. Efekt parlaklığına ekran
+  genelinde tavan geldi; büyük yer alanları dolu parlak disk yerine soluk dolgu + belirgin kenarla çiziliyor (yetenek biçimleri aynı).
+- **Alan kimin:** yer alanlarının kenarı takım rengiyle çizilir: dostunki ince mavi, rakibinki kalın kesikli kırmızı. Dost efektleri
+  varsayılan olarak kısılmaz.
+- **Can çubukları ve adlar:** baş üstü çubuk, ad ve kitle kontrolü yazısının ekrandaki boyu sınırlı (yakında dev, uzakta okunmaz
+  olmuyor); kalabalıkta çubuklar üst üste binmeden yerleşir (önce rakip şampiyonlar); çubuğun üstünde yalnız şampiyon adı yazar;
+  minyon çubukları küçük ve ince; rakip çubuğu köşe işaretiyle de ayrışır.
+- **Yakındaki dost yarı saydam:** birinci şahısta çok yakındaki dost şampiyon ve dost minyon görüşü kapatmaz; rakip hep katıdır.
+- **Hasar sayıları:** aynı hedefe art arda gelen vuruşlar tek sayıda toplanır, ekranda aynı anda en çok 12 sayı kalır.
+- **Arayüz:** ARAM'da harita kutusu köprünün oranında ince şerit; kule hedef uyarısı tam ekran kırmızı kenar yerine amber köşeler;
+  ölüm duyurusu ekranın üstünde küçük şerit.
+### Eklendi
+- **Kendi durum uyarıları:** hasar alınca kısa kırmızı kenar parlaması, can %30'un altındayken atan kenar, kitle kontrolü altındayken
+  nişangâhın altında ikonlu ve süreli gösterge, hasarın geldiği yönü gösteren yay (yalnız görebildiğin kaynaklar için; sisteki ya da
+  görünmez rakibin yönü gösterilmez).
+- **Görünüm ayar ekranı** (`/mineleague gorunum`, İngilizcede `/mineleague display`; nişan ayar ekranındaki düğmeden de açılır):
+  efekt yoğunluğu, dost efekt yoğunluğu, alan kenarında takım rengi, yakın dost saydamlığı, çubuk üstü ad, hasar sayıları, kenar
+  uyarıları, hasar yönü ve renk körü paleti (rakip turuncu).
+
 ## [0.70.0] — 2026-12-11
 ### Eklendi
 - **Yeni şampiyon Viego (Parti 24, 3B modelli, kaynaksız):** katılım aldığı rakip şampiyonun hortlağını sarıp bedenine giren Kralın Hükmü

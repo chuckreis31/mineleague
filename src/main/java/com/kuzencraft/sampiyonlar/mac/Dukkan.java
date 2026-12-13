@@ -60,6 +60,11 @@ public final class Dukkan {
 	private static final Map<UUID, java.util.ArrayDeque<Islem>> GECMIS = new HashMap<>();
 	/** Geçmiş en fazla bu kadar işlem tutar (eskiler düşer). */
 	private static final int GECMIS_SINIRI = 30;
+	/**
+	 * ARAM (General Rules): dükkân alanından çıkan ya da savaşa giren oyuncunun dükkânı kilitlenir, yalnız ölünce açılır.
+	 * Kilitli oyuncular burada; klasikte hep boş.
+	 */
+	private static final java.util.Set<UUID> ARAM_KILIDI = new java.util.HashSet<>();
 	/** Hedef eşya (oyuncu başına; dükkânda sağ çift tık): tek tuşla sıradaki parçası alınır, tamamlanınca kalkar. */
 	private static final Map<UUID, String> HEDEF = new HashMap<>();
 	private static boolean ilkKan;
@@ -138,11 +143,13 @@ public final class Dukkan {
 		Odul.macBasi(s);
 		GECMIS.clear();
 		HEDEF.clear();
+		ARAM_KILIDI.clear();
 		com.kuzencraft.sampiyonlar.stat.EsyaPasifleri.sifirla();
 	}
 
 	static void sifirla() {
 		IKSIRLER.clear();
+		ARAM_KILIDI.clear();
 		GECMIS.clear();
 		HEDEF.clear();
 		ilkKan = false;
@@ -209,12 +216,58 @@ public final class Dukkan {
 		if (Mac.asama() != Mac.Asama.OYUN) return false;
 		Istatistik s = Mac.istatistik(p);
 		if (s == null) return false;
-		if (Mac.oluMu(p)) return true;
+		if (Mac.oluMu(p)) {
+			ARAM_KILIDI.remove(p.getUUID()); // ARAM: dükkân yalnız ölünce yeniden açılır
+			return true;
+		}
+		if (MacModu.aram()) return aramDukkani(p, s);
 		VadiNoktalari n = VadiNoktalari.get(p.level().getServer());
 		if (!n.hazir()) return false;
 		VadiNoktalari.Us us = n.us(s.takim);
 		double dx = p.getX() - us.x, dz = p.getZ() - us.z;
 		return Math.sqrt(dx * dx + dz * dz) <= Ayarlar.get().macFiskiyeYaricap + 1;
+	}
+
+	/**
+	 * ARAM dükkânı: kilitli değilse ve dükkân alanındaysa açık; alandan çıkınca ya da şampiyon savaşındayken
+	 * ({@code ekonomi.sampiyonSavasiSure}) kilitlenir. Alan: üsten en uzak dost nexus kulesinin mesafesi + {@code aram.dukkan.mcAlanPayi}
+	 * (wiki: "slightly beyond the Nexus turrets"; nexus kulesi yoksa fıskiye yarıçapı).
+	 */
+	private static boolean aramDukkani(ServerPlayer p, Istatistik s) {
+		if (ARAM_KILIDI.contains(p.getUUID())) return false;
+		VadiNoktalari n = VadiNoktalari.get(p.level().getServer());
+		if (!n.hazir()) return false;
+		boolean savasta = Mac.oyunSuresi() - s.sonSampiyonSavasi < eko().get("sampiyonSavasiSure").getAsDouble() * 20;
+		if (!savasta && dukkanAlaninda(p, n, s.takim)) return true;
+		ARAM_KILIDI.add(p.getUUID());
+		return false;
+	}
+
+	/** ARAM dükkân alanının yarıçapı (blok, üsten yatay): en uzak dost nexus kulesi + pay; kule yoksa fıskiye yarıçapı. */
+	public static double aramDukkanYaricapi(VadiNoktalari n, String takim) {
+		VadiNoktalari.Us us = n.us(takim);
+		double en = -1;
+		for (VadiNoktalari.YapiNoktasi y : n.yapilar()) {
+			if (!y.takim.equals(takim) || !"nexusKule".equals(y.tur)) continue;
+			en = Math.max(en, Math.hypot(y.x - us.x, y.z - us.z));
+		}
+		JsonObject d = LolVeri.aram().has("dukkan") ? LolVeri.aram().getAsJsonObject("dukkan") : new JsonObject();
+		return en < 0 ? Ayarlar.get().macFiskiyeYaricap + 1 : en + (d.has("mcAlanPayi") ? d.get("mcAlanPayi").getAsDouble() : 0);
+	}
+
+	private static boolean dukkanAlaninda(ServerPlayer p, VadiNoktalari n, String takim) {
+		VadiNoktalari.Us us = n.us(takim);
+		return Math.hypot(p.getX() - us.x, p.getZ() - us.z) <= aramDukkanYaricapi(n, takim);
+	}
+
+	/** Dükkân kapalıyken alım/satım hatası: ARAM'da "yalnız ölünce açılır", klasikte {@code klasik} anahtarı. */
+	private static String kapaliHata(String klasik) {
+		return com.kuzencraft.sampiyonlar.Ceviri.kod(MacModu.aram() ? "sampiyonlar.aram.dukkan_kapali" : klasik);
+	}
+
+	/** ARAM: bu oyuncunun dükkânı ölene dek kilitli mi? (testler, HUD) */
+	public static boolean aramKilitli(ServerPlayer p) {
+		return ARAM_KILIDI.contains(p.getUUID());
 	}
 
 	/** Tarif: hedef eşya için sahip olunan (iç içe) parçaların yuva indisleri. */
@@ -331,7 +384,7 @@ public final class Dukkan {
 	/** Hedefin sıradaki parçasını al (tek tuş; otomatik alma yok). @return hata ya da null */
 	public static String hedefParcasiAl(ServerPlayer p) {
 		if (!HEDEF.containsKey(p.getUUID())) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.hedef_yok");
-		if (!dukkanda(p)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.sadece_fiskiye_al");
+		if (!dukkanda(p)) return kapaliHata("sampiyonlar.dukkan.sadece_fiskiye_al");
 		String parca = hedefParcasi(p);
 		if (parca == null) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.hedef_yetmiyor");
 		return satinAl(p, parca);
@@ -341,7 +394,7 @@ public final class Dukkan {
 		JsonObject e = LolVeri.esya(id);
 		Istatistik s = Mac.istatistik(p);
 		if (e == null || s == null) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.bilinmeyen");
-		if (!dukkanda(p)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.sadece_fiskiye_al");
+		if (!dukkanda(p)) return kapaliHata("sampiyonlar.dukkan.sadece_fiskiye_al");
 		if (e.has("tur") && "donusum".equals(e.get("tur").getAsString())) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.donusum");
 		if (Totemler.tusEsyasi(id)) return Totemler.degistir(p, id);
 		int yuva = yuvaSayisi(s); // görev yuvası açıksa o da sayılır (çizme tarifin parçası, tek çizme sınırı)
@@ -516,7 +569,7 @@ public final class Dukkan {
 	private static String satIc(ServerPlayer p, int yuva) {
 		Istatistik s = Mac.istatistik(p);
 		if (s == null || yuva < 0 || yuva >= yuvaSayisi(s)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.gecersiz_yuva");
-		if (!dukkanda(p)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.sadece_fiskiye_sat");
+		if (!dukkanda(p)) return kapaliHata("sampiyonlar.dukkan.sadece_fiskiye_sat");
 		JsonObject e = LolVeri.esya(s.esyalar.get(yuva));
 		if (e == null) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.dukkan.yuva_bos");
 		// Orman yavruları LoL V25.09'dan beri satılamaz (json "satis": 0): nedenini söyle
@@ -769,6 +822,12 @@ public final class Dukkan {
 				kapatmaPayi = yeni;
 			}
 		}
+		boolean ilkMi = !ilkKan;
+		double aramCarpani = Odul.aramCarpani(Mac.oyunSuresi(), ilkMi); // ARAM: erken oyun azaltması × ilk kan; klasikte 1
+		if (aramCarpani != 1) {
+			odul = (int) Math.round(odul * aramCarpani);
+			kapatmaPayi *= aramCarpani;
+		}
 		if (kapatmaPayi >= 50) {
 			int kp = (int) kapatmaPayi;
 			Takimlar.duyurGoreli(kurban.level().getServer(), Takimlar.takimi(olduren), dost -> Component.translatable("sampiyonlar.dukkan.kapatma", olduren.getScoreboardName(), kurban.getScoreboardName(), kp)
@@ -792,7 +851,7 @@ public final class Dukkan {
 			// Asist: ödülün yarısı (en fazla tabanın yarısı) asistçilere eşit bölünür
 			double oran = eko().get("asistOrani").getAsDouble();
 			// Erken oyunda asist altını azalır (%50 → %100, oyun süresine göre)
-			double havuz = Math.min(odul * oran, taban * oran) * Odul.asistCarpani(Mac.oyunSuresi());
+			double havuz = Odul.asistHavuzu(odul, taban, oran, Mac.oyunSuresi(), ilkMi); // ARAM: sabit havuz (aram.json)
 			int pay = (int) Math.round(havuz / asistciler.size());
 			double payKapatma = odul > 0 ? pay * kapatmaPayi / odul : 0;
 			for (ServerPlayer a : asistciler) {

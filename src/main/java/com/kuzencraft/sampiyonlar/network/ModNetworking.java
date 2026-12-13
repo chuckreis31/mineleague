@@ -49,7 +49,10 @@ public final class ModNetworking {
 		PayloadTypeRegistry.clientboundPlay().register(OlumsuzPayload.TYPE, OlumsuzPayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(CubukPayload.TYPE, CubukPayload.CODEC); // can çubuğu: seviye + kaynak
 		PayloadTypeRegistry.clientboundPlay().register(GorunumPayload.TYPE, GorunumPayload.CODEC); // Ar-Ge 23: halkalar, KK çubuğu, can çubuğu, sabır
+		PayloadTypeRegistry.clientboundPlay().register(SonVurusPayload.TYPE, SonVurusPayload.CODEC); // son vuruş göstergesi (düz vuruş hasarı)
 		PayloadTypeRegistry.clientboundPlay().register(SavasSayisiPayload.TYPE, SavasSayisiPayload.CODEC); // Ar-Ge 23 A4: uçan savaş sayıları
+		PayloadTypeRegistry.clientboundPlay().register(HasarYonuPayload.TYPE, HasarYonuPayload.CODEC); // Ar-Ge 27 C: hasar parlaması + yön
+		PayloadTypeRegistry.clientboundPlay().register(GorunumEkraniPayload.TYPE, GorunumEkraniPayload.CODEC); // Ar-Ge 27 C: /mineleague gorunum
 		PayloadTypeRegistry.clientboundPlay().register(IstatistikPayload.TYPE, IstatistikPayload.CODEC); // istatistik kutusu
 		PayloadTypeRegistry.serverboundPlay().register(IncelePayload.TYPE, IncelePayload.CODEC); // incelenen birim
 		PayloadTypeRegistry.clientboundPlay().register(EtkiPayload.TYPE, EtkiPayload.CODEC); // etki çubuğu (Ar-Ge 23 A1)
@@ -62,9 +65,16 @@ public final class ModNetworking {
 		PayloadTypeRegistry.serverboundPlay().register(DukkanPayload.TYPE, DukkanPayload.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(BuyuPayload.TYPE, BuyuPayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(BuyuDurumPayload.TYPE, BuyuDurumPayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(MacModuPayload.TYPE, MacModuPayload.CODEC); // Ar-Ge 26 aşama 4d
 		PaketSiniri.al(BuyuPayload.TYPE, (payload, p) -> {
 			if (payload.id().isEmpty()) {
-				com.kuzencraft.sampiyonlar.champion.SihirdarBuyuleri.kullan(p, payload.yuva());
+				// Can çubuğuna bakarak nişan (Tutuştur, Bitkinlik, İşaret...): Hedefleme.cubukBaslat doğrular
+				try {
+					com.kuzencraft.sampiyonlar.champion.Hedefleme.cubukBaslat(p, payload.cubukHedef());
+					com.kuzencraft.sampiyonlar.champion.SihirdarBuyuleri.kullan(p, payload.yuva());
+				} finally {
+					com.kuzencraft.sampiyonlar.champion.Hedefleme.bitir();
+				}
 				return;
 			}
 			String hata = com.kuzencraft.sampiyonlar.champion.SihirdarBuyuleri.sec(p, payload.yuva(), payload.id());
@@ -104,7 +114,15 @@ public final class ModNetworking {
 			String hata = switch (payload.islem()) {
 				case DukkanPayload.AL -> com.kuzencraft.sampiyonlar.mac.Dukkan.satinAl(p, payload.id());
 				case DukkanPayload.SAT -> com.kuzencraft.sampiyonlar.mac.Dukkan.sat(p, payload.yuva());
-				case DukkanPayload.KULLAN -> com.kuzencraft.sampiyonlar.mac.Dukkan.kullan(p, payload.yuva());
+				case DukkanPayload.KULLAN -> {
+					// Can çubuğuna bakarak nişan (hedefli eşya etkinleri: Şövalye Andı, Arıt...): Hedefleme.cubukBaslat doğrular
+					try {
+						com.kuzencraft.sampiyonlar.champion.Hedefleme.cubukBaslat(p, payload.cubukHedef());
+						yield com.kuzencraft.sampiyonlar.mac.Dukkan.kullan(p, payload.yuva());
+					} finally {
+						com.kuzencraft.sampiyonlar.champion.Hedefleme.bitir();
+					}
+				}
 				case DukkanPayload.GERI_AL -> com.kuzencraft.sampiyonlar.mac.Dukkan.geriAl(p);
 				case DukkanPayload.HEDEF -> com.kuzencraft.sampiyonlar.mac.Dukkan.hedefSec(p, payload.id());
 				case DukkanPayload.HEDEF_AL -> com.kuzencraft.sampiyonlar.mac.Dukkan.hedefParcasiAl(p);
@@ -138,6 +156,7 @@ public final class ModNetworking {
 		PayloadTypeRegistry.serverboundPlay().register(SusturPayload.TYPE, SusturPayload.CODEC);
 		PaketSiniri.al(SusturPayload.TYPE, (payload, p) -> com.kuzencraft.sampiyonlar.mac.Pingler.sustur(p, payload.hedefAd(), payload.sustur()));
 		PayloadTypeRegistry.clientboundPlay().register(GeriCagirDurumPayload.TYPE, GeriCagirDurumPayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(VurusDurumuPayload.TYPE, VurusDurumuPayload.CODEC); // mermi göstergesi (champion/VurusDurumu)
 		PayloadTypeRegistry.clientboundPlay().register(TeslimPayload.TYPE, TeslimPayload.CODEC);
 		PaketSiniri.al(GeriCagirPayload.TYPE, (payload, p) -> com.kuzencraft.sampiyonlar.mac.GeriCagir.baslat(p));
 		PaketSiniri.al(DereceArtirPayload.TYPE, (payload, p) -> {

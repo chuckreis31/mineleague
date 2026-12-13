@@ -120,7 +120,7 @@ public class AltPanel implements HudElement {
 		if (!gorunur()) return h - 22 - 27;
 		Yer y = yer(w, h);
 		// Seviye atlama yazısı ve okları panelin 22 birim üstüne kadar çıkar; etki çubuğu (EtkiHud) 14 birim
-		int ust = SampiyonlarClient.stat.puan() > 0 ? 24 : 12;
+		int ust = (SampiyonlarClient.stat.puan() > 0 ? 24 : 12) + CephaneHud.yukseklik(); // mermi göstergesi (CephaneHud) de
 		if (EtkiHud.gorunur()) ust = Math.max(ust, 1 - EtkiHud.Y);
 		return (int) Math.floor(y.y() - ust * y.olcek());
 	}

@@ -521,6 +521,7 @@ class GriKutu:
                     "dosyası icerik/lol/veri/harita/duzen_%s.json, ölçek %s). Koordinatlar YEREL (paketteki = Vadi boyutundaki); "
                     "harita merkezi x = %d." % (d.ad, d.ad, d.olcek_adi, self.ox),
             "kimlik": k,
+            **({"mod": d.ham["mod"]} if d.ham.get("mod") else {}),
             "paket": "%s.bin" % k,
             "maske": "maske_%s.bin" % k,
             "duzen": d.ad,
@@ -569,6 +570,12 @@ def main():
     t = g.tanim()
     tanim_yaz(t, os.path.join(klasor, "harita.json"))
     if not a.tanim_yazma:
+        # Hazır haritaya geçmiş tanım (ARAM: Howling Abyss, araclar/harita_olcekle.py; 11.12.2026) gri kutuyla ezilmez
+        if os.path.exists(tanim_yolu(g.kimlik)):
+            with open(tanim_yolu(g.kimlik), encoding="utf-8") as f:
+                if json.load(f).get("arac", {}).get("olcekleyici"):
+                    raise SystemExit("%s hazır haritanın tanımı (arac.olcekleyici); gri kutu yalnız --tanim-yazma ile çalışır"
+                                     % tanim_yolu(g.kimlik))
         tanim_yaz(t, tanim_yolu(g.kimlik))
     print("%s_%s: %dx%d sütun, %d blok, levha %d, çalı %d, geçit camı %d, işaret %d; yapı %d, kamp %d -> %s%s" % (
         a.duzen, a.olcek, g.n, g.n, adet, int(g.levha.sum()), int(g.p.cali.sum()), len(g.gecit_cam), len(g.isaret),

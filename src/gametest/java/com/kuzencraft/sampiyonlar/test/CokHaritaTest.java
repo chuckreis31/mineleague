@@ -20,8 +20,9 @@ import net.minecraft.world.level.storage.LevelResource;
 /**
  * Ar-Ge 26 §2 (ARAM aşama 1): motor çok haritalı. Test kaynağındaki küçük ek harita ({@code harita_test_tek.json}, jar'a girmez)
  * seçilince üs, koridor, yapı, geçit, nexus engeli, ulti yolu (maske) ve minimap paketi onun tanımından gelir; her haritanın kurulum
- * kaydı ayrı dosyadadır (SR'ninkine dokunulmaz); seçim dünyaya yazılır; gerçek dünyaya yerleşim yalnız varsayılan haritayla
- * (ek harita seçiliyken de varsayılanın yerleşim alanı korunur); varsayılana dönünce her şey eskisi gibi.
+ * kaydı ayrı dosyadadır (SR'ninkine dokunulmaz); seçim dünyaya yazılır; gerçek dünyada bir anda tek yerleşim (varsayılanınki
+ * dururken ek harita seçilince yerleşim alanı korunur, ek haritayla yerleşim komutu durur; ARAM'ın kendi yerleşimi:
+ * AramYerlesimTest); varsayılana dönünce her şey eskisi gibi.
  */
 @Katman(Katman.HIZLI)
 public class CokHaritaTest extends TestTabani {
@@ -113,7 +114,7 @@ public class CokHaritaTest extends TestTabani {
 		});
 		kontrol("ek harita seçiliyken varsayılanın yerleşim alanı korunur", alan, YER.toString().equals(alan));
 		String yerlesim = s.computeOnServer(sv -> String.valueOf(HaritaSecimi.yerlesimHatasi(sv)));
-		kontrol("ek harita seçiliyken gerçek dünyaya yerleşim yok", yerlesim, !"null".equals(yerlesim));
+		kontrol("varsayılanın yerleşimi dururken ek haritayla yerleşim yok", yerlesim, yerlesim.contains("harita_yerlesim_baska"));
 
 		String dosya = s.computeOnServer(sv -> okuDosya(sv.getWorldPath(LevelResource.ROOT).resolve(HaritaSecimi.DOSYA)));
 		kontrol("seçim dünyaya yazılır", dosya, dosya.contains(EK));

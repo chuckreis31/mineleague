@@ -1,7 +1,10 @@
 {
 	"sampiyonlar.vadidisi.birakildi": "You are outside Summoner's Rift: your champion was released. You can pick one again in the Rift.",
+	"sampiyonlar.vadidisi.birakildi.aram": "You are outside the Howling Abyss: your champion was released. You can pick one again on the map.",
 	"sampiyonlar.vadidisi.git_dugme": "[Go to the Rift]",
 	"sampiyonlar.vadidisi.git_ipucu": "Click: teleport to Summoner's Rift",
+	"sampiyonlar.vadidisi.git_ipucu.aram": "Click: teleport to the Howling Abyss",
 	"sampiyonlar.vadidisi.mac_bitti": "The match is over: your champion was released. You can pick one again in the Rift to practice.",
-	"sampiyonlar.vadidisi.secilemez": "Champions can only be picked on Summoner's Rift (center of the Rift: x %s, z %s)."
+	"sampiyonlar.vadidisi.secilemez": "Champions can only be picked on Summoner's Rift (center of the Rift: x %s, z %s).",
+	"sampiyonlar.vadidisi.secilemez.aram": "Champions can only be picked on the Howling Abyss (center of the map: x %s, z %s)."
 }

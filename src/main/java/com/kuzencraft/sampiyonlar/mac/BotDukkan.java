@@ -41,7 +41,7 @@ final class BotDukkan {
 		// Başlangıç eşyaları maçın ilk alışverişinde (maç başında verilen çizme/totem envanteri boş saydırmaz)
 		if (baslangicMaci != s) {
 			baslangicMaci = s;
-			for (String e : Oneriler.blok(c, z.rol, "baslangic")) Dukkan.satinAl(bot, e);
+			for (String e : Oneriler.blok(c, z.rol, "baslangic")) if (!BotAram.alinmaz(e)) Dukkan.satinAl(bot, e); // ARAM: orman/totem yok
 			return;
 		}
 		for (int deneme = 0; deneme < 6; deneme++) {
@@ -49,7 +49,7 @@ final class BotDukkan {
 			for (String e : Oneriler.botSirasi(c, z.rol)) {
 				// Grup sınırına takılan eşya (LoL "Limited to 1": ör. iki Hayat Çizgisi eşyası) atlanır; yoksa parçalarını alıp takılırdı
 				List<String> yuvalar = s.esyalar.subList(0, Dukkan.yuvaSayisi(s));
-				if (!s.esyalar.contains(e) && DukkanKurali.sinirEngeli(e, yuvalar, Dukkan.parcalar(e, yuvalar)) == null) {
+				if (!s.esyalar.contains(e) && !BotAram.alinmaz(e) && DukkanKurali.sinirEngeli(e, yuvalar, Dukkan.parcalar(e, yuvalar)) == null) {
 					sira = e;
 					break;
 				}
@@ -96,7 +96,7 @@ final class BotDukkan {
 	 * aşınca (biriktirmesin). Güvenli: 4 sn hasar almadım, {@code rakipMesafe} içinde rakip yok, rakip kulesinde değilim.
 	 */
 	boolean geriDon(double oran, Statlar st, List<ServerPlayer> rakipler, List<Kule> rakipKule, boolean uygunAn) {
-		if (z.sayac < donusBekleme || z.savas.takasHedefi != null || Dukkan.dukkanda(bot)) return false;
+		if (z.sayac < donusBekleme || z.savas.takasHedefi != null || Dukkan.dukkanda(bot) || GeriCagir.kapali()) return false;
 		Mac.Istatistik s = Mac.istatistik(bot);
 		if (s == null) return false;
 		int alim = Math.max(sonrakiAlim(s), (int) donusAyar("enAz"));

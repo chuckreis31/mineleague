@@ -37,6 +37,7 @@ public final class IstemciDurumu {
 		SampiyonlarClient.durum = DurumPayload.BOS;
 		SampiyonlarClient.stat = StatPayload.BOS;
 		SampiyonlarClient.tuslariSifirla();
+		com.kuzencraft.sampiyonlar.client.efekt.CubukNisani.sifirla(); // nişangâhın altındaki baş üstü bloğu
 		MacHud.durum = MacPayload.BOS;
 		// Maç eşya durumu da: kalırsa başka dünyada E envanteri kapalı ve 5-0 eşya tuşları maçtaymış gibi kalıyordu
 		EsyaHud.durum = EnvanterPayload.BOS;
@@ -47,6 +48,8 @@ public final class IstemciDurumu {
 		SecimEkrani.takim = SecimDurumPayload.BOS;
 		LobiEkrani.sifirla();
 		BuyuHud.durum = BuyuDurumPayload.BOS;
+		BuyuSecimEkrani.mod = "klasik"; // büyü seçiminin modu (Ar-Ge 26 aşama 4d)
+		modUygula("klasik", net.minecraft.client.Minecraft.getInstance().hasSingleplayerServer()); // ARAM veri katmanı
 		RunHud.durum = RunDurumPayload.BOS;
 		com.kuzencraft.sampiyonlar.champion.Donusum.istemciAyarla(null); // dönüşümlü şampiyonun formu (Parti 21)
 		EvrimHud.sifirla(); // yetenek evrimi (Parti 20)
@@ -64,6 +67,8 @@ public final class IstemciDurumu {
 		GeriCagirHud.sifirla();
 		TeslimHud.sifirla();
 		KuleUyari.sifirla();
+		CephaneHud.sifirla(); // mermi göstergesi, yenileme sayacı, sol tık yuvası
+		KendiDurumHud.sifirla(); // hasar parlaması, yön yayları, KK parlaması (Ar-Ge 27 C)
 		OlumOzetiHud.sifirla();
 		DuyuruHud.sifirla();
 		VurusHissi.sifirla();
@@ -79,8 +84,20 @@ public final class IstemciDurumu {
 		KuleGorseli.sifirla();
 		CanCubugu.sifirla();
 		com.kuzencraft.sampiyonlar.client.efekt.Gorunum.sifirla(); // Ar-Ge 23: halkalar, KK, kalkan, sabır, görüldün
+		com.kuzencraft.sampiyonlar.client.efekt.SonVurusGostergesi.sifirla(); // son vuruş göstergesi
 		IstatistikHud.sifirla(); // istatistik kutusu + incelenen birim
 		EtkiHud.sifirla(); // güçlendirme/zayıflatma çubuğu (Ar-Ge 23)
 		IzleyiciHud.sifirla(); // izleyici yayın şeridi (Ar-Ge 23 A15)
+	}
+
+	/**
+	 * Sunucunun maç modunu ({@code MacModuPayload}) istemcinin LoL verisine uygular: ayrılmış sunucuya bağlı istemcide
+	 * {@code lol/aram.json → katman} (dükkân, ipucu, eşya listesi ARAM sayılarıyla) kurulur ya da kalkar. Tek oyunculu /
+	 * tümleşik sunucuda istemci ile sunucu aynı {@code LolVeri}'yi paylaşır: orada sunucu kurar, istemci dokunmaz.
+	 */
+	public static void modUygula(String mod, boolean tekOyunculu) {
+		if (tekOyunculu) return;
+		com.kuzencraft.sampiyonlar.mac.MacModu m = com.kuzencraft.sampiyonlar.mac.MacModu.bul(mod);
+		if (m != com.kuzencraft.sampiyonlar.mac.MacModu.etkin()) com.kuzencraft.sampiyonlar.mac.MacModu.ayarla(m);
 	}
 }

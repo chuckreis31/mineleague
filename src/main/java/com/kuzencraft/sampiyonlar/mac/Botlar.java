@@ -59,6 +59,27 @@ public final class Botlar {
 	 * üst 1, orman 1, orta 1, alt koridorda 2 (nişancı + destek).
 	 */
 	static final String[] ROL_SIRASI = {"orta", "ust", "alt", "destek", "orman"};
+	/**
+	 * ARAM'ın rol sırası (Ar-Ge 26): orman yok (kamp yok, Çarpma seçilemez). Rol ARAM'da koridor belirlemez (herkes orta,
+	 * {@link BotHareket#rolKoridoru}); botun eşya dizilimini ve savaş tarzını seçer. Beşinci kişi ortayı ikinci kez alır.
+	 */
+	static final String[] ARAM_ROL_SIRASI = {"orta", "ust", "alt", "destek"};
+
+	/** Rol dağıtımı ARAM kuralıyla mı: beklemede seçili mod (bir sonraki maç), maçta (seçim dahil) etkin mod. */
+	public static boolean aramRolleri() {
+		return AramBuyuleri.secimModu() == MacModu.ARAM;
+	}
+
+	/** Bu modda verilebilen roller, veriliş sırasıyla (ARAM'da orman yok). */
+	public static String[] rolSirasi() {
+		return aramRolleri() ? ARAM_ROL_SIRASI : ROL_SIRASI;
+	}
+
+	/** Rol bu modda verilebilir mi? (ARAM'da orman verilmez.) */
+	public static boolean rolGecerli(String rol) {
+		for (String r : rolSirasi()) if (r.equals(rol)) return true;
+		return false;
+	}
 
 	private static final Map<UUID, Bot> BOTLAR = new LinkedHashMap<>();
 	/** Bu sunucu oturumunda eklenmiş bütün botlar (temizlenenler de): maç kaydında kalan bot "kopuk oyuncu" sayılmasın. */
@@ -280,44 +301,62 @@ public final class Botlar {
 		return l;
 	}
 
-	/** Takımda kimsenin almadığı ilk rol ({@link #ROL_SIRASI}); hepsi alınmışsa orta. */
+	/** Takımda kimsenin almadığı ilk rol ({@link #rolSirasi}: ARAM'da orman yok); hepsi alınmışsa orta. */
 	static String bosRol(List<ServerPlayer> takimdakiler) {
 		Set<String> alinan = new HashSet<>();
-		for (ServerPlayer p : takimdakiler) alinan.add(Roller.rol(p));
-		for (String r : ROL_SIRASI) if (!alinan.contains(r)) return r;
+		for (ServerPlayer p : takimdakiler) alinan.add(p instanceof Bot b ? b.zeka.rol : Roller.rol(p));
+		for (String r : rolSirasi()) if (!alinan.contains(r)) return r;
 		return "orta";
 	}
 
 	/**
 	 * Takımın rollerini dağıtır: önce gerçek oyuncuların seçtiği roller, sonra botlar. Rolü başkasıyla çakışmayan bot
-	 * rolünü korur; çakışan bot sıradaki boş role ({@link #ROL_SIRASI}) geçer. Maçta (OYUN) çağrılmaz: roller kilitli.
+	 * rolünü korur; çakışan bot sıradaki boş role ({@link #rolSirasi}) geçer. Maçta (OYUN) çağrılmaz: roller kilitli.
+	 * ARAM'da (Ar-Ge 26) orman verilmez: ormandaki insan ilk boş role, ormandaki bot boş role (yoksa ortaya) geçer; ARAM
+	 * seçiminde hiç çağrılmaz (şampiyon kartlardan gelir, rol değişimi şampiyonu değiştirmesin).
 	 * @return rolü değişen bot sayısı
 	 */
 	public static int rolleriDagit(MinecraftServer sv, String takim) {
 		if (Mac.asama() == Mac.Asama.OYUN) return 0;
+		boolean aram = aramRolleri();
+		if (aram && Mac.asama() != Mac.Asama.BEKLEME) return 0;
 		List<ServerPlayer> l = takimdakiler(sv, takim);
 		Set<String> alinan = new HashSet<>();
+		List<ServerPlayer> ormandaInsan = new ArrayList<>();
 		for (ServerPlayer p : l) {
 			if (p instanceof Bot) continue;
 			String r = Roller.rol(p);
-			if (!r.isEmpty()) alinan.add(r);
+			if (aram && !r.isEmpty() && !rolGecerli(r)) ormandaInsan.add(p);
+			else if (!r.isEmpty()) alinan.add(r);
 		}
-		List<Bot> tasinacak = new ArrayList<>();
-		for (ServerPlayer p : l) {
-			if (!(p instanceof Bot b)) continue;
-			if (alinan.add(b.zeka.rol)) continue; // rolü boştu, korur
-			tasinacak.add(b);
-		}
-		int n = 0;
-		for (Bot b : tasinacak) {
-			String yeni = null;
-			for (String r : ROL_SIRASI) {
+		for (ServerPlayer p : ormandaInsan) {
+			String yeni = "orta";
+			for (String r : rolSirasi()) {
 				if (!alinan.contains(r)) {
 					yeni = r;
 					break;
 				}
 			}
-			if (yeni == null) break; // takım 5'ten kalabalık (olmamalı): rol aynı kalır
+			alinan.add(yeni);
+			Roller.sec(p, yeni);
+		}
+		List<Bot> tasinacak = new ArrayList<>();
+		for (ServerPlayer p : l) {
+			if (!(p instanceof Bot b)) continue;
+			if (rolGecerli(b.zeka.rol) && alinan.add(b.zeka.rol)) continue; // rolü boştu, korur
+			tasinacak.add(b);
+		}
+		int n = 0;
+		for (Bot b : tasinacak) {
+			String yeni = null;
+			for (String r : rolSirasi()) {
+				if (!alinan.contains(r)) {
+					yeni = r;
+					break;
+				}
+			}
+			if (yeni == null && !rolGecerli(b.zeka.rol)) yeni = "orta"; // ARAM'da 5. kişi: orman yerine ikinci orta
+			if (yeni == null) continue; // ARAM'da ikinci orta / takım 5'ten kalabalık: rol aynı kalır
 			alinan.add(yeni);
 			rolDegistir(sv, b, yeni);
 			n++;
@@ -345,10 +384,22 @@ public final class Botlar {
 		}
 	}
 
+	/** Testler: ARAM maçında bot bu eşyayı almaz mı ({@code botlar.json → aram.alinmazTurler}; klasikte hep false)? */
+	public static boolean aramdaAlinmaz(String esya) {
+		return BotAram.alinmaz(esya);
+	}
+
 	/** Botun sihirdar büyü çifti: {@code botlar.json → buyuSecimi} (şampiyon özel, yoksa rol; geçersizse yedek). Maç dışında çağrılır. */
 	public static String[] buyuCifti(String sampiyon, String rol) {
 		JsonObject v = veri().getAsJsonObject("buyuSecimi");
 		JsonArray a = null;
+		// ARAM (Ar-Ge 26 §6): Sıçrama + Tuttur; geçersizse aşağıdaki kural (o da moda göre süzer)
+		if (aramRolleri() && v.has("aram")) {
+			JsonObject ar = v.getAsJsonObject("aram");
+			a = ar.has(rol) ? ar.getAsJsonArray(rol) : ar.has("hepsi") ? ar.getAsJsonArray("hepsi") : null;
+			if (gecerliCift(a)) return new String[] {a.get(0).getAsString(), a.get(1).getAsString()};
+			a = null;
+		}
 		if (sampiyon != null && v.getAsJsonObject("sampiyon").has(sampiyon)) {
 			JsonObject o = v.getAsJsonObject("sampiyon").getAsJsonObject(sampiyon);
 			a = o.has(rol) ? o.getAsJsonArray(rol) : o.has("hepsi") ? o.getAsJsonArray("hepsi") : null;

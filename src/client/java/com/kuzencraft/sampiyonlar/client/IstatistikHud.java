@@ -262,7 +262,7 @@ public class IstatistikHud implements HudElement {
 		Entity e = mc.level.getEntity(d.hedef());
 		if (!(e instanceof LivingEntity le)) return;
 		boolean dost = mc.player != null && (mc.player.isAlliedTo(e) || e.getTeam() != null && TakimRengi.dost(e.getTeam().getName()));
-		int renk = 0xFF000000 | (dost ? CanCubugu.DOST : CanCubugu.RAKIP);
+		int renk = 0xFF000000 | TakimRengi.iliskiRengi(dost); // ortak palet (renk körü ayarı dahil)
 		String sampiyon = e instanceof Player p ? SampiyonTanima.sampiyon(p) : null;
 		String ad = sampiyon != null ? Ceviri.sampiyonAdi(sampiyon).getString() + " · " + e.getName().getString() : e.getName().getString();
 		float olcek = AltPanel.yer(g).olcek();

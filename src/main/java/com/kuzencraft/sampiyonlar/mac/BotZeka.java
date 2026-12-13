@@ -88,6 +88,8 @@ public final class BotZeka {
 	final BotDukkan dukkan;
 	/** Şampiyona özel kurallar (Dört Kurşun, Kart Falcısı; {@link BotOzel}). */
 	final BotOzel ozel;
+	/** ARAM'a özel davranışlar (sağlık paketi, Tuttur; {@link BotAram}). */
+	final BotAram aram;
 
 	// --- Durum ---
 	int sayac;
@@ -139,7 +141,7 @@ public final class BotZeka {
 
 	/** Karar zinciri (sıra önemli: B1 türü hatalar sıradan doğar). */
 	private final List<Davranis> davranislar = List.of(
-			this::kuleKacisi, this::evrenselUlti, this::geriCekilme, this::isinlanma, this::takimSavasi, this::takasTepkisi, this::sampiyon, this::savunma,
+			this::kuleKacisi, this::evrenselUlti, this::saglikPaketi, this::geriCekilme, this::isinlanma, this::takimSavasi, this::takasTepkisi, this::sampiyon, this::savunma,
 			this::epikGorevi, this::ormanRolu, this::altinDonusu, this::takasSonrasiCekil, this::kusatma, this::minyonlar,
 			this::yapilar, this::koridor);
 
@@ -154,6 +156,7 @@ public final class BotZeka {
 		this.orman = new BotOrman(this);
 		this.dukkan = new BotDukkan(this);
 		this.ozel = new BotOzel(this);
+		this.aram = new BotAram(this);
 		// Aynı tick'te eklenen botlar aynı tick'te karar vermesin (B7): karar evresini sırayla kaydır
 		this.sayac = siraSayaci++ % 20;
 	}
@@ -167,6 +170,14 @@ public final class BotZeka {
 
 	public String rol() {
 		return rol;
+	}
+
+	/**
+	 * Ormancı gibi mi davranır (kamp, gank, minyonsuz dövüş)? ARAM'da orman yok (Ar-Ge 26): rolü yanlışlıkla "orman" kalsa da
+	 * koridorcu gibi davranır ({@link Botlar#rolSirasi} ARAM'da ormanı zaten vermez).
+	 */
+	boolean ormanci() {
+		return "orman".equals(rol) && !MacModu.aram();
 	}
 
 	/** Testler: şampiyona özel bot kuralları ({@link BotOzel}). */
@@ -279,6 +290,38 @@ public final class BotZeka {
 		hareket.hareket();
 	}
 
+	/** Testler: son ARAM sağlık paketi kararının gerekçesi ("git", "can", "kule", "yol", "uzak", "ileri", "hazir_degil"). */
+	public String paketGerekcesi() {
+		return aram.paketGerekcesi;
+	}
+
+	/**
+	 * Testler: bu konumdaki (hazır sayılan) pakete şimdi gidilir mi (null) ya da neden gidilmez ({@link BotAram#paketEngeli}).
+	 * @param paketTakimi paket yuvasının tarafı (null = rakip tarafı)
+	 */
+	public String paketEngeli(Vec3 konum, String paketTakimi) {
+		return aram.paketEngeli(konum, paketTakimi, true, bot.getHealth() / Math.max(1, bot.getMaxHealth()), Takimlar.takimi(bot), hareket.koridorYolu());
+	}
+
+	/** Testler: son Tuttur atılma kararının gerekçesi ("atil", "can", "kule", "sayi", "sampiyon_degil"). */
+	public String karTopuGerekcesi() {
+		return aram.karTopuGerekcesi;
+	}
+
+	/** Testler: Tuttur atış / atılma sayısı. */
+	public int karTopuAtis() {
+		return aram.karTopuAtis;
+	}
+
+	public int karTopuAtilma() {
+		return aram.karTopuAtilma;
+	}
+
+	/** Testler: işaretli {@code h}'ye şimdi atılır mı (null) ya da neden atılmaz ({@link BotAram#atilmaEngeli}). */
+	public String karTopuAtilmaEngeli(LivingEntity h) {
+		return aram.atilmaEngeli(h, bot.getHealth() / Math.max(1, bot.getMaxHealth()), Takimlar.takimi(bot));
+	}
+
 	/** Testler: koridor takası tepkisi ({@link BotTakas}) kapalı (önce/sonra karşılaştırması, BotTakasTest). */
 	public static boolean takasKapali;
 
@@ -386,6 +429,7 @@ public final class BotZeka {
 		}
 		ortak = yetenek.destekOrtagi(a.yol);
 		ozel.karar(a); // Yol Falı, tuzak, altın kartla karşılık (kararı bozmaz)
+		aram.karTopu(a); // ARAM: Tuttur atışı / işaretliye atılma (kararı bozmaz)
 		// Eşya etkinleri / iksir ve dosta yetenek (kararı bozmaz; üste gerek yok)
 		if (!Dukkan.dukkanda(bot)) {
 			yetenek.esyaKullan(a.oran, a.rakipler);
@@ -434,23 +478,31 @@ public final class BotZeka {
 		return true;
 	}
 
+	/** 1c) ARAM: canım düşükse uygun hazır sağlık paketine yürü ({@link BotAram#paket}; klasikte hiç). */
+	private boolean saglikPaketi(BotAlgi a) {
+		return aram.paket(a);
+	}
+
 	/** 2) Geri çekil / geri çağır / üste iyileş; mana bitti ve can yarıya yakınsa üsse dön. */
 	private boolean geriCekilme(BotAlgi a) {
 		if (a.oran < ayar("geriCekil") + tehlikePayi(a)) geriCekil = true;
 		// Kaçarken can yeniden doldu (iksir, destek iyileştirmesi, yenilenme): kaçış biter, geri çağırma sürüyorsa bozulmaz
 		else if (geriCekil && a.oran >= 0.9 && !GeriCagir.kanalda(bot)) geriCekil = false;
+		// ARAM: fıskiye yenilemez, geri çağırma yok (Ar-Ge 26): üsse kadar kaçıp orada can beklemek botu maç boyu üste
+		// kilitliyordu. Tehlike geçince (hasar yok, yakında rakip/minyon/kule yok) kaçış biter, bot koridora döner.
+		if (geriCekil && MacModu.aram() && !hareket.tehlikede(a.rakipler, a.rakipMinyon, a.rakipKule)) geriCekil = false;
 		if (geriCekil) {
 			hareket.kac(a.yol, a.oran, a.rakipler, a.rakipMinyon, a.rakipKule, a.ps, a.st);
 			return true;
 		}
-		if (Dukkan.dukkanda(bot) && a.oran < 0.75) {
+		if (Dukkan.dukkanda(bot) && a.oran < 0.75 && !MacModu.aram()) {
 			durum = "usde";
 			dur();
 			return true;
 		}
 		// Mana bitti, can da yarıya yakın: koridorda kalmak boşuna (LoL'de olduğu gibi üsse dön)
 		Statlar st = a.st;
-		if (st.veri.kaynak == com.kuzencraft.sampiyonlar.stat.LolVeri.Kaynak.MANA && st.maxMana() > 0 && st.mana < st.maxMana() * 0.12 && a.oran < 0.6) {
+		if (!MacModu.aram() && st.veri.kaynak == com.kuzencraft.sampiyonlar.stat.LolVeri.Kaynak.MANA && st.maxMana() > 0 && st.mana < st.maxMana() * 0.12 && a.oran < 0.6) {
 			geriCekil = true;
 			hareket.kac(a.yol, a.oran, a.rakipler, a.rakipMinyon, a.rakipKule, a.ps, a.st);
 			return true;
@@ -497,7 +549,7 @@ public final class BotZeka {
 		// var: savunulan yapı koridorda (görev koridoru onun koridoru, geri çekilme kendi üssüne doğru) ve savunmanın işi yapıya
 		// gelen şampiyona karşılık vermek; yoksa bot yapının yanında durup karşılıksız dövülüyordu (BotTakasTest tur 2)
 		if (a.gorev.epik()) return false;
-		BotSavas.MinyonSecimi sv = "orman".equals(rol) || ortak != null ? null : savas.minyonSec(a.rakipMinyon, a.dostMinyon, a.st, a.menzil);
+		BotSavas.MinyonSecimi sv = ormanci() || ortak != null ? null : savas.minyonSec(a.rakipMinyon, a.dostMinyon, a.st, a.menzil);
 		Minyon sonVurusMinyonu = sv == null ? null : sv.minyon();
 		boolean sonVurusVar = sv != null && sv.sonVurus() && kenarMesafe(sonVurusMinyonu) <= a.menzil + 0.3;
 		BotTakas.Tepki tepki = takasKapali ? BotTakas.Tepki.YOK : takas.karar(sayac, sayac < savas.takasBekleme, a.st, a.oran, a.menzil,
@@ -531,12 +583,12 @@ public final class BotZeka {
 	 * yanındayken son vuruş yapmaz (altın nişancının).
 	 */
 	private boolean sampiyon(BotAlgi a) {
-		a.minyonsuz = "orman".equals(rol) && !ormanDisi(a.gorev) || ortak != null;
+		a.minyonsuz = ormanci() && !ormanDisi(a.gorev) || ortak != null;
 		a.minyonSecimi = a.minyonsuz ? null : savas.minyonSec(a.rakipMinyon, a.dostMinyon, a.st, a.menzil);
 		Minyon minyon = a.minyonSecimi == null ? null : a.minyonSecimi.minyon();
 		a.sonVurus = minyon != null && a.minyonSecimi.sonVurus() && !kuleAltinda(minyon, a.rakipKule, a.dostMinyon);
 		if (savas.sampiyonKarari(a)) {
-			if ("orman".equals(rol) && orman.gankHedefi != null) durum = "gank_vur";
+			if (ormanci() && orman.gankHedefi != null) durum = "gank_vur";
 			return true;
 		}
 		return false;
@@ -544,7 +596,7 @@ public final class BotZeka {
 
 	/** 4) Orman rolü: koridora gitmez. */
 	private boolean ormanRolu(BotAlgi a) {
-		if (!"orman".equals(rol) || ormanDisi(a.gorev)) return false;
+		if (!ormanci() || ormanDisi(a.gorev)) return false;
 		orman.orman(a.ps, a.st, a.oran, a.rakipKule, a.rakipler);
 		return true;
 	}
@@ -654,7 +706,7 @@ public final class BotZeka {
 			// Sayıca azız: savaştan çekil (koridor boyunca üsse doğru)
 			durum = "savas_cekil";
 			if (savas.takasHedefi != null) savas.takasBitir();
-			hareket.geriGit("orman".equals(rol) ? hareket.enYakinKoridor() : a.yol, 14, yakin);
+			hareket.geriGit(ormanci() ? hareket.enYakinKoridor() : a.yol, 14, yakin);
 			return true;
 		}
 		if (a.oran < ayar("katilimCan")) return false;
@@ -724,7 +776,7 @@ public final class BotZeka {
 			return true;
 		}
 		durum = "epik";
-		if ("orman".equals(rol)) orman.carpmaEpik(e);
+		if (ormanci()) orman.carpmaEpik(e);
 		if (kenarMesafe(e) <= a.menzil + 2) yetenek.yetenekDene(e, a.ps, a.st);
 		savas.saldir(e, a.st);
 		return true;

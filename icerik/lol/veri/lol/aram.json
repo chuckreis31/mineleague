@@ -1,0 +1,473 @@
+{
+  "katman": {
+    "ekonomi": {
+      "baslangicAltini": 1400,
+      "pasifAltin": 60,
+      "pasifAltinAraligi": 10,
+      "pasifAltinBaslangic": 60,
+      "oldurmeAltini": {
+        "taban": 180,
+        "seviyeBasi": 0,
+        "artisBaslangicSeviye": 99,
+        "enFazla": 180
+      },
+      "ilkKan": 0,
+      "hedefOdulu": {
+        "baslangicDk": 100000
+      },
+      "_totemNotu": "Totem yok (wiki eşya sayfaları, 'Availability' satırı, 13.12.2026): Control Ward yalnız 'SR 5v5' (Classic Summoner's Rift 5v5'e özel), Stealth Ward / Oracle Lens / Farsight Alteration 'SR 5v5, Nexus Blitz'; ARAM'da tuş yuvası Poro-Snax'tır (bu modda yok, yuva boş: baslangicTusEsyasi \"\"). Dört eşya dükkânda alinmaz.",
+      "baslangicTusEsyasi": "",
+      "esyalar": {
+        "gizli_totem": {
+          "alinmaz": true
+        },
+        "kahin_mercegi": {
+          "alinmaz": true
+        },
+        "uzak_gorus": {
+          "alinmaz": true
+        },
+        "kontrol_totemi": {
+          "alinmaz": true
+        }
+      },
+      "odul": {
+        "oldurmeOrani": 2,
+        "olumOrani": 4,
+        "tampon": 0,
+        "enFazlaEk": 600,
+        "birikimTavani": 600,
+        "enAz": 180,
+        "gvSayilir": false,
+        "olumdeSilinir": false,
+        "asistHavuzu": 90,
+        "ilkKanCarpani": 1.5,
+        "zamanCarpani": [
+          [
+            0,
+            0.5
+          ],
+          [
+            102,
+            0.55
+          ],
+          [
+            114,
+            0.6
+          ],
+          [
+            126,
+            0.65
+          ],
+          [
+            138,
+            0.7
+          ],
+          [
+            150,
+            0.75
+          ],
+          [
+            162,
+            0.8
+          ],
+          [
+            174,
+            0.85
+          ],
+          [
+            186,
+            0.9
+          ],
+          [
+            198,
+            0.95
+          ],
+          [
+            210,
+            1.0
+          ]
+        ],
+        "bastirma": {
+          "baslangic": 100000000
+        }
+      }
+    },
+    "deneyim": {
+      "minyon": {
+        "yakin": 64,
+        "buyucu": 32,
+        "kusatma": 94,
+        "super": 100
+      }
+    },
+    "mac": {
+      "dogma": {
+        "brw": [
+          11,
+          11,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40
+        ],
+        "tifDilimleri": [],
+        "tifEnFazla": 0
+      },
+      "fiskiyeCanOrani": 0,
+      "fiskiyeManaOrani": 0,
+      "fiskiyeEnerji": 0,
+      "fiskiyeEnerjiOrani": 0
+    },
+    "teslim": {
+      "baslangic": 480
+    },
+    "geriCagirma": {
+      "kapali": true
+    },
+    "minyonlar": {
+      "ilkDalga": 50,
+      "dalgaAraligi": [
+        [
+          0,
+          25
+        ],
+        [
+          300,
+          22
+        ],
+        [
+          600,
+          19
+        ],
+        [
+          900,
+          16
+        ],
+        [
+          1200,
+          13
+        ]
+      ],
+      "kusatmaSikligi": [
+        [
+          0,
+          2
+        ]
+      ],
+      "kusatmaIlkDalga": 3,
+      "yukseltmeBaslangic": 50,
+      "yukseltmeAraligi": 50,
+      "hareketHizi": [
+        [
+          0,
+          325
+        ],
+        [
+          660,
+          350
+        ],
+        [
+          960,
+          375
+        ],
+        [
+          1260,
+          400
+        ],
+        [
+          1560,
+          425
+        ]
+      ],
+      "turler": {
+        "yakin": {
+          "can": {
+            "taban": 455
+          },
+          "sg": {
+            "taban": 12
+          }
+        },
+        "buyucu": {
+          "can": {
+            "taban": 290
+          },
+          "sg": {
+            "taban": 23
+          },
+          "altin": 17
+        },
+        "kusatma": {
+          "can": {
+            "taban": 805
+          },
+          "sg": {
+            "taban": 40
+          },
+          "altin": 52
+        },
+        "super": {
+          "altin": 45
+        }
+      }
+    },
+    "yapilar": {
+      "kuleler": {
+        "dis": {
+          "can": 1300,
+          "canRakipBasi": 250,
+          "zirh": 60,
+          "buyuDirenci": 60,
+          "sg": [
+            185,
+            293
+          ],
+          "sgAdim": [
+            60,
+            9
+          ],
+          "kureselAltin": 150,
+          "zirhTablosu": [
+            [
+              0,
+              60
+            ],
+            [
+              60,
+              62.625
+            ],
+            [
+              120,
+              65.25
+            ],
+            [
+              180,
+              67.875
+            ],
+            [
+              240,
+              70.5
+            ],
+            [
+              300,
+              73.125
+            ],
+            [
+              360,
+              75.75
+            ],
+            [
+              420,
+              78.375
+            ],
+            [
+              480,
+              81
+            ],
+            [
+              720,
+              40
+            ]
+          ]
+        },
+        "inhibKule": {
+          "can": 3900,
+          "canRakipBasi": 250,
+          "zirh": 63,
+          "buyuDirenci": 63,
+          "sg": [
+            205,
+            385
+          ],
+          "sgAdim": [
+            60,
+            12
+          ],
+          "kureselAltin": 150,
+          "zirhTablosu": [
+            [
+              0,
+              63
+            ],
+            [
+              60,
+              65.625
+            ],
+            [
+              120,
+              68.25
+            ],
+            [
+              180,
+              70.875
+            ],
+            [
+              240,
+              73.5
+            ],
+            [
+              300,
+              76.125
+            ],
+            [
+              360,
+              78.75
+            ],
+            [
+              420,
+              81.375
+            ],
+            [
+              480,
+              84
+            ]
+          ],
+          "disDusunceKoruma": {
+            "oran": 0.35,
+            "sure": 60
+          }
+        },
+        "nexusKule": {
+          "can": 1800,
+          "canRakipBasi": 250,
+          "zirh": 60,
+          "buyuDirenci": 60,
+          "sg": [
+            195,
+            375
+          ],
+          "sgAdim": [
+            60,
+            12
+          ],
+          "kureselAltin": 150,
+          "zirhTablosu": [
+            [
+              0,
+              60
+            ],
+            [
+              60,
+              62.625
+            ],
+            [
+              120,
+              65.25
+            ],
+            [
+              180,
+              67.875
+            ],
+            [
+              240,
+              70.5
+            ],
+            [
+              300,
+              73.125
+            ],
+            [
+              360,
+              75.75
+            ],
+            [
+              420,
+              78.375
+            ],
+            [
+              480,
+              81
+            ]
+          ]
+        }
+      },
+      "kaplama": {
+        "sayi": 0
+      },
+      "siper": {
+        "esikler": []
+      },
+      "asinma": {
+        "adim": 0
+      },
+      "kristal": {
+        "ilk": 100000000
+      }
+    }
+  },
+  "baslangicSeviyesi": 3,
+  "_baslangicSeviyesi": "ARAM Champions: 'Champions begin the game at level 3'.",
+  "pasifTp": 5,
+  "_pasifTp": "Howling Abyss aurası: saniyede 5 TP (maç başından; başlangıç anı wiki'de yok, TAHMİN 0:00).",
+  "aura": {
+    "sihirdarBuyuHizi": 70,
+    "manaYenilemeOrani": 0.001,
+    "gidenIyilestirme": 0.5,
+    "minyonCanCalma": 0.6,
+    "minyonAltini": 6,
+    "minyonAltinYaricap": 1250,
+    "yakinBuyuDirenci": 15,
+    "yakinKusatmaSuperCarpani": 1.2,
+    "yakinYapiCarpani": 1.2,
+    "uzakHasar": {
+      "esik": 1000,
+      "son": 2000,
+      "adim": 100,
+      "ilk": 0.85,
+      "enAz": 0.7,
+      "mcUltiPenceresi": 3
+    },
+    "yapiHasari": {
+      "baslangicDk": 18,
+      "bitisDk": 30,
+      "enFazla": 0.25
+    }
+  },
+  "secim": {
+    "kartSayisi": 2,
+    "ucuncuKartIhtimali": 0.3,
+    "gosterimSuresi": 15,
+    "erkenBitis": 3,
+    "takasBeklemesi": 3,
+    "sonlandirmaSuresi": 45,
+    "kulubeKilidi": 3
+  },
+  "dukkan": {
+    "mcAlanPayi": 4
+  },
+  "buyuler": {
+    "varsayilan": [
+      "sicrama",
+      "kar_topu"
+    ]
+  },
+  "saglikPaketi": {
+    "ilk": [
+      105,
+      150
+    ],
+    "yeniden": 90,
+    "anlikOran": 0.08,
+    "gecikme": 2.5,
+    "patlamaOran": 0.16,
+    "patlamaYaricap": 850,
+    "mcAlmaYaricapi": 1.5
+  },
+  "usKapisi": {
+    "kapaliSure": 15,
+    "mcYaricap": 1.5
+  }
+}

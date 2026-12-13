@@ -1,4 +1,8 @@
 {
 	"sampiyonlar.lobi.ac_komut": "/vadi lobi",
-	"sampiyonlar.lobi.kapali": "Takım seçimi açık değil (yönetici /vadi baslat ile açar)."
+	"sampiyonlar.lobi.harita": "Harita: %s",
+	"sampiyonlar.lobi.harita_adi.aram": "Uluyan Uçurum (ARAM)",
+	"sampiyonlar.lobi.harita_adi.sr": "Sihirdar Vadisi",
+	"sampiyonlar.lobi.kapali": "Takım seçimi açık değil (yönetici /vadi baslat ile açar).",
+	"sampiyonlar.lobi.mod": "Mod: %s"
 }

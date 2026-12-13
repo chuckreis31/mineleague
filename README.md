@@ -30,6 +30,8 @@ The ready-made map package (`sr.bin`) is not in this repository; without it, map
 
 - Map: "Re League of Legend Summoner's Rift" from Planet Minecraft, used with its creator's permission; all rights
   belong to its creator ([NOTICE.md](NOTICE.md)).
+- ARAM map: "League of Legend's Howling Abyss" by ChaosCrafter (https://www.planetminecraft.com/project/league-of-legend-s-howling-abyss-map-by-chaoscrafter/), used with the creator's permission and
+  scaled to the mod's size; all rights belong to its creator.
 - Code: LGPL-3.0 ([LICENSE](LICENSE), [LICENSE-GPL](LICENSE-GPL)) · Art: CC BY-NC-SA 4.0 ([LICENSE-ASSETS](LICENSE-ASSETS)).
 - Most of the code was written by an AI coding assistant (Claude) under the author's direction, along with the English
   translation and the scripts that draw the textures, icons, models and skins. The author directs the design and

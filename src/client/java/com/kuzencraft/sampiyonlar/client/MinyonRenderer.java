@@ -11,12 +11,15 @@ import net.minecraft.resources.Identifier;
 
 /**
  * Minyon: insansı model, takım ve türe göre özgün doku ({@code textures/entity/minyon/<takim>_<tur>.png},
- * {@code araclar/minyonlar.py} üretir). Boy farkı sunucudaki SCALE özniteliğinden gelir.
+ * {@code araclar/minyonlar.py} üretir). Boy farkı sunucudaki SCALE özniteliğinden gelir. Kameraya çok yakın dost minyon
+ * yarı saydam ({@code model/YakinDost}, Ar-Ge 27).
  */
 public class MinyonRenderer extends HumanoidMobRenderer<Minyon, MinyonRenderer.Durum, HumanoidModel<MinyonRenderer.Durum>> {
 	public static class Durum extends HumanoidRenderState {
 		public boolean mavi;
 		public Minyon.Tur tur = Minyon.Tur.YAKIN;
+		/** Kameraya çok yakın dost minyonun saydamlığı (1 = katı; Ar-Ge 27, {@code model/YakinDost}). */
+		public float alfa = 1;
 	}
 
 	private static final Identifier[][] DOKU = new Identifier[2][Minyon.Tur.values().length];
@@ -34,6 +37,12 @@ public class MinyonRenderer extends HumanoidMobRenderer<Minyon, MinyonRenderer.D
 	}
 
 	@Override
+	public boolean shouldRender(Minyon m, net.minecraft.client.renderer.culling.Frustum f, double x, double y, double z, float kesir) {
+		// Testler: minyon katmanı kapalı (KatmanAnahtari, varsayılan açık)
+		return !com.kuzencraft.sampiyonlar.client.efekt.KatmanAnahtari.minyonKapali && super.shouldRender(m, f, x, y, z, kesir);
+	}
+
+	@Override
 	public Durum createRenderState() {
 		return new Durum();
 	}
@@ -43,6 +52,20 @@ public class MinyonRenderer extends HumanoidMobRenderer<Minyon, MinyonRenderer.D
 		super.extractRenderState(m, s, kesir);
 		s.mavi = m.mavi();
 		s.tur = m.tur();
+		s.alfa = com.kuzencraft.sampiyonlar.client.model.YakinDost.alfa(m);
+		if (s.alfa < 0.999F) com.kuzencraft.sampiyonlar.client.model.YakinDost.saydamCizilen++;
+	}
+
+	@Override
+	protected net.minecraft.client.renderer.rendertype.RenderType getRenderType(Durum s, boolean gorunur, boolean saydam, boolean parlak) {
+		// Yakın dost: vanilyanın saydam varlık türü, opaklık getModelTint'ten
+		if (gorunur && s.alfa < 0.999F) return net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(getTextureLocation(s));
+		return super.getRenderType(s, gorunur, saydam, parlak);
+	}
+
+	@Override
+	protected int getModelTint(Durum s) {
+		return s.alfa < 0.999F ? com.kuzencraft.sampiyonlar.client.model.YakinDost.renk(s.alfa) : super.getModelTint(s);
 	}
 
 	@Override

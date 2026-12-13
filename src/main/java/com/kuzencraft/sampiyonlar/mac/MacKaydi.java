@@ -134,11 +134,17 @@ public final class MacKaydi {
 	 * Maçın JSON'u. {@code kimlik} UUID'yi dosyaya yazılacak hâle çevirir (yerelde aynen, uzakta tuzlu özet); {@code adlar}
 	 * false ise oyuncu adları yazılmaz.
 	 */
+	/** Testler: şimdiki maçın kaydı (UUID'ler metin, adsız). */
+	public static JsonObject testKaydi(MinecraftServer server) {
+		return olustur(server, UUID::toString, false);
+	}
+
 	static JsonObject olustur(MinecraftServer server, Function<UUID, String> kimlik, boolean adlar) {
 		var tablo = MacSonu.tablo(server); // seviyeyi de günceller
 		JsonObject k = new JsonObject();
 		k.addProperty("bicim", BICIM);
 		k.addProperty("modSurumu", modSurumu());
+		if (MacModu.aram()) k.addProperty("mod", MacModu.ARAM.kimlik); // klasik maçta alan yok (eski kayıtlarla aynı)
 		k.addProperty("mcSurumu", SharedConstants.getCurrentVersion().name());
 		Instant bitis = Instant.now();
 		k.addProperty("baslangic", bitis.minusSeconds(Mac.oyunSuresi() / 20).toString());

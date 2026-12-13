@@ -274,7 +274,7 @@ public final class Minyonlar {
 	}
 
 	/** Bu andaki dalga aralığı (tick). */
-	static int dalgaAraligiTick(double sn) {
+	public static int dalgaAraligiTick(double sn) {
 		return (int) Math.round(LolVeri.zamanTablosu(LolVeri.minyonlar().getAsJsonArray("dalgaAraligi"), sn) * 20);
 	}
 
@@ -473,6 +473,7 @@ public final class Minyonlar {
 			Sesler.arayuz(olduren, ModSesleri.ALTIN, 0.5F, 1.0F); // son vuruş altını: yalnız alan duyar
 		}
 		Deneyim.minyonOldu(m.position(), m.tur().id, m.seviye(), olduren, Mac.yasayanDostlar(server, dusmanTakim));
+		com.kuzencraft.sampiyonlar.stat.AramDengesi.minyonOldu(server, m, dusmanTakim, olduren); // ARAM aurası: yakındakilere 6 altın
 	}
 
 	static { MacDurumu.kaydet("Minyonlar", MacDurumu.DUNYA, b -> sifirla(), b -> sifirla(), b -> sifirla()); MacDurumu.kanca("Minyonlar.dalgalarKapali", () -> dalgalarKapali = false); } // sıfırlama defteri

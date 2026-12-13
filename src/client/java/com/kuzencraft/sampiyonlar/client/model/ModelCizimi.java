@@ -40,13 +40,22 @@ public final class ModelCizimi {
 		Minecraft mc = Minecraft.getInstance();
 		// Bakana görünmeyen (vanilya görünmezliği) oyuncuda silah da çizilmez: vanilya eldeki eşyayı çizer, havada duran
 		// kılıç yerini ele verirdi. Kendine / takımına hayalet görünen oyuncuda kalır.
-		if (!k.oyuncuModeliGizli() && !(s.isInvisible && s.isInvisibleToPlayer)) silahTak(mc, e, s, k);
+		if (!k.oyuncuModeliGizli() && !(s.isInvisible && s.isInvisibleToPlayer)
+				&& !com.kuzencraft.sampiyonlar.client.efekt.KatmanAnahtari.silahKapali) silahTak(mc, e, s, k);
 		boolean bastir = AnimasyonDurumu.yaz(e, s, kesir);
 		// Klip kolu kendisi oynatır: vanilya savurma üstüne binmesin. Birinci şahısta klip yok (kemik değil poz yığını),
 		// orada vanilya savurma silahı taşımaya devam eder.
 		if (bastir && !(e == mc.player && mc.options.getCameraType().isFirstPerson())) {
 			s.swingAnimation = 0;
 			s.currentSwing = null;
+		}
+		// Ar-Ge 27: kameraya çok yakın dost yarı saydam (YakinDost). İnsan türünde oyuncu gövdesi de vanilyada değil
+		// ModelKatmani'nda saydam çizilir: vanilyanın saydam gövdesi sabit %15 opaklık, mesafeyle geçiş vermiyor
+		if (s.isInvisible) {
+			YakinDost.sil(s);
+		} else if (YakinDost.yaz(e, s) < 0.999F && !k.oyuncuModeliGizli()) {
+			s.isInvisible = true;
+			s.isInvisibleToPlayer = true;
 		}
 		// İsim etiketi görünen modelin tepesine (vanilya çarpışma kutusunun tepesine koyar)
 		if (k.boy > 0 && s.nameTagAttachment != null) {

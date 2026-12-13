@@ -43,8 +43,9 @@ public final class Roller {
 		return HEPSI.size();
 	}
 
-	/** Oyuncunun rolü ("" = yok). */
+	/** Oyuncunun rolü ("" = yok). ARAM maçında rol yoktur (rol görevleri de işlemez): hep "". */
 	public static String rol(ServerPlayer p) {
+		if (MacModu.aram()) return "";
 		String r = p.getAttached(Sampiyonlar.ROL);
 		return r == null ? "" : r;
 	}
@@ -53,6 +54,7 @@ public final class Roller {
 	public static String sec(ServerPlayer p, String id) {
 		if (!id.isEmpty() && bul(id) == null) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.rol.bilinmeyen");
 		if (Mac.asama() == Mac.Asama.OYUN && Mac.katilimciMi(p)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.rol.macta_degismez");
+		if (!id.isEmpty() && !Botlar.rolGecerli(id)) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.rol.aram_orman"); // ARAM: orman (ve Çarpma) yok
 		String eski = rol(p);
 		p.setAttached(Sampiyonlar.ROL, id);
 		String[] b = SihirdarBuyuleri.secili(p);

@@ -255,7 +255,7 @@ public class YildizSifacisi extends Champion {
 		Veri v = durum.veri();
 		if (v.yenilenme > 0) {
 			v.yenilenme--;
-			oyuncu.heal((float) v.yenilenmeTick);
+			com.kuzencraft.sampiyonlar.champion.Destek.kendiniIyilestir(oyuncu, (float) v.yenilenmeTick); // ARAM denge çarpanı
 		}
 		if (v.hizKalan > 0 && durum.statlar != null) {
 			v.hizKalan--;

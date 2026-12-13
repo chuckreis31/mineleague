@@ -40,6 +40,11 @@ import net.minecraft.world.phys.Vec3;
  * efektleri kenarına göre değil, yalnız kendi noktasına göre gider ({@link #sahipli}): alanın merkezi, ışının başı görülmeli.
  * Görülen yere düşen nesne (bayrak, isabet patlaması) LoL'deki gibi görünür; sisteki sahibin çevresindeki alan gitmez.
  * Mermi ({@link #mermi}) kendi kuralıyla kalır (yolunun görüşe girdiği noktadan); varlık efekti ve bağ varlığa bağlı.
+ * <p>
+ * Sahiplik (Ar-Ge 27, "alan kimin"): her paket sahibin takımını ({@link GorselPayload#sahip}: mavi/kırmızı/yok) taşır,
+ * sahibin kendisine giden kopyada "kendi efektin" biti de vardır ({@link #alicisina}). Merkezde eklenir ({@link #gonder},
+ * {@link #mermi}); şampiyon sınıfları değişmez. Varlık kimliği eklenmez: sisteki sahibin efekti yalnız tarafını söyler (ki
+ * görülmeyen sahip izleyen için zaten rakiptir). Sahipsiz (canavar, kule, ortam) efekt "yok" kalır.
  */
 public final class GorselEfekt {
 	private GorselEfekt() {}
@@ -94,7 +99,7 @@ public final class GorselEfekt {
 	 * @param gecerli efektin bağlı olduğu varlık hâlâ dünyada mı
 	 */
 	private record Suren(int id, ServerLevel level, int basla, int omur, Supplier<Vec3> yakin, GorselPayload p,
-			Predicate<ServerPlayer> gorur, BooleanSupplier gecerli, java.util.Set<UUID> alan) {}
+			Predicate<ServerPlayer> gorur, BooleanSupplier gecerli, java.util.Set<UUID> alan, UUID sahip) {}
 
 	private static final List<Suren> SUREN = new ArrayList<>();
 	/** Bundan kısa efektler izlenmez (yeniden deneme aralığından kısa sürer). */
@@ -144,9 +149,9 @@ public final class GorselEfekt {
 				if (yasli == null) {
 					List<Float> l = new ArrayList<>(s.p().sayilar());
 					l.add((float) gecen);
-					yasli = new GorselPayload(s.p().tur(), s.p().stil(), s.p().id(), s.p().varlik(), l);
+					yasli = new GorselPayload(s.p().tur(), s.p().stil(), s.p().id(), s.p().varlik(), l, s.p().sahip());
 				}
-				ServerPlayNetworking.send(o, yasli);
+				ServerPlayNetworking.send(o, alicisina(yasli, o, s.sahip()));
 				s.alan().add(o.getUUID());
 				aliciEkle(s.id(), o);
 				gecGonderilen++;
@@ -183,18 +188,36 @@ public final class GorselEfekt {
 	private static void gonder(ServerLevel level, Supplier<Vec3> yakin, GorselPayload p, Predicate<ServerPlayer> gorur, int omur,
 			BooleanSupplier gecerli) {
 		java.util.Set<UUID> alan = new java.util.HashSet<>();
+		ServerPlayer sahip = sahip();
+		UUID sahipU = sahip == null ? null : sahip.getUUID();
+		p = p.sahipli(takimBiti(sahip));
 		for (ServerPlayer o : PlayerLookup.around(level, yakin.get(), MESAFE)) {
 			if (!ServerPlayNetworking.canSend(o, GorselPayload.TYPE)) continue;
 			if (gorur.test(o)) {
-				ServerPlayNetworking.send(o, p);
+				ServerPlayNetworking.send(o, alicisina(p, o, sahipU));
 				aliciEkle(p.id(), o);
 				alan.add(o.getUUID());
 			}
 		}
 		// Maçta (sis): sonradan görüşe giren (ya da menzile gelen) oyuncu için izle; maç dışında eskisi gibi tek gönderim
 		if (omur >= SUREN_EN_AZ && Sis.aktif()) {
-			SUREN.add(new Suren(p.id(), level, level.getServer().getTickCount(), omur, yakin, p, gorur, gecerli, alan));
+			SUREN.add(new Suren(p.id(), level, level.getServer().getTickCount(), omur, yakin, p, gorur, gecerli, alan, sahipU));
 		}
+	}
+
+	/**
+	 * Sahiplik bitleri (Ar-Ge 27; {@link GorselPayload#sahip}): efekti çıkaranın takımı. Sahipsiz ya da Vadi takımı olmayan
+	 * sahip için {@link GorselPayload#TAKIM_YOK} (nötr). Varlık kimliği gönderilmez: yalnız taraf.
+	 */
+	static int takimBiti(ServerPlayer sahip) {
+		if (sahip == null) return GorselPayload.TAKIM_YOK;
+		String t = Takimlar.takimi(sahip);
+		return Takimlar.MAVI.equals(t) ? GorselPayload.TAKIM_MAVI : Takimlar.KIRMIZI.equals(t) ? GorselPayload.TAKIM_KIRMIZI : GorselPayload.TAKIM_YOK;
+	}
+
+	/** Alıcıya giden hâli: sahibin kendisiyse "kendi efektin" biti eklenir. */
+	static GorselPayload alicisina(GorselPayload p, ServerPlayer o, UUID sahip) {
+		return sahip != null && sahip.equals(o.getUUID()) ? p.sahipli(p.sahip() | GorselPayload.SAHIP_KENDI) : p;
 	}
 
 	/** Alan efekti: merkezi ya da kenarındaki 8 noktadan biri görülüyorsa. */
@@ -274,7 +297,10 @@ public final class GorselEfekt {
 		List<Float> sayilar = hizlanmaMesafe < 0
 				? f(bas.x, bas.y, bas.z, y.x, y.y, y.z, hiz, menzil, boyut, geriDonen ? 1 : 0)
 				: f(bas.x, bas.y, bas.z, y.x, y.y, y.z, hiz, menzil, boyut, geriDonen ? 1 : 0, hizlanmaMesafe, sonHiz);
-		GorselPayload p = new GorselPayload(TUR_MERMI, stil, id, takip == null ? -1 : takip.getId(), sayilar);
+		ServerPlayer sahip = sahip();
+		UUID sahipU = sahip == null ? null : sahip.getUUID();
+		int sahipBit = takimBiti(sahip);
+		GorselPayload p = new GorselPayload(TUR_MERMI, stil, id, takip == null ? -1 : takip.getId(), sayilar, sahipBit);
 		// Sis: atıldığı yeri gören hemen alır; görmeyen, yolun görüşüne girdiği ilk noktadan, oraya varınca alır
 		Map<String, Double> ilkGorunen = new HashMap<>();
 		int simdi = level.getServer().getTickCount();
@@ -286,7 +312,7 @@ public final class GorselEfekt {
 				// Atış noktasına değil yola uzaklık: 416 blokluk ok, öbür uçta yolunun üstünde duran oyuncuya da görünür
 				double t = Math.max(0, Math.min(menzil, o.position().subtract(bas).dot(y)));
 				if (o.position().distanceToSqr(bas.add(y.scale(t))) <= MESAFE * MESAFE) {
-					ServerPlayNetworking.send(o, p);
+					ServerPlayNetworking.send(o, alicisina(p, o, sahipU));
 					aliciEkle(id, o);
 				}
 				continue;
@@ -314,7 +340,7 @@ public final class GorselEfekt {
 				yeni = f(b.x, b.y, b.z, y.x, y.y, y.z, sonHiz, menzil - d, boyut, geriDonen ? 1 : 0);
 			}
 			BEKLEYEN.add(new Bekleyen(o.getUUID(), simdi + Math.max(1, (int) Math.floor(sure)), id,
-					new GorselPayload(TUR_MERMI, stil, id, p.varlik(), yeni)));
+					alicisina(new GorselPayload(TUR_MERMI, stil, id, p.varlik(), yeni, sahipBit), o, sahipU)));
 		}
 		return id;
 	}
@@ -365,7 +391,19 @@ public final class GorselEfekt {
 		return id;
 	}
 
-	/** {@link #yerYalniz} görselini erken bitirir. */
+	/**
+	 * Yalnız bu oyuncunun gördüğü, varlığı takip eden görsel (LoL: yalnız sahibinin gördüğü işaret; Caitlyn'in kapana / ağa
+	 * yakalanan hedefteki Kafadan Vuruş nişanı). Sis kuralı {@link #varlik} ile aynı: oyuncu varlığı görmüyorsa gönderilmez.
+	 * @return kimlik ({@link #bitirYalniz}); gönderilmediyse -1
+	 */
+	public static int varlikYalniz(ServerPlayer o, int stil, Entity e, double boyut, int sure) {
+		if (!ServerPlayNetworking.canSend(o, GorselPayload.TYPE) || !Sis.izleyenAlir(o, e)) return -1;
+		int id = yeniId();
+		ServerPlayNetworking.send(o, new GorselPayload(TUR_VARLIK, stil, id, e.getId(), f(boyut, sure)));
+		return id;
+	}
+
+	/** {@link #yerYalniz} / {@link #varlikYalniz} görselini erken bitirir. */
 	public static void bitirYalniz(ServerPlayer o, int id) {
 		if (id < 0 || !ServerPlayNetworking.canSend(o, GorselPayload.TYPE)) return;
 		ServerPlayNetworking.send(o, new GorselPayload(TUR_BITIR, 0, id, -1, f(o.getX(), o.getY(), o.getZ())));

@@ -132,6 +132,15 @@ public final class Efektler {
 			float t = t(c);
 			float gorunur = durdu ? Math.max(0, 1 - (yas - durmaYasi + c.kesir) / 4F) : 1;
 			cizici.mermi(c, this, p, t, gorunur);
+			if (yonAtisi()) c.mermiSahipligi(p, boyut, gorunur); // Ar-Ge 27 tur 6: kimin mermisi (dost mavi düz, rakip kesikli)
+		}
+
+		/**
+		 * Yön atışı (skillshot): takipsiz ya da sahibine geri dönen mermi. Takipli mermi (normal vuruş, hedefli yetenek)
+		 * hedefine gider, sahiplik işareti almaz (kalabalıkta halka yığını olmasın).
+		 */
+		public boolean yonAtisi() {
+			return stil != STIL_OTOMATIK && (takipId < 0 || geriDonen);
 		}
 
 		/** Şampiyona ait olmayan stiller ve varsayılan görünüm ({@link StilCizici#mermi} buraya düşer). */
@@ -225,6 +234,8 @@ public final class Efektler {
 	public static final class Yer extends Efekt {
 		public final Vec3 p;
 		public final float r;
+		/** Aynı sahibin aynı stildeki başka yer efektine biniyor: bileşik alanın karosu, takım kenarı yok ({@link EfektMotoru}). */
+		boolean karo;
 
 		Yer(int stil, Vec3 p, float r, int sure) {
 			super(stil, Math.max(1, sure));
@@ -236,6 +247,7 @@ public final class Efektler {
 		void ciz(Ciz c) {
 			float o = oran(c), t = t(c);
 			cizici.yer(c, this, o, t);
+			if (!karo) c.takimKenari(p, r, solma(o, 0.04F, 0.12F)); // Ar-Ge 27: alan kimin (dost mavi düz, rakip kırmızı kesikli)
 		}
 
 		/** Şampiyona ait olmayan stiller ve varsayılan görünüm ({@link StilCizici#yer} buraya düşer). */
@@ -262,6 +274,7 @@ public final class Efektler {
 		@Override
 		void ciz(Ciz c) {
 			cizici.kafes(c, this, t(c));
+			c.takimKenari(p, r, solma(oran(c), 0.04F, 0.12F)); // Ar-Ge 27: alan kimin
 		}
 
 		/** Varsayılan (tek) kafes görünümü ({@link StilCizici#kafes} buraya düşer). */
@@ -313,7 +326,9 @@ public final class Efektler {
 		void ciz(Ciz c) {
 			float o = oran(c), t = t(c);
 			float uzunluk = (float) a.distanceTo(b);
+			c.isinIzleBasla(a, b);
 			cizici.isin(c, this, o, t, uzunluk);
+			c.isinSahipligi(solma(o, 0.03F, 0.12F)); // Ar-Ge 27 tur 6: kimin ışını (yalnız stilin çizdiği eksen aralığında)
 		}
 
 		/** Şampiyona ait olmayan stiller ve varsayılan görünüm ({@link StilCizici#isin} buraya düşer). */
@@ -341,6 +356,7 @@ public final class Efektler {
 			float o = oran(c), t = t(c);
 			float s = 1 - o;
 			cizici.sutun(c, this, o, t, s);
+			c.takimKenari(p.add(0, 0.04, 0), r, solma(o, 0.04F, 0.15F)); // Ar-Ge 27: alan kimin
 		}
 
 		/** Şampiyona ait olmayan stiller ve varsayılan görünüm ({@link StilCizici#sutun} buraya düşer). */

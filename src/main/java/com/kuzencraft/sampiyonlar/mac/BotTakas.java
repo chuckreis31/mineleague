@@ -82,7 +82,7 @@ final class BotTakas {
 
 	Tepki karar(int sayac, boolean takasYeniBitti, Statlar st, double oran, double menzil, double yetenekMenzili, List<ServerPlayer> rakipler, List<Minyon> rakipMinyon,
 			List<Minyon> dostMinyon, List<Kule> rakipKule) {
-		boolean orman = "orman".equals(zeka.rol);
+		boolean orman = zeka.ormanci();
 		String takim = Takimlar.takimi(bot);
 		List<Kule> dostKule = dostKuleler(takim);
 

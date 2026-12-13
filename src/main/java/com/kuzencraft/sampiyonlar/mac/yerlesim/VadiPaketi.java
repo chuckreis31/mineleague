@@ -179,7 +179,7 @@ public final class VadiPaketi {
 
 	/** Sütun budanıyorsa zemini ({@link #zeminY}), budanmıyorsa {@link Integer#MAX_VALUE}. */
 	public static int budamaZemini(int x, int z) {
-		return VadiMaskesi.budanir(x, z) ? zeminY(x, z) : Integer.MAX_VALUE;
+		return VadiMaskesi.budanir(com.kuzencraft.sampiyonlar.mac.HaritaTanimi.hazir(), x, z) ? zeminY(x, z) : Integer.MAX_VALUE;
 	}
 
 	// --- Harita yaması -------------------------------------------------------------------------------------------------
@@ -377,7 +377,7 @@ public final class VadiPaketi {
 	/** Yerel sütunun en üst dolu bloğunun y'si (yaprak ve kütük sayılmaz; yoksa en üst dolu; hiç yoksa -1). */
 	public static int zeminY(int x, int z) {
 		int enUst = -1;
-		for (int y = YEREL_UST; y >= 0; y--) {
+		for (int y = ust(); y >= 0; y--) {
 			BlockState s = blok(x, y, z);
 			if (s.isAir()) continue;
 			if (enUst < 0) enUst = y;
@@ -386,8 +386,23 @@ public final class VadiPaketi {
 		return enUst;
 	}
 
-	/** Paketin en üst yerel y'si (bölüm 0-1). */
+	/** Varsayılan haritanın (SR) paketinin en üst yerel y'si (bölüm 0-1). */
 	public static final int YEREL_UST = 31;
+
+	/** Okunan paketin (seçili harita) en üst yerel y'si: haritanın çerçevesinin tepesi (SR 31, ARAM 108). */
+	public static int ust() {
+		var c = com.kuzencraft.sampiyonlar.mac.HaritaTanimi.hazir().cerceve();
+		return c == null || c.maxY() <= 0 ? YEREL_UST : c.maxY();
+	}
+
+	/**
+	 * Köprü haritasında yerel sütunun yapısının dibi: {@code taban}…{@link #ust()} arasında en alttaki dolu blok (bariyer de);
+	 * sütun boşsa -1.
+	 */
+	public static int yapiDibi(int x, int z, int taban) {
+		for (int y = Math.max(0, taban); y <= ust(); y++) if (!blok(x, y, z).isAir()) return y;
+		return -1;
+	}
 
 	/** Okunmuş paketi ve yamayı unutur (sunucu durunca ve seçili harita değişince: {@code HaritaSecimi}). */
 	public static synchronized void unut() {

@@ -1,4 +1,8 @@
 {
 	"sampiyonlar.lobi.ac_komut": "/rift lobby",
-	"sampiyonlar.lobi.kapali": "Team selection is not open (an operator opens it with /rift start)."
+	"sampiyonlar.lobi.harita": "Map: %s",
+	"sampiyonlar.lobi.harita_adi.aram": "Howling Abyss (ARAM)",
+	"sampiyonlar.lobi.harita_adi.sr": "Summoner's Rift",
+	"sampiyonlar.lobi.kapali": "Team selection is not open (an operator opens it with /rift start).",
+	"sampiyonlar.lobi.mod": "Mode: %s"
 }

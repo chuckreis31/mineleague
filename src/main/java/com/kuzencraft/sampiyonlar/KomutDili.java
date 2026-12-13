@@ -207,7 +207,17 @@ public final class KomutDili {
 			CommandSourceStack src = ctx.getSource();
 			src.sendSuccess(() -> yardim(src, ctx.getSource().getServer().getCommands().getDispatcher()), false);
 			return 1;
-		}).then(com.kuzencraft.sampiyonlar.mac.MacVerisi.komut()); // /mineleague veri [ac|kapat], op: veri sunucu ac|kapat
+		}).then(com.kuzencraft.sampiyonlar.mac.MacVerisi.komut()) // /mineleague veri [ac|kapat], op: veri sunucu ac|kapat
+				.then(Commands.literal("gorunum").executes(ctx -> gorunumEkrani(ctx.getSource()))); // Ar-Ge 27 C: görünüm ayar ekranı
+	}
+
+	/** {@code /mineleague gorunum}: istemcinin görünüm ayar ekranını açar (ayarlar yalnız istemcide). */
+	private static int gorunumEkrani(CommandSourceStack src) {
+		net.minecraft.server.level.ServerPlayer p = src.getPlayer();
+		if (p == null || !net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.canSend(p,
+				com.kuzencraft.sampiyonlar.network.GorunumEkraniPayload.TYPE)) return 0;
+		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, com.kuzencraft.sampiyonlar.network.GorunumEkraniPayload.INSTANCE);
+		return 1;
 	}
 
 	public static MutableComponent yardim(CommandSourceStack src, CommandDispatcher<CommandSourceStack> d) {

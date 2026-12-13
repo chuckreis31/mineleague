@@ -284,14 +284,23 @@ public final class DestekGorevi {
 		return en;
 	}
 
+	/**
+	 * Destek eşyasının şu an normal vuruşla minyon infaz eşiği (en yüksek canın oranı; yük yok / görev bitti / yakında dost
+	 * yoksa 0). {@link #minyonHasar} ve son vuruş göstergesi ({@code stat/SonVurus}) ortak kullanır.
+	 */
+	public static double minyonInfazEsigi(ServerPlayer p) {
+		if (esyaId(p) == null) return 0;
+		Durum d = DURUMLAR.get(p.getUUID());
+		if (d == null || d.yuk <= 0 || d.gorevAltini >= odulEsik() || !yakindaDost(p)) return 0;
+		Statlar st = Hasar.statlar(p);
+		return st != null && !st.yakin() ? d("minyonInfazUzak") : d("minyonInfazYakin");
+	}
+
 	/** Normal saldırıyla eşik altındaki minyonu infaz et. */
 	public static void minyonHasar(ServerPlayer p, Minyon m, boolean otomatik) {
-		if (!otomatik || !m.isAlive() || esyaId(p) == null) return;
-		Durum d = DURUMLAR.get(p.getUUID());
-		if (d == null || d.yuk <= 0 || d.gorevAltini >= odulEsik() || !yakindaDost(p)) return;
-		Statlar st = Hasar.statlar(p);
-		double esik = st != null && !st.yakin() ? d("minyonInfazUzak") : d("minyonInfazYakin");
-		if (m.getHealth() <= m.getMaxHealth() * esik) {
+		if (!otomatik || !m.isAlive()) return;
+		double esik = minyonInfazEsigi(p);
+		if (esik > 0 && m.getHealth() <= m.getMaxHealth() * esik) {
 			Hasar.procHasar(p, m, m.getHealth() * d("mcInfazCarpani") + d("mcInfazEk"), Hasar.Tur.GERCEK);
 		}
 	}

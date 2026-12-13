@@ -45,7 +45,10 @@ import net.minecraft.world.phys.Vec3;
  * </ol>
  */
 public final class VadiSiniri {
-	/** Halkanın yerel y aralığı (dahil): haritanın tabanından tepesinin ({@link VadiPaketi#YEREL_UST}) 4 blok üstüne. */
+	/**
+	 * Varsayılan haritada halkanın yerel y aralığı (dahil): haritanın tabanından tepesinin ({@link VadiPaketi#YEREL_UST}) 4 blok
+	 * üstüne. Genel kural ({@link #aralik(ServerLevel, VadiYerlesimi)}): haritanın çerçevesinin tabanı … tepesi + 4.
+	 */
 	public static final int HALKA_ALT = 0, HALKA_UST = VadiPaketi.YEREL_UST + 4;
 	private static final int BAYRAK = Block.UPDATE_CLIENTS | Block.UPDATE_SKIP_ALL_SIDEEFFECTS;
 	/** Son durulan maske içi nokta en çok bu kadar uzaktaysa oraya dönülür (yoksa en yakın maske sütunu). */
@@ -67,14 +70,22 @@ public final class VadiSiniri {
 	 * bariyersiz kalır. Mantıksal sınır değişmez: maçta kadro maskenin dışına çıkamaz, yabancı giremez ({@link VadiGirisi}).
 	 */
 	public static boolean girisSutunu(int lx, int lz) {
-		// yerleşim yalnız varsayılan haritayla (Ar-Ge 26 §2)
-		for (int[] g : HaritaTanimi.varsayilan().dogalGirisler()) if (lx >= g[0] && lx <= g[2] && lz >= g[1] && lz <= g[3]) return true;
+		return girisSutunu(HaritaTanimi.varsayilan(), lx, lz);
+	}
+
+	/** {@link #girisSutunu(int, int)}, verilen haritanın açıklıklarıyla. */
+	public static boolean girisSutunu(HaritaTanimi t, int lx, int lz) {
+		for (int[] g : t.dogalGirisler()) if (lx >= g[0] && lx <= g[2] && lz >= g[1] && lz <= g[3]) return true;
 		return false;
 	}
 
-	/** Bu yerel sütuna bariyer konur mu: sınır halkasında ve doğal giriş açıklığında değil. */
+	/** Bu yerel sütuna bariyer konur mu: sınır halkasında ve doğal giriş açıklığında değil (varsayılan harita). */
 	public static boolean bariyerSutunu(int lx, int lz) {
-		return VadiMaskesi.halkada(lx, lz) && !girisSutunu(lx, lz);
+		return bariyerSutunu(HaritaTanimi.varsayilan(), lx, lz);
+	}
+
+	public static boolean bariyerSutunu(HaritaTanimi t, int lx, int lz) {
+		return VadiMaskesi.halkada(t, lx, lz) && !girisSutunu(t, lx, lz);
 	}
 
 	private VadiSiniri() {}
@@ -93,14 +104,27 @@ public final class VadiSiniri {
 		return s.is(Blocks.BARRIER) || !degistirilir(s);
 	}
 
-	/** Dünya y aralığı (dahil) {alt, üst}, dünyanın sınırına kırpılmış. */
+	/** Varsayılan haritada dünya y aralığı (dahil) {alt, üst}, dünyanın sınırına kırpılmış. */
 	public static int[] aralik(ServerLevel level, int ky) {
 		return new int[] {Math.max(level.getMinY(), ky + HALKA_ALT), Math.min(level.getMaxY(), ky + HALKA_UST)};
 	}
 
-	/** Bir halka sütununun boş hücrelerine bariyer koyar (komşu güncellemesiz). @return konan blok sayısı */
+	/** Yerleşimin haritasında halkanın dünya y aralığı: çerçevenin tabanı … tepesi + 4 (köprü haritasında tabanın altı boş). */
+	public static int[] aralik(ServerLevel level, VadiYerlesimi yer) {
+		var c = yer.yerelAlan();
+		return new int[] {Math.max(level.getMinY(), yer.ky() + c.minY()), Math.min(level.getMaxY(), yer.ky() + c.maxY() + 4)};
+	}
+
+	/** Bir halka sütununun boş hücrelerine bariyer koyar (komşu güncellemesiz; varsayılan harita). @return konan blok sayısı */
 	public static int sutunDoldur(ServerLevel level, LevelChunk ch, int wx, int wz, int ky) {
-		int[] a = aralik(level, ky);
+		return doldur(level, ch, wx, wz, aralik(level, ky));
+	}
+
+	public static int sutunDoldur(ServerLevel level, LevelChunk ch, int wx, int wz, VadiYerlesimi yer) {
+		return doldur(level, ch, wx, wz, aralik(level, yer));
+	}
+
+	private static int doldur(ServerLevel level, LevelChunk ch, int wx, int wz, int[] a) {
 		BlockState bariyer = Blocks.BARRIER.defaultBlockState();
 		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
 		int n = 0;
@@ -117,7 +141,14 @@ public final class VadiSiniri {
 	 * yedeksiz eklendiyse: bu sürümden önce kurulmuş yerleşime maç başı onarımı koydu). @return değişen blok sayısı
 	 */
 	public static int sutunTemizle(ServerLevel level, LevelChunk ch, int wx, int wz, int ky, int yedekAlt, int yedekUst) {
-		int[] a = aralik(level, ky);
+		return temizle(level, ch, wx, wz, aralik(level, ky), yedekAlt, yedekUst);
+	}
+
+	public static int sutunTemizle(ServerLevel level, LevelChunk ch, int wx, int wz, VadiYerlesimi yer, int yedekAlt, int yedekUst) {
+		return temizle(level, ch, wx, wz, aralik(level, yer), yedekAlt, yedekUst);
+	}
+
+	private static int temizle(ServerLevel level, LevelChunk ch, int wx, int wz, int[] a, int yedekAlt, int yedekUst) {
 		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
 		int n = 0;
 		for (int y = a[0]; y <= a[1]; y++) {
@@ -138,9 +169,9 @@ public final class VadiSiniri {
 		for (int z = cz << 4; z < (cz << 4) + 16; z++) {
 			for (int x = cx << 4; x < (cx << 4) + 16; x++) {
 				int lx = x - yer.kx(), lz = z - yer.kz();
-				if (!VadiMaskesi.halkada(lx, lz)) continue;
-				if (girisSutunu(lx, lz)) kalkan += sutunTemizle(level, ch, x, z, yer.ky(), 1, 0);
-				else n += sutunDoldur(level, ch, x, z, yer.ky());
+				if (!VadiMaskesi.halkada(yer.tanim(), lx, lz)) continue;
+				if (girisSutunu(yer.tanim(), lx, lz)) kalkan += sutunTemizle(level, ch, x, z, yer, 1, 0);
+				else n += sutunDoldur(level, ch, x, z, yer);
 			}
 		}
 		if (kalkan > 0) {
@@ -153,7 +184,7 @@ public final class VadiSiniri {
 	/** Halka sütunu olan parçalar (dünya, {@link net.minecraft.world.level.ChunkPos#pack}), sıralı. */
 	public static java.util.List<Long> parcalar(VadiYerlesimi yer) {
 		java.util.TreeSet<Long> s = new java.util.TreeSet<>();
-		int[] h = VadiMaskesi.halkaSutunlari();
+		int[] h = VadiMaskesi.halkaSutunlari(yer.tanim());
 		for (int i = 0; i < h.length; i += 2) {
 			s.add(net.minecraft.world.level.ChunkPos.pack((h[i] + yer.kx()) >> 4, (h[i + 1] + yer.kz()) >> 4));
 		}
@@ -215,7 +246,7 @@ public final class VadiSiniri {
 	static Vec3 icNokta(ServerPlayer p, ServerLevel level, VadiYerlesimi yer, Vec3 son) {
 		if (son != null && Math.hypot(son.x - p.getX(), son.z - p.getZ()) <= SON_NOKTA_SINIRI
 				&& yer.maskedeDunya(Mth.floor(son.x), Mth.floor(son.z))) return son;
-		int[] e = VadiMaskesi.enYakin(Mth.floor(p.getX()) - yer.kx(), Mth.floor(p.getZ()) - yer.kz());
+		int[] e = VadiMaskesi.enYakin(yer.tanim(), Mth.floor(p.getX()) - yer.kx(), Mth.floor(p.getZ()) - yer.kz());
 		if (e != null) {
 			// En yakın maske sütunundan bir adım daha içeri (halkanın dibinde durmasın): yön = maske sütunu - oyuncu
 			int x = e[0] + yer.kx(), z = e[1] + yer.kz();

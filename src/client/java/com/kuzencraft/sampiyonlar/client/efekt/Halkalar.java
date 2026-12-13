@@ -198,12 +198,7 @@ public final class Halkalar {
 		if (k == null) return;
 		float o = sabirOrani(m, k);
 		sonSabir = o;
-		Vec3 bakis = tepe.subtract(c.kamera);
-		Vec3 sag = new Vec3(-bakis.z, 0, bakis.x);
-		if (sag.lengthSqr() < 1.0E-6) return;
-		sag = sag.normalize();
-		Vec3 ust = sag.cross(bakis).normalize();
-		if (ust.y < 0) ust = ust.scale(-1);
+		Vec3 sag = CanCubugu.ekranSag(c), ust = CanCubugu.ekranUst(c); // can çubuğuyla aynı eksen (ekrana hizalı)
 		var rt = ustte("beyaz");
 		double kenar = kalin * 0.3, y0 = kalin / 2.0 + kenar + kalin * 0.25, y1 = y0 + kalin * 0.4, yarim = uzun / 2.0;
 		int koyu = renk(CanCubugu.ZEMIN, 1, false);

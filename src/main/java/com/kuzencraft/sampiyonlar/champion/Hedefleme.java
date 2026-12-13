@@ -34,6 +34,122 @@ public final class Hedefleme {
 	public static void bitir() {
 		YALNIZ_SAMPIYON.remove();
 		KENDINE_ATIS.remove();
+		cubukSahibi = null;
+		cubukHedefi = null;
+		kilitYon = null;
+	}
+
+	// --- Can çubuğuna bakarak nişan (Ar-Ge 27 tur 3) -------------------------------------------------------------------
+	// Birinci şahısta şampiyonun gövdesi küçük, baş üstü bloğu (ad + can çubuğu) büyük ve hep görünür: oyuncu nişangâhı
+	// bloğa getirip yetenek atabilir. İstemci "nişangâhım şu varlığın bloğunda" der (YetenekKullanPayload.cubukHedef);
+	// sunucu yalnız doğrular. Hile kazancı yok: bakış açısı zaten istemcidedir (değiştirilmiş istemci gövdeye tam bakan
+	// açıyı da yollayabilir); sis / çalı / görünmezlik kapısı ({@link #secilebilir}) burada da aynen geçerlidir.
+
+	/** Yalnız sunucu iş parçacığı yazar. Kullanım süresince: nişangâhı bir baş üstü bloğunda olan oyuncu ve o birim. */
+	private static ServerPlayer cubukSahibi;
+	private static LivingEntity cubukHedefi;
+	/** Rakibin bloğuna bakılırken bakışın yerine geçen yön (gövde ortası); yoksa null. {@code mixin/NisanBakisMixin} okur. */
+	private static Vec3 kilitYon;
+	/** Testler: doğrulamadan geçen çubuk hedefi sayısı; kurulan bakış kilidi sayısı. */
+	public static int cubukKabul, kilitKurulan;
+
+	private static double cubukAyar(String ad) {
+		return com.kuzencraft.sampiyonlar.stat.BirimGorunumu.ayar().getAsJsonObject("gosterge").get(ad).getAsDouble();
+	}
+
+	/** {@link #cubukBaslat(ServerPlayer, int, double)}, kullanımın menzili bilinmeden ({@code mcNisanMenzili}). */
+	public static void cubukBaslat(ServerPlayer oyuncu, int varlikId) {
+		cubukBaslat(oyuncu, varlikId, 0);
+	}
+
+	/**
+	 * Yetenek / büyü kullanımı başında ({@link #baslat}'tan sonra): istemcinin bildirdiği "nişangâhım bu varlığın baş üstü
+	 * bloğunda" bilgisini doğrular ve kullanım süresince saklar ({@link #bitir} siler).
+	 * <ul>
+	 *   <li>Hedefli seçim ({@link #nisangahtaki}; {@link #yereNisan} de onu kullanır): nişangâh ışını kimseyi bulamazsa bu birim.
+	 *       Arada duvar olabilir (Ar-Ge 27 tur 5): LoL'de hedefli yetenek görüş ister, arazi engel değildir; görüş kapısı
+	 *       {@link #secilebilir} (sis, çalı, görünmezlik).</li>
+	 *   <li>Rakip <b>şampiyonun</b> bloğuysa ({@link Katilim#sampiyonMu}), nişangâhta başka birim yoksa ve gözümle gövdesinin
+	 *       ortası arasında blok yoksa bakış gövdesine kilitlenir ({@code getLookAngle}): çizgi yetenek başın üstünden geçmez.
+	 *       Duvar arkasındaki rakipte kilit yok (tur 5): kilit çizgi yeteneği duvara gömerdi; yetenek gerçek bakışla gider
+	 *       (bloğu çizilmeden önceki davranış). Dostun bloğunda kilit yok (rakibe atılan çizgi dosta dönmesin); minyon,
+	 *       canavar (epik dahil) ve yapı çubuğunda da yok (Ar-Ge 27 tur 4: dalganın arkasındaki şampiyona atılan çizgi minyona
+	 *       sapmasın). Onların çubuğu yalnız hedefli seçimde ve normal vuruşta kullanılır.</li>
+	 * </ul>
+	 * @param kullanimMenzili bu kullanımın nişan menzili (blok; {@code Champion.nisan(...).menzil()}, bilinmiyorsa 0): çubuk
+	 *        sahibi en çok {@code max(mcNisanMenzili, kullanimMenzili + mcNisanMenzilPayi)} uzakta olabilir (Ar-Ge 27 tur 5:
+	 *        Caitlyn R 62 blok). Yeteneğin kendi menzil denetimi ({@link #nisangahtaki}) ayrıca geçerlidir.
+	 */
+	public static void cubukBaslat(ServerPlayer oyuncu, int varlikId, double kullanimMenzili) {
+		cubukSahibi = null;
+		cubukHedefi = null;
+		kilitYon = null;
+		if (varlikId < 0 || kendineAtis()) return;
+		double sinir = cubukSiniri(kullanimMenzili);
+		if (!(oyuncu.level().getEntity(varlikId) instanceof LivingEntity e) || !cubukGecerli(oyuncu, e, sinir)) return;
+		cubukSahibi = oyuncu;
+		cubukHedefi = e;
+		cubukKabul++;
+		if (!KitleKontrol.dusmanMi(oyuncu, e) || !Katilim.sampiyonMu(e)) return;
+		if (isin(oyuncu, sinir, le -> le != oyuncu && le.isAlive() && !le.isSpectator()) != null) return;
+		Vec3 goz = oyuncu.getEyePosition(), govde = e.getBoundingBox().getCenter();
+		// Duvar arkası: mermilerin çarptığı bloklar (COLLIDER) gövdeyi örtüyorsa kilit yok
+		if (oyuncu.level().clip(new ClipContext(goz, govde, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, oyuncu)).getType() != HitResult.Type.MISS) {
+			kilitDuvar++;
+			return;
+		}
+		Vec3 fark = govde.subtract(goz);
+		if (fark.lengthSqr() > 1.0E-4) {
+			kilitYon = fark.normalize();
+			kilitKurulan++;
+		}
+	}
+
+	/** Testler: duvar arkasındaki rakibin bloğu kabul edilip bakış kilidi kurulmayan kullanım sayısı. */
+	public static int kilitDuvar;
+
+	/** Çubuk sahibinin en uzak olabileceği yer (blok, başın tepesine): {@code mcNisanMenzili} ya da kullanım menzili + pay. */
+	public static double cubukSiniri(double kullanimMenzili) {
+		return Math.max(cubukAyar("mcNisanMenzili"), kullanimMenzili > 0 ? kullanimMenzili + cubukAyar("mcNisanMenzilPayi") : 0);
+	}
+
+	/**
+	 * Bildirilen çubuk sahibi akla yatkın mı: canlı, görülen ({@link #secilebilir}), menzilde ({@code sinir}, başın
+	 * tepesine; {@link #cubukSiniri}) ve bakış, birimin dikey ekseninin (ayaktan başın {@code mcNisanUstPayi} blok üstüne) bir
+	 * noktasına {@code mcNisanAcisi} derece içinde. Eksen: çubuk her birimde başın üstünde değil (kule çubuğu göz hizasında,
+	 * gövdenin önünde; Ar-Ge 27 tur 4); yakından yüksek yapıya bakarken yalnız tepeye ölçülen açı geçerli çubuğu reddederdi.
+	 * Görüş hattı aranmaz (tur 5: takımın gördüğü rakibe duvar arkasından da; LoL).
+	 */
+	private static boolean cubukGecerli(ServerPlayer oyuncu, LivingEntity e, double sinir) {
+		if (e == oyuncu || !e.isAlive() || e.isSpectator() || !secilebilir(oyuncu, e)) return false;
+		Vec3 goz = oyuncu.getEyePosition();
+		double tepe = e.getY() + e.getBbHeight();
+		double dx = e.getX() - goz.x, dz = e.getZ() - goz.z, dy = tepe - goz.y;
+		if (Math.sqrt(dx * dx + dy * dy + dz * dz) > sinir) return false;
+		Vec3 bakis = gercekBakis(oyuncu);
+		double esik = Math.cos(Math.toRadians(cubukAyar("mcNisanAcisi"))), ust = cubukAyar("mcNisanUstPayi");
+		// Eksen üzerinde 9 nokta (ayak → tepe + pay): en iyi açı yeter (kaba ama ucuz; eşik gevşek)
+		for (int i = 0; i <= 8; i++) {
+			double y = e.getY() + (e.getBbHeight() + ust) * i / 8.0 - goz.y;
+			double uzak = Math.sqrt(dx * dx + y * y + dz * dz);
+			if (uzak < 1.0E-3 || (dx * bakis.x + y * bakis.y + dz * bakis.z) / uzak >= esik) return true;
+		}
+		return false;
+	}
+
+	/** Oyuncunun gerçek bakışı (bakış kilidinden etkilenmez). */
+	public static Vec3 gercekBakis(LivingEntity oyuncu) {
+		return Entity.calculateViewVector(oyuncu.getXRot(), oyuncu.getYRot());
+	}
+
+	/** {@code mixin/NisanBakisMixin}: bu varlığın bakışı şu an bir gövdeye kilitli mi (yön; değilse null). */
+	public static Vec3 bakisKilidi(Entity e) {
+		return kilitYon != null && e == cubukSahibi ? kilitYon : null;
+	}
+
+	/** Bu kullanımda doğrulanmış çubuk hedefi (yoksa null). */
+	public static LivingEntity cubukHedefi(ServerPlayer oyuncu) {
+		return oyuncu == cubukSahibi ? cubukHedefi : null;
 	}
 
 	/** "Yalnız şampiyonları hedefle" bayrağı etkin mi? */
@@ -104,8 +220,22 @@ public final class Hedefleme {
 	 * onun içinden geçer, çalıdaki/sisteki rakibe hedefli yetenek kilitlenmez (değiştirilmiş istemciyle de).
 	 */
 	public static LivingEntity nisangahtaki(ServerPlayer oyuncu, double menzil, java.util.function.Predicate<LivingEntity> uygun) {
+		java.util.function.Predicate<LivingEntity> suz = le -> le.isPickable() && secilebilir(oyuncu, le) && uygun.test(le)
+				&& (!yalnizSampiyon() || !KitleKontrol.dusmanMi(oyuncu, le) || Katilim.sampiyonMu(le))
+				&& !com.kuzencraft.sampiyonlar.mac.Izleyiciler.karisamaz(oyuncu, le);
+		LivingEntity isinda = isin(oyuncu, menzil, suz);
+		if (isinda != null) return isinda;
+		// Can çubuğuna bakış (cubukBaslat): ışın kimseyi bulamadıysa nişangâhın üstünde durduğu baş üstü bloğunun sahibi.
+		// Görüş kapısı aynı (suz → secilebilir); LoL'de hedefli yetenek görüş ister, arazi engel değildir.
+		if (oyuncu == cubukSahibi && cubukHedefi != null && cubukHedefi.isAlive() && suz.test(cubukHedefi)
+				&& cubukHedefi.getBoundingBox().distanceToSqr(oyuncu.getEyePosition()) <= menzil * menzil) return cubukHedefi;
+		return null;
+	}
+
+	/** Gerçek bakış doğrultusunda (blok engeline kadar) {@code suz}'ü sağlayan ilk birim. */
+	private static LivingEntity isin(ServerPlayer oyuncu, double menzil, java.util.function.Predicate<LivingEntity> suz) {
 		Vec3 goz = oyuncu.getEyePosition();
-		Vec3 bitis = goz.add(oyuncu.getLookAngle().scale(menzil));
+		Vec3 bitis = goz.add(gercekBakis(oyuncu).scale(menzil));
 
 		HitResult blok = oyuncu.level().clip(new ClipContext(goz, bitis, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, oyuncu));
 		if (blok.getType() != HitResult.Type.MISS) {
@@ -114,9 +244,7 @@ public final class Hedefleme {
 
 		AABB alan = oyuncu.getBoundingBox().expandTowards(bitis.subtract(goz)).inflate(1.0);
 		EntityHitResult sonuc = ProjectileUtil.getEntityHitResult(oyuncu, goz, bitis, alan,
-				e -> e instanceof LivingEntity le && e.isPickable() && secilebilir(oyuncu, le) && uygun.test(le)
-						&& (!yalnizSampiyon() || !KitleKontrol.dusmanMi(oyuncu, le) || Katilim.sampiyonMu(le))
-						&& !com.kuzencraft.sampiyonlar.mac.Izleyiciler.karisamaz(oyuncu, le), menzil * menzil);
+				e -> e instanceof LivingEntity le && suz.test(le), menzil * menzil);
 		if (sonuc == null) return null;
 		Entity e = sonuc.getEntity();
 		return e instanceof LivingEntity le ? le : null;

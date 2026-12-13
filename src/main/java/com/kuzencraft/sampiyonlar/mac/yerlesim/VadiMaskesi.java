@@ -9,6 +9,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import com.kuzencraft.sampiyonlar.mac.HaritaTanimi;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /**
@@ -27,8 +28,8 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 public final class VadiMaskesi {
 	/**
 	 * Varsayılan haritanın maskesi ({@link com.kuzencraft.sampiyonlar.mac.HaritaTanimi#maskeYolu}); tanım yoksa olmayan dosya.
-	 * Bütün sorular bu maskeyi kullanır (gerçek dünyaya yerleşim yalnız varsayılan haritayla); yalnız {@link #yolBoyu(HaritaTanimi, double, double, double, double, double)}
-	 * seçili ek haritanın kendi maskesine bakar (Ar-Ge 26 §2).
+	 * Haritasız sorular bu maskeyi kullanır; her sorunun haritalı hâli ({@code HaritaTanimi} ilk argüman) o haritanın maskesine
+	 * bakar (gerçek dünyaya yerleşim: {@link VadiYerlesimi#tanim}; ulti yolu: seçili harita).
 	 */
 	public static final String KAYNAK = java.util.Objects.requireNonNullElse(com.kuzencraft.sampiyonlar.mac.HaritaTanimi.varsayilan().maskeYolu(),
 			com.kuzencraft.sampiyonlar.mac.HaritaTanimi.KLASOR + "maske.bin");
@@ -51,6 +52,8 @@ public final class VadiMaskesi {
 	}
 
 	private static volatile Veri veri;
+	/** Ek haritaların maskeleri (kimlik → veri). Jar değişmez: sıfırlanmaz. */
+	private static final java.util.Map<String, Veri> EKLER = new java.util.concurrent.ConcurrentHashMap<>();
 
 	private VadiMaskesi() {}
 
@@ -58,9 +61,14 @@ public final class VadiMaskesi {
 		Veri v = veri;
 		if (v != null) return v;
 		synchronized (VadiMaskesi.class) {
-			if (veri == null) veri = yukle();
+			if (veri == null) veri = yukle(KAYNAK, VadiYerlesimi.YEREL_ALAN);
 			return veri;
 		}
+	}
+
+	private static Veri veri(HaritaTanimi t) {
+		if (t == null || t == HaritaTanimi.varsayilan()) return veri();
+		return EKLER.computeIfAbsent(String.valueOf(t.kimlik()), k -> yukle(t.maskeYolu() == null ? "" : t.maskeYolu(), t.cerceve()));
 	}
 
 	/** Arka planda ısıtır (uzaklık tablosu ~onlarca ms). */
@@ -68,11 +76,21 @@ public final class VadiMaskesi {
 		veri();
 	}
 
+	/** Haritanın maskesini ısıtır. */
+	public static void hazirla(HaritaTanimi t) {
+		veri(t);
+	}
+
 	// --- Sorular ---------------------------------------------------------------------------------------------------------
 
 	/** Yerel sütun maskede mi (Vadi'nin parçası)? Kutunun dışı hayır. */
 	public static boolean icinde(int lx, int lz) {
-		Veri v = veri();
+		return icinde(HaritaTanimi.varsayilan(), lx, lz);
+	}
+
+	/** {@link #icinde(int, int)}, verilen haritanın maskesiyle. */
+	public static boolean icinde(HaritaTanimi t, int lx, int lz) {
+		Veri v = veri(t);
 		int x = lx - v.x0, z = lz - v.z0;
 		return x >= 0 && z >= 0 && x < v.w && z < v.h && v.maske[z * v.w + x];
 	}
@@ -89,8 +107,8 @@ public final class VadiMaskesi {
 	}
 
 	/** {@link #yolBoyu(double, double, double, double, double)}, verilen haritanın maskesiyle (maçta: seçili harita). */
-	public static double yolBoyu(com.kuzencraft.sampiyonlar.mac.HaritaTanimi harita, double lx, double lz, double dx, double dz, double menzil) {
-		Veri v = harita == com.kuzencraft.sampiyonlar.mac.HaritaTanimi.varsayilan() ? veri() : ekVeri(harita);
+	public static double yolBoyu(HaritaTanimi harita, double lx, double lz, double dx, double dz, double menzil) {
+		Veri v = veri(harita);
 		boolean girdi = false;
 		for (double t = 0; t < menzil; t += 0.4) {
 			int x = (int) Math.floor(lx + dx * t) - v.x0, z = (int) Math.floor(lz + dz * t) - v.z0;
@@ -100,28 +118,24 @@ public final class VadiMaskesi {
 		return menzil;
 	}
 
-	/** Ek haritaların maskeleri (yalnız maske katmanı; kimlik → veri). Jar değişmez: sıfırlanmaz. */
-	private static final java.util.Map<String, Veri> EKLER = new java.util.concurrent.ConcurrentHashMap<>();
-
-	private static Veri ekVeri(com.kuzencraft.sampiyonlar.mac.HaritaTanimi t) {
-		return EKLER.computeIfAbsent(String.valueOf(t.kimlik()), k -> {
-			Veri v = new Veri();
-			BoundingBox a = t.cerceve();
-			if (!maskeOku(v, t.maskeYolu() == null ? "" : t.maskeYolu())) tamKutu(v, a);
-			return v;
-		});
-	}
-
 	/** Bu maske sütununda zeminin üstündeki yaprak/kütük budanır mı? */
 	public static boolean budanir(int lx, int lz) {
-		Veri v = veri();
+		return budanir(HaritaTanimi.varsayilan(), lx, lz);
+	}
+
+	public static boolean budanir(HaritaTanimi t, int lx, int lz) {
+		Veri v = veri(t);
 		int x = lx - v.x0, z = lz - v.z0;
 		return x >= 0 && z >= 0 && x < v.w && z < v.h && v.budama[z * v.w + x];
 	}
 
 	/** Yerel sütunun maskeye uzaklığı (sütun merkezleri arası; maskede 0; tablonun dışında {@link Double#MAX_VALUE}). */
 	public static double uzaklik(int lx, int lz) {
-		Veri v = veri();
+		return uzaklik(HaritaTanimi.varsayilan(), lx, lz);
+	}
+
+	public static double uzaklik(HaritaTanimi t, int lx, int lz) {
+		Veri v = veri(t);
 		int x = lx - v.ex0, z = lz - v.ez0;
 		if (x < 0 || z < 0 || x >= v.ew || z >= v.eh) return Double.MAX_VALUE;
 		float d = v.uzaklik[z * v.ew + x];
@@ -130,7 +144,11 @@ public final class VadiMaskesi {
 
 	/** En yakın maske sütunu {lx, lz} (maskedeyse kendisi; {@link #PAY}'dan uzaksa null). */
 	public static int[] enYakin(int lx, int lz) {
-		Veri v = veri();
+		return enYakin(HaritaTanimi.varsayilan(), lx, lz);
+	}
+
+	public static int[] enYakin(HaritaTanimi t, int lx, int lz) {
+		Veri v = veri(t);
 		int x = lx - v.ex0, z = lz - v.ez0;
 		if (x < 0 || z < 0 || x >= v.ew || z >= v.eh) return null;
 		int i = v.enYakin[z * v.ew + x];
@@ -143,7 +161,11 @@ public final class VadiMaskesi {
 	 * çapraz geçişi de kapatır, halka tek parça ve deliksizdir.
 	 */
 	public static boolean halkada(int lx, int lz) {
-		Veri v = veri();
+		return halkada(HaritaTanimi.varsayilan(), lx, lz);
+	}
+
+	public static boolean halkada(HaritaTanimi t, int lx, int lz) {
+		Veri v = veri(t);
 		int x = lx - v.ex0, z = lz - v.ez0;
 		return x >= 0 && z >= 0 && x < v.ew && z < v.eh && v.halka[z * v.ew + x];
 	}
@@ -153,9 +175,17 @@ public final class VadiMaskesi {
 		return veri().halkaListesi;
 	}
 
+	public static int[] halkaSutunlari(HaritaTanimi t) {
+		return veri(t).halkaListesi;
+	}
+
 	/** Maskedeki sütun sayısı. */
 	public static int sutunSayisi() {
 		return veri().sayi;
+	}
+
+	public static int sutunSayisi(HaritaTanimi t) {
+		return veri(t).sayi;
 	}
 
 	/** Maskenin dış hattı: kapalı halkalar, yerel blok köşeleri {x, z} (çizim için sadeleştirilmiş, ≤ 1 blok sapma). */
@@ -163,18 +193,21 @@ public final class VadiMaskesi {
 		return veri().hat;
 	}
 
+	public static List<double[][]> disHat(HaritaTanimi t) {
+		return veri(t).hat;
+	}
+
 	// --- Yükleme ----------------------------------------------------------------------------------------------------------
 
-	private static Veri yukle() {
+	private static Veri yukle(String kaynak, BoundingBox a) {
 		long t0 = System.nanoTime();
 		Veri v = new Veri();
-		BoundingBox a = VadiYerlesimi.YEREL_ALAN;
-		if (!maskeOku(v, KAYNAK)) tamKutu(v, a);
+		if (!maskeOku(v, kaynak)) tamKutu(v, a);
 		for (boolean b : v.maske) if (b) v.sayi++;
 		uzakliklar(v);
 		halka(v);
 		v.hat = hat(v);
-		Sampiyonlar.LOGGER.info("VadiMaskesi: {} sütun, {} halka, sınır halkası {} sütun ({} ms)", v.sayi, v.hat.size(), v.halkaListesi.length / 2,
+		Sampiyonlar.LOGGER.info("VadiMaskesi ({}): {} sütun, {} halka, sınır halkası {} sütun ({} ms)", kaynak, v.sayi, v.hat.size(), v.halkaListesi.length / 2,
 				(System.nanoTime() - t0) / 1_000_000);
 		return v;
 	}

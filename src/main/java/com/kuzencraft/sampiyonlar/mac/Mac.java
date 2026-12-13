@@ -8,6 +8,7 @@ import com.kuzencraft.sampiyonlar.champion.ChampionRegistry;
 import com.kuzencraft.sampiyonlar.champion.Gorsel;
 import com.kuzencraft.sampiyonlar.champion.KitleKontrol;
 import com.kuzencraft.sampiyonlar.champion.Takimlar;
+import com.kuzencraft.sampiyonlar.network.MacModuPayload;
 import com.kuzencraft.sampiyonlar.network.MacPayload;
 import com.kuzencraft.sampiyonlar.network.ModNetworking;
 import com.kuzencraft.sampiyonlar.network.TabloPayload;
@@ -321,6 +322,7 @@ public final class Mac {
 		if (!katilimciMi(p)) return null;
 		if (asama == Asama.OYUN || asama == Asama.BITTI) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.secim_mesaj.macta_degismez");
 		Istatistik ist = ISTAT.get(p.getUUID());
+		if (asama == Asama.SECIM && ist != null && AramSecimi.etkin()) return AramSecimi.kontrol(p, c); // ARAM: kart / kulübe kuralı
 		if (asama == Asama.SECIM && ist != null && ist.kilitli) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.secim_mesaj.kilitledin_bekle");
 		if (yasakAsamasinda() && ist != null) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.secim_mesaj.once_yasak");
 		if (asama == Asama.SECIM && c != null && YASAKLI.contains(c.id())) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.secim_mesaj.yasakli", com.kuzencraft.sampiyonlar.Ceviri.sampiyon(c));
@@ -552,6 +554,10 @@ public final class Mac {
 	public static String onSecimYap(ServerPlayer p, String id) {
 		Istatistik s = ISTAT.get(p.getUUID());
 		if (asama != Asama.SECIM || s == null) return null;
+		if (AramSecimi.etkin()) { // ARAM: karta tıklamak şampiyonu alır (ön seçim yok)
+			com.kuzencraft.sampiyonlar.network.ModNetworking.sec(p, id);
+			return null;
+		}
 		if (s.kilitli) return com.kuzencraft.sampiyonlar.Ceviri.kod("sampiyonlar.secim_mesaj.kilitledin");
 		if (yasakAsamasi) return yasakla(p, id, false);
 		Champion c = id.isEmpty() ? null : ChampionRegistry.get(id);
@@ -568,6 +574,7 @@ public final class Mac {
 	public static void kilitlendi(ServerPlayer p, String id) {
 		Istatistik s = ISTAT.get(p.getUUID());
 		if (asama != Asama.SECIM || s == null) return;
+		if (AramSecimi.etkin()) AramSecimi.secildi(p, id); // ARAM: kalan kartlar / eski şampiyon kulübeye
 		if (!s.kilitli) KILIT_SIRASI.add(p.getUUID());
 		s.kilitli = true;
 		s.onSecim = id;
@@ -586,6 +593,7 @@ public final class Mac {
 
 	/** Seçim aşamasında şimdiki bölümün (tur / son hazırlık / yasak) kalan süresi (tick; seçimde değilse 0). */
 	public static int secimKalanTick() {
+		if (asama == Asama.SECIM && AramSecimi.etkin()) return AramSecimi.kalanTick();
 		return asama == Asama.SECIM ? sayac : 0;
 	}
 
@@ -614,7 +622,8 @@ public final class Mac {
 			int n = secimNumarasi(d.getUUID());
 			return n == 0 ? Integer.MAX_VALUE : n;
 		}));
-		int kalan = asama == Asama.SECIM ? (sayac + 19) / 20 : 0;
+		int kalan = (secimKalanTick() + 19) / 20;
+		boolean aram = AramSecimi.etkin();
 		String benim = Takimlar.takimi(p);
 		List<SecimDurumPayload.Satir> satirlar = new ArrayList<>(), rakipler = new ArrayList<>();
 		for (ServerPlayer d : oyuncular) {
@@ -630,13 +639,22 @@ public final class Mac {
 				continue;
 			}
 			String sampiyon = s.kilitli && secili != null ? secili : s.onSecim;
+			if (aram && !dost) { // ARAM: rakibin seçimi görünmez
+				rakipler.add(new SecimDurumPayload.Satir(d.getScoreboardName(), "", false, 0, false));
+				continue;
+			}
 			if (dost) satirlar.add(new SecimDurumPayload.Satir(d.getScoreboardName(), sampiyon, s.kilitli, no, sirada));
 			else rakipler.add(new SecimDurumPayload.Satir(d.getScoreboardName(), s.kilitli || sirada ? sampiyon : "", s.kilitli, no, sirada));
 		}
 		// A14: yalnız kendi takas istekleri (rakip ve takım arkadaşları görmez)
 		Object[] gelen = SecimTakasi.gelen(p), giden = SecimTakasi.giden(p);
 		int takasKalan = !((String) gelen[0]).isEmpty() ? (int) gelen[1] : (int) giden[1];
-		return new SecimDurumPayload(kalan, satirlar, yasakAsamasi, List.copyOf(YASAKLI), rakipler, sonlandirma, (String) gelen[0], (String) giden[0], takasKalan);
+		if (aram) {
+			return new SecimDurumPayload(kalan, satirlar, false, List.of(), rakipler, AramSecimi.evre() == AramSecimi.Evre.SONLANDIRMA, "", "", 0,
+					true, AramSecimi.kartlar(p.getUUID()), AramSecimi.kulubeDurumu(p), AramSecimi.beklemeSn(p));
+		}
+		return new SecimDurumPayload(kalan, satirlar, yasakAsamasi, List.copyOf(YASAKLI), rakipler, sonlandirma, (String) gelen[0], (String) giden[0], takasKalan,
+				false, List.of(), List.of(), 0);
 	}
 
 	/**
@@ -645,6 +663,10 @@ public final class Mac {
 	 */
 	public static void secimSayaci(int tick) {
 		if (asama != Asama.SECIM) return;
+		if (AramSecimi.etkin()) {
+			AramSecimi.testSayaci(tick);
+			return;
+		}
 		if (!yasakAsamasi && !sonlandirma) hizliBitir = true;
 		sayac = tick;
 	}
@@ -679,6 +701,7 @@ public final class Mac {
 			}
 		}
 		sifirlaVeri();
+		MacModu.macaBasla(); // maç modu (klasik / ARAM) burada kilitlenir; ARAM katmanı sayıları değiştirir (Ar-Ge 26 aşama 4)
 		// Vanilla konum çubuğu (oyuncuları hotbarın altında yuvarlak gösterir) LoL'de yok ve görüşü bozar: maçta kapalı,
 		// maç bitince sunucunun kendi ayarına döner (M4)
 		var kurallar = server.getGameRules();
@@ -686,7 +709,8 @@ public final class Mac {
 		kurallar.set(net.minecraft.world.level.gamerules.GameRules.LOCATOR_BAR, false, server);
 		asama = Asama.SECIM;
 		HaritaOnarim.macBasi(server); // seçim süresince harita paketteki hâline döner
-		yasakAsamasi = Ayarlar.get().macYasakSuresi > 0 && oyuncular.size() >= Math.max(1, Ayarlar.get().macYasakEnAzOyuncu);
+		// ARAM'da yasak yok (wiki ARAM: "All random, blind, no bans")
+		yasakAsamasi = !MacModu.aram() && Ayarlar.get().macYasakSuresi > 0 && oyuncular.size() >= Math.max(1, Ayarlar.get().macYasakEnAzOyuncu);
 		sayac = Ayarlar.get().macYasakSuresi * 20;
 		for (ServerPlayer p : oyuncular) {
 			Istatistik s = new Istatistik();
@@ -699,6 +723,16 @@ public final class Mac {
 			ModNetworking.ekranAc(p);
 		}
 		com.kuzencraft.sampiyonlar.mac.kalkan.Kalkan.kadroyaGir(oyuncular); // kadro kilitlendi: eşyalar kasaya, yabancı stat/etki kalkar
+		if (MacModu.aram()) {
+			// Ar-Ge 26 aşama 4d: rastgele kartlar + takım kulübesi (sıra yok)
+			TURLAR.clear();
+			AramSecimi.basla(server, oyuncular);
+			duyur(server, Component.translatable("sampiyonlar.aram.secim.basladi", (int) Math.round(AramSecimi.kalanTick() / 20.0)).withStyle(ChatFormatting.GOLD));
+			secimDurumGonder(server);
+			hudGonder(server);
+			tabloGonder(server);
+			return null;
+		}
 		turlariKur(server);
 		if (yasakAsamasi) {
 			duyur(server, Component.translatable("sampiyonlar.mac.yasak_basladi", Ayarlar.get().macYasakSuresi).withStyle(ChatFormatting.RED));
@@ -823,12 +857,25 @@ public final class Mac {
 		sonlandirma = false;
 		hizliBitir = false;
 		YASAKLI.clear();
+		AramSecimi.sifirla();
 		ISTAT.clear();
 		HASAR.clear();
 		ESKI_MOD.clear();
+		MacModu.macBitti();
 	}
 
 	// --- Tick ------------------------------------------------------------------------------------
+
+	/** Büyü seçiminin modu istemcilere (Ar-Ge 26 aşama 4d; yalnız değişince, {@link MacModuPayload}). */
+	private static final com.kuzencraft.sampiyonlar.network.DegisinceGonder MOD_GONDER = new com.kuzencraft.sampiyonlar.network.DegisinceGonder();
+
+	static void modGonder(MinecraftServer server) {
+		MacModuPayload m = new MacModuPayload(AramBuyuleri.secimModu().kimlik);
+		for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+			if (!ServerPlayNetworking.canSend(p, MacModuPayload.TYPE)) continue;
+			if (MOD_GONDER.gerekli(p, m, server.getTickCount())) ServerPlayNetworking.send(p, m);
+		}
+	}
 
 	private static void tick(MinecraftServer server) {
 		switch (asama) {
@@ -840,6 +887,7 @@ public final class Mac {
 			default -> {}
 		}
 		if (server.getTickCount() % 10 == 0) hudGonder(server);
+		if (server.getTickCount() % 20 == 7) modGonder(server);
 		if (asama == Asama.OYUN && server.getTickCount() % 10 == 3) Minimap.gonder(server);
 		if (asama == Asama.OYUN && server.getTickCount() % 5 == 1) Sis.gonder(server);
 		if (server.getTickCount() % 20 == 5) {
@@ -876,6 +924,15 @@ public final class Mac {
 	}
 
 	private static void secimTick(MinecraftServer server) {
+		if (AramSecimi.etkin()) {
+			if (server.getTickCount() % 10 == 0) secimDurumGonder(server);
+			if (!AramSecimi.tick(server)) return;
+			List<ServerPlayer> oyuncular = katilimcilar(server);
+			for (ServerPlayer p : oyuncular) sureDoldu(p, ISTAT.get(p.getUUID()), oyuncular); // güvence: şampiyonsuz kalan olmasın
+			AramSecimi.sifirla();
+			oyunuBaslat(server, oyuncular);
+			return;
+		}
 		if (yasakAsamasi) {
 			yasakTick(server);
 			return;
@@ -987,6 +1044,7 @@ public final class Mac {
 			PlayerState ps = AbilityManager.durum(p);
 			if (ps != null && ps.statlar != null) {
 				ps.statlar.macBasi();
+				baslangicSeviyesi(ps.statlar);
 				Dukkan.bonuslariTemizle(ps.statlar);
 				com.kuzencraft.sampiyonlar.stat.StatMotoru.uygula(p, ps.statlar);
 			}
@@ -1022,6 +1080,7 @@ public final class Mac {
 		PlayerState ps = AbilityManager.durum(p);
 		if (ps != null && ps.statlar != null) {
 			ps.statlar.macBasi();
+			baslangicSeviyesi(ps.statlar);
 			Dukkan.bonuslariTemizle(ps.statlar);
 			com.kuzencraft.sampiyonlar.stat.StatMotoru.uygula(p, ps.statlar);
 		}
@@ -1036,8 +1095,32 @@ public final class Mac {
 		return true;
 	}
 
+	/**
+	 * ARAM: şampiyonlar 3. seviyede başlar ({@code aram.baslangicSeviyesi}): eksik seviyelerin TP'si verilir (yetenek puanları da
+	 * gelir). Klasikte dokunmaz.
+	 */
+	static void baslangicSeviyesi(com.kuzencraft.sampiyonlar.stat.Statlar st) {
+		if (!MacModu.aram() || !LolVeri.aram().has("baslangicSeviyesi")) return;
+		int hedef = LolVeri.aram().get("baslangicSeviyesi").getAsInt(), tp = 0;
+		for (int sv = st.seviye; sv < hedef; sv++) tp += LolVeri.sonrakiTp(sv);
+		if (tp > 0) st.tpEkle(tp);
+	}
+
+	/** ARAM: saniyede {@code aram.pasifTp} TP (Howling Abyss aurası); ölüler de alır. Klasikte yok. */
+	private static void pasifTp(MinecraftServer server) {
+		if (!MacModu.aram() || oyunSuresi % 20 != 0 || !LolVeri.aram().has("pasifTp")) return;
+		int tp = LolVeri.aram().get("pasifTp").getAsInt();
+		for (ServerPlayer p : katilimcilar(server)) {
+			PlayerState ps = AbilityManager.durum(p);
+			if (ps != null && ps.statlar != null) com.kuzencraft.sampiyonlar.stat.StatMotoru.tpVerSabit(p, ps.statlar, tp);
+		}
+	}
+
 	private static void oyunTick(MinecraftServer server) {
 		oyunSuresi++;
+		pasifTp(server);
+		SaglikPaketleri.tick(server); // ARAM (yuvası olmayan haritada boş)
+		UsKapisi.tick(server);
 		Minyonlar.tick(server, oyunSuresi);
 		Yapilar.tick(server, oyunSuresi);
 		Dukkan.tick(server, oyunSuresi);
@@ -1514,7 +1597,8 @@ public final class Mac {
 		if (asama == Asama.BEKLEME && !bosHudGonder) return;
 		bosHudGonder = false;
 		int kalan = switch (asama) {
-			case SECIM, BITTI -> (sayac + 19) / 20;
+			case SECIM -> (secimKalanTick() + 19) / 20;
+			case BITTI -> (sayac + 19) / 20;
 			default -> 0;
 		};
 		for (ServerPlayer p : server.getPlayerList().getPlayers()) {

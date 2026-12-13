@@ -75,7 +75,7 @@ public final class KalipOlcumu {
 			int x = alan.minX() + a * ADIM + ADIM / 2;
 			for (int b = 0; b < nz; b++) {
 				int z = alan.minZ() + b * ADIM + ADIM / 2;
-				if (koken != null && !VadiYerlesimi.maskede(x - koken.getX(), z - koken.getZ())) continue;
+				if (koken != null && !com.kuzencraft.sampiyonlar.mac.yerlesim.VadiMaskesi.icinde(KalipModu.tanim(), x - koken.getX(), z - koken.getZ())) continue;
 				if (!yuklu(level, SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z))) {
 					s.add(null);
 					continue;

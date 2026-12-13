@@ -33,6 +33,7 @@ import net.minecraft.server.level.ServerPlayer;
  * /vadi yerlestir [konum [onay]|iptal]  (op) Vadi'yi bu dünyaya yerleştir: argümansız kalıp önizlemesi, konum = merkez (Yerlesim)
  * /vadi yerlesim durum|kaldir [onay]    (op) yerleşimin durumu / kaldırma (yedek geri yazılır)
  * /vadi kapi ekle <köşe> <köşe>|liste|temizle  (op) giriş kapısı: kutudaki bariyerler maç yokken açık, maçta dolu (VadiKapilari)
+ * /vadi mod [klasik|aram]     (op) bir sonraki maçın modu (varsayılan: seçili haritanınki; MacModu)
  * /vadi git                   (op) maç dışında haritaya git (bulunduğun yer kaydedilir)
  * /vadi don                   vadiye girmeden önceki yerine dön
  * /vadi izle                  maç sürerken izleyici olarak Vadi'ye git (kadroda olmayan herkes)
@@ -93,6 +94,11 @@ public final class VadiKomutu {
 								.suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(HaritaTanimi.kimlikler(), b))
 								.executes(ctx -> HaritaSecimi.komut(ctx.getSource(),
 										com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "kimlik")))))
+				// Maç modu (Ar-Ge 26 aşama 4): bir sonraki maç klasik mi ARAM mı (varsayılan: seçili haritanınki)
+				.then(Commands.literal("mod").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+						.executes(ctx -> MacModu.goster(ctx.getSource()))
+						.then(Commands.literal("klasik").executes(ctx -> MacModu.komut(ctx.getSource(), MacModu.KLASIK)))
+						.then(Commands.literal("aram").executes(ctx -> MacModu.komut(ctx.getSource(), MacModu.ARAM))))
 				.then(Commands.literal("kur").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 						.executes(ctx -> VadiHaritasi.bilgi(ctx.getSource()))
 						.then(Commands.literal("onay").executes(ctx -> VadiHaritasi.komut(ctx.getSource())))
@@ -248,7 +254,7 @@ public final class VadiKomutu {
 			if (Takimlar.MAVI.equals(Takimlar.takimi(p))) mavi++;
 			else kirmizi++;
 		}
-		Component metin = Component.translatable("sampiyonlar.vadi.durum", Mac.asama(), mavi, kirmizi,
+		Component metin = Component.translatable(HaritaTanimi.hazir().metin("sampiyonlar.vadi.durum"), Mac.asama(), mavi, kirmizi,
 				Component.translatable(n.hazir() ? "sampiyonlar.vadi.us_ayarli" : "sampiyonlar.vadi.us_ayarsiz"), Ayarlar.get().macHedefOldurme);
 		ctx.getSource().sendSuccess(() -> metin, false);
 		return 1;
@@ -290,7 +296,7 @@ public final class VadiKomutu {
 		VadiBoyutu.girisKaydet(p, level);
 		VadiNoktalari.Us m = n.us(Takimlar.MAVI); // dünya koordinatı (yerleşimde kökenle çevrilmiş)
 		p.teleportTo(level, m.x, VadiNoktalari.guvenliY(level, m.x, m.y, m.z), m.z, java.util.Set.of(), m.yaw, 0, true);
-		ctx.getSource().sendSuccess(() -> Component.translatable(p.hasAttached(VadiBoyutu.DONUS) ? "sampiyonlar.vadi.geldin_don" : "sampiyonlar.vadi.geldin"), false);
+		ctx.getSource().sendSuccess(() -> Component.translatable(n.tanim().metin(p.hasAttached(VadiBoyutu.DONUS) ? "sampiyonlar.vadi.geldin_don" : "sampiyonlar.vadi.geldin")), false);
 		return 1;
 	}
 

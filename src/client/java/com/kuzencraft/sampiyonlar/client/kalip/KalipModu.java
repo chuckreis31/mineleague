@@ -30,7 +30,7 @@ import org.jspecify.annotations.Nullable;
  * Vadi'yi gerçek dünyaya yerleştirmenin istemci <b>kalıp</b> (önizleme) modu (Ar-Ge 13 §3, aşama C). Sunucu op'un
  * {@code /vadi yerlestir} komutuna {@link KalipAcPayload}{@code (true)} yollar; kalıp bakılan yere, zemine oturan bir çerçeve
  * olarak görünür ({@link KalipCizimi}, {@link KalipHud}). Kalıbın merkezi bakılan noktadır: köken = merkez − yerel alan merkezi,
- * {@code ky = zemin − YEREL_ZEMIN}. Varsayılan zemin alanın ortanca yüksekliği ({@link KalipOlcumu}; yüklü yer yoksa bakılan nokta).
+ * {@code ky = zemin − haritanın zemini}. Varsayılan zemin alanın ortanca yüksekliği ({@link KalipOlcumu}; yüklü yer yoksa bakılan nokta).
  * <p>Kontroller (yalnız kalıp açıkken; kapalıyken hiçbir tuş yutulmaz, paket gitmez = sessiz mod):
  * bakış kaydırır, tekerlek/PageUp/PageDown zemin ±1 (Shift ile ±5), R ya da sol tık dondurur/çözer, Enter ya da sağ tık
  * {@link KalipOnayPayload}{@code (koken)} yollar, Backspace ya da Esc iptal eder. Onaydan sonra kalıp donuk kalır ("son onay
@@ -83,7 +83,7 @@ public final class KalipModu {
 	public static void init() {
 		for (KeyMapping k : TUSLAR) KeyMappingHelper.registerKeyMapping(k);
 		ClientPlayNetworking.registerGlobalReceiver(KalipAcPayload.TYPE, (p, ctx) -> {
-			if (p.ac()) ac();
+			if (p.ac()) ac(p.harita().isEmpty() ? null : p.harita());
 			else kapat();
 		});
 		ClientTickEvents.START_CLIENT_TICK.register(KalipModu::fareTick);
@@ -127,10 +127,33 @@ public final class KalipModu {
 		return olcum;
 	}
 
-	/** Kalıp modunu açar (sunucudan {@code KalipAcPayload(true)}); açıksa baştan başlatır. */
+	/** Kalıbın haritası (sunucunun seçili haritası, {@code KalipAcPayload#harita}; null = varsayılan). */
+	private static String harita;
+
+	/** Kalıbın haritasının tanımı (çerçeve, zemin, maske, işaretler). */
+	public static com.kuzencraft.sampiyonlar.mac.HaritaTanimi tanim() {
+		return com.kuzencraft.sampiyonlar.mac.HaritaTanimi.al(harita);
+	}
+
+	/** Kalıbın yerel çerçevesi. */
+	public static BoundingBox yerelAlan() {
+		return tanim().cerceve();
+	}
+
+	static int yerelZemin() {
+		return tanim().zemin();
+	}
+
+	/** Varsayılan haritanın kalıbını açar. */
 	public static void ac() {
+		ac(null);
+	}
+
+	/** Kalıp modunu açar (sunucudan {@code KalipAcPayload(true)}); açıksa baştan başlatır. */
+	public static void ac(String haritaKimligi) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level == null || mc.player == null) return;
+		harita = VadiYerlesimi.kimlik(haritaKimligi);
 		durum = Durum.ACIK;
 		seviye = mc.level;
 		donuk = false;
@@ -207,29 +230,29 @@ public final class KalipModu {
 		return o != null && o.yuklu > 0 ? o.ortancaZemin : bakilanY;
 	}
 
-	/** Seçili zemin (ayak hizası): Vadi'nin yerel {@code YEREL_ZEMIN} yüksekliği buraya oturur. */
+	/** Seçili zemin (ayak hizası): haritanın yerel zemin yüksekliği buraya oturur. */
 	public static int zemin() {
 		return otomatikZemin() + yFarki;
 	}
 
 	/** Yerel (0,0,0)'ın dünyadaki yeri = {@link KalipOnayPayload#koken()}. */
 	public static BlockPos koken() {
-		return new BlockPos(mx - VadiSemasi.merkezX(), zemin() - VadiYerlesimi.YEREL_ZEMIN, mz - VadiSemasi.merkezZ());
+		return new BlockPos(mx - VadiSemasi.merkezX(), zemin() - yerelZemin(), mz - VadiSemasi.merkezZ());
 	}
 
 	/** Alanın dünyadaki kutusu. */
 	public static BoundingBox alan() {
 		BlockPos k = koken();
-		return VadiYerlesimi.YEREL_ALAN.moved(k.getX(), k.getY(), k.getZ());
+		return yerelAlan().moved(k.getX(), k.getY(), k.getZ());
 	}
 
 	/** Zemini, alan dünyanın dikey sınırına sığacak biçimde sınırlar. */
 	private static int sinirla(int z) {
 		ClientLevel l = Minecraft.getInstance().level;
 		if (l == null) return z;
-		BoundingBox a = VadiYerlesimi.YEREL_ALAN;
-		int alt = l.getMinY() - a.minY() + VadiYerlesimi.YEREL_ZEMIN;
-		int ust = l.getMaxY() - a.maxY() + VadiYerlesimi.YEREL_ZEMIN;
+		BoundingBox a = yerelAlan();
+		int alt = l.getMinY() - a.minY() + yerelZemin();
+		int ust = l.getMaxY() - a.maxY() + yerelZemin();
 		return Mth.clamp(z, alt, ust);
 	}
 
@@ -332,7 +355,7 @@ public final class KalipModu {
 		boolean kaydi = mx != olcumX || mz != olcumZ;
 		if (!hemen && !(kaydi && olcumYasi >= OLCUM_ARALIGI) && olcumYasi < 40) return;
 		BlockPos k = new BlockPos(mx - VadiSemasi.merkezX(), 0, mz - VadiSemasi.merkezZ());
-		olcum = KalipOlcumu.olc(mc.level, VadiYerlesimi.YEREL_ALAN.moved(k.getX(), 0, k.getZ()), k); // yalnız maske
+		olcum = KalipOlcumu.olc(mc.level, yerelAlan().moved(k.getX(), 0, k.getZ()), k); // yalnız maske
 		olcumX = mx;
 		olcumZ = mz;
 		olcumYasi = 0;

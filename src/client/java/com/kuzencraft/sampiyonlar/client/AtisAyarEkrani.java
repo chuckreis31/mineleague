@@ -34,7 +34,7 @@ public class AtisAyarEkrani extends OlcekliEkran {
 	}
 
 	private final List<Dugme> dugmeler = new ArrayList<>();
-	private Button kapatDugmesi;
+	private Button kapatDugmesi, gorunumDugmesi;
 	private int px, py;
 
 	public AtisAyarEkrani() {
@@ -47,6 +47,9 @@ public class AtisAyarEkrani extends OlcekliEkran {
 		py = (sy - PH) / 2;
 		kapatDugmesi = addRenderableWidget(Button.builder(Component.translatable("sampiyonlar.ekran.kapat"), b -> onClose())
 				.bounds(px + PW - 52, py + PH - 22, 44, 15).build());
+		// Ar-Ge 27 C: görünüm ayarları (efekt yoğunluğu, ad, uyarılar, renk körü paleti)
+		gorunumDugmesi = addRenderableWidget(Button.builder(Component.translatable("sampiyonlar.gorunum.ac_dugme"),
+				b -> minecraft.gui.setScreen(new GorunumAyarEkrani(this))).bounds(px + 8, py + PH - 22, 96, 15).build());
 		yenileDugmeler();
 	}
 
@@ -246,6 +249,10 @@ public class AtisAyarEkrani extends OlcekliEkran {
 		List<String> sorunlar = new ArrayList<>();
 		Map<String, int[]> kutular = new LinkedHashMap<>();
 		for (Dugme d : ek.dugmeler) kutular.put(d.kimlik(), new int[] {d.x(), d.y(), d.x() + d.w(), d.y() + d.h()});
+		if (ek.gorunumDugmesi != null) {
+			kutular.put("gorunum", new int[] {ek.gorunumDugmesi.getX(), ek.gorunumDugmesi.getY(),
+					ek.gorunumDugmesi.getX() + ek.gorunumDugmesi.getWidth(), ek.gorunumDugmesi.getY() + ek.gorunumDugmesi.getHeight()});
+		}
 		if (ek.kapatDugmesi != null) {
 			kutular.put("kapat", new int[] {ek.kapatDugmesi.getX(), ek.kapatDugmesi.getY(),
 					ek.kapatDugmesi.getX() + ek.kapatDugmesi.getWidth(), ek.kapatDugmesi.getY() + ek.kapatDugmesi.getHeight()});

@@ -123,7 +123,13 @@ public class SecimEkrani extends Screen {
 	private void suz() {
 		String q = normal(aramaMetni);
 		sampiyonlar.clear();
-		for (Champion c : alfabetik()) if (uyar(c, q) && rolUyar(c, rolFiltresi)) sampiyonlar.add(c);
+		sonAramListesi = aramListesi();
+		if (aramSecimi()) { // ARAM (Ar-Ge 26 aşama 4d): yalnız kartların + takımının kulübesi + elindeki şampiyon
+			for (String id : sonAramListesi) {
+				Champion c = com.kuzencraft.sampiyonlar.champion.ChampionRegistry.get(id);
+				if (c != null && uyar(c, q) && rolUyar(c, rolFiltresi)) sampiyonlar.add(c);
+			}
+		} else for (Champion c : alfabetik()) if (uyar(c, q) && rolUyar(c, rolFiltresi)) sampiyonlar.add(c);
 		kaydirma = Math.max(0, Math.min(kaydirma, maksKaydirmaGuvenli()));
 	}
 
@@ -153,6 +159,30 @@ public class SecimEkrani extends Screen {
 		return minecraft.player == null ? "" : minecraft.player.getScoreboardName();
 	}
 
+	/** ARAM seçimi mi (Ar-Ge 26 aşama 4d: kartlar + takım kulübesi; ön seçim, kilitle ve yasak yok)? */
+	public static boolean aramSecimi() {
+		return macSecimi() && takim.aram();
+	}
+
+	/** ARAM'da gösterilecek şampiyonlar: önce kartlarım, sonra kulübe, en sonda elimdeki (sırayla, tekrarsız). Klasikte boş. */
+	static List<String> aramListesi() {
+		if (!aramSecimi()) return List.of();
+		java.util.LinkedHashSet<String> l = new java.util.LinkedHashSet<>(takim.kartlar());
+		for (SecimDurumPayload.Kart k : takim.kulube()) l.add(k.sampiyon());
+		String el = SampiyonlarClient.durum.sampiyon();
+		if (!el.isEmpty()) l.add(el);
+		return List.copyOf(l);
+	}
+
+	/** Son {@link #suz} anındaki ARAM listesi (değişince liste yenilenir). */
+	private List<String> sonAramListesi = List.of();
+
+	/** ARAM kulübesinde bu şampiyonun durumu ({@link SecimDurumPayload.Kart}; kulübede değilse -1). */
+	private static int kulubeDurumu(String id) {
+		for (SecimDurumPayload.Kart k : takim.kulube()) if (k.sampiyon().equals(id)) return k.durum();
+		return -1;
+	}
+
 	/** Seçimin yasaklama bölümünde miyiz? */
 	public static boolean yasakModu() {
 		return macSecimi() && takim.yasak();
@@ -173,7 +203,7 @@ public class SecimEkrani extends Screen {
 	/** Takım arkadaşlarının kilitlediği şampiyonlar (seçilemez); seçimde yasaklananlar ve rakibin kilitledikleri de (A13). */
 	private Set<String> alinanlar() {
 		Set<String> l = new HashSet<>();
-		if (!macSecimi()) return l;
+		if (!macSecimi() || aramSecimi()) return l; // ARAM: kart durumları kulübe listesinden
 		if (!yasakModu()) {
 			l.addAll(takim.yasaklilar());
 			l.addAll(rakipKilitli());
@@ -221,6 +251,8 @@ public class SecimEkrani extends Screen {
 		// Rol filtresi: Hepsi + 5 rol; tıklanan rolün şampiyonları gösterilir, seçili role tekrar tıklayınca Hepsi'ne döner.
 		// Yalnız gösterim: oyuncunun rolü değişmez (rol lobide seçilir).
 		var roller = com.kuzencraft.sampiyonlar.mac.Roller.HEPSI;
+		if (aramSecimi()) roller = roller.stream().filter(r -> !"orman".equals(r.id())).toList(); // ARAM: orman yok (Ar-Ge 26)
+		if ("orman".equals(rolFiltresi) && aramSecimi()) rolFiltresi = "";
 		rolDugmeleri.clear();
 		int rg = 56, ra = 4, rx = this.width / 2 - ((roller.size() + 1) * (rg + ra) - ra) / 2;
 		for (int i = 0; i <= roller.size(); i++) {
@@ -311,6 +343,7 @@ public class SecimEkrani extends Screen {
 
 	private void dugmeleriGuncelle() {
 		if (kilitleDugmesi == null) return;
+		kilitleDugmesi.visible = birakDugmesi.visible = !aramSecimi(); // ARAM: karta tıklamak seçer; bırakmak yok
 		boolean kilitli = kilitledim();
 		boolean yasak = yasakModu();
 		// A12: maç seçiminde kilitleme yalnız sıra gelince (ön seçim her zaman)
@@ -427,12 +460,15 @@ public class SecimEkrani extends Screen {
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
+		if (!aramListesi().equals(sonAramListesi)) suz(); // ARAM kartları / kulübe değişti
 		boolean yasakModu = yasakModu();
 		if (sonYasak && !yasakModu) aday = ""; // yasak bitti: yasakladığın şampiyon ön seçim olarak kalmasın
 		sonYasak = yasakModu;
 		dugmeleriGuncelle();
 		super.extractRenderState(g, mx, my, a);
 		if (yasakModu) g.centeredText(this.font, Component.translatable("sampiyonlar.secim.bir_sampiyon_yasakla"), this.width / 2, 12, 0xFFFF6A6A);
+		else if (aramSecimi()) g.centeredText(this.font, Component.translatable(takim.sonlandirma() ? "sampiyonlar.aram.secim.baslik_son" : "sampiyonlar.aram.secim.baslik"),
+				this.width / 2, 12, 0xFF6AE0FF);
 		else if (macSecimi()) g.centeredText(this.font, siraBasligi(), this.width / 2, 12, siradayim() ? 0xFF6AE0FF : 0xFFFFD86A);
 		else g.centeredText(this.font, this.title, this.width / 2, 12, 0xFFFFD86A);
 		Set<String> yasakli = macSecimi() && !yasakModu ? new HashSet<>(takim.yasaklilar()) : Set.of();
@@ -451,7 +487,7 @@ public class SecimEkrani extends Screen {
 
 			boolean ustunde = mx >= x && mx < x + KART_G && my >= y && my < y + KART_Y && my < this.height - alt;
 			// Maç seçiminde "SEÇİLİ" ancak kilitlenince; maç dışında mevcut şampiyonun
-			boolean seciliMi = !yasakModu && c.id().equals(secili) && (!macSecimi() || kilitli);
+			boolean seciliMi = !yasakModu && c.id().equals(secili) && (!macSecimi() || kilitli || aramSecimi());
 			boolean adayMi = c.id().equals(aday) && !seciliMi;
 			boolean alindi = alinan.contains(c.id());
 			int cerceve = seciliMi ? 0xFF6AE08A : adayMi ? (yasakModu ? 0xFFFF5A5A : 0xFF60E0FF) : ustunde && !alindi ? 0xFFFFD86A : 0xFF4A4A5A;
@@ -466,6 +502,16 @@ public class SecimEkrani extends Screen {
 			if (seciliMi) {
 				g.fill(px, py + 54, px + 64, py + 64, 0xC0103018);
 				g.centeredText(this.font, I18n.get(macSecimi() ? "sampiyonlar.secim.kart.kilitli" : "sampiyonlar.secim.kart.secili"), x + KART_G / 2, py + 55, 0xFF6AE08A);
+			} else if (aramSecimi()) { // ARAM kart durumu: kulübede kilitli / bekliyor, ya da benim kartım
+				int kd = kulubeDurumu(c.id());
+				if (kd == SecimDurumPayload.Kart.KILITLI || kd == SecimDurumPayload.Kart.BEKLIYOR) {
+					g.fill(px, py, px + 64, py + 64, 0xA0000000);
+					g.centeredText(this.font, I18n.get(kd == SecimDurumPayload.Kart.KILITLI ? "sampiyonlar.aram.secim.kilitli_kart" : "sampiyonlar.aram.secim.bekliyor"),
+							x + KART_G / 2, py + 28, 0xFFFF8A6A);
+				} else if (takim.kartlar().contains(c.id()) && kd < 0) {
+					g.fill(px, py + 54, px + 64, py + 64, 0xC0102030);
+					g.centeredText(this.font, I18n.get("sampiyonlar.aram.secim.kartin"), x + KART_G / 2, py + 55, 0xFF60E0FF);
+				}
 			} else if (adayMi && yasakModu) {
 				g.fill(px, py, px + 64, py + 64, kilitli ? 0xA0400008 : 0x60400008);
 				g.centeredText(this.font, I18n.get(kilitli ? "sampiyonlar.secim.kart.yasaklandi" : "sampiyonlar.secim.kart.yasakla"), x + KART_G / 2, py + 28, 0xFFFF6A6A);
@@ -540,7 +586,9 @@ public class SecimEkrani extends Screen {
 		g.text(this.font, I18n.get(yasak ? "sampiyonlar.secim.takim_yasaklari" : "sampiyonlar.secim.takimin"), x + 6, y + 4, yasak ? 0xFFFF8A8A : 0xFFB8C0D0, true);
 		String sure = I18n.get("sampiyonlar.secim.sn", kalan);
 		g.text(this.font, sure, x + TAKIM_G - 6 - this.font.width(sure), y + 4, kalan <= 10 ? 0xFFFF6A6A : 0xFFFFD86A, true);
-		g.text(this.font, I18n.get(yasak ? (kilitledim() ? "sampiyonlar.secim.yasakladin" : "sampiyonlar.secim.yasakla_iki_takim") : kilitledim() ? "sampiyonlar.secim.kilitledin" : "sampiyonlar.secim.sec_kilitle"),
+		if (aramSecimi()) g.text(this.font, takim.aramBekleme() > 0 ? I18n.get("sampiyonlar.aram.secim.bekleme", takim.aramBekleme())
+				: I18n.get(kilitledim() ? "sampiyonlar.secim.kilitledin" : "sampiyonlar.aram.secim.baslik"), x + 6, y + 16, 0xFF808890, false);
+		else g.text(this.font, I18n.get(yasak ? (kilitledim() ? "sampiyonlar.secim.yasakladin" : "sampiyonlar.secim.yasakla_iki_takim") : kilitledim() ? "sampiyonlar.secim.kilitledin" : "sampiyonlar.secim.sec_kilitle"),
 				x + 6, y + 16, 0xFF808890, false);
 		int sy = y + 30;
 		takasAlanlari.clear();
@@ -684,6 +732,13 @@ public class SecimEkrani extends Screen {
 
 	/** Karta tıklama: sadece ön seçim (maçta sunucuya bildirilir, takım arkadaşları görür). Kilitledikten sonra değişmez. */
 	private void adaySec(String id) {
+		if (aramSecimi()) { // ARAM: tıklamak alır / değiştirir (sunucu kart, kulübe ve bekleme kuralını denetler)
+			int kd = kulubeDurumu(id);
+			if (id.equals(SampiyonlarClient.durum.sampiyon()) || kd == SecimDurumPayload.Kart.KILITLI || kd == SecimDurumPayload.Kart.BEKLIYOR) return;
+			aday = id;
+			ClientPlayNetworking.send(new SecimPayload(id, true));
+			return;
+		}
 		if (kilitledim() || alinanlar().contains(id)) return;
 		aday = id;
 		if (macSecimi()) ClientPlayNetworking.send(new SecimPayload(id, false));

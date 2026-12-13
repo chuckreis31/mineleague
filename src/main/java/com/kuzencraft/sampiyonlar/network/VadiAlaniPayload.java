@@ -13,26 +13,28 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
  * değişince gider ({@code mac.yerlesim.VadiAlaniSunucu}, {@link DegisinceGonder}).
  *
  * @param var   alan var mı (false: eski elle işaretli harita ya da hiç harita yok; Vadi boyutu istemcide yine Vadi sayılır)
- * @param dunya yerleşimin boyut kimliği
+ * @param dunya  yerleşimin boyut kimliği
+ * @param harita yerleşimin haritası ({@link VadiYerlesimi#harita}; "" = varsayılan): istemci maskeyi o haritadan okur
  */
-public record VadiAlaniPayload(boolean var, String dunya, int kx, int ky, int kz) implements CustomPacketPayload {
+public record VadiAlaniPayload(boolean var, String dunya, int kx, int ky, int kz, String harita) implements CustomPacketPayload {
 	public static final Type<VadiAlaniPayload> TYPE = new Type<>(Sampiyonlar.id("vadi_alani"));
-	public static final VadiAlaniPayload YOK = new VadiAlaniPayload(false, "", 0, 0, 0);
+	public static final VadiAlaniPayload YOK = new VadiAlaniPayload(false, "", 0, 0, 0, "");
 	public static final StreamCodec<ByteBuf, VadiAlaniPayload> CODEC = StreamCodec.composite(
 			ByteBufCodecs.BOOL, VadiAlaniPayload::var,
 			ByteBufCodecs.stringUtf8(256), VadiAlaniPayload::dunya,
 			ByteBufCodecs.VAR_INT, VadiAlaniPayload::kx,
 			ByteBufCodecs.VAR_INT, VadiAlaniPayload::ky,
 			ByteBufCodecs.VAR_INT, VadiAlaniPayload::kz,
+			ByteBufCodecs.stringUtf8(64), VadiAlaniPayload::harita,
 			VadiAlaniPayload::new);
 
 	public static VadiAlaniPayload of(VadiYerlesimi y) {
-		return y == null ? YOK : new VadiAlaniPayload(true, y.dunya(), y.kx(), y.ky(), y.kz());
+		return y == null ? YOK : new VadiAlaniPayload(true, y.dunya(), y.kx(), y.ky(), y.kz(), y.harita() == null ? "" : y.harita());
 	}
 
 	/** Paketteki yerleşim (yoksa null). */
 	public VadiYerlesimi yerlesim() {
-		return var ? new VadiYerlesimi(dunya, kx, ky, kz) : null;
+		return var ? new VadiYerlesimi(dunya, kx, ky, kz, harita.isEmpty() ? null : harita) : null;
 	}
 
 	@Override

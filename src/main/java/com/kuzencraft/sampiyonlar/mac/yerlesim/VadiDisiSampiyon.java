@@ -3,6 +3,7 @@ package com.kuzencraft.sampiyonlar.mac.yerlesim;
 import com.kuzencraft.sampiyonlar.KomutDili;
 import com.kuzencraft.sampiyonlar.Sampiyonlar;
 import com.kuzencraft.sampiyonlar.champion.AbilityManager;
+import com.kuzencraft.sampiyonlar.mac.HaritaTanimi;
 import com.kuzencraft.sampiyonlar.mac.Lobi;
 import com.kuzencraft.sampiyonlar.mac.Mac;
 import com.kuzencraft.sampiyonlar.mac.MacDurumu;
@@ -70,7 +71,7 @@ public final class VadiDisiSampiyon {
 		for (ServerPlayer p : List.copyOf(server.getPlayerList().getPlayers())) {
 			if (p instanceof FakePlayer || !sampiyonlu(p) || macta(p)) continue;
 			if (VadiAlani.icinde(p)) continue; // yatay: alanın üstünde uçan / zıplayan da içeride
-			birak(p, "sampiyonlar.vadidisi.birakildi");
+			birak(p, HaritaTanimi.alandaki(server).metin("sampiyonlar.vadidisi.birakildi")); // alanın haritasının adı
 			birakilan++;
 		}
 	}
@@ -98,12 +99,12 @@ public final class VadiDisiSampiyon {
 		VadiYerlesimi y = VadiAlani.sunucuYerlesimi(server);
 		BoundingBox a = y == null ? null : y.alan();
 		String x = a == null ? "?" : String.valueOf(a.getCenter().getX()), z = a == null ? "?" : String.valueOf(a.getCenter().getZ());
-		MutableComponent m = Component.translatable("sampiyonlar.vadidisi.secilemez", x, z).withStyle(ChatFormatting.YELLOW);
+		MutableComponent m = Component.translatable(HaritaTanimi.alandaki(server).metin("sampiyonlar.vadidisi.secilemez"), x, z).withStyle(ChatFormatting.YELLOW);
 		if (Lobi.yetkili(p)) {
 			String komut = "/" + KomutDili.yol(KomutDili.dil(p), "vadi git");
 			m.append(" ").append(Component.translatable("sampiyonlar.vadidisi.git_dugme").withStyle(st -> st.withColor(ChatFormatting.AQUA)
 					.withUnderlined(true).withClickEvent(new ClickEvent.RunCommand(komut))
-					.withHoverEvent(new HoverEvent.ShowText(Component.translatable("sampiyonlar.vadidisi.git_ipucu")))));
+					.withHoverEvent(new HoverEvent.ShowText(Component.translatable(HaritaTanimi.alandaki(server).metin("sampiyonlar.vadidisi.git_ipucu"))))));
 		}
 		return m;
 	}

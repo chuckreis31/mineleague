@@ -1,0 +1,18 @@
+{
+	"sampiyonlar.sampiyon.kirik_zincir": "Sylas",
+	"sampiyonlar.sampiyon.kirik_zincir.rol": "Mage · Assassin",
+	"sampiyonlar.sampiyon.kirik_zincir.yetenek.0": "Chain Lash",
+	"sampiyonlar.sampiyon.kirik_zincir.yetenek.1": "Kingslayer",
+	"sampiyonlar.sampiyon.kirik_zincir.yetenek.2": "Abscond / Abduct",
+	"sampiyonlar.sampiyon.kirik_zincir.yetenek.3": "Hijack",
+	"sampiyonlar.sampiyon.kirik_zincir.yetenek.0.aciklama": "Lash two chains that cross at the target point (14 blocks): enemies they touch take 40-120 (+40%% AP) magic damage and are slowed by 15-35%% for 1.5 s. After 0.6 s the crossing point explodes for 60-280 (+80%% AP) magic damage. (10-6 s)",
+	"sampiyonlar.sampiyon.kirik_zincir.yetenek.1.aciklama": "Dash to the target enemy and strike (7 blocks): 75-215 (+60%% AP) magic damage. Against a champion you heal 20-100 (+30%% AP) (+5%% bonus health), increased up to double the lower your health is (maximum below 40%% health). (12-6 s)",
+	"sampiyonlar.sampiyon.kirik_zincir.yetenek.2.aciklama": "Dash in the direction you face (7 blocks). Press again within 3.5 s: Abduct — throw your chain (15 blocks) and pull yourself to the first enemy hit: 80-280 (+80%% AP) magic damage and 0.5 s knock-up. (13-9 s)",
+	"sampiyonlar.sampiyon.kirik_zincir.yetenek.3.aciklama": "Steal an enemy champion's ultimate (17 blocks): your ultimate slot becomes it for 90 s and you cast it once at no cost, at Hijack's rank and with your own stats (if it doesn't scale with AP, its AD ratios turn into AP: total AD ×0.6, bonus AD ×0.4). Hijacking the same champion again needs twice their ultimate cooldown (at least 40 s). (80-30 s)",
+	"sampiyonlar.sampiyon.kirik_zincir.pasif": "Petricite Burst",
+	"sampiyonlar.sampiyon.kirik_zincir.pasif.aciklama": "Each ability cast gives a stack for 4 s (up to 3). While stacked you gain 125%% attack speed; a charged attack whips your chains: 130%% AD (+30%% AP) magic damage to the main target and 40%% AD (+20%% AP) to other enemies within 5 blocks of it. Minions brought below 25 health die.",
+	"sampiyonlar.mesaj.kirik_zincir.hedef_yok": "Hijack: no enemy champion in range under your crosshair.",
+	"sampiyonlar.mesaj.kirik_zincir.calinamaz": "Hijack: %s's ultimate can't be stolen.",
+	"sampiyonlar.mesaj.kirik_zincir.kilitli": "Hijack: %s's ultimate can be stolen again in %s s.",
+	"sampiyonlar.yuk.kirik_zincir": "⛓ Petricite %s/3"
+}

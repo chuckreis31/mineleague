@@ -37,6 +37,8 @@ public final class Yapilar {
 
 	private static final List<VadiYapisi> YAPILAR = new ArrayList<>();
 	private static final List<Bekleyen> DOGACAK = new ArrayList<>();
+	/** "takım/koridor" → dış kulenin yıkıldığı oyun tick'i (ARAM inhibitör kulesi koruması, {@link #disDusunceKoruma}). */
+	private static final java.util.Map<String, Integer> DIS_YIKILIS = new java.util.HashMap<>();
 	private static boolean ilkKuleYikildi;
 
 	private Yapilar() {}
@@ -69,6 +71,7 @@ public final class Yapilar {
 		YAPILAR.clear();
 		DOGACAK.clear();
 		YapiYikimi.hepsiniGeriYukle(); // yıkılan kulelerin taşları yerine
+		DIS_YIKILIS.clear();
 		ilkKuleYikildi = false;
 	}
 
@@ -80,7 +83,9 @@ public final class Yapilar {
 		if (y == null) return null;
 		JsonObject v = tur == VadiYapisi.Tur.INHIBITOR ? LolVeri.yapilar().getAsJsonObject("inhibitor")
 				: LolVeri.yapilar().getAsJsonObject("kuleler").getAsJsonObject(tur.id);
-		y.kur(tur, n.takim, n.koridor, v.get("can").getAsDouble(), v.get("zirh").getAsDouble(), v.get("buyuDirenci").getAsDouble());
+		// ARAM: kule canı + rakip şampiyon başına ek (canRakipBasi; klasikte yok)
+		double can = v.get("can").getAsDouble() + (v.has("canRakipBasi") ? v.get("canRakipBasi").getAsDouble() * rakipSayisi(server, n.takim) : 0);
+		y.kur(tur, n.takim, n.koridor, can, v.get("zirh").getAsDouble(), v.get("buyuDirenci").getAsDouble());
 		y.setHealth((float) (y.getMaxHealth() * canOrani));
 		if (y instanceof Kule k) {
 			k.kaplamaKur();
@@ -96,6 +101,13 @@ public final class Yapilar {
 		server.getScoreboard().addPlayerToTeam(y.getScoreboardName(), Takimlar.takim(server.getScoreboard(), n.takim));
 		YAPILAR.add(y);
 		return y;
+	}
+
+	/** Maç kadrosunda {@code takim}'ın rakibi olan şampiyon sayısı (çevrimdışı da sayılır; ARAM kule canı). */
+	static int rakipSayisi(MinecraftServer server, String takim) {
+		int n = 0;
+		for (Mac.Istatistik s : Mac.istatistikler()) if (s.takim != null && !s.takim.equals(takim)) n++;
+		return n;
 	}
 
 	/** Yapının dibindeki zemin: çevresindeki halkada en alçak yüzey (yapının kendi tepesi değil). */
@@ -118,6 +130,11 @@ public final class Yapilar {
 		return false;
 	}
 
+	/** Bu takımın bu türde ayakta yapısı var mı (koridor fark etmez; ARAM üs kapısının çıkışı)? */
+	public static boolean ayaktaMi(String takim, VadiYapisi.Tur tur) {
+		return ayakta(takim, null, tur);
+	}
+
 	private static boolean varMi(String takim, VadiYapisi.Tur tur) {
 		for (VadiYapisi y : YAPILAR) if (y.tur() == tur && y.takim().equals(takim)) return true;
 		for (Bekleyen b : DOGACAK) if (b.nokta().takim.equals(takim) && VadiYapisi.Tur.bul(b.nokta().tur) == tur) return true;
@@ -136,10 +153,21 @@ public final class Yapilar {
 		return switch (y.tur()) {
 			case DIS -> false;
 			case IC -> ayakta(t, k, VadiYapisi.Tur.DIS);
-			case INHIB_KULE -> ayakta(t, k, VadiYapisi.Tur.IC);
+			// İç kulesi olmayan koridorda (ARAM) inhibitör kulesini dış kule korur; SR'de iç kule hep haritada: davranış aynı
+			case INHIB_KULE -> ayakta(t, k, VadiYapisi.Tur.IC) || !haritadaVar(y, t, k, VadiYapisi.Tur.IC) && ayakta(t, k, VadiYapisi.Tur.DIS);
 			case INHIBITOR -> ayakta(t, k, VadiYapisi.Tur.INHIB_KULE);
 			case NEXUS_KULE -> varMi(t, VadiYapisi.Tur.INHIBITOR) && !inhibitorYikik(t);
 		};
+	}
+
+	/** Kurulu haritanın tanımında bu takımın bu koridorunda o türde yapı var mı (yıkılmış olsa da)? */
+	private static boolean haritadaVar(VadiYapisi y, String takim, String koridor, VadiYapisi.Tur tur) {
+		MinecraftServer server = y.level().getServer();
+		if (server == null) return true;
+		for (VadiNoktalari.YapiNoktasi n : VadiNoktalari.get(server).yapilar()) {
+			if (n.takim.equals(takim) && java.util.Objects.equals(n.koridor, koridor) && VadiYapisi.Tur.bul(n.tur) == tur) return true;
+		}
+		return false;
 	}
 
 	/** Nexus vurulabilir mi? Yapısız haritada her zaman; yoksa iki nexus kulesi de yıkık ve en az bir inhibitör yıkık. */
@@ -153,7 +181,22 @@ public final class Yapilar {
 	 * kalkar, minyon gidince 3 sn sonra geri gelir. (Erken koruma Vadi'de 25.05'ten beri yok.)
 	 */
 	static double hasarCarpani(VadiYapisi y) {
-		return arkaKapiAktif(y) ? 1 - LolVeri.yapilar().get("arkaKapiAzaltma").getAsDouble() : 1;
+		double c = arkaKapiAktif(y) ? 1 - LolVeri.yapilar().get("arkaKapiAzaltma").getAsDouble() : 1;
+		return c * (1 - disDusunceKoruma(y));
+	}
+
+	/**
+	 * ARAM (Turret → Howling Abyss, "Fortification"): dış kule yıkılınca aynı koridorun inhibitör kulesi {@code sure} sn boyunca
+	 * {@code oran} az hasar alır ({@code kuleler.inhibKule.disDusunceKoruma}; klasikte yok → 0).
+	 */
+	public static double disDusunceKoruma(VadiYapisi y) {
+		if (y.tur() != VadiYapisi.Tur.INHIB_KULE) return 0;
+		JsonObject k = LolVeri.yapilar().getAsJsonObject("kuleler").getAsJsonObject(y.tur().id);
+		if (!k.has("disDusunceKoruma")) return 0;
+		Integer t = DIS_YIKILIS.get(y.takim() + "/" + y.koridor);
+		JsonObject d = k.getAsJsonObject("disDusunceKoruma");
+		if (t == null || Mac.oyunSuresi() - t > d.get("sure").getAsDouble() * 20) return 0;
+		return d.get("oran").getAsDouble();
 	}
 
 	/**
@@ -285,6 +328,7 @@ public final class Yapilar {
 				.withStyle(dost ? ChatFormatting.RED : ChatFormatting.GOLD, ChatFormatting.BOLD));
 		Duyurular.yapi(server, rakip, olduren, y.tur().id, !ilkKuleYikildi && y.tur() != VadiYapisi.Tur.INHIBITOR);
 		VadiNoktalari.YapiNoktasi n = new VadiNoktalari.YapiNoktasi(y.takim(), y.koridor, y.tur().id, y.getX(), y.getZ());
+		if (y.tur() == VadiYapisi.Tur.DIS) DIS_YIKILIS.put(y.takim() + "/" + y.koridor, Mac.oyunSuresi());
 		if (y.tur() == VadiYapisi.Tur.INHIBITOR) {
 			JsonObject i = v.getAsJsonObject("inhibitor");
 			if (olduren != null) altinVer(olduren, (int) i.get("altin").getAsDouble());

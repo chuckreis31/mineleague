@@ -48,6 +48,8 @@ import parcalar as P  # noqa: E402
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 TANIM = P.harita_tanimi()
 PAKET = str(P.HARITA_KLASORU / TANIM["paket"])
+# Okunan yükseklik bandı (SR ve gri kutu y 0..31; havada kurulan hazır ARAM haritasında zemin ve üstü: arac.maskeBandi)
+BANT = tuple(TANIM.get("arac", {}).get("maskeBandi", [0, 31]))
 CIKTI = str(P.HARITA_KLASORU / TANIM["maske"])
 ONIZLEME = os.path.join(KOK, "araclar", "vadi_maskesi_onizleme.png")
 
@@ -129,7 +131,7 @@ def palet_adi(p):
 
 
 def paket_oku(yol=PAKET):
-    """Yerel sutun (x, z) -> {y: blok adi} (yalniz hava olmayanlar, y 0..31)."""
+    """Yerel sutun (x, z) -> {y: blok adi} (yalniz hava olmayanlar, y BANT icinde; varsayilan 0..31)."""
     sutun = {}
     with open(yol, "rb") as f:
         if f.read(4) != b"SRV1":
@@ -146,7 +148,7 @@ def paket_oku(yol=PAKET):
                 bolumler = [(sec["Y"], sec.get("block_states", {}).get("palette"), sec.get("block_states", {}).get("data"))
                             for sec in kok.get("sections", [])]
             for y0, palet, bs in bolumler:
-                if not palet or y0 < 0 or y0 > 1:
+                if not palet or y0 < BANT[0] >> 4 or y0 > BANT[1] >> 4:
                     continue
                 pal = [palet_adi(p) for p in palet]
                 if bs is None:  # tek bloklu bölüm
@@ -154,6 +156,8 @@ def paket_oku(yol=PAKET):
                         continue
                     for i in range(4096):
                         x, z, y = i & 15, (i >> 4) & 15, (i >> 8) + y0 * 16
+                        if not BANT[0] <= y <= BANT[1]:
+                            continue
                         sutun.setdefault((cx * 16 + x, cz * 16 + z), {})[y] = pal[0]
                     continue
                 bit = max(4, (len(pal) - 1).bit_length())
@@ -164,6 +168,8 @@ def paket_oku(yol=PAKET):
                     if ad in ("air", "cave_air", "void_air"):
                         continue
                     x, z, y = i & 15, (i >> 4) & 15, (i >> 8) + y0 * 16
+                    if not BANT[0] <= y <= BANT[1]:
+                        continue
                     sutun.setdefault((cx * 16 + x, cz * 16 + z), {})[y] = ad
     return sutun
 
@@ -408,6 +414,7 @@ def maske_dolu(sutun):
             d = sutun.get((x + AX0, z + AZ0), {})
             zemin[(x, z)] = zemin_y(d)
             m[z][x] = bool(d)
+    m = delik_doldur(m)  # köprü haritasında güverte ile yan kuleler arası boşluk da Vadi (ulti hattı orada bitmesin)
     return m, m, bos_izgara(False), zemin  # ic, maske, budama, zemin
 
 

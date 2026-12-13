@@ -99,6 +99,7 @@ def renk(k):
     return karistir(c, (90, 90, 90), 0.12)
 
 
+DIP_Y = TANIM["minimap"].get("dipY")
 W, Hh = X1 - X0 + 1, Z1 - Z0 + 1
 im = Image.new("RGB", (W, Hh))
 px = im.load()
@@ -115,6 +116,10 @@ for x in xs:
         f = 1 + max(-0.38, min(0.30, fark * 0.10))
         # genel yükseklik tonu (çukurlar biraz koyu)
         f *= max(0.82, min(1.12, 0.95 + (h - 12) * 0.008))
+        # Uçurum haritası (minimap.dipY; ARAM Howling Abyss): oyun zemininin altında kalan sütunlar koyu ve soluk (LoL'deki gibi)
+        if DIP_Y is not None and h < DIP_Y:
+            r, g, b = karistir((r, g, b), (22, 28, 44), 0.72)
+            f = 1.0
         # Son görüntü: u = z - Z0 (sağa), v = X1 - x (yukarı yüksek x)
         px[z - Z0, X1 - x] = (min(255, int(r * f)), min(255, int(g * f)), min(255, int(b * f)))
 SX0, SZ0, SX1, SZ1 = TANIM["minimap"]["sinir"]

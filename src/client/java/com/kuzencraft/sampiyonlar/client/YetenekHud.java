@@ -59,10 +59,12 @@ public class YetenekHud implements HudElement {
 
 		// LoL: harcanmamış yetenek puanı varsa yeteneklerin üstünde "SEVİYE ATLA! +N" ve geliştirilebilenlerin üstünde ok
 		boolean puanVar = st.aktif() && st.puan() > 0 && !mc.player.isSpectator(); // ölüyken gizli (ölüm özetine yer)
+		int kayma = CephaneHud.yukseklik(); // mermi göstergesi yetenek sırasının hemen üstünde: üstündeki yazılar kalkar
+		CephaneHud.ciz(g, font);
 		if (puanVar) {
 			String s = net.minecraft.client.resources.language.I18n.get("sampiyonlar.hud.seviye_atla", st.puan());
 			int ox = AltPanel.YETENEK_X + (4 * AltPanel.YETENEK_ARA) / 2;
-			g.text(font, s, ox - font.width(s) / 2, -22, AltPanel.ALTIN, true);
+			g.text(font, s, ox - font.width(s) / 2, -22 - kayma, AltPanel.ALTIN, true);
 		}
 
 		for (int i = 0; i < 4; i++) {
@@ -119,7 +121,7 @@ public class YetenekHud implements HudElement {
 				int bedel = st.manaBedeli().get(i);
 				if (bedel > 0 && derece > 0) AltPanel.kucukYazi(g, font, String.valueOf(bedel), x + 1, y + 1, 0.6F, 0xFF8AB8FF, true);
 				// Geliştirilebilir: yuvanın üstünde altın ok kutusu
-				if (puanVar && gelistirilebilir(st, i)) okKutusu(g, x + K / 2, -11);
+				if (puanVar && gelistirilebilir(st, i)) okKutusu(g, x + K / 2, -11 - kayma);
 			}
 
 			DonusumHud.digerForm(g, font, c, x, y, K, i); // dönüşümlü: öbür formun ikonu ve beklemesi (Parti 21)
@@ -127,7 +129,7 @@ public class YetenekHud implements HudElement {
 			// Aktif etki: kalan süre (ok kutusu varsa onun da üstünde)
 			if (aktif > 0) {
 				String s = (aktif + 19) / 20 + "s";
-				int ay = puanVar ? -32 : -10;
+				int ay = (puanVar ? -32 : -10) - kayma;
 				g.text(font, s, x + K / 2 - font.width(s) / 2, ay, 0xFFFFE070, true);
 			}
 		}

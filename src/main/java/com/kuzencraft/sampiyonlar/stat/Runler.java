@@ -1071,6 +1071,7 @@ public final class Runler {
 		if (baglam != null && var(baglam, "canlandirma")) c *= 1 + d("canlandirma", "guc") + (dusuk ? d("canlandirma", "dusukCanEk") : 0);
 		else if (baglam != hedef && var(hedef, "canlandirma") && dusuk) c *= 1 + d("canlandirma", "dusukCanEk");
 		if (baglam != null && (kalkan || baglam != hedef) && var(baglam, "yok_eden_kure") && ultiBaglami(baglam)) c *= 1 + d("yok_eden_kure", "carpan");
+		c *= AramDengesi.destekCarpani(com.kuzencraft.sampiyonlar.champion.Destek.verici, hedef, kalkan); // ARAM: denge + aura (klasikte 1)
 		return c;
 	}
 

@@ -12,6 +12,8 @@
 		"BirinciSahisElMixin",
 		"BirinciSahisSilahMixin",
 		"ElEsyasiKatmaniMixin",
+		"EsyaDurumuAccessor",
+		"EsyaKatmaniAccessor",
 		"GameRendererMixin",
 		"EntityRendererMixin",
 		"EntityRenderStateMixin",
@@ -21,7 +23,8 @@
 		"TusKalkaniMixin",
 		"VadiGunduzHavaMixin",
 		"VadiGunduzSaatiMixin",
-		"SohbetYeriMixin"
+		"SohbetYeriMixin",
+		"KatmanParcacikMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

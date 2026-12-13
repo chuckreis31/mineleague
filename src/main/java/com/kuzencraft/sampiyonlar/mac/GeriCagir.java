@@ -51,10 +51,19 @@ public final class GeriCagir {
 		return KANALLAR.containsKey(p.getUUID());
 	}
 
+	/** Bu maçta geri çağırma kapalı mı ({@code geriCagirma.kapali}; ARAM katmanı)? */
+	public static boolean kapali() {
+		return LolVeri.geriCagirma().has("kapali") && LolVeri.geriCagirma().get("kapali").getAsBoolean();
+	}
+
 	/** B tuşu. */
 	public static void baslat(ServerPlayer p) {
 		if (Mac.asama() != Mac.Asama.OYUN || !Mac.katilimciMi(p) || Mac.oluMu(p) || !p.isAlive() || p.isSpectator()) {
 			p.sendOverlayMessage(Component.translatable("sampiyonlar.geri_cagir.sadece_macta"));
+			return;
+		}
+		if (kapali()) {
+			p.sendOverlayMessage(Component.translatable("sampiyonlar.aram.geri_cagirma_yok")); // ARAM: geri çağırma çalışmaz
 			return;
 		}
 		PlayerState s = AbilityManager.durum(p);

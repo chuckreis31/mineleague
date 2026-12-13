@@ -50,7 +50,10 @@ public final class DukkanKurali {
 		String tur = e.has("tur") ? e.get("tur").getAsString() : "";
 		if (e.has("seviye") && seviye < e.get("seviye").getAsInt()) return Ceviri.kod("sampiyonlar.dukkan.seviye_gerek", e.get("seviye").getAsInt());
 		if ("donusum".equals(tur)) return Ceviri.kod("sampiyonlar.dukkan.donusum");
-		if (Totemler.tusEsyasi(id)) return id.equals(totem) ? Ceviri.kod("sampiyonlar.mercek.zaten") : null;
+		if (Totemler.tusEsyasi(id)) {
+			if (Dukkan.dukkandaYok(e)) return Ceviri.kod("sampiyonlar.dukkan.alinmaz"); // ARAM: tuş eşyaları json alinmaz
+			return id.equals(totem) ? Ceviri.kod("sampiyonlar.mercek.zaten") : null;
+		}
 		boolean destekSon = e.has("destekSon") && e.get("destekSon").getAsBoolean() && sahip.contains("dunyanin_odulu");
 		boolean rolAcik = e.has("rolGorevi") && e.get("rolGorevi").getAsString().equals(rolTamam);
 		if ("totem".equals(tur) || Dukkan.dukkandaYok(e) && !destekSon && !rolAcik) return Ceviri.kod("sampiyonlar.dukkan.alinmaz"); // rün eşyaları dükkânda yok
