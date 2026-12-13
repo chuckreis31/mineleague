@@ -16,6 +16,7 @@ Jar'a girmez; yalnız bir kez kurulur.
 | `POST /` | mod (Minecraft sunucusu) | Gövdedeki `tur`a göre: `geribildirim` (en çok 4 KB) ya da `mac` (en çok 32 KB). Doğrular, veritabanına yazar. Yalnız `application/json`. |
 | `GET /` | herkes | Tek satırlık bilgi metni. Veri göstermez. |
 | `GET /liste`, `GET /ozet`, `DELETE /kayit/<id>` | **yalnız sen** (gizli anahtarla) | Geri bildirim: okuma, özet, silme. |
+| aynı okuma uçları (silme hariç) | rapor ajanı (`RAPOR_ANAHTARI` ile, isteğe bağlı) | Yalnız okuma. |
 | `GET /mac/ozet`, `GET /mac/liste` | **yalnız sen** (gizli anahtarla) | Maç verisi: özet, liste. |
 
 Kayıt altına şunlar yazılır: alınma zamanı, metin, puan, konu, şampiyon, dil, mod sürümü, maç kimliği, kaynak.
@@ -39,7 +40,7 @@ Node.js gerekir (sürüm 22.13 ya da üstü; https://nodejs.org adresinden LTS i
 npm test
 ```
 
-57 testin hepsi `✔` olmalı. (Testler ağa çıkmaz; veritabanı yerine bellekte gerçek SQLite kullanır.)
+58 testin hepsi `✔` olmalı. (Testler ağa çıkmaz; veritabanı yerine bellekte gerçek SQLite kullanır.)
 
 ## Kurulum, adım adım
 
@@ -150,7 +151,7 @@ npx wrangler d1 execute mineleague-geribildirim --remote --file=goc/002_mac.sql
 npx wrangler deploy
 ```
 
-1. `npm test`: 57 testin hepsi `✔` olmalı.
+1. `npm test`: 58 testin hepsi `✔` olmalı.
 2. Göç: `mac` tablosunu ekler (var olan geri bildirimlere dokunmaz; iki kez çalıştırmak zararsızdır). Önce bunu yap: tablo
    yokken yeni kod maçları 500 ile reddeder (geri bildirim yine çalışır).
 3. Yayına alma: yeni kodu yükler. Gizli değerler (`TUZ`, `OKUMA_ANAHTARI`), adres ve zamanlanmış temizlik aynı kalır.
@@ -276,6 +277,10 @@ reddeder; mod yalnız "gönderilemedi" diye günlüğe yazar, oyun etkilenmez.
 - İstek günlükleri kapalıdır (`[observability] enabled = false`). Cloudflare kendi altyapısında trafiği yine işler;
   bu `docs/GIZLILIK.md` içinde belirtilir.
 - Anahtarlar sızarsa: `npx wrangler secret put OKUMA_ANAHTARI` ile yenisini gir (eskisi hemen geçersiz olur).
+- **Yalnız okuyan anahtar (isteğe bağlı):** zamanlanmış bir rapor ajanına (ör. her sabah geri bildirim özeti, haftalık denge
+  raporu) asıl anahtarı verme. Ayrı bir rastgele değer üretip `npx wrangler secret put RAPOR_ANAHTARI` ile gir ve onu ver:
+  `/liste`, `/ozet`, `/mac/liste`, `/mac/ozet` uçlarını okur, `DELETE /kayit/<id>` ile **silemez**. Tanımlamazsan hiçbir
+  şey değişmez. Sızarsa aynı komutla yenisini gir.
 
 ## Dosyalar
 
